@@ -248,6 +248,15 @@ Done, partly or not today, with the optional pain faces.
 - Reduced motion shows the key poses as still frames.
 - Each figure has a one-sentence description for screen readers.
 
+### What the owner wants of the figure (13 Dec 2026)
+
+After seeing a first split-squat sketch:
+
+- **Both hands visible:** a figure seen from the side still shows the far arm and hand.
+- **One continuous shot:** an exercise starts from the main muscle figure itself, which turns to the exercise's viewpoint and performs it, like one cinematic shot, rather than cutting to a separate picture.
+- **A complete, accurate muscle figure:** every muscle group shown, refined beyond today's 12. So the library's list of muscles must be able to grow when the exercises move into `content/` (package 1.5).
+- **Female and male bodies.**
+
 ### Later
 
 A development-only pose bench for adjusting angles by eye.

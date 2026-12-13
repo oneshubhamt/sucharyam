@@ -48,7 +48,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 - **Notices** (data a newer version saved, a device behind its last save, refused persistent storage) show at the top until closed, each start; "told once" across starts would need the device-only store, which no package has needed yet.
 - **Choosing a person** appears only when several people are on a device with none chosen, which the app itself does not do yet (the person switcher is later, PLAN §14).
 
-**Next:** package 1.4.
+**Next:** package 1.4. *(For 1.5, noted 13 Dec: the owner wants a complete muscle figure beyond today's 12 groups, in female and male bodies, PLAN §10, so the library's muscle list moves into `content/` able to grow.)*
 
 **The `legacy` branch (7 Dec 2026):** on the owner's word, branch `legacy` on GitHub points at `87bebe3`, the gym tracker as it was before package 1.1 moved it into `legacy/`. Nothing is developed there.
 

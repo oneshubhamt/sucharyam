@@ -78,6 +78,7 @@ Newest last. Reversals are marked.
 | 7 Dec 2026 | Package 1.3: **settings basics** are language, light or dark, text size and who it is for. Giving someone one more screen, and changing Cheer or how many numbers appear, wait for the screens and features they change; each is a new setting, not a change of format. The For family door is a quiet link for now; a long press is decided with the owner's mother in phase 2. |
 | 7 Dec 2026 | Package 1.3: **the start-up capability check** requires IndexedDB, Temporal (after its fallback), Web Crypto's `randomUUID` and `getRandomValues`, and `Intl.Segmenter` (`contracts/browser-features.ts`); Web Locks, `BroadcastChannel`, `localStorage` and persistent storage are used where present. If the fallback cannot be fetched, the check names Temporal rather than leave the page blank. |
 | 7 Dec 2026 | Package 1.3: **tap response is measured in Chromium with the CPU slowed four times**, from the tap to the first frame painted with the answer, for a first-run button, a tab (its screen drawn), a setting and Undo; a test that times the app runs alone, after the rest. |
+| 13 Dec 2026 | **The exercise figure** (owner, after a first split-squat sketch): both hands visible; one continuous shot from the main muscle figure into the exercise; a complete, accurate muscle figure beyond today's 12 groups; female and male bodies ([PLAN §10](PLAN.md)). |
 
 ### Open
 
