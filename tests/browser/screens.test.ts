@@ -304,7 +304,7 @@ describe('settings', () => {
       assert.equal(await page.locator('nav.tabs a').first().textContent(), 'आज', 'the tab bar speaks Hindi too');
       const mirror = decodeStartupMirror(await readMirror(page));
       assert.ok(mirror.status === 'read' && mirror.mirror.lang === 'hi', 'the mirror follows');
-      assert.equal(await page.locator('#undo').textContent(), 'वापस लें');
+      assert.equal(await page.locator('#undo').textContent(), 'पहले जैसा करें');
       await page.click('#undo');
       await page.waitForFunction(() => document.documentElement.lang === 'en');
       await page.waitForFunction(() => document.querySelector('main h1')?.textContent === 'Settings');

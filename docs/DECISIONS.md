@@ -90,6 +90,7 @@ Newest last. Reversals are marked.
 | 13 Dec 2026 | **The kit gallery's specimen words live in the gallery, in English and Hindi, not in the app's word list** (session, package 1.4). Rule 7 is about what the app shows; the gallery never ships, and the build test holds it out. Its components use the app's words wherever the app has them. |
 | 13 Dec 2026 | **The muscle colours are approved** (owner): a warm neutral body, light saffron for muscles helping, deep saffron for muscles working hardest (PLAN §12). |
 | 13 Dec 2026 | **The typeface is Inter with Noto Sans Devanagari** (owner). In a blind test, the same Hindi lines at Simple's size set in three typefaces marked only A, B and C, the owner's mother read A most easily (B was Mukta, C Hind). Mukta also dropped the nukta in सब्ज़ी. |
+| 13 Dec 2026 | **The Hindi words were reviewed blind** (owner asked for an independent review). A separate reviewer wrote its own Hindi from the English, who reads it and where it shows, without seeing ours, then compared the two by one test: would a Hindi-speaking woman of about 60 say it or understand it at once. 31 of 84 lines changed, 53 kept. The shared words are now सेव (save), जानकारी (data; डेटा reads as an internet pack), वर्ज़न (version), यहाँ in place of "this device" (right on a phone or a laptop), दबाना (tap), पहले जैसा करें (undo), प्लान (plan) and स्क्रीन का रंग (light or dark, with अपने-आप for the device's own). The Food screen keeps आपके खाने के समय, since its slots are meals (PLAN §2). |
 
 ### Open
 

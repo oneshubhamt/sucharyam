@@ -83,7 +83,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 - the budget harness's `in-browser` measurements, with `tests/browser/taps.test.ts`.
 
 *Left for later packages, or to note:*
-- **The Hindi words** of first run, settings and the start-up lines await the owner's eye, as the shell's line did in 1.1.
+- **The Hindi words** of first run, settings and the start-up lines were reviewed blind on 13 Dec (DECISIONS).
 - **Tap response is close to its budget on a busy machine:** 55–73 ms here; 101.5 ms when it ran beside the other browser tests, which is why it now runs alone. If GitHub's runners measure it over 100 ms, the measurement needs a look before anything is changed.
 - **Settings:** one more screen, Cheer and how many numbers appear come with the screens and features they change. The For family door is a quiet link; whether it hides behind a long press is for phase 2, with the owner's mother.
 - **The profile is named "Me" (मैं):** a name field comes with More in the Gym presentation (1.6), as today's app has one.
@@ -223,7 +223,7 @@ Next was phase 1, starting with package 1.1.
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
 
-The muscle colours and the typeface are settled (13 Dec). Now, when convenient: the **Hindi words**, under an independent review (started 13 Dec). Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
+The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
 Nothing blocks package 1.4b. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
