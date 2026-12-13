@@ -5,8 +5,8 @@
  * code reads them by name. A role missing from either theme does not compile.
  *
  * One look for everyone, in light and dark: warm paper and ink, one calm teal accent, amber for what
- * needs attention, never red. The muscle colours are a proposal awaiting the owner (DECISIONS,
- * 13 Dec 2026): one warm saffron scale, the body itself a calm neutral.
+ * needs attention, never red. The muscle colours are one warm saffron scale, the body itself a calm
+ * neutral (approved by the owner, 13 Dec 2026; DECISIONS).
  */
 
 /** Every colour role, with what it is for. */
@@ -38,9 +38,9 @@ export const COLOUR_ROLES = {
   'heat-2': 'the heatmap: some',
   'heat-3': 'the heatmap: a lot',
   'heat-4': 'the heatmap: the most',
-  'muscle-body': 'the figure: the body, a calm neutral (proposal)',
-  'muscle-secondary': 'the figure: muscles helping (proposal)',
-  'muscle-primary': 'the figure: muscles working hardest (proposal)',
+  'muscle-body': 'the figure: the body, a calm neutral',
+  'muscle-secondary': 'the figure: muscles helping',
+  'muscle-primary': 'the figure: muscles working hardest',
   scrim: 'the veil behind a sheet',
   shadow: 'the soft shadow of what floats (the tab bar on wide screens)',
 } as const;

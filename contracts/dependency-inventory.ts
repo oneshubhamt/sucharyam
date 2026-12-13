@@ -187,9 +187,9 @@ export interface VendoredFile {
 }
 
 const INTER_WHY =
-  'The Latin typeface, provisional until the reading test with the owner\'s mother (PLAN §12): clear at small sizes, with tabular figures. Regular and semibold, Latin only.';
+  'The Latin typeface, chosen with Noto Sans Devanagari after the reading test with the owner\'s mother (PLAN §12): clear at small sizes, with tabular figures. Regular and semibold, Latin only.';
 const NOTO_WHY =
-  'The Devanagari typeface, provisional until the reading test (PLAN §12): open, even and designed to sit beside Latin. Regular and semibold, Devanagari only; the browser fetches it only for Hindi text.';
+  'The Devanagari typeface, chosen in the reading test (PLAN §12): open, even and designed to sit beside Latin. Regular and semibold, Devanagari only; the browser fetches it only for Hindi text.';
 
 export const VENDORED_FILES = {
   'source/ui/kit/fonts/inter/inter-latin-400.woff2': {

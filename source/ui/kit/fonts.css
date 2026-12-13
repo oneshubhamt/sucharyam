@@ -1,6 +1,5 @@
 /*
- * The self-hosted typefaces (DATA §3), provisional until the reading test with the owner's mother
- * (PLAN §12): Inter for Latin, Noto Sans Devanagari for Devanagari, regular and semibold. Each file is
+ * The self-hosted typefaces (DATA §3), chosen by the owner's mother in a reading test (PLAN §12): Inter for Latin, Noto Sans Devanagari for Devanagari, regular and semibold. Each file is
  * pinned in contracts/dependency-inventory.ts with its OFL licence beside it. The unicode ranges mean a
  * browser fetches the Devanagari files only for Hindi text; `swap` shows text at once in the system's
  * font while a file arrives, so a typeface never holds the screen back.

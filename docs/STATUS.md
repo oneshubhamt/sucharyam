@@ -39,8 +39,8 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 - the screens moved onto the kit; settings' text size is the kit's stepper.
 
 *Left for later packages, or to note:*
-- **The typeface is provisional** (Inter with Noto Sans Devanagari) until the reading test with the owner's mother; Mukta and Hind are the other candidates (PLAN §12).
-- **The muscle colours are a proposal** (PLAN §12), shown in the gallery, for the owner to approve or change before 1.4b uses them.
+- **The typeface is chosen:** Inter with Noto Sans Devanagari, which the owner's mother read most easily of the three in a blind test (owner, 13 Dec; PLAN §12).
+- **The muscle colours are approved** (owner, 13 Dec; PLAN §12).
 - **Chart labels inside an SVG scale with the chart's width, not the text size.** Simple shows no numbers today; if a Simple screen gets a chart, its labels move outside the SVG.
 - **A first Hindi screen fetches 103 KB of Devanagari fonts once;** the service worker (1.7) keeps them offline after that.
 
@@ -223,9 +223,9 @@ Next was phase 1, starting with package 1.1.
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
 
-Now, when convenient: the **muscle colours** proposed in the gallery (needed by 1.4b), and the **Hindi words** of 1.3's screens. Later, at their own phases: typefaces (provisional since 1.4; chosen on real screens after a reading test with your mother); your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
+The muscle colours and the typeface are settled (13 Dec). Now, when convenient: the **Hindi words**, under an independent review (started 13 Dec). Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
-Nothing blocks package 1.4b but the muscle colours, which can be changed after. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+Nothing blocks package 1.4b. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
 ## 1. Phases
 
