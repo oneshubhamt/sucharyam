@@ -19,6 +19,7 @@ source/
     nutrition/   composition, dishes, targets, intake, coverage, averages, bands
     checks/      the plan-check registry
     training/    today's metrics (agg, target, sug, streak, e1, standards, DOTS, plates, quick log)
+    motion/      the figure's motion: blending poses, planted feet, joint ranges, the camera's path (1.4b)
     search/      food search: spelling and sound keys
     derive/      what each screen shows, worked out from records, facts and the library
   data/          IndexedDB and localStorage: the only code that touches storage; the one write path
@@ -26,7 +27,7 @@ source/
   ui/shell.ts    the person's app: tab bar, the screen the address names, notices, the undo line, the For family door
   ui/first-run.ts, ui/start-screens.ts  first run, and what start-up found when it is not a person's app
   ui/kit/        routes, colour roles, components, motion, SVG charts, the English/Hindi word list, the kit gallery
-  ui/art/        the jointed figure and muscle shapes
+  ui/art/        the figure's view: three.js behind one interface (package 1.4b; PLAN §10)
   ui/places/     screens (today, food, training, body, more, settings) and Today's sections, each registered once
   ui/presentations/  gym, everything, simple (data only)
   worker/        the service worker (package 1.7)

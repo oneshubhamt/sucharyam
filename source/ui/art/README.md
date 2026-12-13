@@ -1,3 +1,3 @@
 # `source/ui/art/`
 
-The jointed figure and the muscle shapes, drawn as pure functions from a model to SVG ([PLAN §10](../../../docs/PLAN.md)). First filled by package 1.5.
+The figure's view: one 3D figure, drawn by three.js behind one interface (set pose, set camera, set highlights, draw a still), in an illustrated, vector-like style ([PLAN §10](../../../docs/PLAN.md)). Its motion is worked out in `core/`. First filled by package 1.4b, the 3D figure.

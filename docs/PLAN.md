@@ -55,7 +55,7 @@ Collected from the conversation, in the owner's terms.
 - **Prescribing:**
   - Your sister and you prescribe your mother's exercise and food, and Claude guides and corrects.
   - For now plans are hardwired in the repo, but the design stays generic so later prescriptions can be imported.
-- **Libraries in depth:** exercises and foods. Beautiful SVG art and animation showing how each exercise is done and which muscles it works. The existing muscle-map SVGs are loved.
+- **Libraries in depth:** exercises and foods. Beautiful SVG art and animation showing how each exercise is done and which muscles it works. The existing muscle-map SVGs are loved. *(13 Dec 2026: one 3D figure in an illustrated, vector-like style, with accurate muscles, female and male bodies, both hands visible; §10.)*
 - **The quality bar:**
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
@@ -210,7 +210,7 @@ Her screen is one scrolling day of cards in time order. The card that is due now
 - **The day runs from 04:00 to 04:00,** so a late dinner counts on the right day. The time zone is a setting filled in from the device.
 - **Dates:** days are `YYYY-MM-DD` strings, times `HH:MM`, instants UTC text to the millisecond (`2026-12-07T05:30:00.000Z`). Arithmetic uses `Temporal` (owner, 7 Dec 2026), filled in where a browser lacks it ([BUILD §2](BUILD.md)).
 
-## 10. Exercises, the library and SVG art
+## 10. Exercises, the library and the figure
 
 ### One library
 
@@ -218,11 +218,11 @@ Today's gym lifts (about 90) plus walking, yoga, physio movements and breathing.
 
 - names in Hindi and English, other names, and short steps in both;
 - its kind: strength, cardio, yoga, mobility, balance, stretch or breathing;
-- the muscles worked, primary and secondary, on the existing 12 muscle groups;
+- the muscles worked, primary and secondary, from a detailed list of muscles, each in a group (today's 12 groups refined; package 1.5);
 - equipment, and position (chair, floor or standing);
 - its dose type: reps × sets, time or distance;
 - precaution tags;
-- its art.
+- its art: poses for the figure.
 
 ### A plan your sister writes
 
@@ -232,30 +232,34 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 Done, partly or not today, with the optional pain faces.
 
-### The jointed figure
+### The figure (owner, 13 Dec 2026)
 
-- The current procedural body SVG becomes a figure with joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), in front and side views, with props (chair, mat, dumbbell).
-- **A pose is a set of joint angles.** An animation is 2–5 poses with timings. Art is numbers, not hand drawing, so it scales to hundreds of exercises, and Claude can draft poses.
-- **The muscles worked glow** in the muscle-group colours.
+**One 3D figure is all the app's body art:** the exercise animations and the muscle map alike. There is no second, SVG body to keep in step with it.
 
-### How it is drawn (learned from Ayana)
+- **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The base bodies come from MakeHuman (CC0), prepared in Blender; the licence is confirmed in the trial.
+- **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
+- **Muscles are named areas on the body,** shaped accurately for a trained build and checked by the owner and the owner's sister. There are no separate muscle models, and no ligaments, tendons or visible bones for now; a tendon the physiotherapist needs can become one more named area.
+- **The muscle map is the same figure,** standing front and back (and turnable), lit by what was trained. Where a still is enough, such as a thumbnail, the build draws it from the same model as SVG. The same stills show under reduced motion, and on the rare browser that cannot draw 3D (no WebGL): there is no second design to keep.
+- **Both hands are visible,** from any angle.
+- **The continuous shot:** from the muscle figure, the camera turns to the exercise's viewpoint and the exercise plays, as one shot. In 3D this is a camera move, so it is kept; the owner calls it a nice-to-have, so it is the one thing dropped if it proves a problem.
 
-- Each part is a pure function from a model to SVG, with a small controller for motion and touch.
-- Vector only; gradients rather than blur; few merged shapes rather than hundreds.
-- Moving parts sit on their own layers and move by transform and opacity only.
-- Arrival in staggered beats with a shared ending.
-- Small free choices are seeded, never random.
-- Reduced motion shows the key poses as still frames.
-- Each figure has a one-sentence description for screen readers.
+### How it looks
 
-### What the owner wants of the figure (13 Dec 2026)
+- **Tasteful, calm and illustrated,** like the rest of the app and like vector art: flat colour in two or three tones (as in anime), clean outlines of even weight, no gloss and no texture. Never a game character, never a biology class: pleasant, intuitive and never overwhelming.
+- **Muscle shape comes from the silhouette and a few separation lines** (chest, shoulders, abdominals, the quads' teardrop), not from realistic shading.
+- **Colour:** the body is one calm neutral; only the muscles worked are tinted, in soft colours from the design kit, never red or anatomical pink. Effort shows as a gentle rise in the tint.
+- **Motion explains:** reduced motion shows the key poses as stills; each figure has a one-sentence description for screen readers; small free choices are seeded, never random (from Ayana).
 
-After seeing a first split-squat sketch:
+### How it is built
 
-- **Both hands visible:** a figure seen from the side still shows the far arm and hand.
-- **One continuous shot:** an exercise starts from the main muscle figure itself, which turns to the exercise's viewpoint and performs it, like one cinematic shot, rather than cutting to a separate picture.
-- **A complete, accurate muscle figure:** every muscle group shown, refined beyond today's 12. So the library's list of muscles must be able to grow when the exercises move into `content/` (package 1.5).
-- **Female and male bodies.**
+- **The motion is our own pure code** in `core/`: blending poses, keeping planted feet planted, joint-range checks, the camera's path. It is tested in Node, with no graphics.
+- **The view sits behind one interface:** set the pose, set the camera, set the highlights, draw a still. three.js (MIT) is behind it, loaded only on screens that show the figure, so the shell stays small and the renderer could be swapped without touching any exercise.
+
+### When
+
+- **Package 1.4b, the 3D figure, right after the design kit (owner):** both bodies, the muscle areas, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
+- **Phase 4** builds the rest on it: the art of every exercise in the library, and the exercise pages.
 
 ### Later
 
@@ -291,13 +295,13 @@ It works offline, matches the design and animates with CSS. If a chart cannot lo
 
 ### Motion
 
-Our own: CSS transitions, the Web Animations API, SVG transforms for figures. No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
+Our own: CSS transitions and the Web Animations API. The exercise figure is drawn by three.js, its motion worked out by our own code (§10, 13 Dec 2026). No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
 
 ### Look
 
 - **One look, light and dark,** from one set of colour roles.
 - Calm structure (Practice Director), with warmth: illustrations, the muscle map, food icons, optional celebration.
-- The existing muscle-group colours stay.
+- Muscle colours: a calmer palette, proposed by the design kit (1.4) for the owner's approval, replaces today's muscle-group colours, never red or anatomical pink (owner, 13 Dec 2026).
 - **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). Chosen on real screens, after a reading test with your mother.
 - **Contrast:** WCAG AA in both themes. Touch targets at least 44 px; larger in Simple.
 
