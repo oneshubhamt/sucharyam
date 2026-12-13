@@ -7,6 +7,8 @@
  *   reach goes home; back and forward move between screens.
  * - Settings change the look at once, save it, and Undo puts it back; moving to another presentation
  *   gives its screens and size.
+ * - Every screen passes the kit's audit (names, targets, contrast, no sideways scrolling), in each
+ *   preset, light and dark.
  * - Start-up says what it found: a browser lacking a feature, data the browser removed, several
  *   people and none chosen, data a newer version saved.
  *
@@ -18,6 +20,7 @@ import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { decodeStartupMirror } from '../../source/domain/startup-mirror.ts';
+import { audit, listed } from './audit-run.ts';
 import type { NewPerson } from './harness.ts';
 import { journey, makePerson, openApp, openHarness, readMirror, rootOf, site, storedSettings } from './pages.ts';
 
@@ -249,6 +252,45 @@ describe('each preset opens its own screens', () => {
   });
 });
 
+// ── Every screen passes the kit's audit ──────────────────────────────────────────────────────
+
+const PHONE = { viewport: { width: 390, height: 844 } };
+
+async function check(page: Page, scale: number, where: string): Promise<void> {
+  const findings = await audit(page, scale);
+  assert.deepEqual(findings, [], `${where}:\n${listed(findings)}`);
+}
+
+describe("every screen passes the kit's audit", () => {
+  it('first run: the languages and the presentations', async () => {
+    await journey(async (context) => {
+      const page = await openApp(context);
+      await check(page, RULES.textScaleMin, 'languages');
+      await page.click('#first-run-hi');
+      await page.waitForSelector('#first-run-simple');
+      await check(page, RULES.textScaleMin, 'presentations');
+    }, PHONE);
+  });
+
+  for (const theme of ['light', 'dark'] as const) {
+    for (const person of [FRIEND, OWNER, MAA]) {
+      it(`${person.presentation}, ${theme}: each screen it reaches`, async () => {
+        await journey(async (context) => {
+          const { page } = await openAs(context, { ...person, theme });
+          const screens = await page.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map((link) => link.getAttribute('href') ?? ''));
+          for (const hash of [...(screens.length === 0 ? ['#/today'] : screens), '#/settings']) {
+            await page.evaluate((address) => {
+              location.hash = address;
+            }, hash);
+            await waitForScreen(page, hash.slice(2));
+            await check(page, person.scale, `${person.presentation} ${hash}`);
+          }
+        }, PHONE);
+      });
+    }
+  }
+});
+
 // ── Settings ──────────────────────────────────────────────────────────────────────────────────
 
 describe('settings', () => {
@@ -277,10 +319,10 @@ describe('settings', () => {
       await waitForScreen(page, 'settings');
       await page.click('label[for="theme-dark"]');
       assert.equal((await rootOf(page)).theme, 'dark', 'at once');
-      assert.equal(await page.locator('#scale-smaller').isDisabled(), true, 'already the smallest');
-      await page.click('#scale-larger');
+      assert.equal(await page.locator('#scale-less').isDisabled(), true, 'already the smallest');
+      await page.click('#scale-more');
       await page.waitForFunction((step) => document.documentElement.style.getPropertyValue('--scale') === String(1 + step), RULES.textScaleStep);
-      await page.waitForFunction(() => document.querySelector('#scale-now')?.textContent.includes('113%') === true);
+      await page.waitForFunction(() => document.querySelector('#scale-value')?.textContent.includes('113%') === true);
       const harness = await openHarness(context);
       const stored = await storedSettings(harness, profile);
       assert.deepEqual([stored['theme'], stored['scale']], ['dark', 1 + RULES.textScaleStep]);
@@ -390,7 +432,7 @@ describe('start-up says what it found', () => {
       await waitForScreen(page, 'settings');
       assert.match((await page.locator('[data-notice="notice.read-only"]').textContent()) ?? '', /Update the app/u);
       assert.equal(await page.locator('#theme-dark').isDisabled(), true);
-      assert.equal(await page.locator('#scale-larger').isDisabled(), true);
+      assert.equal(await page.locator('#scale-more').isDisabled(), true);
     });
   });
 });

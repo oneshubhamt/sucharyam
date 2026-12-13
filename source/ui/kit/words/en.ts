@@ -76,7 +76,6 @@ export const en = {
   'settings.size': 'Text size',
   'settings.smaller': 'Smaller',
   'settings.larger': 'Larger',
-  'settings.sizeNow': (percent: string) => `Now ${percent} of the standard size.`,
   'settings.who': 'Who it is for',
   'settings.who.line': 'This changes the screens, Today and the text size.',
   'settings.readOnly': "A newer version of SwasthOS saved this person's data. Update the app to change settings.",
@@ -113,6 +112,12 @@ export const en = {
   'notice.behind': 'This device holds older data than it last saved: the browser may have put back an old copy.',
   'notice.persistence': "The browser may clear SwasthOS's data when the device runs short of space.",
   'notice.close': 'Close',
+
+  // The design kit's own words: controls that every screen shares.
+  'kit.less': 'Less',
+  'kit.more': 'More',
+  'kit.close': 'Close',
+  'kit.search': 'Search',
 
   // The start-up capability check (BUILD §2).
   'unsupported.title': 'This browser cannot run SwasthOS',

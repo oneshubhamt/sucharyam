@@ -4,6 +4,7 @@
  */
 
 import { el, heading } from '../kit/dom.ts';
+import { card } from '../kit/surfaces.ts';
 import { labelOf } from './registry.ts';
 import type { Screen } from './screen.ts';
 import { SECTIONS } from './sections.ts';
@@ -14,13 +15,9 @@ export const today: Screen = {
     target.append(heading(words[preset.todayHeading ?? labelOf('today', preset)]));
     for (const id of preset.today) {
       const entry = SECTIONS[id];
-      const titleId = `section-${id}`;
-      target.append(
-        el('section', { class: 'section', 'data-section': id, 'aria-labelledby': titleId }, [
-          el('h2', { id: titleId }, [words[entry.title]]),
-          el('p', { class: 'muted' }, [words[entry.line]]),
-        ]),
-      );
+      const section = card(`section-${id}`, words[entry.title], [el('p', { class: 'muted' }, [words[entry.line]])]);
+      section.dataset['section'] = id;
+      target.append(section);
     }
   },
 };

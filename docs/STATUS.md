@@ -4,6 +4,48 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**Package 1.4 Design kit is done (13 Dec 2026),** on `working` (this entry's commit).
+
+*Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1 in about 30 seconds:
+
+| Gate | Result |
+|---|---|
+| typecheck | 168 TypeScript files admitted (147 new, 21 in `legacy/`); the five projects type-check |
+| lint | 147 files, type-aware, no findings |
+| test | 335 tests: 333 pass, and 2 budgets are to-do with the package that measures them (1.5, 1.7). The timed test runs alone, after the rest |
+| build | boot script 2,710 bytes (limit 3,000); the stylesheet 17,514 bytes; the entry 59,106; the four font files 151,260 bytes in all |
+| budgets | the shell and Today 27,602 bytes compressed of 150,000 (fonts outside it: each loads only when its script is on screen); the slowest kind of tap 57–66 ms of 100 across runs here; one person's heavy year unchanged |
+| legacy:verify | the gym tracker's own checks, unchanged |
+
+*The promises:*
+
+- **The gallery shows every component in both themes and at the Simple scale** (`tests/browser/gallery.test.ts`, 17 tests in Chromium): every section, chart and component, without an error, in light and dark, English and Hindi, at the base size and Simple's, at 390 px; and at 820 and 1440 px. Each control works by keyboard (the stepper steps, the switch flips, a chip toggles, arrows move a choice, a sheet opens with its heading focused and Escape returns focus), Tab reaches every control in order with a visible ring in both themes, and motion stops under reduced motion.
+- **Contrast checks pass:** every pair of colours that meet on screen is listed with the contrast it needs and measured in both themes (`tokens.test.ts`); in the page, the audit measures all text, HTML and chart labels, against what is really behind it, with translucent layers and opacity laid over one another.
+- **The audit runs over the app too** (`screens.test.ts`): first run, and every screen each preset reaches, light and dark, at the preset's size: names, 44 px targets (and buttons as tall as the text size makes them), text contrast, no sideways scrolling. It found three faults, now fixed: text fields 42 px tall, the Hindi Back button 42 px wide, and fields that would not shrink inside a grid.
+- **The charts are honest** (`charts/geometry.test.ts`): a missing day breaks a line and leaves a bar's slot empty, never a zero; bars start from zero; a ring past its target is full and says so; a nutrient band places a value below the average need, up to the RDA, in range, or over the upper limit, and has no "over" where there is no limit; heatmap levels run 0 to 4, nothing at 0; weight is drawn on a fitted scale with its marks.
+- **One source for the look:** the stylesheet's tokens are generated from `tokens.ts` at build time; the build test finds them, and every vendored font, in the build, and holds the gallery out of the app.
+
+*Each test fails for its bug* (each break made, watched fail, restored): muted text too faint (light, in the unit test; dark, in the page); the dark accent unreadable; a missing value drawn as zero; a band's boundary off by one; a ring never "over"; the stepper's buttons without names; no focus ring; chips 32 px tall; motion not stilled; fields back to 42 px; the Back button narrow again; the gallery imported by the app. One break could not fail in Chromium: removing the sheet's own return of focus, since Chromium's dialog returns focus itself; it is kept for browsers that do not.
+
+*Screens:* the gallery in every look, and the app's 13 screens and states at 390, 820 and 1440 px in light and dark (78 screenshots), on the kit. No console errors, no sideways scrolling.
+
+*Built:*
+- `ui/kit/tokens.ts`: colour roles for light and dark (each with what it is for), type, spacing, radii, touch sizes, motion, the pairs that must contrast, and the generated stylesheet;
+- `ui/kit/fonts/`: Inter and Noto Sans Devanagari, regular and semibold, pinned in `contracts/dependency-inventory.ts` (`VENDORED_FILES`) with their licence;
+- `ui/kit/components.css`, `controls.ts`, `surfaces.ts`, `icons.ts`: buttons, choices, stepper, switch, chips, fields, cards, lists, lines, badges, the sheet, and seven new icons;
+- `ui/kit/charts/`: the geometry (pure) and the SVG charts: line, bar, sparkline, ring, band, heatmap, week strip;
+- `ui/kit/gallery.ts`, `source/gallery.ts`, `tools/build-gallery.ts`, `npm run gallery`: the development-only gallery, with the proposed muscle colours;
+- `tests/browser/audit.ts`, `audit-run.ts`: the accessibility audit; `tools/serve.ts`: the local server the journeys and the gallery share;
+- the screens moved onto the kit; settings' text size is the kit's stepper.
+
+*Left for later packages, or to note:*
+- **The typeface is provisional** (Inter with Noto Sans Devanagari) until the reading test with the owner's mother; Mukta and Hind are the other candidates (PLAN §12).
+- **The muscle colours are a proposal** (PLAN §12), shown in the gallery, for the owner to approve or change before 1.4b uses them.
+- **Chart labels inside an SVG scale with the chart's width, not the text size.** Simple shows no numbers today; if a Simple screen gets a chart, its labels move outside the SVG.
+- **A first Hindi screen fetches 103 KB of Devanagari fonts once;** the service worker (1.7) keeps them offline after that.
+
+**Next:** package 1.4b, the 3D figure (owner, 13 Dec; PLAN §10).
+
 **Package 1.3 Shell and presentations is done (7 Dec 2026),** on `working` (this entry's commit).
 
 *Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1 in about 25 seconds:
@@ -181,9 +223,9 @@ Next was phase 1, starting with package 1.1.
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
 
-Later, at their own phases: typefaces (1.4, on real screens, after a reading test with your mother); your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
+Now, when convenient: the **muscle colours** proposed in the gallery (needed by 1.4b), and the **Hindi words** of 1.3's screens. Later, at their own phases: typefaces (provisional since 1.4; chosen on real screens after a reading test with your mother); your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
-Nothing blocks package 1.4. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+Nothing blocks package 1.4b but the muscle colours, which can be changed after. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
 ## 1. Phases
 

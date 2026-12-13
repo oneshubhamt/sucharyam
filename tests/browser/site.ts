@@ -1,17 +1,16 @@
 /**
  * The app as it ships, served for a real browser (BUILD §3: run the real thing): built into a scratch
- * folder, with the journeys' harness page beside it, served from 127.0.0.1 (which the browser treats
- * as secure, as it does the real host), and Chromium launched to open it. Used by the browser journeys
- * and by the tap-response budget's measurement.
+ * folder, with the journeys' harness page beside it, served from 127.0.0.1, and Chromium launched to
+ * open it. Used by the browser journeys and by the tap-response budget's measurement.
  */
 
 import fs from 'node:fs';
-import http from 'node:http';
 import path from 'node:path';
 import { build } from 'esbuild';
 import { chromium, type Browser } from 'playwright';
 import { buildApp, type BuildResult } from '../../tools/build-app.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
+import { serveFolder } from '../../tools/serve.ts';
 
 export interface Site {
   readonly origin: string;
@@ -19,12 +18,6 @@ export interface Site {
   readonly built: BuildResult;
   close(): Promise<void>;
 }
-
-const TYPES: Readonly<Record<string, string>> = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-};
 
 /** Builds the app (and the harness page, `harness.html`), serves it, and launches Chromium. */
 export async function serveSite(name: string): Promise<Site> {
@@ -47,37 +40,16 @@ export async function serveSite(name: string): Promise<Site> {
     'utf8',
   );
 
-  const server = http.createServer((request, response) => {
-    const { pathname } = new URL(request.url ?? '/', 'http://127.0.0.1');
-    if (pathname === '/favicon.ico') {
-      response.writeHead(204).end();
-      return;
-    }
-    const file = path.join(site, pathname === '/' ? 'index.html' : decodeURIComponent(pathname));
-    const type = TYPES[path.extname(file)];
-    if (!file.startsWith(`${site}${path.sep}`) || type === undefined || !fs.existsSync(file)) {
-      response.writeHead(404).end();
-      return;
-    }
-    response.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' });
-    fs.createReadStream(file).pipe(response);
-  });
-  await new Promise<void>((resolve) => {
-    server.listen(0, '127.0.0.1', resolve);
-  });
-  const address = server.address();
-  if (address === null || typeof address !== 'object') throw new Error('The site has no address.');
+  const served = await serveFolder(site);
   const browser = await chromium.launch();
 
   return {
-    origin: `http://127.0.0.1:${String(address.port)}`,
+    origin: served.origin,
     browser,
     built,
     close: async () => {
       await browser.close();
-      await new Promise((resolve) => {
-        server.close(resolve);
-      });
+      await served.close();
       fs.rmSync(scratch, { recursive: true, force: true });
     },
   };

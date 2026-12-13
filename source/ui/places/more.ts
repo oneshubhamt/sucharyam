@@ -3,8 +3,8 @@
  * diagnostics with the Gym presentation (package 1.6).
  */
 
-import { el, heading } from '../kit/dom.ts';
-import { icon } from '../kit/icons.ts';
+import { heading } from '../kit/dom.ts';
+import { list, row } from '../kit/surfaces.ts';
 import { labelOf } from './registry.ts';
 import type { Screen } from './screen.ts';
 
@@ -13,9 +13,7 @@ export const more: Screen = {
     const { words } = view;
     target.append(
       heading(words[labelOf('more', view.preset)]),
-      el('ul', { class: 'links' }, [
-        el('li', {}, [el('a', { href: view.href('settings'), id: 'more-settings' }, [icon('settings'), words['place.more.settings']])]),
-      ]),
+      list([row({ href: view.href('settings'), id: 'more-settings', icon: 'settings', label: words['place.more.settings'] })]),
     );
   },
 };

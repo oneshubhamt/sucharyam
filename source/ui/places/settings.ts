@@ -8,7 +8,9 @@ import { stepScale } from '../../core/first-paint.ts';
 import { choosePresentation, setScale, setSetting } from '../../app/commands.ts';
 import { THEMES, type Language, type Theme } from '../../domain/choices.ts';
 import { choiceGroup } from '../kit/choice.ts';
-import { button, el, heading } from '../kit/dom.ts';
+import { stepper } from '../kit/controls.ts';
+import { el, heading } from '../kit/dom.ts';
+import { line } from '../kit/surfaces.ts';
 import { icon } from '../kit/icons.ts';
 import { backFromSettings } from '../kit/routes.ts';
 import type { TextKey } from '../kit/words/words.ts';
@@ -24,25 +26,22 @@ function percent(scale: number, lang: Language): string {
   return new Intl.NumberFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { style: 'percent', maximumFractionDigits: 0 }).format(scale);
 }
 
-function textSize(view: ScreenView): HTMLFieldSetElement {
+function textSize(view: ScreenView): HTMLElement {
   const { words, settings } = view;
-  const smaller = stepScale(settings.scale, -1);
-  const larger = stepScale(settings.scale, 1);
-  const change = (scale: number): void => {
-    void view.act('undo.scale', setScale(scale), { scale });
-  };
-  return el('fieldset', { class: 'choices', 'data-choice': 'scale' }, [
-    el('legend', {}, [words['settings.size']]),
-    el('p', { id: 'scale-now', 'aria-live': 'polite' }, [words['settings.sizeNow'](percent(settings.scale, view.lang))]),
-    el('div', { class: 'row' }, [
-      button({ id: 'scale-smaller', disabled: !view.canWrite || smaller === settings.scale, 'aria-describedby': 'scale-now' }, [words['settings.smaller']], () => {
-        change(smaller);
-      }),
-      button({ id: 'scale-larger', disabled: !view.canWrite || larger === settings.scale, 'aria-describedby': 'scale-now' }, [words['settings.larger']], () => {
-        change(larger);
-      }),
-    ]),
-  ]);
+  return stepper({
+    id: 'scale',
+    label: words['settings.size'],
+    value: settings.scale,
+    show: (scale) => percent(scale, view.lang),
+    less: stepScale(settings.scale, -1),
+    more: stepScale(settings.scale, 1),
+    lessLabel: words['settings.smaller'],
+    moreLabel: words['settings.larger'],
+    disabled: !view.canWrite,
+    onChange: (scale) => {
+      void view.act('undo.scale', setScale(scale), { scale });
+    },
+  });
 }
 
 export const settings: Screen = {
@@ -52,7 +51,7 @@ export const settings: Screen = {
       el('a', { class: 'back', href: view.href(backFromSettings(view.preset)), id: 'settings-back' }, [words['settings.back']]),
       heading(words['settings.title']),
     );
-    if (!canWrite) target.append(el('p', { class: 'note' }, [words['settings.readOnly']]));
+    if (!canWrite) target.append(line(words['settings.readOnly'], 'caution'));
     target.append(
       choiceGroup({
         name: 'lang',

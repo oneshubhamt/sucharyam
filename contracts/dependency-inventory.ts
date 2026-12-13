@@ -169,3 +169,59 @@ export const PLATFORM_BINARIES = [
   { prefix: '@oxlint-tsgolint/', from: 'oxlint-tsgolint', version: '7.0.2005', licence: 'MIT', count: 6 },
   { prefix: '@typescript/typescript-', from: 'typescript', version: '7.0.2', licence: 'Apache-2.0', count: 20 },
 ] as const satisfies readonly PlatformFamily[];
+
+/**
+ * Files from elsewhere kept in the repository and shipped as they are, never fetched from elsewhere
+ * (DATA §3: "woff2 files in the repo with their licences, served by us"). Each is pinned by its hash,
+ * with its licence beside it; a test checks both, and that nothing else sits in the fonts folder.
+ */
+export interface VendoredFile {
+  readonly bytes: number;
+  readonly sha256: string;
+  readonly licence: string;
+  /** The licence's text, in the repository. */
+  readonly licenceFile: string;
+  /** Where it was taken from, exactly. */
+  readonly from: string;
+  readonly why: string;
+}
+
+const INTER_WHY =
+  'The Latin typeface, provisional until the reading test with the owner\'s mother (PLAN §12): clear at small sizes, with tabular figures. Regular and semibold, Latin only.';
+const NOTO_WHY =
+  'The Devanagari typeface, provisional until the reading test (PLAN §12): open, even and designed to sit beside Latin. Regular and semibold, Devanagari only; the browser fetches it only for Hindi text.';
+
+export const VENDORED_FILES = {
+  'source/ui/kit/fonts/inter/inter-latin-400.woff2': {
+    bytes: 23664,
+    sha256: '8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/inter/OFL.txt',
+    from: '@fontsource/inter 5.3.2, files/inter-latin-400-normal.woff2',
+    why: INTER_WHY,
+  },
+  'source/ui/kit/fonts/inter/inter-latin-600.woff2': {
+    bytes: 24452,
+    sha256: 'f9a06e79cd3a2a20951c0f0e28f66dd0e6d3fda73911d640a2125c8fcb78f21a',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/inter/OFL.txt',
+    from: '@fontsource/inter 5.3.2, files/inter-latin-600-normal.woff2',
+    why: INTER_WHY,
+  },
+  'source/ui/kit/fonts/noto-sans-devanagari/noto-sans-devanagari-400.woff2': {
+    bytes: 49840,
+    sha256: '86ccf20951dea41b65d1e9d6df6822dbaa87457211b98c7e1f96625bb6c72b97',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/noto-sans-devanagari/OFL.txt',
+    from: '@fontsource/noto-sans-devanagari 5.3.2, files/noto-sans-devanagari-devanagari-400-normal.woff2',
+    why: NOTO_WHY,
+  },
+  'source/ui/kit/fonts/noto-sans-devanagari/noto-sans-devanagari-600.woff2': {
+    bytes: 53304,
+    sha256: 'a66e830958d9ace15c924829f28a2c55190e5f8598bb2f3421fdc19a65c2dace',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/noto-sans-devanagari/OFL.txt',
+    from: '@fontsource/noto-sans-devanagari 5.3.2, files/noto-sans-devanagari-devanagari-600-normal.woff2',
+    why: NOTO_WHY,
+  },
+} as const satisfies Readonly<Record<string, VendoredFile>>;

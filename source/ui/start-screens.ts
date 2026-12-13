@@ -43,7 +43,7 @@ export function showChoose(container: HTMLElement, words: WordList, profiles: re
       'div',
       { class: 'big-choices' },
       [...profiles].sort((a, b) => a.name.localeCompare(b.name)).map((profile) =>
-        button({ class: 'big', 'data-profile': profile.id }, [profile.name], () => {
+        button({ class: 'button big', 'data-profile': profile.id }, [profile.name], () => {
           choose(profile.id);
         }),
       ),
@@ -55,18 +55,18 @@ export function showChoose(container: HTMLElement, words: WordList, profiles: re
 export function showCleared(container: HTMLElement, words: WordList, startAgain: () => void): void {
   show(container, 'cleared', words, 'start.cleared', [
     line(words['start.cleared.line']),
-    button({ class: 'primary', id: 'start-again' }, [words['start.again']], startAgain),
+    button({ class: 'button primary', id: 'start-again' }, [words['start.again']], startAgain),
   ]);
 }
 
 /** A database could not be opened; nothing was changed. */
 export function showStopped(container: HTMLElement, words: WordList, reason: StopReason, retry: () => void): void {
-  show(container, 'stopped', words, 'start.stopped', [line(words[STOPPED[reason]]), button({ class: 'primary', id: 'retry' }, [words['start.retry']], retry)]);
+  show(container, 'stopped', words, 'start.stopped', [line(words[STOPPED[reason]]), button({ class: 'button primary', id: 'retry' }, [words['start.retry']], retry)]);
 }
 
 /** Start-up itself failed. */
 export function showError(container: HTMLElement, words: WordList, retry: () => void): void {
-  show(container, 'error', words, 'start.error', [button({ class: 'primary', id: 'retry' }, [words['start.retry']], retry)]);
+  show(container, 'error', words, 'start.error', [button({ class: 'button primary', id: 'retry' }, [words['start.retry']], retry)]);
 }
 
 /** The person's settings are held (a newer version wrote them) or incomplete: nothing is guessed. */

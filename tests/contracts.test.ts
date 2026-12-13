@@ -3,6 +3,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
@@ -12,6 +13,7 @@ import {
   DEV_DEPENDENCIES,
   PLATFORM_BINARIES,
   RUNTIME_DEPENDENCIES,
+  VENDORED_FILES,
   TOOLCHAIN,
   TRANSITIVE_DEPENDENCIES,
 } from '../contracts/dependency-inventory.ts';
@@ -100,6 +102,22 @@ describe('the dependency inventory', () => {
       assert.equal(at(locked, 'license'), dependency.licence, `${name} licence`);
       assert.equal(at(locked, 'dev'), isDevelopmentOnly(name) ? true : undefined, `${name} is development-only, or not`);
     }
+  });
+
+  it('pins every vendored file by size and hash, with its licence beside it, and nothing else in the fonts folder', () => {
+    for (const [file, vendored] of Object.entries(VENDORED_FILES)) {
+      const bytes = fs.readFileSync(path.join(ROOT, file));
+      assert.equal(bytes.byteLength, vendored.bytes, `${file} size`);
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), vendored.sha256, `${file} hash`);
+      assert.match(fs.readFileSync(path.join(ROOT, vendored.licenceFile), 'utf8'), /SIL Open Font License, Version 1\.1/u, `${file} licence`);
+      assert.ok(vendored.why.trim().length > 0 && vendored.from.trim().length > 0, file);
+    }
+    const fonts = path.join(ROOT, 'source/ui/kit/fonts');
+    const present = fs.readdirSync(fonts, { recursive: true, encoding: 'utf8' })
+      .map((name) => `source/ui/kit/fonts/${name.split(path.sep).join('/')}`)
+      .filter((name) => fs.statSync(path.join(ROOT, name)).isFile());
+    const listed = new Set([...Object.keys(VENDORED_FILES), ...Object.values(VENDORED_FILES).map((vendored) => vendored.licenceFile)]);
+    assert.deepEqual(present.filter((name) => !listed.has(name)), [], 'every file in the fonts folder is inventoried');
   });
 
   it('gives every dependency its reason', () => {

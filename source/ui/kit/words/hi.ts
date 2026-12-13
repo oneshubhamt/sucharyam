@@ -65,7 +65,6 @@ export const hi: WordList = {
   'settings.size': 'अक्षरों का आकार',
   'settings.smaller': 'छोटा करें',
   'settings.larger': 'बड़ा करें',
-  'settings.sizeNow': (percent: string) => `अभी सामान्य आकार का ${percent}।`,
   'settings.who': 'किसके लिए',
   'settings.who.line': 'इससे स्क्रीन, आज का पन्ना और अक्षरों का आकार बदलता है।',
   'settings.readOnly': 'इस व्यक्ति का डेटा SwasthOS के नए संस्करण ने सहेजा है। सेटिंग्स बदलने के लिए ऐप अपडेट करें।',
@@ -99,6 +98,11 @@ export const hi: WordList = {
   'notice.behind': 'इस डिवाइस पर पिछली बार सहेजे से पुराना डेटा है: हो सकता है ब्राउज़र ने पुरानी कॉपी लौटा दी हो।',
   'notice.persistence': 'जगह कम होने पर ब्राउज़र SwasthOS का डेटा हटा सकता है।',
   'notice.close': 'बंद करें',
+
+  'kit.less': 'कम',
+  'kit.more': 'ज़्यादा',
+  'kit.close': 'बंद करें',
+  'kit.search': 'खोजें',
 
   'unsupported.title': 'यह ब्राउज़र SwasthOS नहीं चला सकता',
   'unsupported.missing': (names: string) => `इसमें ${names} नहीं है।`,

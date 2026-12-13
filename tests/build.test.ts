@@ -7,12 +7,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
-import { RUNTIME_DEPENDENCIES, TRANSITIVE_DEPENDENCIES } from '../contracts/dependency-inventory.ts';
+import { RUNTIME_DEPENDENCIES, TRANSITIVE_DEPENDENCIES, VENDORED_FILES } from '../contracts/dependency-inventory.ts';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { SCREEN_IDS } from '../source/ui/kit/routes.ts';
 import { TODAY_SCREEN } from '../tools/budgets.ts';
-import { buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
+import { TOKENS_INPUT, buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
+import { GALLERY_ENTRY, buildGallery } from '../tools/build-gallery.ts';
 import { packageOf } from '../tools/layers.ts';
 import { makeScratchDir } from '../tools/repo.ts';
 
@@ -83,6 +84,11 @@ describe('the built app', () => {
     assert.ok(first.inputs.includes('source/boot.ts') && first.inputs.includes('source/main.ts'));
     for (const input of first.inputs) {
       const name = packageOf(input);
+      if (input === TOKENS_INPUT) continue; // generated at build time from source/ui/kit/tokens.ts
+      if (input.endsWith('.woff2')) {
+        assert.ok(Object.hasOwn(VENDORED_FILES, input), `${input} is a vendored file, pinned with its licence`);
+        continue;
+      }
       if (name === null) {
         assert.match(input, /^(?:source|contracts|content)\//u, `${input} is first-party app code`);
         assert.doesNotMatch(input, /\.test\.ts$/u, `${input} is not a test`);
@@ -135,7 +141,24 @@ describe('the built app', () => {
     assert.ok(first.chunks.some((chunk) => chunk.inShell && chunk.inputs.includes('source/ui/shell.ts')), 'the app shell arrives with the entry');
   });
 
+  it('ships every vendored font, and its design tokens generated from their one source', () => {
+    assert.ok(first.inputs.includes(TOKENS_INPUT), 'the tokens stylesheet is generated');
+    for (const font of Object.keys(VENDORED_FILES)) assert.ok(first.inputs.includes(font), `${font} ships`);
+    const css = fs.readFileSync(path.join(first.outDir, first.stylesheet), 'utf8');
+    assert.match(css, /--accent:#0f6b5c/u, 'the light accent');
+    assert.match(css, /\[data-theme=['"]?dark['"]?\][^{]*\{[^}]*--accent:#5cc8b0/u, 'the dark accent');
+  });
+
   it('refuses to build anywhere but dist or .tmp', async () => {
     await assert.rejects(buildApp({ outDir: 'source' }), /Refusing to build/u);
+  });
+
+  it('leaves the development-only kit gallery out of the app, and builds the gallery only under .tmp', async () => {
+    const gallery = first.inputs.filter((input) => input === GALLERY_ENTRY || input.startsWith('source/ui/kit/gallery'));
+    assert.deepEqual(gallery, []);
+    await assert.rejects(buildGallery({ outDir: 'dist' }), /only under \.tmp/u);
+    const built = await buildGallery({ outDir: path.join(scratch, 'gallery') });
+    assert.ok(built.inputs.includes(GALLERY_ENTRY));
+    assert.ok(built.inputs.includes(TOKENS_INPUT), 'the gallery shows the same generated tokens');
   });
 });

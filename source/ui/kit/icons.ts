@@ -1,7 +1,7 @@
 /**
- * The few icons the shell needs until the design kit (package 1.4): line drawings on a 24-unit grid,
- * in the text's own colour, hidden from screen readers (the label beside each says what it is). The
- * tab icons follow today's app.
+ * The kit's icons (PLAN §12): line drawings on a 24-unit grid, in the text's own colour, hidden from
+ * screen readers (the label beside each, or its button's name, says what it is). The tab icons follow
+ * today's app; the gallery shows them all.
  */
 
 const DRAWINGS = {
@@ -28,9 +28,20 @@ const DRAWINGS = {
     'M12 8a4 4 0 1 1 0 8 4 4 0 1 1 0-8z',
     'M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4',
   ],
+  /** Controls. */
+  plus: ['M12 5v14M5 12h14'],
+  minus: ['M5 12h14'],
+  close: ['M6 6l12 12M18 6 6 18'],
+  check: ['M5 12.5l4.5 4.5L19 7.5'],
+  search: ['M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 1 1 0-13z', 'M15.5 15.5 20 20'],
+  chevron: ['M9 5l7 7-7 7'],
+  info: ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M12 11v6M12 7.5v.5'],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 
 export type IconName = keyof typeof DRAWINGS;
+
+/** Every icon's name, in the order drawn. */
+export const ICON_NAMES: readonly IconName[] = Object.keys(DRAWINGS).filter((name): name is IconName => Object.hasOwn(DRAWINGS, name));
 
 const SVG = 'http://www.w3.org/2000/svg';
 

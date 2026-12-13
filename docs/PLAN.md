@@ -299,7 +299,7 @@ A development-only pose bench for adjusting angles by eye.
 - the heatmap and strength-standard bars (already our own);
 - a week strip.
 
-It works offline, matches the design and animates with CSS. If a chart cannot look right without a library, one is adopted, kept in the repo, with the owner's OK. Chart.js 4.4.1, loaded from a CDN today, is 200,807 bytes (about 69 KB compressed) and vanishes offline, so it is not kept by default.
+It works offline, matches the design and animates with CSS. Each chart's geometry is worked out apart from its drawing (`charts/geometry.ts`), so it is tested without a browser. Honest numbers (§4): a missing day is a gap, never a zero; bars and amounts (steps, grams) start from zero; a measure that moves within a narrow range, such as weight, is drawn on a scale fitted around its values, with the scale's marks shown, so a change is visible (package 1.4). If a chart cannot look right without a library, one is adopted, kept in the repo, with the owner's OK. Chart.js 4.4.1, loaded from a CDN today, is 200,807 bytes (about 69 KB compressed) and vanishes offline, so it is not kept by default.
 
 ### Motion
 
@@ -309,8 +309,9 @@ Our own: CSS transitions and the Web Animations API. The exercise figure is draw
 
 - **One look, light and dark,** from one set of colour roles.
 - Calm structure (Practice Director), with warmth: illustrations, the muscle map, food icons, optional celebration.
-- Muscle colours: a calmer palette, proposed by the design kit (1.4) for the owner's approval, replaces today's muscle-group colours, never red or anatomical pink (owner, 13 Dec 2026).
-- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). Chosen on real screens, after a reading test with your mother.
+- **Tokens:** the colour roles, type sizes and weights, spacing, radii, touch sizes and motion are declared once, in `source/ui/kit/tokens.ts`, with what each colour is for; the stylesheet's custom properties are generated from them at build time, and every pair of colours that meet on screen is listed with the contrast it needs and checked in both themes (package 1.4).
+- Muscle colours: a calmer palette, proposed by the design kit (1.4) for the owner's approval, replaces today's muscle-group colours, never red or anatomical pink (owner, 13 Dec 2026). **The proposal** (package 1.4, in the gallery): a warm neutral body, the muscles helping in light saffron, the muscles working hardest in deep saffron (light theme `#c9c3bb`, `#f2c98a`, `#e0922f`; dark `#6b655f`, `#a8772f`, `#f0a640`).
+- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). Chosen on real screens, after a reading test with your mother. **Until then** (package 1.4): Inter for Latin and Noto Sans Devanagari, regular and semibold, kept in the repo (no CDN); Devanagari is given more room between lines than Latin.
 - **Contrast:** WCAG AA in both themes. Touch targets at least 44 px; larger in Simple.
 
 ## 13. Design without boards

@@ -15,7 +15,7 @@ Health Director/
 │                            #   shell.html, domain/, core/, data/, app/, ui/, worker/
 ├── content/                 # The library (foods, exercises, plans …), with sources
 ├── contracts/               # Executable contracts: identities, formats, data classes, limits, budgets, dependencies
-├── build/                   # What npm run runs: toolchain, typecheck, lint, test, build, check
+├── build/                   # What npm run runs: toolchain, typecheck, lint, test, build, check, gallery
 ├── tools/                   # Shared by the build and the tests: projects, layers, the app build, budgets
 ├── tests/                   # Repository-wide tests (unit tests sit beside the code they test);
 │                            #   browser/ holds the fake browser, the journeys and the tap timing in Chromium
@@ -48,6 +48,7 @@ npm run lint        # oxlint's type-aware rules, once per project
 npm test            # Unit tests beside the code, the repository-wide tests and the browser journeys (TZ=Asia/Kolkata);
                     #   then, alone, the tests that time the app in Chromium
 npm run build       # The new app into dist/ (never committed)
+npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally
 
 npm run legacy:build    # Today's gym tracker: legacy/source/ -> legacy/index.html
 npm run legacy:verify   # Its types, typed lint, byte check of legacy/index.html, smoke and unit tests

@@ -23,6 +23,7 @@ import type { Command } from '../domain/store.ts';
 import { button, el, focusHeading } from './kit/dom.ts';
 import { applyFirstPaint } from './kit/first-paint.ts';
 import { icon } from './kit/icons.ts';
+import { line } from './kit/surfaces.ts';
 import { hashOf, resolve, tabFor, type ScreenId } from './kit/routes.ts';
 import { wordsFor, type TextKey, type WordList } from './kit/words/words.ts';
 import { labelOf, needsOf, SCREENS } from './places/registry.ts';
@@ -237,16 +238,18 @@ export class AppShell {
     this.noticesArea.replaceChildren(
       ...showing
         .filter((key) => !this.closed.has(key))
-        .map((key) =>
-          el('p', { class: 'notice', role: 'status', 'data-notice': key }, [
-            el('span', {}, [words[key]]),
-            button({ class: 'quiet' }, [words['notice.close']], () => {
+        .map((key) => {
+          const shown = line(words[key], key === 'notice.persistence' ? 'info' : 'caution', {
+            label: words['notice.close'],
+            onClose: () => {
               this.closed.add(key);
               this.drawNotices();
               focusHeading(this.main);
-            }),
-          ]),
-        ),
+            },
+          });
+          shown.dataset['notice'] = key;
+          return shown;
+        }),
     );
   }
 
@@ -290,7 +293,7 @@ export class AppShell {
     if (this.undoLabel !== null) {
       parts.push(
         el('span', {}, [words[this.undoLabel]]),
-        button({ id: 'undo' }, [words['undo.button']], () => {
+        button({ id: 'undo', class: 'button' }, [words['undo.button']], () => {
           this.undo().catch((error: unknown) => {
             this.parts.report('undo', error);
           });

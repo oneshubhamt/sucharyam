@@ -44,7 +44,7 @@ export function showFirstRun(parts: FirstRunParts): void {
         'div',
         { class: 'big-choices' },
         LANGUAGE_BUTTONS.map(([lang, name]) =>
-          button({ class: 'big', lang, id: `first-run-${lang}` }, [wordsFor(lang)[name]], () => {
+          button({ class: 'button big', lang, id: `first-run-${lang}` }, [wordsFor(lang)[name]], () => {
             chooseWho(lang);
           }),
         ),
@@ -59,7 +59,7 @@ export function showFirstRun(parts: FirstRunParts): void {
     const status = el('p', { class: 'status', role: 'status', 'aria-live': 'polite' });
     const cards = PRESET_ORDER.map((id) => {
       const preset = PRESETS[id];
-      return button({ class: 'card', id: `first-run-${id}`, 'data-presentation': id }, [
+      return button({ class: 'pick', id: `first-run-${id}`, 'data-presentation': id }, [
         icon(preset.icon),
         el('strong', {}, [words[preset.name]]),
         el('span', { class: 'muted' }, [words[preset.line]]),
@@ -80,7 +80,7 @@ export function showFirstRun(parts: FirstRunParts): void {
         focusHeading(main);
       }),
       heading(words['firstRun.who']),
-      el('div', { class: 'cards' }, cards),
+      el('div', { class: 'picks' }, cards),
       status,
     );
     focusHeading(main);

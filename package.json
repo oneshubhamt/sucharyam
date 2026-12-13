@@ -26,6 +26,7 @@
     "lint": "node build/lint.mts",
     "test": "node build/test.mts",
     "build": "node build/build.mts",
+    "gallery": "node build/gallery.mts",
     "legacy:build": "node legacy/build/build.mjs",
     "legacy:verify": "node legacy/build/verify.mjs",
     "legacy:test": "node legacy/tests/smoke.cjs && node --test legacy/tests/core.test.mjs"

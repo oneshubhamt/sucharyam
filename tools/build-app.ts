@@ -7,15 +7,49 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { compileFunction } from 'node:vm';
-import { build, type Metafile } from 'esbuild';
+import { build, type BuildOptions as BundlerOptions, type Metafile, type Plugin } from 'esbuild';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
+import { tokensCss } from '../source/ui/kit/tokens.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { ROOT, relativeTo } from './repo.ts';
 
 const SHELL = 'source/shell.html';
 const BOOT_ENTRY = 'source/boot.ts';
 const APP_ENTRY = 'source/main.ts';
-const STYLES_ENTRY = 'source/ui/kit/base.css';
+export const STYLES_ENTRY = 'source/ui/kit/base.css';
+
+/**
+ * The design tokens' stylesheet, generated from `source/ui/kit/tokens.ts`, their one source, when the
+ * stylesheet imports `swasthos:tokens`. Its input in the bundler's record is `tokens:tokens.css`.
+ */
+export const TOKENS_INPUT = 'tokens:tokens.css';
+
+const tokensPlugin: Plugin = {
+  name: 'tokens',
+  setup(builder) {
+    builder.onResolve({ filter: /^swasthos:tokens$/ }, () => ({ path: 'tokens.css', namespace: 'tokens' }));
+    builder.onLoad({ filter: /.*/, namespace: 'tokens' }, () => ({ contents: tokensCss(), loader: 'css' }));
+  },
+};
+
+/**
+ * How the app's modules and stylesheet are bundled, shared with the kit gallery's build so the gallery
+ * shows the kit exactly as the app gets it: the tokens generated, the fonts copied beside the stylesheet.
+ */
+export const KIT_BUNDLING = {
+  bundle: true,
+  format: 'esm',
+  platform: 'browser',
+  target: 'es2022',
+  charset: 'utf8',
+  legalComments: 'none',
+  assetNames: '[name]-[hash]',
+  loader: { '.woff2': 'file' },
+  plugins: [tokensPlugin],
+  metafile: true,
+  write: true,
+  logLevel: 'silent',
+} satisfies BundlerOptions;
 
 export const MARKERS = {
   title: '<!-- HD:TITLE -->',
@@ -65,7 +99,7 @@ export interface BuildResult {
   readonly chunks: readonly BuiltChunk[];
 }
 
-function invariant(condition: boolean, message: string): asserts condition {
+export function invariant(condition: boolean, message: string): asserts condition {
   if (!condition) throw new Error(message);
 }
 
@@ -172,21 +206,13 @@ export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<B
   const { code: boot, inputs: bootInputs } = await bundleBoot(root);
   const result = await build({
     absWorkingDir: root,
+    ...KIT_BUNDLING,
     entryPoints: { main: APP_ENTRY, base: STYLES_ENTRY },
-    bundle: true,
     splitting: true,
-    format: 'esm',
-    platform: 'browser',
-    target: 'es2022',
     minify: true,
-    charset: 'utf8',
-    legalComments: 'none',
     outdir: path.join(out, 'assets'),
     entryNames: '[name]-[hash]',
     chunkNames: 'chunk-[hash]',
-    metafile: true,
-    write: true,
-    logLevel: 'silent',
   });
 
   const fromOut = (output: string): string => relativeTo(out, path.resolve(root, output));
