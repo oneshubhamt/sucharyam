@@ -126,7 +126,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 | App code and styles | Built files on Firebase, cached by the service worker for offline use |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
-| The 3D figure's view (three.js behind one interface; [PLAN §10](PLAN.md)) | `source/ui/art/` |
+| The figure's views: the SVG simple drawing, and three.js for 3D ([PLAN §10](PLAN.md)) | `source/ui/art/` |
 | Poses and icons | `content/art/` |
 | Personal data | IndexedDB per person |
 | Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file kept privately (since 16 Dec 2026 it may live in this private repository, in a folder the build never reads); never bundled into the public app ([NUTRITION §2](NUTRITION.md)) |

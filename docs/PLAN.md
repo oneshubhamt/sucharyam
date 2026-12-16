@@ -56,7 +56,7 @@ Collected from the conversation, in the owner's terms.
 - **Prescribing:**
   - Your sister and you prescribe your mother's exercise and food, and Claude guides and corrects.
   - For now plans are hardwired in the repo, but the design stays generic so later prescriptions can be imported.
-- **Libraries in depth:** exercises and foods. Beautiful SVG art and animation showing how each exercise is done and which muscles it works. The existing muscle-map SVGs are loved. *(13 Dec 2026: one 3D figure in an illustrated, vector-like style, with accurate muscles, female and male bodies, both hands visible; §10.)*
+- **Libraries in depth:** exercises and foods. Beautiful SVG art and animation showing how each exercise is done and which muscles it works. The existing muscle-map SVGs are loved. *(13 Dec 2026: one 3D figure in an illustrated, vector-like style, with accurate muscles, female and male bodies, both hands visible; §10.)* *(16 Dec 2026: and a simple drawing beside it, chosen in settings; §10.)*
 - **The quality bar:**
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
@@ -132,7 +132,7 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
   2. "Who is this for?", with the presentations as picture cards.
 
   Nothing is stored until a presentation is chosen. The profile is then made with that language and presentation, the presentation's text size, the device's light or dark and time zone, and the name "Me" (मैं), which can be changed later. Nothing else is asked (§4).
-- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for. Each change shows at once, is saved behind it, and can be undone for a few seconds. Moving to another presentation also gives its text size.
+- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package 1.4b-1, also how bodies are shown (the simple drawing or 3D anatomy; §10). Each change shows at once, is saved behind it, and can be undone for a few seconds. Moving to another presentation also gives its text size.
 - **"Set up for someone else":** you pick Simple, choose her plan, add her reminders and hand her the phone.
 - **The For family door:** in the Simple presentation, settings sit behind a small "For family" door at the very bottom. Package 1.3 makes it a quiet link, which works by keyboard; whether it hides behind a long press is decided with your mother in phase 2.
 - Anyone can be moved to another presentation from settings. Giving someone one more screen, and changing Cheer or how many numbers appear, come with the screens and features they change (they are additions to the settings, not a change of format).
@@ -234,11 +234,13 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 Done, partly or not today, with the optional pain faces.
 
-### The figure (owner, 13 Dec 2026)
+### The figure (owner, 13 and 16 Dec 2026)
 
-**One 3D figure is all the app's body art:** the exercise animations and the muscle map alike. There is no second, SVG body to keep in step with it.
+**Two ways to show a body, from one set of exercise data (owner, 16 Dec 2026):** a **simple drawing**, an SVG figurine (clean, clothed, flat or line-drawn, the muscles at work shown as softly tinted regions), and the **3D anatomy figure** described below. Each person chooses in settings ("body pictures"); the simple drawing is the default in the Simple presentation and on any phone that cannot draw 3D, and anyone can switch. Both are drawn from the same data (the skeleton, each exercise's poses and timings, the muscles worked and how hard), so an exercise is made once and shows both ways. The simple drawing suits modest phones, older eyes, and anyone who would rather not see anatomy, and is designed to be agreeable across India: modest sportswear, female and male, no skin or anatomy detail. *Reverses* 13 Dec's "one 3D figure for all body art" and "no SVG fallback design".
 
 **What it is for (owner, 16 Dec 2026):** above all, planning training soundly. Choose the muscles to work; get exercises for them and tailor the day; see which muscles each exercise works and how hard (primary, secondary, tertiary); and over a week or longer, plan the whole body holistically, in a way that is sound in physiotherapy terms. The same holds for the owner's sister's exercises.
+
+**The 3D anatomy figure:**
 
 - **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The bodies come from MakeHuman (CC0, confirmed 16 Dec 2026): one mesh for both, shaped by its female and male settings, prepared in Blender.
 - **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
@@ -253,7 +255,7 @@ Done, partly or not today, with the optional pain faces.
   - *nerves* where exercises are planned around them, such as the sciatic nerve.
 
   Muscles and tendons near the skin are drawn on the body; deep structures (a ligament inside the knee, a disc) are shown, only when asked for, as a calm, simplified see-through view of that joint, never a dissection. The library's list of these structures (ids, English and Hindi names, kind, region) lives in `content/` from package 1.5, so exercises can say which structures they load and plans can name precautions by structure.
-- **The muscle map is the same figure,** standing front and back (and turnable), lit by what was trained. Where a still is enough, such as a thumbnail, the build draws it from the same model as SVG. The same stills show under reduced motion, and on the rare browser that cannot draw 3D (no WebGL): there is no second design to keep.
+- **The muscle map is drawn both ways,** the figure or the simple drawing standing front and back, lit by what was trained. Stills for thumbnails and reduced motion come from the same data, as SVG.
 - **Both hands are visible,** from any angle.
 - **The continuous shot:** from the muscle figure, the camera turns to the exercise's viewpoint and the exercise plays, as one shot. In 3D this is a camera move, so it is kept; the owner calls it a nice-to-have, so it is the one thing dropped if it proves a problem.
 
@@ -269,17 +271,19 @@ Done, partly or not today, with the optional pain faces.
 - **Tasteful, calm and illustrated,** like the rest of the app and like vector art: flat colour in two or three tones (as in anime), clean outlines of even weight, no gloss and no texture. Never a game character, never a biology class: pleasant, intuitive and never overwhelming.
 - **Muscle shape comes from the silhouette and a few separation lines** (chest, shoulders, abdominals, the quads' teardrop), not from realistic shading.
 - **Colour:** the body is one calm neutral; only the muscles worked are tinted, in soft colours from the design kit, never red or anatomical pink. Effort shows as a gentle rise in the tint.
+- **The simple drawing** keeps the same calm palette and outlines, and carries on the feel of the gym tracker's SVG muscle map, which the owner likes.
 - **Motion explains:** reduced motion shows the key poses as stills; each figure has a one-sentence description for screen readers; small free choices are seeded, never random (from Ayana).
 
 ### How it is built
 
 - **The motion is our own pure code** in `core/`: blending poses, keeping planted feet planted, joint-range checks, the camera's path. It is tested in Node, with no graphics.
-- **The view sits behind one interface:** set the pose, set the camera, set the highlights, draw a still. three.js (MIT) is behind it, loaded only on screens that show the figure, so the shell stays small and the renderer could be swapped without touching any exercise.
+- **Two renderers sit behind one interface** (set the pose, set the camera, set the highlights, draw a still): the simple drawing, our own SVG code with no dependency, and three.js (MIT) for 3D, loaded only when someone has chosen 3D, so the shell stays small and either renderer can change without touching any exercise.
 
 ### When
 
-- **Package 1.4b, the 3D figure, after package S.1 and before S.2, whose demonstrations it animates (owner, 16 Dec 2026; first planned right after the design kit):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
-- **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
+- **Package 1.4b-1, the figure's data and the simple drawing,** after S.1 and before S.2 (owner, 16 Dec 2026): the skeleton and its named joints, poses as data, the motion code, the simple drawing (female and male) with its muscle regions and muscle map, and the setting. S.2 then animates the study's exercises with it.
+- **Package 1.4b-2, the 3D anatomy figure,** after S.3 (owner, 16 Dec 2026; first planned right after the design kit): both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.6 uses the muscle map,** in whichever way the person has chosen.
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
 
@@ -289,7 +293,7 @@ A development-only pose bench for adjusting angles by eye.
 
 ### The owner's sister's study (packages S.1 to S.3; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations from the app's own exercise data, shown as the simple drawing, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### Care (phase 5; owner, 16 Dec 2026)
 
@@ -343,7 +347,7 @@ It works offline, matches the design and animates with CSS. Each chart's geometr
 
 ### Motion
 
-Our own: CSS transitions and the Web Animations API. The exercise figure is drawn by three.js, its motion worked out by our own code (§10, 13 Dec 2026). No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
+Our own: CSS transitions and the Web Animations API. The exercise figure is drawn as the simple SVG drawing or, by choice, in 3D by three.js; its motion is worked out by our own code (§10, 13 Dec 2026). No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
 
 ### Look
 

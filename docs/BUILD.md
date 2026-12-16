@@ -19,7 +19,7 @@ source/
     nutrition/   composition, dishes, targets, intake, coverage, averages, bands
     checks/      the plan-check registry
     training/    today's metrics (agg, target, sug, streak, e1, standards, DOTS, plates, quick log)
-    motion/      the figure's motion: blending poses, planted feet, joint ranges, the camera's path (1.4b)
+    motion/      the figure's motion: blending poses, planted feet, joint ranges, the camera's path (1.4b-1)
     search/      food search: spelling and sound keys
     derive/      what each screen shows, worked out from records, facts and the library
   data/          IndexedDB and localStorage: the only code that touches storage; the one write path
@@ -30,7 +30,8 @@ source/
                  components.css, fonts/ (vendored), controls, surfaces, icons, charts/ (pure geometry and the
                  SVG renderers), routes, the word list (English and Hindi; Kannada from package S.1),
                  and the development-only gallery
-  ui/art/        the figure's view: three.js behind one interface (package 1.4b; PLAN §10)
+  ui/art/        the figure's views behind one interface: the SVG simple drawing (package 1.4b-1) and
+                 three.js for 3D (1.4b-2; PLAN §10)
   ui/places/     screens (today, food, training, body, more, settings) and Today's sections, each registered once
   ui/presentations/  gym, everything, simple (data only)
   worker/        the service worker (package 1.7)
@@ -89,7 +90,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
   - for tests only (owner, 7 Dec 2026): `fake-indexeddb` 6.2.9 (Apache-2.0), an in-memory IndexedDB that follows the browser's rules, and `playwright` 1.63.0 (Apache-2.0), which drives Chromium;
   - an exact lockfile, with `engine-strict` and `save-exact` in `.npmrc`. npm 12 runs no install scripts; esbuild's is refused in `allowScripts` and is not needed.
 
-  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds the whole app but the fallback in the shell, so the shell budget measures the app itself. Two typefaces are vendored rather than installed (package 1.4): Inter (Latin) and Noto Sans Devanagari, regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. A Kannada typeface joins them with package S.1 (PLAN §12). **three.js** (MIT; owner, 13 Dec 2026) becomes the second runtime dependency in package 1.4b, loaded only where the figure shows; until then the line above holds. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and becomes a release check in package 1.7.
+  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds the whole app but the fallback in the shell, so the shell budget measures the app itself. Two typefaces are vendored rather than installed (package 1.4): Inter (Latin) and Noto Sans Devanagari, regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. A Kannada typeface joins them with package S.1 (PLAN §12). **three.js** (MIT; owner, 13 Dec 2026) becomes the second runtime dependency in package 1.4b-2, loaded only when someone has chosen the 3D figure; until then the line above holds. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and becomes a release check in package 1.7.
 - **Continuous checks:** GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), on Node from `.node-version`. GitHub's build of that Node brings npm 11.20.0, which `devEngines` refuses for every npm command in the project, so the job first installs the npm that `packageManager` names, from outside the project, and then runs `npm ci`; setup-node's npm cache is off for the same reason. It then installs the headless Chromium that the pinned `playwright` expects, with its system libraries, for the browser journeys. A second job runs `npm audit`. Each action is pinned to the full commit of a release; the job may only read the repository, and the checkout keeps no credentials.
 - **One compiler project per environment**, sharing `tsconfig.base.json` with every strict flag:
 
@@ -260,7 +261,7 @@ Health Director at commit `b0d5269` (branch `working`). It began as **Plate Log*
 - **Carried into `core/training` and `ui/art`:**
   - `agg`, `target`, `sug`, `streak`, `e1`, `stdAt`, `pct`, `pctG`, `dotsScore`, `formatPlates`, `parseQuickLog`, `matchQuickExercise`;
   - the strength tables, DOTS coefficients and pull-up thresholds;
-  - the procedural body SVG and region maps, as reference only: one 3D figure replaces all body art, with no SVG body (DECISIONS, 13 Dec 2026);
+  - the procedural body SVG and region maps, as reference for the simple drawing, which is drawn from the new skeleton and pose data (DECISIONS, 16 Dec 2026);
   - the muscle groups (their colours are replaced by the approved calmer palette, PLAN §12);
   - about 90 library exercises;
   - the quotes.
