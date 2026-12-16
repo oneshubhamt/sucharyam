@@ -19,7 +19,7 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
   - staged bilateral TKR: one knee per period, the washout being the gap between the two operations;
   - unilateral TKR: days 1–7, washout days 8–14, then days 15–21.
 - **Her preferences:** GMI delivered on the ward after the operation; about 40–50 participants; a research budget of about ₹1 lakh.
-- **Recruitment from about mid-March 2027** (owner, 16 Dec 2026). The app is built and piloted with her before then ([STATUS](STATUS.md), J).
+- **The ethics committee is to see the app in about three months,** around mid-March 2027, and recruitment follows its approval (owner, 16 Dec 2026). The app is built and piloted with her before then ([STATUS](STATUS.md) §2, packages C.1 to C.4).
 - **If BFR is chosen instead,** the app records sessions and measures, and the GMI tasks below are not needed for the study.
 
 ## 2. What the app must do
@@ -54,23 +54,28 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 
 ### Practical
 
-- **Where it runs:** participants' own phones, or a study tablet used on the ward under supervision. Many older patients have no smartphone or little practice with one; her concept notes cite low digital literacy among older people in rural India. *To decide.*
-- **Language:** participants in Udupi may read Kannada; the app has English and Hindi. Adding a language is an addition to the word list, with every line reviewed by a native reader. *To decide.*
+- **Phones only** (owner, 16 Dec 2026): participants' own phones and the clinician's phone, Android or iPhone; no tablet. Every screen is designed for a phone first and tried on both. Many older patients have little practice with phones (her concept notes cite low digital literacy among older people in rural India), so a participant's screens follow the Simple presentation's ease: large text, one thing per screen, one tap. The clinician can set the programme up on the participant's phone ("set up for someone else", [PLAN §5](PLAN.md)).
+- **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joins the word list with package C.1; every Kannada line is reviewed by a native reader, as the Hindi lines were.
 - **Offline:** wards may have weak networks; the installable app (package 1.7) works offline.
 
 ## 3. Ethics and data
 
-- **Before the first participant:** the institutional ethics committee's approval and the study's registration (for example, CTRI), with consent wording that covers the app and its data. The committee may want to see the app's screens.
+- **Before the first participant:** the institutional ethics committee's approval and the study's registration (for example, CTRI), with consent wording that covers the app and its data. The committee is to see the app in about three months (owner, 16 Dec 2026).
 - **Data:** each participant's records stay on the study device; only the de-identified export leaves it. India's Digital Personal Data Protection Act, 2023 applies.
 - **No diagnosis:** the app records findings and shows anatomy; it never names a diagnosis ([PLAN §10](PLAN.md)).
 - **OpenCap is not used with participants.** It prepares the exercises' motion with a trained person ([PLAN §10](PLAN.md)). Using it with participants would send their videos to Stanford's servers, which needs the ethics committee's approval and the participants' consent.
 
 ## 4. Open questions for the owner's sister
 
+**Answered** (owner, 16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months.
+
+**Still open:**
+
 1. GMI or BFR as the final proposal; the bilateral-staged or the unilateral version.
-2. The measures and their time points.
-3. The daily dose and the content of each GMI stage; the sham task.
-4. The device: participants' phones or a study tablet; supervised or at home.
-5. The language or languages.
-6. The allocation method.
-7. When the ethics committee needs the app's screens or a demonstration.
+2. The measures and their time points (not yet known, owner, 16 Dec 2026).
+3. The daily dose and the content of each GMI stage; the sham task (not yet known, owner, 16 Dec 2026).
+4. The allocation method.
+5. Who reviews the Kannada lines.
+6. Whether sessions are supervised on the ward or done at home.
+
+Packages C.2 and C.3 cannot be finished without answers 2 and 3. On the current estimate they start in January 2027, so the answers are needed by then.

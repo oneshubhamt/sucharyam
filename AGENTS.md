@@ -37,7 +37,8 @@ Sessions may read, never write, any of the owner's repositories that a document 
 ## Data and secrets
 
 - Never commit secrets, tokens, credentials (Firebase's included), personal backups or exports, installed dependencies, `dist/` or generated QA output.
-- Treat the family's own records (what they ate, did and measured) as theirs: never upload or share them. Plans written by family for the app are part of the repo by the owner's choice.
+- Treat the family's own records (what they ate, did and measured) as theirs: never upload or share them. The same holds for research participants' records and exports, de-identified or not. Plans written by family for the app are part of the repo by the owner's choice.
+- The repository is private (owner, 16 Dec 2026). The personal-use nutrient data pack may live in it, in a folder the app's build never reads; it is never bundled into the app ([docs/NUTRITION.md](docs/NUTRITION.md) §2).
 
 ## Honesty
 
@@ -65,7 +66,7 @@ These are set out in [docs/BUILD.md](docs/BUILD.md) §1; all of them hold from p
 4. Dependencies point one way: `ui` → `app` → `core` → `domain` ← `data`. A test enforces it.
 5. Nothing that can be worked out is stored.
 6. Every number lives in `core/rules.ts`, with its reason and source; engineering limits and budgets live in `contracts/` the same way ([docs/BUILD.md](docs/BUILD.md) §2). Reference tables live in `content/`, with their source.
-7. Every word on screen comes from the typed English/Hindi word list. Simple-presentation labels respect the word limit.
+7. Every word on screen comes from the typed word list: English and Hindi, with Kannada joining in package C.1 (owner, 16 Dec 2026). Simple-presentation labels respect the word limit.
 8. Presentations are data.
 9. TypeScript stays strict (TypeScript 7, every current compiler flag), with type-aware linting: no `any`, and no `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck`.
 

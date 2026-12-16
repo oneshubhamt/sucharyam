@@ -48,7 +48,7 @@ The table (`KINDS` in `source/domain/kinds.ts`) starts empty in package 1.2: eac
 The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`.
 
 ```ts
-type Text     = { en: string; hi?: string };
+type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada, from package C.1 (owner, 16 Dec 2026)
 type Quantity = { base: number; unit: BaseUnit; as?: { measure: string; count: number } };
 type Slot     = { id: string; name: Text; time?: string; kind: 'meal' | 'move' | 'other' };
 type Choice   = { ref: string; amount: Quantity };
@@ -122,9 +122,9 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 | App code and styles | Built files on Firebase, cached by the service worker for offline use |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
-| The jointed figure and muscle shapes (drawing code) | `source/ui/art/` |
+| The 3D figure's view (three.js behind one interface; [PLAN §10](PLAN.md)) | `source/ui/art/` |
 | Poses and icons | `content/art/` |
 | Personal data | IndexedDB per person |
-| Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file the family keeps privately; never in the repo or the public app ([NUTRITION §2](NUTRITION.md)) |
+| Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file kept privately (since 16 Dec 2026 it may live in this private repository, in a folder the build never reads); never bundled into the public app ([NUTRITION §2](NUTRITION.md)) |
 | Startup mirror, device-only choices, storage health | `localStorage` |
 | Nothing | CDNs |

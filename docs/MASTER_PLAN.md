@@ -9,7 +9,7 @@
 | **Gym** | The owner's friend: today's layout, in the new look |
 | **Everything** | The owner |
 | **Simple · सरल** | The owner's mother: Hindi, very large, one tap per thing |
-| **Care** | Phase 5: the owner and the owner's sister, a physiotherapist, writing plans for others, assessing them and running her research; it feels like a separate app for clinicians. Her patients use their own presentation for the programme she prescribes |
+| **Care** | Its research core right after package 1.7, the rest in phase 5: the owner and the owner's sister, a physiotherapist, writing plans for others, assessing them and running her research; it feels like a separate app for clinicians. Her patients use their own presentation for the programme she prescribes |
 
 ## Reading order
 

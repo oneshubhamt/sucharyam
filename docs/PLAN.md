@@ -28,8 +28,8 @@ One app, many people. Each person sees only the parts that matter to them.
 | Person | Role | What matters to them |
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
-| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (phase 5) |
-| Her patients and research participants | From phase 5; any age, on their own phones | The programme she prescribes, made engaging; they never see Care (owner, 16 Dec 2026) |
+| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (Care's research core after package 1.7; the rest in phase 5) |
+| Her patients and research participants | From Care's research core (packages C.1 to C.4, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes, made engaging; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
 | The owner's friend | Wrote the original app (Plate Log) for gym tracking; has given permission; flexible | Gym only. **Must not be annoyed by new features.** |
@@ -61,7 +61,7 @@ Collected from the conversation, in the owner's terms.
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
   - Functional as fast as possible.
-- **What to leave out for now:** print, JSON export and import, and downloads.
+- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: Care's research core needs two exceptions, a de-identified research export and programme files sent between phones; §10.)*
 - Optional, but **not so optional that features become invisible**.
 - The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
@@ -107,12 +107,12 @@ A presentation is plain data: which screens appear and in what order, what Today
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
 | **Simple · सरल** | your mother | Hindi (chosen at first run), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
-| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
+| **Care** (its research core after package 1.7; the rest in phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
 
 ```ts
-type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' in phase 5
+type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' with package C.1 (owner, 16 Dec 2026)
 
 interface Presentation {          // source/domain/presentation.ts; the presets are in source/ui/presentations/
   id: PresentationId;
@@ -272,9 +272,9 @@ For the owner's sister and the owner as clinicians, on the same figure:
 
 **The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
 
-### Research and patients (phase 5, the Care presentation; owner, 16 Dec 2026)
+### Research and patients (Care's research core, packages C.1 to C.4, after 1.7; owner, 16 Dec 2026)
 
-Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study, recruiting from about mid-March 2027; what it needs from the app is in [RESEARCH.md](RESEARCH.md).
+Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study, whose ethics committee is to see the app in about mid-March 2027; what it needs from the app is in [RESEARCH.md](RESEARCH.md). It runs on phones only, Android or iPhone, for clinician and participants alike, in English, Hindi or Kannada.
 
 - **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
 - **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed. Standard measures come first: pain (0–10), range of motion by goniometer, strength, timed tests (such as Timed Up and Go and the 30-second chair stand) and questionnaires. Each questionnaire is added only after its licence is checked; some, such as WOMAC, need a licence.
@@ -302,6 +302,7 @@ The data shapes for all of this are specified in [DATA](DATA.md) when phase 5 be
 - **Package 1.4b, the 3D figure, right after the design kit (owner):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
 - **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
+- **Care's research core** (packages C.1 to C.4, right after 1.7; owner, 16 Dec 2026) uses the figure's stills for left/right judgement and the figure for measurement layers.
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
 
 ### Later
@@ -346,7 +347,7 @@ Our own: CSS transitions and the Web Animations API. The exercise figure is draw
 - Calm structure (Practice Director), with warmth: illustrations, the muscle map, food icons, optional celebration.
 - **Tokens:** the colour roles, type sizes and weights, spacing, radii, touch sizes and motion are declared once, in `source/ui/kit/tokens.ts`, with what each colour is for; the stylesheet's custom properties are generated from them at build time, and every pair of colours that meet on screen is listed with the contrast it needs and checked in both themes (package 1.4).
 - Muscle colours: a calmer palette, proposed by the design kit (1.4) for the owner's approval, replaces today's muscle-group colours, never red or anatomical pink (owner, 13 Dec 2026). **Approved** (owner, 13 Dec 2026; shown in the gallery since package 1.4): a warm neutral body, the muscles helping in light saffron, the muscles working hardest in deep saffron (light theme `#c9c3bb`, `#f2c98a`, `#e0922f`; dark `#6b655f`, `#a8772f`, `#f0a640`).
-- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). **Chosen: Inter with Noto Sans Devanagari** (owner, 13 Dec 2026). In a blind reading test on real text at Simple's size, your mother found it easier to read than Mukta or Hind. Regular and semibold, kept in the repo (no CDN); Devanagari is given more room between lines than Latin.
+- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). **Chosen: Inter with Noto Sans Devanagari** (owner, 13 Dec 2026). In a blind reading test on real text at Simple's size, your mother found it easier to read than Mukta or Hind. Regular and semibold, kept in the repo (no CDN); Devanagari is given more room between lines than Latin. **Kannada** (owner, 16 Dec 2026) joins with package C.1; its typeface is proposed as Noto Sans Kannada (OFL), to sit with Inter and Noto Sans Devanagari, and is chosen with a native reader.
 - **Contrast:** WCAG AA in both themes. Touch targets at least 44 px; larger in Simple.
 
 ## 13. Design without boards
@@ -364,7 +365,7 @@ None of these is lost; each is built when a real need appears.
 
 | Item | Note |
 |---|---|
-| **Care presentation** | Phase 5: definitely |
+| **Care presentation** | Its research core right after package 1.7 (owner, 16 Dec 2026); the rest in phase 5, definitely |
 | Plans and results sent between phones | With Care: files first, both ways (a programme to the patient, results back to the clinician) |
 | **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
 | **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |
