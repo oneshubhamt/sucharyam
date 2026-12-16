@@ -28,7 +28,8 @@ One app, many people. Each person sees only the parts that matter to them.
 | Person | Role | What matters to them |
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
-| The owner's sister | A physiotherapist | Writing exercise plans for their mother, and seeing how they went |
+| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (phase 5) |
+| Her patients and research participants | From phase 5; any age, on their own phones | The programme she prescribes, made engaging; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
 | The owner's friend | Wrote the original app (Plate Log) for gym tracking; has given permission; flexible | Gym only. **Must not be annoyed by new features.** |
@@ -106,7 +107,7 @@ A presentation is plain data: which screens appear and in what order, what Today
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
 | **Simple · सरल** | your mother | Hindi (chosen at first run), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
-| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, and the clinical aids on the figure (§10) |
+| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
 
@@ -270,6 +271,19 @@ For the owner's sister and the owner as clinicians, on the same figure:
 
 **The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
 
+### Research and patients (phase 5, the Care presentation; owner, 16 Dec 2026)
+
+Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study; the study's protocol stays out of this public repository.
+
+- **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
+- **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed. Standard measures come first: pain (0–10), range of motion by goniometer, strength, timed tests (such as Timed Up and Go and the 30-second chair stand) and questionnaires. Each questionnaire is added only after its licence is checked; some, such as WOMAC, need a licence.
+- **One shape for every measurement** (DECISIONS, 16 Dec 2026): where on the body (an atlas structure and its side), which measure, the value, and how it was taken. Each measure is declared once in `content/`, with its unit, where it applies, which direction is better and its colour scale. So the figure can show any measure as a coloured layer, left against right (with a limb symmetry index), and before against after. Body weight and circumferences can use the same shape.
+- **Research participants** are kept under study codes, with their study arm and period where a study has them, and a **de-identified export** (study code, arm, period, measurements, scores) for analysis outside the app.
+- **Patients on their own phones:** the clinician's programme arrives as a file (§14), and the patient sees it as part of their own day, made engaging. Programmes may include more than exercises, for example graded motor imagery's left/right judgement (on stills of the figure), imagined movement and mirror work, as the clinician specifies. Results go back to the clinician as a file until sync exists.
+- **Before real patients' data is recorded:** the study's ethics approval and consent, and India's Digital Personal Data Protection Act, 2023.
+
+The data shapes for all of this are specified in [DATA](DATA.md) when phase 5 begins.
+
 ### How it looks
 
 - **Tasteful, calm and illustrated,** like the rest of the app and like vector art: flat colour in two or three tones (as in anime), clean outlines of even weight, no gloss and no texture. Never a game character, never a biology class: pleasant, intuitive and never overwhelming.
@@ -350,7 +364,9 @@ None of these is lost; each is built when a real need appears.
 | Item | Note |
 |---|---|
 | **Care presentation** | Phase 5: definitely |
-| Plans and results sent between phones | With Care: files first |
+| Plans and results sent between phones | With Care: files first, both ways (a programme to the patient, results back to the clinician) |
+| **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
+| **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |
 | Sync between devices | Study Director's **new sync engine** (`Sync` branch, `docs/sync-design.md`): per-device change files overwritten in place, version vectors, a conflict rule per kind (`laterWins` for most of this app's kinds), month shards for facts. Health Director becomes its third consumer, after Study Director and Practice Director ([REFERENCES](REFERENCES.md)). |
 | Backups and safety-net snapshots | The same engine's repository: immutable, verified, content-addressed versions; retention set by this app (for example latest, daily for a week, weekly for a month); a protected safety version before every restore; Drive, the Device Folder, or an "on this device" location; encryption by password. A real backup replaces Copy backup / Restore. |
 | Reminders inside the app | Only if calendar events and alarms prove not enough |

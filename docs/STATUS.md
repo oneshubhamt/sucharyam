@@ -4,6 +4,16 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**Care's scope recorded (16 Dec 2026), documents only,** on `working` (this entry's commit). The owner, in a session attached to the claude.ai project "SHRISTI" (where project Srishti lives: a claude.ai project, not a repository):
+
+- **Care** (phase 5) also serves the owner's sister's physiotherapy research and her patients: assessment sessions, standard measures, research participants under study codes, de-identified export, and patients using the app on their own phones for their prescribed programme. Care feels like a separate app for clinicians; the other presentations are unchanged ([PLAN §10](PLAN.md), "Research and patients"; DECISIONS, 16 Dec).
+- **Every measurement has one shape, placed on the figure,** so any measure can be a coloured layer, left against right, before against after; a future device is just another source (DECISIONS, 16 Dec).
+- **Native apps (Tauri)** only if the installable web app falls short; **the handheld sensing device** is on hold ([PLAN §14](PLAN.md)).
+
+*For package 1.4b, from project Srishti:* the study that comes first is about the **knee**, so the knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care. Stills of the figure's limbs, left and right, in varied turns, will later serve left/right judgement tasks (PLAN §10), so the still-drawing path should allow a limb on its own. Neither changes 1.4b's scope.
+
+*Checks:* documents only; `npm run check` passes (see the commit).
+
 **Package 1.4 Design kit is done (13 Dec 2026),** on `working` (this entry's commit).
 
 *Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1 in about 30 seconds:
@@ -272,5 +282,12 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 - **Your sister:** the exercises for your mother, each with dose, schedule or quota, slot and precautions.
 
 **For phase 3:** your own slots, foods and targets, and the deeper nutrient discussion you mentioned.
+
+**For phase 5 (Care, research and patients; 16 Dec 2026), when the time comes:**
+
+- **Where participants' records live:** a database per participant on the clinician's device, as profiles are kept now (with the person switcher Care then needs), or one Care database holding many participants. Decided when Care's kinds are specified in DATA.
+- **The measures and questionnaires** for the first study, each with its licence checked.
+- **The study's ethics approval and consent wording,** before any real patient's data is recorded, and what India's Digital Personal Data Protection Act, 2023 asks of it.
+- **What a patient's programme holds** beyond exercises (for example graded motor imagery tasks), from your sister.
 
 ---
