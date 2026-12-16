@@ -8,8 +8,8 @@
 |---|---|
 | **Gym** | The owner's friend: today's layout, in the new look |
 | **Everything** | The owner |
-| **Simple · सरल** | The owner's mother: Hindi, very large, one tap per thing |
-| **Care** | Phase 5: the owner and the owner's sister, a physiotherapist, writing plans for others, assessing them and running her research; it feels like a separate app for clinicians. Her patients use their own presentation for the programme she prescribes |
+| **Simple · सरल** | The owner's mother: Hindi, very large, one tap per thing. Also the owner's sister's patients, for the exercises she prescribes, in English, Hindi or Kannada (first for her study; [RESEARCH.md](RESEARCH.md)) |
+| **Care** | Phase 5: the owner and the owner's sister, a physiotherapist, writing plans for others and assessing them; it feels like a separate app for clinicians |
 
 ## Reading order
 

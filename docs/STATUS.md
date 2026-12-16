@@ -4,29 +4,23 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
-**Care's scope recorded (16 Dec 2026), documents only,** on `working` (this entry's commit). The owner, in a session attached to the claude.ai project "SHRISTI" (where project Srishti lives: a claude.ai project, not a repository):
+**The plan for the owner's sister's study, and the order of work (16 Dec 2026), documents only,** on `working` (this entry's commit). Decided by the owner, and for her study by the owner's sister, in a session attached to the claude.ai project "SHRISTI" (project Srishti is that claude.ai project, not a repository). Each decision is in DECISIONS (16 Dec):
 
-- **Care** (phase 5; a research core was pulled forward later the same day, then withdrawn when the study's app was trimmed, below) also serves the owner's sister's physiotherapy research and her patients: assessment sessions, standard measures, research participants under study codes, de-identified export, and patients using the app on their own phones for their prescribed programme. Care feels like a separate app for clinicians; the other presentations are unchanged ([PLAN §10](PLAN.md), "Research and patients"; DECISIONS, 16 Dec).
-- **Every measurement has one shape, placed on the figure,** so any measure can be a coloured layer, left against right, before against after; a future device is just another source (DECISIONS, 16 Dec).
-- **Native apps (Tauri)** only if the installable web app falls short; **the handheld sensing device** is on hold ([PLAN §14](PLAN.md)).
+- **Her study:** the app delivers the exercises patients do before a knee replacement (prehabilitation, the same for every patient): demonstrations, adherence at home or supervised, optional logs (weekly steps first), an export file, on patients' own phones, in English, Hindi and Kannada. Graded motor imagery is given by her offline, not in the app; allocation and outcome measures stay outside it for now. Her ethics committee is to see the app in about mid-March 2027. The requirements are in [RESEARCH.md](RESEARCH.md); the packages are S.1 to S.3 (§2).
+- **Patients and the owner's mother share one design:** a plan written for someone else, in the Simple presentation, built once in S.1 and S.2; phase 2 then adds the mother's food, plans, reminders and digits.
+- **The demonstrations are animations on the 3D figure,** so **the order is 1.7, S.1, 1.4b, S.2, S.3**, then 1.5, 1.6, 1.8 and phases 2 to 5.
+- **The figure is above all for the owner's training** (muscles worked by tier and intensity, a whole-body week); OpenSim stays; OpenCap was added and dropped the same day; motion comes from key poses and open libraries ([PLAN §10](PLAN.md)).
+- **Every measurement has one shape** ([DATA §1](DATA.md)); **Care** (phase 5) feels like a separate app for clinicians and holds the workspace features ([PLAN §10](PLAN.md), "Care").
+- **The repository is private;** the personal-use data pack may live here, never bundled ([NUTRITION §2](NUTRITION.md)). **Native apps (Tauri)** only if the web falls short; **the sensing device** is on hold ([PLAN §14](PLAN.md)).
+- *Withdrawn the same day, and kept out of the documents except as notes:* an app-delivered GMI and sham, a "Care research core" (C.1 to C.4), and OpenCap.
 
-*For package 1.4b, from project Srishti:* the study that comes first is about the **knee**, so the knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care. Stills of the figure's limbs, left and right, in varied turns, will later serve left/right judgement tasks (PLAN §10), so the still-drawing path should allow a limb on its own. Neither changes 1.4b's scope.
+*For package 1.4b, from project Srishti:* the knee comes first. The knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care, and the figure must suit the study's prehabilitation exercises, which S.2 animates next. Neither changes 1.4b's scope.
 
-*Later the same day (owner):* **OpenCap** joins the figure's plan for academic, non-commercial use, after a licence check (code Apache 2.0; the hosted service's terms still to be read), **preferably its single-phone version, OpenCap Monocular**; **the repository is now private**, so the study's requirements for the app are written in [RESEARCH.md](RESEARCH.md) and the personal-use data pack may live here ([NUTRITION §2](NUTRITION.md)); and **the study recruits from about mid-March 2027**, so Care's research core must be built and piloted before then. The proposed order of work is under "Waiting on the owner" (J); RESEARCH §4 lists the questions for the owner's sister.
-
-*Later still (owner):* **the order is approved** (J): 1.4b, 1.7, then Care's research core as packages C.1 to C.4 (§2), then 1.5, 1.6, 1.8 and phases 2 to 4. **Phones only**, Android or iPhone, for clinician and participants. **Kannada joins English and Hindi** with C.1. **The ethics committee is to see the app in about three months.** The sham task and the measures are not yet known (RESEARCH §4).
-
-*A consistency review of every document* (same day) brought those that predated the day's decisions into line: DATA §3 (the data pack's place; "the jointed figure" became the 3D figure's view), DATA §1 (`Text` gains `kn`), PLAN §2, §3, §5, §10, §12 and §14 (Care's timing, phones, Kannada, the export exception to "no export"), MASTER_PLAN, BUILD §1 to §4 (Kannada, three.js arriving in 1.4b, the documents table, the appendix's SVG body and colours marked as replaced), AGENTS (Kannada; participants' data; the private repository and the data pack), the README and the CHANGELOG. Left for the package concerned: BUILD §2 and package 1.7 name `build/stage-firebase.mjs` and `release.config.mjs`, but the type gate refuses JavaScript outside `legacy/` unless `JAVASCRIPT_ALLOWED` (`tools/projects.ts`, empty today) lists it with a reason; 1.7 either writes them in TypeScript or lists them.
-
-*Trimmed the same day (owner):* the study needs the app only to deliver 7 days of graded motor imagery, or the sham task, on participants' phones and to record that it was done, so **the study's app is its own small build, packages S.1 to S.3 (§2)**, with no 3D figure, OpenSim or Care workspace; outcome measures and allocation stay outside the app for now (RESEARCH). **The order is now 1.7, S.1 to S.3, then 1.4b, 1.5, 1.6 and 1.8, and phases 2 to 5.** **OpenCap is dropped** (it measures biomechanics, which nothing here needs). **The figure is above all for the owner's training** (PLAN §10). Care's research core C.1 to C.4, approved earlier the same day, is withdrawn; its Care features return to phase 5 (PLAN §10, "Care, later").
-
-*Corrected the same day (the owner's sister):* **graded motor imagery is given by her offline, in the traditional way, not in the app.** The app's part is **the set of exercises patients do before surgery** (prehabilitation, the same for every patient), which she will specify, each demonstrated, with adherence and an export file. The app-delivered GMI and sham written above were a misreading of her design and are withdrawn (DECISIONS, 16 Dec; RESEARCH).
-
-*Settled the same day (owner):* the demonstrations are **animations on the app's 3D figure**, so **the order is 1.7, S.1, 1.4b, S.2, S.3**, then 1.5, 1.6, 1.8 and phases 2 to 5; **weekly steps is an optional log** (a measurement in one shape, DATA §1); sessions work **at home or supervised**; **the owner arranges the Kannada review**, and each package says when its lines are ready.
-
-**Next:** package 1.7, then S.1.
+*Document review* (same day): every document was checked against the others and the day's decisions, brought into line, and the day's log consolidated so each document states the final position once. **Left for package 1.7:** BUILD §2 and the 1.7 row name `build/stage-firebase.mjs` and `release.config.mjs`, but the type gate refuses JavaScript outside `legacy/` unless `JAVASCRIPT_ALLOWED` (`tools/projects.ts`, empty today) lists it with a reason; 1.7 either writes them in TypeScript or lists them.
 
 *Checks:* documents only; `npm run check` passes (see the commit).
+
+**Next:** package 1.7, then S.1.
 
 **Package 1.4 Design kit is done (13 Dec 2026),** on `working` (this entry's commit).
 
@@ -247,9 +241,9 @@ Next was phase 1, starting with package 1.1.
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
 
-| I | **OpenCap's hosted terms** (16 Dec) | **Withdrawn:** OpenCap is not needed (owner, 16 Dec) |
+| I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
 
-| J | **The order of work for the study** (16 Dec) | **Settled** (owner, 16 Dec, last revised the same day): 1.7, S.1, 1.4b, S.2, S.3, then 1.5, 1.6, 1.8 and phases 2 to 5. Earlier orders (1.4b first with C.1 to C.4; then S.1 to S.3 before 1.4b) are withdrawn |
+| J | **The order of work for the study** (16 Dec) | **Settled** (owner): 1.7, S.1, 1.4b, S.2, S.3, then 1.5, 1.6, 1.8 and phases 2 to 5 (DECISIONS, 16 Dec) |
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
@@ -263,15 +257,15 @@ Each phase leaves something usable daily.
 |---|---|---|
 | **0 Groundwork** | This plan split into the documents of [BUILD §3](BUILD.md). `AGENTS.md` and `CLAUDE.md` rewritten. Licence checks for IFCT 2017, ICMR-NIN 2020 and USDA FoodData Central. The nutrient registry specified. | — |
 | **1 Foundations and Gym** | The new project shape ([BUILD §1](BUILD.md)). The table of kinds and the IndexedDB store, per person, with format numbers, the one write path and simple undo. Presentations and the word list. The design kit with its gallery and SVG charts. The 3D figure. The **Gym presentation, same layout in the new look**. The installable app, Firebase staging and release identity. | Your friend |
+| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), in the order 1.7, S.1, 1.4b, S.2, S.3, before 1.5, 1.6 and 1.8: a study setup on the patient's phone, the exercises patients do before surgery (with doses, animated demonstrations on the 3D figure, and any education), adherence at home or supervised, optional logs (weekly steps first), an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Graded motor imagery is given offline by her, not in the app. Shown to the study's ethics committee in about mid-March 2027 | Your sister's patients |
 | **2 Your mother** | The Simple presentation, exercise plans with schedules, quotas and occurrences, one-tap recording, "not today", the pain faces and "set up for someone else" are built first, in S.1 and S.2 (shared with patients; owner, 16 Dec 2026). Phase 2 adds slots and choices for food, her plans (hardwired), her reminders and her digits, the For family door's final form. **Done when she has used it unaided.** | Your mother |
 | **3 Food and nutrients** | The nutrient registry; the food library seed; dishes with yield; home measures; supplements. ICMR-NIN targets with the average requirement, RDA and upper limits. Intake with coverage, and 7- and 28-day averages. Food search. The plan-check registry. The Everything presentation. | You, your father |
 | **4 Exercise library and art** | The single library, exercise pages, and the figure's poses and animation for every exercise, with glowing muscles (the figure itself is built in 1.4b). How hard each muscle works, from OpenSim, worked out when an exercise is prepared, and muscles that bulge with it (PLAN §10) | Everyone |
-| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), in the order 1.7, S.1, 1.4b, S.2, S.3, before 1.5, 1.6 and 1.8: a study setup on the patient's phone, the exercises patients do before surgery (with doses, animated demonstrations on the 3D figure, and any education), adherence at home or supervised, optional logs (weekly steps first), an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Graded motor imagery is given offline by her, not in the app. Shown to the study's ethics committee in about mid-March 2027 | Your sister's patients |
-| **5 Care** | The rest of the Care presentation, a plan builder, plans sent between phones as files and imported, seeing how a plan went. The clinical aids on the figure: a body chart, what lies under a spot, what loads it, measurements over time; the app never names a diagnosis (PLAN §10) | Your sister, you |
+| **5 Care** | The Care presentation, which feels like a separate app for clinicians: a plan builder, plans sent between phones as files and imported, seeing how a plan went. The clinical aids on the figure: a body chart, what lies under a spot, what loads it, measurements over time; the workspace (assessment sessions, measurements on the figure, participants and export, programmes sent as files); the app never names a diagnosis (PLAN §10, "Care") | Your sister, you |
 
 Each phase is checked in screenshots at 390, 820 and 1440 px, in both themes and in every presentation it touches. The core logic has tests.
 
-## 2. Phase 1 packages
+## 2. Work packages
 
 Each package is one session's work. To start one, write: "Build package 1.N of docs/STATUS.md." A session reads [AGENTS.md](../AGENTS.md), this file, and the documents its package names.
 

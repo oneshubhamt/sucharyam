@@ -47,5 +47,5 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 
 **For package S.2 (the programme), by about January 2027:**
 
-1. **The exercises** (to come): each with its dose, how often, and for how long before surgery, and how each is done (starting position, movement, what to avoid), so its animation is right.
+1. **The exercises** (still to be decided, 16 Dec 2026): each with its dose, how often, and for how long before surgery, and how each is done (starting position, movement, what to avoid), so its animation is right.
 2. **The education content,** if any (to come).

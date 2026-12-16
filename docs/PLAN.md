@@ -11,7 +11,7 @@ It has five jobs:
 1. Show each person what to eat or do now, and let them record it in one tap. *(Your mother)*
 2. Log gym sets fast and show progress. *(Your friend)*
 3. Turn what was eaten into a full nutrient picture against Indian reference values. That is arithmetic nobody does in their head. *(You)*
-4. Let family write plans (food choices per slot, an exercise prescription), and catch mistakes in them. *(You, your sister)*
+4. Let family write plans (food choices per slot, an exercise prescription), and catch mistakes in them; and let the owner's sister prescribe her patients' exercises the same way. *(You, your sister)*
 5. Teach each exercise with good art: how to do it, and which muscles it works. *(Everyone)*
 
 **The test for anything we carry over:**
@@ -106,13 +106,13 @@ A presentation is plain data: which screens appear and in what order, what Today
 |---|---|---|
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
-| **Simple · सरल** | your mother | Hindi (chosen at first run), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
+| **Simple · सरल** | your mother, and the owner's sister's patients (owner, 16 Dec 2026) | her language (Hindi for your mother; English, Hindi or Kannada for patients), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
 | **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
 
 ```ts
-type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' in phase 5; the study's participant view arrives with S.1
+type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' in phase 5
 
 interface Presentation {          // source/domain/presentation.ts; the presets are in source/ui/presentations/
   id: PresentationId;
@@ -228,7 +228,7 @@ Today's gym lifts (about 90) plus walking, yoga, physio movements and breathing.
 
 ### A plan your sister writes
 
-For each exercise: the dose, a schedule or quota, the slot, start and end dates, progression notes, and the author. Hardwired in the repo for now.
+For each exercise: the dose, a schedule or quota, the slot, start and end dates, progression notes, and the author. Hardwired in the repo for now. The same shape serves her patients' prescriptions (owner, 16 Dec 2026; "The owner's sister's study" below).
 
 ### Facts
 
@@ -264,33 +264,6 @@ Done, partly or not today, with the optional pain faces.
 - **Motion:** each exercise's key poses (§10 above), and, where their licences allow, recorded motion from open libraries, such as CMU's motion-capture database (free for all uses) or the AddBiomechanics Dataset (licence to be checked); reused first, made only where missing (owner, 16 Dec 2026). OpenCap, which measures movement from video, is not needed (owner, 16 Dec 2026).
 - **Coverage:** the best open models detail the legs and hips; arms, shoulders and the spine need other published models, and a few movements may have none. Those exercises keep atlas-based lists of muscles, checked by the owner's sister and marked as such.
 
-### The clinical aids (phase 5, the Care presentation; owner, 16 Dec 2026)
-
-For the owner's sister and the owner as clinicians, on the same figure:
-
-- **A body chart:** tap where it hurts on the body, with how bad it is and when it happens, recorded over time.
-- **What lies under a spot:** the muscles, tendons, ligaments and joints beneath it, from the atlas (for the front of the knee: the patellar tendon, the kneecap's joint, the fat pad).
-- **What loads it:** which exercises stress those structures, from the OpenSim data, to help choose what to avoid or build up.
-- **Measurements the clinician enters:** range of motion and strength, charted over time beside pain.
-
-**The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
-
-### Care, later (phase 5; owner, 16 Dec 2026)
-
-Wanted for Care once the study's app is done, and not needed by the study:
-
-- **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it.
-- **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed (each questionnaire added only after its licence is checked; some, such as WOMAC, need a licence).
-- **One shape for every measurement** (DECISIONS, 16 Dec 2026): where on the body (an atlas structure and its side), which measure, the value, and how it was taken. Each measure is declared once in `content/`, so the figure can show any measure as a coloured layer, left against right, and before against after.
-- **Participants under study codes** and a de-identified export, if outcome measures move into the app.
-- **Programmes sent to patients' phones as files,** and results back, until sync exists.
-
-The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
-
-### The owner's sister's study (packages S.1 to S.3, right after 1.7; owner, 16 Dec 2026)
-
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
-
 ### How it looks
 
 - **Tasteful, calm and illustrated,** like the rest of the app and like vector art: flat colour in two or three tones (as in anime), clean outlines of even weight, no gloss and no texture. Never a game character, never a biology class: pleasant, intuitive and never overwhelming.
@@ -313,6 +286,32 @@ Her first study, on knee replacement, needs the app only for **the set of exerci
 ### Later
 
 A development-only pose bench for adjusting angles by eye.
+
+### The owner's sister's study (packages S.1 to S.3; owner, 16 Dec 2026)
+
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+
+### Care (phase 5; owner, 16 Dec 2026)
+
+The Care presentation feels like a separate app for clinicians: its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
+
+**The clinical aids,** for the owner's sister and the owner as clinicians, on the same figure:
+
+- **A body chart:** tap where it hurts on the body, with how bad it is and when it happens, recorded over time.
+- **What lies under a spot:** the muscles, tendons, ligaments and joints beneath it, from the atlas (for the front of the knee: the patellar tendon, the kneecap's joint, the fat pad).
+- **What loads it:** which exercises stress those structures, from the OpenSim data, to help choose what to avoid or build up.
+- **Measurements the clinician enters:** range of motion and strength, charted over time beside pain.
+
+**The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
+
+**The workspace,** wanted once the study's app is done and not needed by the study:
+
+- **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed (each questionnaire added only after its licence is checked; some, such as WOMAC, need a licence).
+- **One shape for every measurement** (DECISIONS, 16 Dec 2026): where on the body (an atlas structure and its side), which measure, the value, and how it was taken. Each measure is declared once in `content/`, so the figure can show any measure as a coloured layer, left against right, and before against after.
+- **Participants under study codes** and a de-identified export, if outcome measures move into the app.
+- **Programmes sent to patients' phones as files,** and results back, until sync exists.
+
+The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ## 11. Reminders
 
@@ -370,7 +369,7 @@ None of these is lost; each is built when a real need appears.
 
 | Item | Note |
 |---|---|
-| **Care presentation** | Phase 5: definitely. The owner's sister's study comes first, as its own small app (S.1 to S.3, after 1.7; owner, 16 Dec 2026) |
+| **Care presentation** | Phase 5: definitely. The owner's sister's study comes first, in the Simple presentation (packages S.1 to S.3; owner, 16 Dec 2026) |
 | Plans and results sent between phones | With Care: files first, both ways (a programme to the patient, results back to the clinician) |
 | **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
 | **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |
