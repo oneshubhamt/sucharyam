@@ -116,11 +116,11 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
    When permission arrives, IFCT and ICMR-NIN are added as further sources with no change to the model.
 
-**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is that **the app is served at a public address:** values bundled in it can be downloaded by anyone who opens swasthos.web.app. The repository itself is private (owner, 16 Dec 2026), which removes one exposure but not that one.
+**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is only that **the app is served at a public address:** values bundled into it are reproduced for anyone. *(Until 16 Dec 2026 the repository was public too; the owner has made it private.)*
 
 **The personal-use route (recommended while the letter is deferred):** a **private data pack**.
 - A file of the IFCT values for the foods the family eats, and the ICMR-NIN reference values for the family's age and sex groups.
-- It is kept privately (for example, in a separate private repository or on the owner's own device), never in this repository, and never served from the app's address.
+- It is kept privately: since 16 Dec 2026 this repository is private, so the pack may live here, in a folder of its own that the app's build never reads (a build test holds it out, as it holds out the kit gallery). It is never bundled into the app.
 - It is imported on each family device ("Bring in a data pack"), checked against the registry before use, and stored only in that device's IndexedDB ([DATA §3](DATA.md)).
 - The app treats it as one more source, with its citation.
 - The feature belongs to phase 3.
@@ -200,7 +200,7 @@ Each value keeps `{ src, code, how: 'measured' | 'calculated' | 'borrowed' }`.
 
 ## 6. Permission request to NIN (draft)
 
-For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Jamai-Osmania P.O., Hyderabad 500007, by post or by the email on NIN's website (nin.res.in), which should be checked for the current address. Updated 16 Dec 2026: the app is SwasthOS at swasthos.web.app, and its repository is private.
+For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Jamai-Osmania P.O., Hyderabad 500007, by post or by the email on NIN's website (nin.res.in), which should be checked for the current address. Updated 16 Dec 2026: the app is SwasthOS at swasthos.web.app, its repository is private, and the owner's sister's study uses its exercise part ([RESEARCH](RESEARCH.md)), which needs no NIN values.
 
 > **Subject:** Request for permission to use IFCT 2017 and ICMR-NIN 2020 values in a private, non-commercial family health app
 >
@@ -208,7 +208,7 @@ For the owner to adapt and send to the Director, ICMR-National Institute of Nutr
 >
 > I am a medical doctor [registration number], and I write to request written permission to use values from two NIN publications inside a small health app that I am building for my own family.
 >
-> **About the app.** SwasthOS helps my family, including my elderly mother, who reads only Hindi, to plan meals, note what they eat and follow the exercise advised for them. It is personal and non-commercial: free, with no advertising, no accounts, nothing sold and no data collected; each person's records stay on their own phone. Its source code is in a private repository. Because it is a web app, family phones install it from a web address, swasthos.web.app. That address is not advertised or listed anywhere, but anyone who has it can open it, which is why I am writing rather than relying on personal use.
+> **About the app.** SwasthOS helps my family, including my elderly mother, who reads only Hindi, to plan meals, note what they eat and follow the exercise advised for them. It is non-commercial: free, with no advertising, nothing sold and no data collected; each person's records stay on their own phone. Its source code is in a private repository. Because it is a web app, phones install it from a web address, swasthos.web.app. That address is not advertised or listed anywhere, but anyone who has it can open it, which is why I am writing rather than relying on personal use. My sister, a physiotherapy research scholar, also uses the app's exercise part in her study; that part does not use NIN's values.
 >
 > **What I would like to use:**
 >

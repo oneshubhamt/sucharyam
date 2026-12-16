@@ -8,9 +8,9 @@ Practice Director's kinds, with Ayana's three ideas.
 
 | Kind | Examples | How it's kept |
 |---|---|---|
-| **Library** | nutrients, foods, dishes, supplements, exercises, poses, icons, ICMR-NIN tables, strength standards, plans written by family | Versioned files in the repo, shipped with the app; never in anyone's database |
+| **Library** | nutrients, foods, dishes, supplements, exercises, poses, icons, ICMR-NIN tables, strength standards, plans written by family | Versioned files in the repo, shipped with the app; never in anyone's database. Each exercise keeps every version it has had, so a plan pinned to one keeps working ([PLAN §10](PLAN.md)) |
 | **Records** | settings (one per key), slots, plan items with repeat rules, own foods, dishes and exercises, targets the doctor sets, profile details, notes | Replaced in place |
-| **Facts** | eaten, done, partly, not today (with pain), a set logged, an activity, a body measurement, a workout started or finished | Written once, corrected in place |
+| **Facts** | eaten, done, partly, not today (with pain), a set logged, an activity, a measurement (a body measurement, weekly steps), a workout started or finished | Written once, corrected in place |
 | **Worked out** | due, kept and not-today states; rotation; nutrient totals, coverage and averages; check findings; personal records; streaks; muscle volume; what leads Today | **Never stored** |
 
 ### The envelope
@@ -48,7 +48,7 @@ The table (`KINDS` in `source/domain/kinds.ts`) starts empty in package 1.2: eac
 The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`.
 
 ```ts
-type Text     = { en: string; hi?: string };
+type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada, from package S.1 (owner, 16 Dec 2026)
 type Quantity = { base: number; unit: BaseUnit; as?: { measure: string; count: number } };
 type Slot     = { id: string; name: Text; time?: string; kind: 'meal' | 'move' | 'other' };
 type Choice   = { ref: string; amount: Quantity };
@@ -60,6 +60,10 @@ type PlanItem = { slot: string; choices: Choice[]; repeat?: Repeat; from?: strin
                   by: string; note?: Text };
 type Fact     = { occ?: string; what?: string; other?: Text; amount?: Quantity;
                   state: 'done' | 'partly' | 'not-today'; pain?: 0 | 1 | 2 };
+// A measurement, in one shape for every measure (DECISIONS, 16 Dec 2026); a fact kind from package S.1,
+// weekly steps first. Each measure (its unit, where it applies, which way is better) is declared once in content/.
+type Measurement = { measure: string; value: number; site?: string;
+                     how: 'entered' | 'questionnaire' | 'device' };
 ```
 
 ## 2. Storage: IndexedDB and localStorage
@@ -122,9 +126,9 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 | App code and styles | Built files on Firebase, cached by the service worker for offline use |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
-| The jointed figure and muscle shapes (drawing code) | `source/ui/art/` |
+| The figure's views: the SVG simple drawing, and three.js for 3D ([PLAN §10](PLAN.md)) | `source/ui/art/` |
 | Poses and icons | `content/art/` |
 | Personal data | IndexedDB per person |
-| Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file the family keeps privately; never in the repo or the public app ([NUTRITION §2](NUTRITION.md)) |
+| Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file kept privately (since 16 Dec 2026 it may live in this private repository, in a folder the build never reads); never bundled into the public app ([NUTRITION §2](NUTRITION.md)) |
 | Startup mirror, device-only choices, storage health | `localStorage` |
 | Nothing | CDNs |
