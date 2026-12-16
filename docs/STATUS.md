@@ -12,6 +12,8 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *For package 1.4b, from project Srishti:* the study that comes first is about the **knee**, so the knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care. Stills of the figure's limbs, left and right, in varied turns, will later serve left/right judgement tasks (PLAN §10), so the still-drawing path should allow a limb on its own. Neither changes 1.4b's scope.
 
+*Later the same day (owner):* **OpenCap** joins the figure's plan for academic, non-commercial use, after a licence check (code Apache 2.0; the hosted service's terms still to be read), **preferably its single-phone version, OpenCap Monocular**; **the repository is now private**, so the study's requirements for the app are written in [RESEARCH.md](RESEARCH.md) and the personal-use data pack may live here ([NUTRITION §2](NUTRITION.md)); and **the study recruits from about mid-March 2027**, so Care's research core must be built and piloted before then. The proposed order of work is under "Waiting on the owner" (J); RESEARCH §4 lists the questions for the owner's sister.
+
 *Checks:* documents only; `npm run check` passes (see the commit).
 
 **Package 1.4 Design kit is done (13 Dec 2026),** on `working` (this entry's commit).
@@ -232,6 +234,10 @@ Next was phase 1, starting with package 1.1.
 | F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
+
+| I | **OpenCap's hosted terms** (16 Dec): read the terms and conditions on opencap.ai (they cover the single-phone version too) before the first capture, or send their link to a session; until then only the Apache-2.0 code is cleared | Open |
+
+| J | **The order of work, for the study's recruitment in about mid-March 2027** (16 Dec). Proposed: **1.4b** the 3D figure (its stills serve left/right judgement and the body chart) → **1.7** install and hosting (study devices install it and work offline) → **Care's research core, pulled forward from phase 5**: the Care presentation; participants under study codes with arm and period; assessment sessions with the study's measures; left against right and before against after; the patient's programme with the study's tasks (graded motor imagery and its sham) and adherence; de-identified export → **a pilot with the owner's sister**, about four weeks before recruitment. Then 1.5, 1.6 and 1.8, and phases 2 to 4. The gym tracker in `legacy/` keeps working meanwhile, so the friend loses nothing; the mother's phase 2 waits about two months | Waiting |
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 

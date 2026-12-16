@@ -11,6 +11,7 @@ Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 | [DATA.md](DATA.md) | Kinds of data, the record envelope, storage, the write path |
 | [NUTRITION.md](NUTRITION.md) | Nutrient model and registry, sources and licences, targets |
 | [CHECKS.md](CHECKS.md) | The plan-check registry |
+| [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app: participants, measures, the programme's tasks, ethics, open questions |
 | [BUILD.md](BUILD.md) | Code shape and rules, build, hosting, release, sessions, budgets, tests |
 | [STATUS.md](STATUS.md) | Where the building stands, work packages, what waits on the owner |
 | [REFERENCES.md](REFERENCES.md) | What was learned from each of the owner's other repositories |

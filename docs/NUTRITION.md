@@ -116,11 +116,11 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
    When permission arrives, IFCT and ICMR-NIN are added as further sources with no change to the model.
 
-**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is only that **this repo is public and the app is served at a public address:** values bundled there are reproduced for anyone.
+**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is only that **the app is served at a public address:** values bundled into it are reproduced for anyone. *(Until 16 Dec 2026 the repository was public too; the owner has made it private.)*
 
 **The personal-use route (recommended while the letter is deferred):** a **private data pack**.
 - A file of the IFCT values for the foods the family eats, and the ICMR-NIN reference values for the family's age and sex groups.
-- It is kept privately (for example, in a private repository or on the owner's own device), never in this repo.
+- It is kept privately: since 16 Dec 2026 this repository is private, so the pack may live here, in a folder of its own that the app's build never reads (a build test holds it out, as it holds out the kit gallery). It is never bundled into the app.
 - It is imported on each family device ("Bring in a data pack"), checked against the registry before use, and stored only in that device's IndexedDB ([DATA §3](DATA.md)).
 - The app treats it as one more source, with its citation.
 - The feature belongs to phase 3.

@@ -23,6 +23,7 @@
 | [BUILD.md](BUILD.md) | The shape of the code, its rules, build, hosting, release, how sessions run, budgets and tests |
 | [STATUS.md](STATUS.md) | Where the building stands, the work packages, and what waits on the owner |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
+| [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
 
 ## In a new session
 

@@ -63,7 +63,7 @@ Collected from the conversation, in the owner's terms.
   - Functional as fast as possible.
 - **What to leave out for now:** print, JSON export and import, and downloads.
 - Optional, but **not so optional that features become invisible**.
-- The public repo is fine.
+- The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
 - **Learning from the other repos** (Practice Director, Study Director, Calendar, Ayana) is learning only, filtered through what this app needs. It has its own identity.
 - **IndexedDB** is the main database. `localStorage` is fine for startup mirrors and recovery markers.
@@ -258,6 +258,7 @@ Done, partly or not today, with the optional pain faces.
 
 - **How hard each muscle works comes from OpenSim** (open source, Apache 2.0), run here when an exercise is prepared, never on the phone. From published musculoskeletal models and the exercise's motion, it works out each muscle's length and activity through the rep. The results are stored as data beside the exercise, and the phone only plays them back: the glow rises and falls with real muscle activity, in place of hand-written primary and secondary lists. Each model's terms are checked before it is used.
 - **Muscles bulge and change shape:** each surface muscle has a bulge shape prepared in Blender, set at every moment from OpenSim's numbers. A muscle working and shortened swells; one stretched flattens, keeping its volume. Illustrated, cheap enough for a phone; not a soft-tissue simulation, which needs studio software and hardware far beyond a phone.
+- **Motion from OpenCap (owner, 16 Dec 2026; academic, non-commercial use only):** each exercise is performed by a trained person and recorded in OpenCap (Stanford; code Apache 2.0), preferably its single-phone version, OpenCap Monocular, with the two-phone version where one view is not accurate enough (owner, 16 Dec 2026), which yields a scaled OpenSim model and joint angles through the rep. Those angles give the figure's key poses and feed OpenSim's muscle activity, so both rest on measured motion. Its hosted service's terms are read before the first capture (DECISIONS, 16 Dec 2026); otherwise the open code runs locally.
 - **Coverage:** the best open models detail the legs and hips; arms, shoulders and the spine need other published models, and a few movements may have none. Those exercises keep atlas-based lists of muscles, checked by the owner's sister and marked as such.
 
 ### The clinical aids (phase 5, the Care presentation; owner, 16 Dec 2026)
@@ -273,7 +274,7 @@ For the owner's sister and the owner as clinicians, on the same figure:
 
 ### Research and patients (phase 5, the Care presentation; owner, 16 Dec 2026)
 
-Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study; the study's protocol stays out of this public repository.
+Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study, recruiting from about mid-March 2027; what it needs from the app is in [RESEARCH.md](RESEARCH.md).
 
 - **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
 - **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed. Standard measures come first: pain (0–10), range of motion by goniometer, strength, timed tests (such as Timed Up and Go and the 30-second chair stand) and questionnaires. Each questionnaire is added only after its licence is checked; some, such as WOMAC, need a licence.
