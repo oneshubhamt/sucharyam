@@ -106,7 +106,7 @@ A presentation is plain data: which screens appear and in what order, what Today
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
 | **Simple · सरल** | your mother | Hindi (chosen at first run), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
-| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went |
+| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, and the clinical aids on the figure (§10) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
 
@@ -236,9 +236,11 @@ Done, partly or not today, with the optional pain faces.
 
 **One 3D figure is all the app's body art:** the exercise animations and the muscle map alike. There is no second, SVG body to keep in step with it.
 
-- **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The base bodies come from MakeHuman (CC0), prepared in Blender; the licence is confirmed in the trial.
+- **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The bodies come from MakeHuman (CC0, confirmed 16 Dec 2026): one mesh for both, shaped by its female and male settings, prepared in Blender.
 - **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
-- **Muscles are named areas on the body,** shaped accurately for a trained build and checked by the owner and the owner's sister. There are no separate muscle models.
+- **Muscles are named areas on the body,** shaped accurately for a trained build and checked by the owner and the owner's sister. There are no separate muscle models in the app.
+- **The anatomy comes from an atlas (owner, 16 Dec 2026):** BodyParts3D (DBCLS; CC BY 4.0 since its 2025 release, so it asks only for credit), one adult male body built from a reference MRI scan and refined by medical illustrators. Its muscles and other structures are fitted onto both bodies by matching landmarks (bony points, joint centres), so every point of the skin knows the structure beneath it. The app credits it on its About screen. Z-Anatomy (CC BY-SA 4.0, built on BodyParts3D, with standard names) is used only for a structure BodyParts3D lacks and the owner's sister needs; anything made from it then carries the same licence. Every structure has its Terminologia Anatomica name, so what the app shows maps onto research models such as OpenSim's, for the owner's sister's research too. Its level is a good teaching atlas: where each muscle lies and roughly where it attaches; it publishes no accuracy figures and covers no human variation.
+- **The female figure (owner, 16 Dec 2026):** no free female muscle atlas is known, so she is adapted from the same atlas, not taken from a female specimen. Her own anatomy is set by hand and checked by the owner's sister: the wider pelvis and its angle to the knee (the Q-angle), narrower shoulders, and how muscle mass is spread; the OpenSim model is scaled to her proportions too. A paid atlas with true female anatomy (Zygote's, for example) is the route if that ever matters enough to pay for.
 - **Everything a physiotherapist needs is there too (owner, 13 Dec 2026):** the tendons, ligaments, fasciae, joints and bony landmarks that physiotherapy plans and precautions talk about, each a named structure the figure can show. A starting list, confirmed with the owner's sister before it is drawn:
   - *tendons:* Achilles, patellar, quadriceps, the hamstring and gluteal tendons, the rotator cuff (supraspinatus, infraspinatus, teres minor, subscapularis), the long head of biceps, the common extensor and flexor origins at the elbow (tennis and golfer's elbow), the tibialis posterior and the peroneals;
   - *ligaments:* the knee's ACL, PCL, MCL and LCL, the ankle's ATFL, CFL and deltoid ligament, the shoulder's capsule, the sacroiliac ligaments;
@@ -250,6 +252,23 @@ Done, partly or not today, with the optional pain faces.
 - **The muscle map is the same figure,** standing front and back (and turnable), lit by what was trained. Where a still is enough, such as a thumbnail, the build draws it from the same model as SVG. The same stills show under reduced motion, and on the rare browser that cannot draw 3D (no WebGL): there is no second design to keep.
 - **Both hands are visible,** from any angle.
 - **The continuous shot:** from the muscle figure, the camera turns to the exercise's viewpoint and the exercise plays, as one shot. In 3D this is a camera move, so it is kept; the owner calls it a nice-to-have, so it is the one thing dropped if it proves a problem.
+
+### Muscles at work (phase 4; owner, 16 Dec 2026)
+
+- **How hard each muscle works comes from OpenSim** (open source, Apache 2.0), run here when an exercise is prepared, never on the phone. From published musculoskeletal models and the exercise's motion, it works out each muscle's length and activity through the rep. The results are stored as data beside the exercise, and the phone only plays them back: the glow rises and falls with real muscle activity, in place of hand-written primary and secondary lists. Each model's terms are checked before it is used.
+- **Muscles bulge and change shape:** each surface muscle has a bulge shape prepared in Blender, set at every moment from OpenSim's numbers. A muscle working and shortened swells; one stretched flattens, keeping its volume. Illustrated, cheap enough for a phone; not a soft-tissue simulation, which needs studio software and hardware far beyond a phone.
+- **Coverage:** the best open models detail the legs and hips; arms, shoulders and the spine need other published models, and a few movements may have none. Those exercises keep atlas-based lists of muscles, checked by the owner's sister and marked as such.
+
+### The clinical aids (phase 5, the Care presentation; owner, 16 Dec 2026)
+
+For the owner's sister and the owner as clinicians, on the same figure:
+
+- **A body chart:** tap where it hurts on the body, with how bad it is and when it happens, recorded over time.
+- **What lies under a spot:** the muscles, tendons, ligaments and joints beneath it, from the atlas (for the front of the knee: the patellar tendon, the kneecap's joint, the fat pad).
+- **What loads it:** which exercises stress those structures, from the OpenSim data, to help choose what to avoid or build up.
+- **Measurements the clinician enters:** range of motion and strength, charted over time beside pain.
+
+**The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
 
 ### How it looks
 
@@ -265,9 +284,10 @@ Done, partly or not today, with the optional pain faces.
 
 ### When
 
-- **Package 1.4b, the 3D figure, right after the design kit (owner):** both bodies, the muscle areas, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.4b, the 3D figure, right after the design kit (owner):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
 - **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
-- **Phase 4** builds the rest on it: the art of every exercise in the library, and the exercise pages.
+- **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
+- **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
 
 ### Later
 
