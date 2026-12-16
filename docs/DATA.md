@@ -48,7 +48,7 @@ The table (`KINDS` in `source/domain/kinds.ts`) starts empty in package 1.2: eac
 The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`.
 
 ```ts
-type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada, from package C.1 (owner, 16 Dec 2026)
+type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada, from package S.1 (owner, 16 Dec 2026)
 type Quantity = { base: number; unit: BaseUnit; as?: { measure: string; count: number } };
 type Slot     = { id: string; name: Text; time?: string; kind: 'meal' | 'move' | 'other' };
 type Choice   = { ref: string; amount: Quantity };

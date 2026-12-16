@@ -28,8 +28,8 @@ One app, many people. Each person sees only the parts that matter to them.
 | Person | Role | What matters to them |
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
-| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (Care's research core after package 1.7; the rest in phase 5) |
-| Her patients and research participants | From Care's research core (packages C.1 to C.4, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes, made engaging; they never see Care (owner, 16 Dec 2026) |
+| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (her study's app after package 1.7; Care in phase 5) |
+| Her patients and research participants | From the study's app (packages S.1 to S.3, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's 7 days of graded motor imagery or its sham), calm and easy; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
 | The owner's friend | Wrote the original app (Plate Log) for gym tracking; has given permission; flexible | Gym only. **Must not be annoyed by new features.** |
@@ -61,7 +61,7 @@ Collected from the conversation, in the owner's terms.
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
   - Functional as fast as possible.
-- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: Care's research core needs two exceptions, a de-identified research export and programme files sent between phones; §10.)*
+- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: the study's app needs one exception, an export file of each participant's adherence and task results; RESEARCH §2.)*
 - Optional, but **not so optional that features become invisible**.
 - The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
@@ -107,12 +107,12 @@ A presentation is plain data: which screens appear and in what order, what Today
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
 | **Simple · सरल** | your mother | Hindi (chosen at first run), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
-| **Care** (its research core after package 1.7; the rest in phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
+| **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
 
 ```ts
-type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' with package C.1 (owner, 16 Dec 2026)
+type PresentationId = 'gym' | 'everything' | 'simple';          // 'care' in phase 5; the study's participant view arrives with S.1
 
 interface Presentation {          // source/domain/presentation.ts; the presets are in source/ui/presentations/
   id: PresentationId;
@@ -237,6 +237,8 @@ Done, partly or not today, with the optional pain faces.
 
 **One 3D figure is all the app's body art:** the exercise animations and the muscle map alike. There is no second, SVG body to keep in step with it.
 
+**What it is for (owner, 16 Dec 2026):** above all, planning training soundly. Choose the muscles to work; get exercises for them and tailor the day; see which muscles each exercise works and how hard (primary, secondary, tertiary); and over a week or longer, plan the whole body holistically, in a way that is sound in physiotherapy terms. The same holds for the owner's sister's exercises.
+
 - **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The bodies come from MakeHuman (CC0, confirmed 16 Dec 2026): one mesh for both, shaped by its female and male settings, prepared in Blender.
 - **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
 - **Muscles are named areas on the body,** shaped accurately for a trained build and checked by the owner and the owner's sister. There are no separate muscle models in the app.
@@ -258,7 +260,7 @@ Done, partly or not today, with the optional pain faces.
 
 - **How hard each muscle works comes from OpenSim** (open source, Apache 2.0), run here when an exercise is prepared, never on the phone. From published musculoskeletal models and the exercise's motion, it works out each muscle's length and activity through the rep. The results are stored as data beside the exercise, and the phone only plays them back: the glow rises and falls with real muscle activity, in place of hand-written primary and secondary lists. Each model's terms are checked before it is used.
 - **Muscles bulge and change shape:** each surface muscle has a bulge shape prepared in Blender, set at every moment from OpenSim's numbers. A muscle working and shortened swells; one stretched flattens, keeping its volume. Illustrated, cheap enough for a phone; not a soft-tissue simulation, which needs studio software and hardware far beyond a phone.
-- **Motion from OpenCap (owner, 16 Dec 2026; academic, non-commercial use only):** each exercise is performed by a trained person and recorded in OpenCap (Stanford; code Apache 2.0), preferably its single-phone version, OpenCap Monocular, with the two-phone version where one view is not accurate enough (owner, 16 Dec 2026), which yields a scaled OpenSim model and joint angles through the rep. Those angles give the figure's key poses and feed OpenSim's muscle activity, so both rest on measured motion. Its hosted service's terms are read before the first capture (DECISIONS, 16 Dec 2026); otherwise the open code runs locally.
+- **Motion:** each exercise's key poses (§10 above), and, where their licences allow, recorded motion from open libraries, such as CMU's motion-capture database (free for all uses) or the AddBiomechanics Dataset (licence to be checked); reused first, made only where missing (owner, 16 Dec 2026). OpenCap, which measures movement from video, is not needed (owner, 16 Dec 2026).
 - **Coverage:** the best open models detail the legs and hips; arms, shoulders and the spine need other published models, and a few movements may have none. Those exercises keep atlas-based lists of muscles, checked by the owner's sister and marked as such.
 
 ### The clinical aids (phase 5, the Care presentation; owner, 16 Dec 2026)
@@ -272,18 +274,21 @@ For the owner's sister and the owner as clinicians, on the same figure:
 
 **The app never names a diagnosis; the clinician does.** Software that diagnoses counts as a medical device (regulated in India by the CDSCO, and by similar bodies elsewhere); software that records findings and shows anatomy for a professional to reason with does not.
 
-### Research and patients (Care's research core, packages C.1 to C.4, after 1.7; owner, 16 Dec 2026)
+### Care, later (phase 5; owner, 16 Dec 2026)
 
-Care also serves the owner's sister's research, and her patients use the app for their programmes. Its first use is a knee-rehabilitation study, whose ethics committee is to see the app in about mid-March 2027; what it needs from the app is in [RESEARCH.md](RESEARCH.md). It runs on phones only, Android or iPhone, for clinician and participants alike, in English, Hindi or Kannada.
+Wanted for Care once the study's app is done, and not needed by the study:
 
-- **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
-- **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed. Standard measures come first: pain (0–10), range of motion by goniometer, strength, timed tests (such as Timed Up and Go and the 30-second chair stand) and questionnaires. Each questionnaire is added only after its licence is checked; some, such as WOMAC, need a licence.
-- **One shape for every measurement** (DECISIONS, 16 Dec 2026): where on the body (an atlas structure and its side), which measure, the value, and how it was taken. Each measure is declared once in `content/`, with its unit, where it applies, which direction is better and its colour scale. So the figure can show any measure as a coloured layer, left against right (with a limb symmetry index), and before against after. Body weight and circumferences can use the same shape.
-- **Research participants** are kept under study codes, with their study arm and period where a study has them, and a **de-identified export** (study code, arm, period, measurements, scores) for analysis outside the app.
-- **Patients on their own phones:** the clinician's programme arrives as a file (§14), and the patient sees it as part of their own day, made engaging. Programmes may include more than exercises, for example graded motor imagery's left/right judgement (on stills of the figure), imagined movement and mirror work, as the clinician specifies. Results go back to the clinician as a file until sync exists.
-- **Before real patients' data is recorded:** the study's ethics approval and consent, and India's Digital Personal Data Protection Act, 2023.
+- **Care feels like a separate app for clinicians:** its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it.
+- **Assessment sessions:** a visit holds the measurements taken in it, its notes and the questionnaires completed (each questionnaire added only after its licence is checked; some, such as WOMAC, need a licence).
+- **One shape for every measurement** (DECISIONS, 16 Dec 2026): where on the body (an atlas structure and its side), which measure, the value, and how it was taken. Each measure is declared once in `content/`, so the figure can show any measure as a coloured layer, left against right, and before against after.
+- **Participants under study codes** and a de-identified export, if outcome measures move into the app.
+- **Programmes sent to patients' phones as files,** and results back, until sync exists.
 
-The data shapes for all of this are specified in [DATA](DATA.md) when phase 5 begins.
+The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
+
+### The owner's sister's study (packages S.1 to S.3, right after 1.7; owner, 16 Dec 2026)
+
+Her first study, on knee replacement, needs the app only to **deliver 7 days of graded motor imagery, or the sham task, on participants' phones, and record that it was done**: a study setup on the participant's phone, the programme (left/right judgement on photographs, imagined movement, mirror work, the sham), adherence, an export file, English, Hindi and Kannada, and a pilot. Its outcome measures and allocation stay outside the app for now. It uses neither the 3D figure nor OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### How it looks
 
@@ -299,10 +304,9 @@ The data shapes for all of this are specified in [DATA](DATA.md) when phase 5 be
 
 ### When
 
-- **Package 1.4b, the 3D figure, right after the design kit (owner):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.4b, the 3D figure, after the study's app (owner, 16 Dec 2026; first planned right after the design kit):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
 - **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
-- **Care's research core** (packages C.1 to C.4, right after 1.7; owner, 16 Dec 2026) uses the figure's stills for left/right judgement and the figure for measurement layers.
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
 
 ### Later
@@ -347,7 +351,7 @@ Our own: CSS transitions and the Web Animations API. The exercise figure is draw
 - Calm structure (Practice Director), with warmth: illustrations, the muscle map, food icons, optional celebration.
 - **Tokens:** the colour roles, type sizes and weights, spacing, radii, touch sizes and motion are declared once, in `source/ui/kit/tokens.ts`, with what each colour is for; the stylesheet's custom properties are generated from them at build time, and every pair of colours that meet on screen is listed with the contrast it needs and checked in both themes (package 1.4).
 - Muscle colours: a calmer palette, proposed by the design kit (1.4) for the owner's approval, replaces today's muscle-group colours, never red or anatomical pink (owner, 13 Dec 2026). **Approved** (owner, 13 Dec 2026; shown in the gallery since package 1.4): a warm neutral body, the muscles helping in light saffron, the muscles working hardest in deep saffron (light theme `#c9c3bb`, `#f2c98a`, `#e0922f`; dark `#6b655f`, `#a8772f`, `#f0a640`).
-- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). **Chosen: Inter with Noto Sans Devanagari** (owner, 13 Dec 2026). In a blind reading test on real text at Simple's size, your mother found it easier to read than Mukta or Hind. Regular and semibold, kept in the repo (no CDN); Devanagari is given more room between lines than Latin. **Kannada** (owner, 16 Dec 2026) joins with package C.1; its typeface is proposed as Noto Sans Kannada (OFL), to sit with Inter and Noto Sans Devanagari, and is chosen with a native reader.
+- **Type:** Latin and Devanagari that sit well together, tabular figures, nothing below 12 px. Candidates: Inter with Noto Sans Devanagari, or a family covering both scripts, such as Mukta or Hind (OFL). **Chosen: Inter with Noto Sans Devanagari** (owner, 13 Dec 2026). In a blind reading test on real text at Simple's size, your mother found it easier to read than Mukta or Hind. Regular and semibold, kept in the repo (no CDN); Devanagari is given more room between lines than Latin. **Kannada** (owner, 16 Dec 2026) joins with package S.1; its typeface is proposed as Noto Sans Kannada (OFL), to sit with Inter and Noto Sans Devanagari, and is chosen with a native reader.
 - **Contrast:** WCAG AA in both themes. Touch targets at least 44 px; larger in Simple.
 
 ## 13. Design without boards
@@ -365,7 +369,7 @@ None of these is lost; each is built when a real need appears.
 
 | Item | Note |
 |---|---|
-| **Care presentation** | Its research core right after package 1.7 (owner, 16 Dec 2026); the rest in phase 5, definitely |
+| **Care presentation** | Phase 5: definitely. The owner's sister's study comes first, as its own small app (S.1 to S.3, after 1.7; owner, 16 Dec 2026) |
 | Plans and results sent between phones | With Care: files first, both ways (a programme to the patient, results back to the clinician) |
 | **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
 | **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |

@@ -6,7 +6,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 **Care's scope recorded (16 Dec 2026), documents only,** on `working` (this entry's commit). The owner, in a session attached to the claude.ai project "SHRISTI" (where project Srishti lives: a claude.ai project, not a repository):
 
-- **Care** (phase 5; its research core pulled forward later the same day, below) also serves the owner's sister's physiotherapy research and her patients: assessment sessions, standard measures, research participants under study codes, de-identified export, and patients using the app on their own phones for their prescribed programme. Care feels like a separate app for clinicians; the other presentations are unchanged ([PLAN §10](PLAN.md), "Research and patients"; DECISIONS, 16 Dec).
+- **Care** (phase 5; a research core was pulled forward later the same day, then withdrawn when the study's app was trimmed, below) also serves the owner's sister's physiotherapy research and her patients: assessment sessions, standard measures, research participants under study codes, de-identified export, and patients using the app on their own phones for their prescribed programme. Care feels like a separate app for clinicians; the other presentations are unchanged ([PLAN §10](PLAN.md), "Research and patients"; DECISIONS, 16 Dec).
 - **Every measurement has one shape, placed on the figure,** so any measure can be a coloured layer, left against right, before against after; a future device is just another source (DECISIONS, 16 Dec).
 - **Native apps (Tauri)** only if the installable web app falls short; **the handheld sensing device** is on hold ([PLAN §14](PLAN.md)).
 
@@ -18,7 +18,9 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *A consistency review of every document* (same day) brought those that predated the day's decisions into line: DATA §3 (the data pack's place; "the jointed figure" became the 3D figure's view), DATA §1 (`Text` gains `kn`), PLAN §2, §3, §5, §10, §12 and §14 (Care's timing, phones, Kannada, the export exception to "no export"), MASTER_PLAN, BUILD §1 to §4 (Kannada, three.js arriving in 1.4b, the documents table, the appendix's SVG body and colours marked as replaced), AGENTS (Kannada; participants' data; the private repository and the data pack), the README and the CHANGELOG. Left for the package concerned: BUILD §2 and package 1.7 name `build/stage-firebase.mjs` and `release.config.mjs`, but the type gate refuses JavaScript outside `legacy/` unless `JAVASCRIPT_ALLOWED` (`tools/projects.ts`, empty today) lists it with a reason; 1.7 either writes them in TypeScript or lists them.
 
-**Next:** package 1.4b, then 1.7, then C.1.
+*Trimmed the same day (owner):* the study needs the app only to deliver 7 days of graded motor imagery, or the sham task, on participants' phones and to record that it was done, so **the study's app is its own small build, packages S.1 to S.3 (§2)**, with no 3D figure, OpenSim or Care workspace; outcome measures and allocation stay outside the app for now (RESEARCH). **The order is now 1.7, S.1 to S.3, then 1.4b, 1.5, 1.6 and 1.8, and phases 2 to 5.** **OpenCap is dropped** (it measures biomechanics, which nothing here needs). **The figure is above all for the owner's training** (PLAN §10). Care's research core C.1 to C.4, approved earlier the same day, is withdrawn; its Care features return to phase 5 (PLAN §10, "Care, later").
+
+**Next:** package 1.7, then S.1.
 
 *Checks:* documents only; `npm run check` passes (see the commit).
 
@@ -241,9 +243,9 @@ Next was phase 1, starting with package 1.1.
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
 | H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
 
-| I | **OpenCap's hosted terms** (16 Dec): read the terms and conditions on opencap.ai (they cover the single-phone version too) before the first capture, or send their link to a session; until then only the Apache-2.0 code is cleared | Open |
+| I | **OpenCap's hosted terms** (16 Dec) | **Withdrawn:** OpenCap is not needed (owner, 16 Dec) |
 
-| J | **The order of work, for the study's recruitment in about mid-March 2027** (16 Dec). Proposed: **1.4b** the 3D figure (its stills serve left/right judgement and the body chart) → **1.7** install and hosting (study devices install it and work offline) → **Care's research core, pulled forward from phase 5**: the Care presentation; participants under study codes with arm and period; assessment sessions with the study's measures; left against right and before against after; the patient's programme with the study's tasks (graded motor imagery and its sham) and adherence; de-identified export → **a pilot with the owner's sister**, about four weeks before recruitment. Then 1.5, 1.6 and 1.8, and phases 2 to 4. The gym tracker in `legacy/` keeps working meanwhile, so the friend loses nothing; the mother's phase 2 waits about two months | **Yes** (owner, 16 Dec): the packages are C.1 to C.4 in §2 |
+| J | **The order of work for the study** (16 Dec) | **Settled, then trimmed** (owner, 16 Dec): 1.7, then the study's app S.1 to S.3 (§2), then 1.4b, 1.5, 1.6, 1.8 and phases 2 to 5. The earlier order (1.4b first, then Care's research core C.1 to C.4) is withdrawn |
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
@@ -260,7 +262,7 @@ Each phase leaves something usable daily.
 | **2 Your mother** | Slots, choices, schedules, quotas and occurrences. Her plans, hardwired. The Simple presentation in Hindi: one-tap recording, "not today", the pain faces. "Set up for someone else", the For family door, reminders. **Done when she has used it unaided.** | Your mother |
 | **3 Food and nutrients** | The nutrient registry; the food library seed; dishes with yield; home measures; supplements. ICMR-NIN targets with the average requirement, RDA and upper limits. Intake with coverage, and 7- and 28-day averages. Food search. The plan-check registry. The Everything presentation. | You, your father |
 | **4 Exercise library and art** | The single library, exercise pages, and the figure's poses and animation for every exercise, with glowing muscles (the figure itself is built in 1.4b). How hard each muscle works, from OpenSim, worked out when an exercise is prepared, and muscles that bulge with it (PLAN §10) | Everyone |
-| **Care's research core** (pulled forward from phase 5; owner, 16 Dec 2026) | Packages C.1 to C.4 (§2), right after 1.4b and 1.7; then 1.5, 1.6 and 1.8 finish phase 1. The Care presentation, participants under study codes, assessments and measures, the participant's programme (graded motor imagery and its sham), de-identified export, Kannada, a pilot ([RESEARCH](RESEARCH.md)). Shown to the study's ethics committee in about mid-March 2027 | Your sister, her participants |
+| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), right after 1.7 and before 1.4b, 1.5, 1.6 and 1.8: a study setup on the participant's phone, the 7-day programme (graded motor imagery on photographs, or the sham), adherence, an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Shown to the study's ethics committee in about mid-March 2027 | Your sister's participants |
 | **5 Care** | The rest of the Care presentation, a plan builder, plans sent between phones as files and imported, seeing how a plan went. The clinical aids on the figure: a body chart, what lies under a spot, what loads it, measurements over time; the app never names a diagnosis (PLAN §10) | Your sister, you |
 
 Each phase is checked in screenshots at 390, 820 and 1440 px, in both themes and in every presentation it touches. The core logic has tests.
@@ -281,16 +283,15 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 | **1.7 Install and hosting** | The manifest and icons. The service worker. The "new version ready" line. `build/stage-firebase.mjs`, `release.config.mjs` and the local launcher. The owner deploys by hand. | BUILD §2 | Installs and opens offline; staging output checked; nothing deploys by itself |
 | **1.8 Close** | Owner review of real screens. `legacy/` removed (with the owner's yes). `ARCHITECTURE.md` and `DATA_AND_STORAGE.md` retired. STATUS updated. | — | The owner's friend uses it |
 
-### Care's research core (owner, 16 Dec 2026)
+### The owner's sister's study (owner, 16 Dec 2026)
 
-Built right after 1.4b and 1.7, before 1.5, 1.6 and 1.8, so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package C.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada.
+Built right after 1.7, before 1.4b, 1.5, 1.6 and 1.8, so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package S.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada. No 3D figure, OpenSim or Care workspace: the study needs none of them.
 
 | Package | Builds | Read first | Done when |
 |---|---|---|---|
-| **C.1 Care and participants** | The Care presentation, phone first: its own home and screens, reached deliberately, never seen by participants. Kannada beside English and Hindi: `kn.ts`, its typeface, and the first lines reviewed by a native reader. Where participants' records live, decided first and written into DATA (STATUS §3). Participants under study codes, with arm sequence, period, knee and operation dates. | RESEARCH, PLAN §5, §10, DATA | The owner's sister enrols a test participant on a phone, in each language; journeys pass on Chromium and the screens are looked at on an Android phone and an iPhone |
-| **C.2 Measures and assessments** | Every measurement in one shape (DECISIONS, 16 Dec 2026): the measure registry in `content/` and its kinds in DATA. Assessment sessions at the protocol's time points with the study's measures. The operated knee against the other, and each period's start against its end, on the figure. Needs the measures (RESEARCH §4). | RESEARCH §2, PLAN §10, DATA | A session is recorded, corrected and compared; the registry's tests pass |
-| **C.3 The participant's programme** | The programme sent from the clinician's phone to the participant's as a file, and results back. The participant's days: graded motor imagery's three stages (left/right judgement on stills of the figure, with accuracy and time; imagined movement; mirror work), the sham task, adherence, calm Cheer. Needs the dose, the stages' content and the sham task (RESEARCH §4). | RESEARCH §2, PLAN §10 | A 7-day programme runs offline on an Android phone and an iPhone, and its results reach the clinician |
-| **C.4 Export and pilot** | The de-identified export. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
+| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts`, its typeface, and the first lines reviewed by a native reader. The participant's presentation (data): large text, one thing per screen, Today showing the day's programme. The study setup on the participant's phone, behind a door the participant does not use (how it is guarded, decided here): study code, period, and GMI or sham. Its kinds written into DATA. | RESEARCH, PLAN §5, DATA | The owner's sister sets up a test participant's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone |
+| **S.2 The programme** | The 7-day programme in the participant's day: left/right judgement on photographs (each mirrored for the other side) with accuracy and time per picture; imagined movement with scripts and a timer; mirror work with instructions and a timer; the sham task; adherence (done, partly, not today) with calm Cheer. Needs her content (RESEARCH §4). | RESEARCH §2 | A 7-day programme of each kind runs offline on an Android phone and an iPhone, and its records are whole |
+| **S.3 Export and pilot** | The export file per participant and period, shared by the phone's share sheet. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
 
 ## 3. What the owner still has to supply
 
@@ -307,10 +308,9 @@ Built right after 1.4b and 1.7, before 1.5, 1.6 and 1.8, so the study's ethics c
 
 **For phase 3:** your own slots, foods and targets, and the deeper nutrient discussion you mentioned.
 
-**For Care's research core (packages C.1 to C.4; 16 Dec 2026):**
+**For the study's app (packages S.1 to S.3; 16 Dec 2026):**
 
-- **Where participants' records live:** a database per participant on the clinician's phone, as profiles are kept now (with the person switcher Care then needs), or one Care database holding many participants. Decided at the start of C.1, with the owner, and written into DATA.
-- **From your sister** ([RESEARCH §4](RESEARCH.md)): the measures and time points (for C.2), and the dose, the stages' content and the sham task (for C.3), by about January 2027; the allocation method; who reviews the Kannada lines; supervised or at home.
+- **From your sister** ([RESEARCH §4](RESEARCH.md)), for S.2 by about January 2027: the left/right photographs (or permission to take them), the imagined-movement scripts and mirror-work instructions, the daily dose, and the sham task. Also: who reviews the Kannada lines; supervised on the ward or at home.
 - **The study's ethics approval and consent wording,** before any real participant's data is recorded, and what India's Digital Personal Data Protection Act, 2023 asks of it.
 
 ---
