@@ -168,6 +168,7 @@ Her screen is one scrolling day of cards in time order. The card that is due now
 - **Cheer: Lively.** A tick pops and a kind word appears; confetti only when the whole day is kept.
 - **Reminders:** §11.
 - **Done means she used it unaided.**
+- **Shared with patients** (owner, 16 Dec 2026): the owner's sister's patients use the same presentation for their prescribed exercises, in English, Hindi or Kannada, set up by her as family sets it up for the mother (§10, "The owner's sister's study"). Its exercise part is built first, in packages S.1 and S.2; phase 2 adds the food slots, choices, reminders and the mother's own plans.
 
 ## 7. Your friend: the Gym presentation
 
@@ -288,7 +289,7 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ### The owner's sister's study (packages S.1 to S.3, right after 1.7; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### How it looks
 
