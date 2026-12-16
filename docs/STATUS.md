@@ -22,6 +22,8 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *Corrected the same day (the owner's sister):* **graded motor imagery is given by her offline, in the traditional way, not in the app.** The app's part is **the set of exercises patients do before surgery** (prehabilitation, the same for every patient), which she will specify, each demonstrated, with adherence and an export file. The app-delivered GMI and sham written above were a misreading of her design and are withdrawn (DECISIONS, 16 Dec; RESEARCH).
 
+*Settled the same day (owner):* the demonstrations are **animations on the app's 3D figure**, so **the order is 1.7, S.1, 1.4b, S.2, S.3**, then 1.5, 1.6, 1.8 and phases 2 to 5; **weekly steps is an optional log** (a measurement in one shape, DATA §1); sessions work **at home or supervised**; **the owner arranges the Kannada review**, and each package says when its lines are ready.
+
 **Next:** package 1.7, then S.1.
 
 *Checks:* documents only; `npm run check` passes (see the commit).
@@ -247,7 +249,7 @@ Next was phase 1, starting with package 1.1.
 
 | I | **OpenCap's hosted terms** (16 Dec) | **Withdrawn:** OpenCap is not needed (owner, 16 Dec) |
 
-| J | **The order of work for the study** (16 Dec) | **Settled, then trimmed** (owner, 16 Dec): 1.7, then the study's app S.1 to S.3 (§2), then 1.4b, 1.5, 1.6, 1.8 and phases 2 to 5. The earlier order (1.4b first, then Care's research core C.1 to C.4) is withdrawn |
+| J | **The order of work for the study** (16 Dec) | **Settled** (owner, 16 Dec, last revised the same day): 1.7, S.1, 1.4b, S.2, S.3, then 1.5, 1.6, 1.8 and phases 2 to 5. Earlier orders (1.4b first with C.1 to C.4; then S.1 to S.3 before 1.4b) are withdrawn |
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
@@ -264,7 +266,7 @@ Each phase leaves something usable daily.
 | **2 Your mother** | Slots, choices, schedules, quotas and occurrences. Her plans, hardwired. The Simple presentation in Hindi: one-tap recording, "not today", the pain faces. "Set up for someone else", the For family door, reminders. **Done when she has used it unaided.** | Your mother |
 | **3 Food and nutrients** | The nutrient registry; the food library seed; dishes with yield; home measures; supplements. ICMR-NIN targets with the average requirement, RDA and upper limits. Intake with coverage, and 7- and 28-day averages. Food search. The plan-check registry. The Everything presentation. | You, your father |
 | **4 Exercise library and art** | The single library, exercise pages, and the figure's poses and animation for every exercise, with glowing muscles (the figure itself is built in 1.4b). How hard each muscle works, from OpenSim, worked out when an exercise is prepared, and muscles that bulge with it (PLAN §10) | Everyone |
-| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), right after 1.7 and before 1.4b, 1.5, 1.6 and 1.8: a study setup on the patient's phone, the exercises patients do before surgery (with doses and demonstrations, and any education), adherence, an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Graded motor imagery is given offline by her, not in the app. Shown to the study's ethics committee in about mid-March 2027 | Your sister's patients |
+| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), in the order 1.7, S.1, 1.4b, S.2, S.3, before 1.5, 1.6 and 1.8: a study setup on the patient's phone, the exercises patients do before surgery (with doses, animated demonstrations on the 3D figure, and any education), adherence at home or supervised, optional logs (weekly steps first), an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Graded motor imagery is given offline by her, not in the app. Shown to the study's ethics committee in about mid-March 2027 | Your sister's patients |
 | **5 Care** | The rest of the Care presentation, a plan builder, plans sent between phones as files and imported, seeing how a plan went. The clinical aids on the figure: a body chart, what lies under a spot, what loads it, measurements over time; the app never names a diagnosis (PLAN §10) | Your sister, you |
 
 Each phase is checked in screenshots at 390, 820 and 1440 px, in both themes and in every presentation it touches. The core logic has tests.
@@ -287,12 +289,12 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 
 ### The owner's sister's study (owner, 16 Dec 2026)
 
-Built right after 1.7, before 1.4b, 1.5, 1.6 and 1.8, so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package S.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada. No 3D figure, OpenSim or Care workspace: the study needs none of them.
+Built in the order 1.7, S.1, 1.4b (the figure, whose animations S.2 needs), S.2, S.3, and before 1.5, 1.6 and 1.8, so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package S.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada. The study uses the 3D figure for its demonstrations; it needs neither OpenSim nor the Care workspace. **Kannada review:** each package's new Kannada lines are listed in its STATUS entry when it is done, for the owner's reviewer.
 
 | Package | Builds | Read first | Done when |
 |---|---|---|---|
-| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts`, its typeface, and the first lines reviewed by a native reader. The patient's presentation (data): large text, one thing per screen, Today showing the day's exercises. The study setup on the patient's phone, behind a door the patient does not use (how it is guarded, decided here): the study code and, if the programme is timed to it, the operation date. Its kinds written into DATA. | RESEARCH, PLAN §5, DATA | The owner's sister sets up a test patient's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone |
-| **S.2 The programme** | The exercises patients do before surgery, in the patient's day: each with its dose and its demonstration (short videos or animations, as she chooses), any education she wants, and adherence (done, partly, not today) with calm Cheer. Needs her content (RESEARCH §4). | RESEARCH §2 | The programme runs offline on an Android phone and an iPhone, with every demonstration playing, and its records are whole |
+| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts` and its typeface. The patient's presentation (data): large text, one thing per screen, Today showing the day's exercises. The study setup on the patient's phone, behind a door the patient does not use (how it is guarded, decided here): the study code, the operation date if the programme is timed to it, and which optional logs are on. The kinds, written into DATA: the setup, a session (done, partly, not today; supervised or not) and a measurement in one shape (weekly steps first). | RESEARCH, PLAN §5, DATA | The owner's sister sets up a test patient's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone; the first Kannada lines are ready for review |
+| **S.2 The programme** | The exercises patients do before surgery, in the patient's day: each with its dose and its animated demonstration on the 3D figure (the study's exercises are the figure's first after 1.4b's own), any education, weekly steps when on, and adherence (done, partly, not today; at home or supervised) with calm Cheer. Needs the exercise list and education content (RESEARCH §4). | RESEARCH §2, PLAN §10 | The programme runs offline on an Android phone and an iPhone, every animation plays smoothly on a modest phone, and its records are whole; its Kannada lines are ready for review |
 | **S.3 Export and pilot** | The export file per patient (study code and each session's adherence), shared by the phone's share sheet. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
 
 ## 3. What the owner still has to supply
@@ -312,7 +314,8 @@ Built right after 1.7, before 1.4b, 1.5, 1.6 and 1.8, so the study's ethics comm
 
 **For the study's app (packages S.1 to S.3; 16 Dec 2026):**
 
-- **From your sister** ([RESEARCH §4](RESEARCH.md)), for S.2 by about January 2027: the exercises (each with dose, frequency and how long before surgery), how each is demonstrated (her videos or animations), any education content, and whether anything else is logged (for example weekly steps). Also: who reviews the Kannada lines; supervised or at home.
+- **From your sister** ([RESEARCH §4](RESEARCH.md)), for S.2 by about January 2027: the exercise list (each with dose, frequency, how long before surgery, and how it is done, so its animation is right), and any education content.
+- **The Kannada review** (arranged by you): the lines of S.1, then S.2 and S.3, each when that package is done.
 - **The study's ethics approval and consent wording,** before any real participant's data is recorded, and what India's Digital Personal Data Protection Act, 2023 asks of it.
 
 ---

@@ -60,6 +60,10 @@ type PlanItem = { slot: string; choices: Choice[]; repeat?: Repeat; from?: strin
                   by: string; note?: Text };
 type Fact     = { occ?: string; what?: string; other?: Text; amount?: Quantity;
                   state: 'done' | 'partly' | 'not-today'; pain?: 0 | 1 | 2 };
+// A measurement, in one shape for every measure (DECISIONS, 16 Dec 2026); a fact kind from package S.1,
+// weekly steps first. Each measure (its unit, where it applies, which way is better) is declared once in content/.
+type Measurement = { measure: string; value: number; site?: string;
+                     how: 'entered' | 'questionnaire' | 'device' };
 ```
 
 ## 2. Storage: IndexedDB and localStorage

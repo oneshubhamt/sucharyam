@@ -26,13 +26,14 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 2. **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joins the word list with package S.1; every Kannada line is reviewed by a native reader, as the Hindi lines were.
 3. **A study setup on the patient's phone,** done by the owner's sister and kept out of the patient's way (behind a door, like the For family door; how it is guarded is settled in S.1): the study code (no name or other identifying detail) and, if the programme is timed to it, the operation date.
 4. **The prehabilitation programme** (*hers to specify*), in the patient's own day, with large text and one thing per screen:
-   - the set of exercises, each with its dose (repetitions, sets, how often) and a demonstration;
+   - the set of exercises, each with its dose (repetitions, sets, how often) and an **animated demonstration on the app's 3D figure**, the same way the app shows every exercise (owner, 16 Dec 2026);
    - short education before surgery, if she wants it (her November design had it: what happens in surgery and on the ward; that pain is expected and moving is safe).
-5. **Adherence:** each session done, partly or not today. No guilt ([PLAN §4](PLAN.md)); celebration stays calm.
-6. **An export file** per patient (study code, each session's adherence), which the owner's sister collects at a visit, by the phone's own share sheet.
-7. **A pilot** with her before the ethics committee sees the app.
+5. **Adherence:** each session done, partly or not today. No guilt ([PLAN §4](PLAN.md)); celebration stays calm. **At home or supervised,** a session works the same; one she supervises can be marked so (owner, 16 Dec 2026).
+6. **Optional logs** (owner, 16 Dec 2026): weekly steps first, on for a study when its setup says so. Each is a measurement in the app's one shape (DECISIONS, 16 Dec 2026), so another can be added later without changing any stored format.
+7. **An export file** per patient (study code, each session's adherence, and any optional logs), which the owner's sister collects at a visit, by the phone's own share sheet.
+8. **A pilot** with her before the ethics committee sees the app.
 
-**Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Not used for the study:** the 3D figure, OpenSim and the Care workspace. (When the figure exists, its animations could later replace the exercise demonstrations; nothing waits on that.)
+**Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Used for the study:** the 3D figure, for the demonstrations (package 1.4b, then S.2). **Not used:** OpenSim and the Care workspace.
 
 ## 3. Ethics and data
 
@@ -42,13 +43,9 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 
 ## 4. What the app needs from the owner's sister
 
-**Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app.
+**Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app; demonstrations are animations on the 3D figure; weekly steps is an optional log; sessions at home or supervised; the owner arranges the Kannada review (each package says when its lines are ready).
 
 **For package S.2 (the programme), by about January 2027:**
 
-1. **The exercises** (she will tell): each with its dose, how often, and for how long before surgery.
-2. **How each exercise is demonstrated:** short videos of her demonstrating (quickest, and exactly right), or animations (her November design said animated; these need an animator, or the 3D figure, which comes later).
-3. **The education content,** if any, and in which languages it is spoken or written.
-4. **Whether anything else is logged,** for example the weekly step count her November design had.
-
-**Also open:** who reviews the Kannada lines; whether sessions are supervised or done at home.
+1. **The exercises** (to come): each with its dose, how often, and for how long before surgery, and how each is done (starting position, movement, what to avoid), so its animation is right.
+2. **The education content,** if any (to come).

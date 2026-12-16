@@ -288,7 +288,7 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ### The owner's sister's study (packages S.1 to S.3, right after 1.7; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). Outcome measures and allocation stay outside the app for now. It uses neither the 3D figure nor OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). Outcome measures and allocation stay outside the app for now. Its demonstrations are animations on the app's 3D figure, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### How it looks
 
@@ -304,7 +304,7 @@ Her first study, on knee replacement, needs the app only for **the set of exerci
 
 ### When
 
-- **Package 1.4b, the 3D figure, after the study's app (owner, 16 Dec 2026; first planned right after the design kit):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.4b, the 3D figure, after package S.1 and before S.2, whose demonstrations it animates (owner, 16 Dec 2026; first planned right after the design kit):** both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
 - **Package 1.6 uses its muscle map.** There is no SVG fallback design (owner).
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
