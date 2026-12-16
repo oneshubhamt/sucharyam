@@ -216,19 +216,28 @@ Her screen is one scrolling day of cards in time order. The card that is due now
 
 ### One library
 
-Today's gym lifts (about 90) plus walking, yoga, physio movements and breathing. Each exercise has:
+**One catalogue for everyone (owner, 16 Dec 2026):** today's gym lifts (about 90) plus walking, yoga, physio movements and breathing. Gym, physio and yoga overlap a great deal (squat and sit-to-stand, step-ups, bridges, calf raises), so each exercise is made once, its art and words included, and plans pick from it; what anyone actually does lives in a plan, never in a copy of the library. Each exercise has:
 
 - names in Hindi and English, other names, and short steps in both;
 - its kind: strength, cardio, yoga, mobility, balance, stretch or breathing;
+- its **collections:** any combination of gym, physio and yoga, from a list in `content/` that can grow;
 - the muscles worked, primary and secondary, from a detailed list of muscles, each in a group (today's 12 groups refined; package 1.5);
 - equipment, and position (chair, floor or standing);
 - its dose type: reps × sets, time or distance;
 - precaution tags;
-- its art: poses for the figure.
+- **how it is done, precisely:** the starting position, the movement, the range at each main joint, the tempo and breathing, the common mistakes and what to avoid. A range where the exercise allows one (squat depth, stance width), a fixed limit where physiotherapy demands it (a mini squat to 45° of knee bend);
+- **its source** (a guideline, textbook or published protocol), and **who checked it and when;** the owner's sister checks every exercise in the physio collection;
+- **variant of:** a variant (a mini squat, a wall squat, a chair-supported squat) is a full entry of its own, linked to the exercise it varies, with its own ranges, precautions, art and doses; it never inherits another entry's doses;
+- **its version:** a change to a checked exercise makes a new version, to be checked again; earlier versions stay in the library;
+- its art: key poses for the figure, inside its stated ranges.
+
+**Accurate, yet open (owner, 16 Dec 2026).** The library is drawn with clinical care: every exercise is held to the physiotherapy standard, which serves the gym just as well. The motion code's joint-range checks keep every animation inside the exercise's stated ranges, and the content tests refuse a physio exercise without a source and a check. Ranges, not single numbers, leave room where the exercise allows it; new collections, kinds and fields are added without touching existing exercises.
+
+**Who chooses (owner, 16 Dec 2026).** In their own presentation (Gym, Everything), people choose their exercises freely from the whole library: by muscle, collection, kind, equipment and position, in any combination. A collection only sets where browsing starts, never a wall, so a gym-goer can take a physio or yoga exercise as easily as a lift. Someone with a plan written for them (a patient, the owner's mother in Simple) sees the exercises prescribed to them, and does not browse the library.
 
 ### A plan your sister writes
 
-For each exercise: the dose, a schedule or quota, the slot, start and end dates, progression notes, and the author. Hardwired in the repo for now. The same shape serves her patients' prescriptions (owner, 16 Dec 2026; "The owner's sister's study" below).
+For each exercise: the dose, a schedule or quota, the slot, start and end dates, progression notes, and the author. Hardwired in the repo for now. A plan written for someone else names the version of each exercise and uses only checked versions, so a later edit changes nothing the person sees until the plan's author moves it on; the study's plan stays on the versions the ethics committee approved (owner, 16 Dec 2026). The same shape serves her patients' prescriptions (owner, 16 Dec 2026; "The owner's sister's study" below).
 
 ### Facts
 

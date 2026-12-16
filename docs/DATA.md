@@ -8,7 +8,7 @@ Practice Director's kinds, with Ayana's three ideas.
 
 | Kind | Examples | How it's kept |
 |---|---|---|
-| **Library** | nutrients, foods, dishes, supplements, exercises, poses, icons, ICMR-NIN tables, strength standards, plans written by family | Versioned files in the repo, shipped with the app; never in anyone's database |
+| **Library** | nutrients, foods, dishes, supplements, exercises, poses, icons, ICMR-NIN tables, strength standards, plans written by family | Versioned files in the repo, shipped with the app; never in anyone's database. Each exercise keeps every version it has had, so a plan pinned to one keeps working ([PLAN §10](PLAN.md)) |
 | **Records** | settings (one per key), slots, plan items with repeat rules, own foods, dishes and exercises, targets the doctor sets, profile details, notes | Replaced in place |
 | **Facts** | eaten, done, partly, not today (with pain), a set logged, an activity, a measurement (a body measurement, weekly steps), a workout started or finished | Written once, corrected in place |
 | **Worked out** | due, kept and not-today states; rotation; nutrient totals, coverage and averages; check findings; personal records; streaks; muscle volume; what leads Today | **Never stored** |
