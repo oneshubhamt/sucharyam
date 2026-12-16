@@ -212,7 +212,7 @@ Next was phase 1, starting with package 1.1.
 
 | | What | Owner's answer (7 Dec) |
 |---|---|---|
-| A | NIN permission for IFCT 2017 and ICMR-NIN 2020 | **Deferred.** The personal-use data pack ([NUTRITION.md §2](NUTRITION.md)) is the route meanwhile. |
+| A | NIN permission for IFCT 2017 and ICMR-NIN 2020 | **Deferred** (7 Dec); **being asked** (16 Dec): the owner sends the letter in [NUTRITION.md §6](NUTRITION.md). The personal-use data pack (§2) is the route meanwhile. |
 | B | Interim targets | **EFSA**, plus values the owner supplies as the doctor |
 | C | Move today's app into `legacy/` in package 1.1 | **Yes** |
 | D | Mother's and sister's content | Given when needed (phase 2) |

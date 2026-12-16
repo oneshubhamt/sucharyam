@@ -107,7 +107,7 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
 **What follows (decision waiting for the owner, [STATUS](STATUS.md)):**
 
-1. **Ask NIN for written permission** to use IFCT 2017 values and ICMR-NIN 2020 reference values in a free, non-commercial, open-source family app, with full citation. One letter covers both, since both are NIN Hyderabad. A draft is in §6.
+1. **Ask NIN for written permission** to use IFCT 2017 values and ICMR-NIN 2020 reference values in a free, non-commercial, private family app, with full citation. One letter covers both, since both are NIN Hyderabad. A draft is in §6; the owner is sending it (16 Dec 2026).
 2. **Until then, the model is source-agnostic** and works with what may be used:
    - foods from USDA FoodData Central;
    - Indian dishes built as recipes from USDA ingredients (lentils, whole-wheat flour, rice, ghee, vegetables, milk and so on);
@@ -116,11 +116,11 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
    When permission arrives, IFCT and ICMR-NIN are added as further sources with no change to the model.
 
-**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is only that **this repo is public and the app is served at a public address:** values bundled there are reproduced for anyone.
+**Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is that **the app is served at a public address:** values bundled in it can be downloaded by anyone who opens swasthos.web.app. The repository itself is private (owner, 16 Dec 2026), which removes one exposure but not that one.
 
 **The personal-use route (recommended while the letter is deferred):** a **private data pack**.
 - A file of the IFCT values for the foods the family eats, and the ICMR-NIN reference values for the family's age and sex groups.
-- It is kept privately (for example, in a private repository or on the owner's own device), never in this repo.
+- It is kept privately (for example, in a separate private repository or on the owner's own device), never in this repository, and never served from the app's address.
 - It is imported on each family device ("Bring in a data pack"), checked against the registry before use, and stored only in that device's IndexedDB ([DATA §3](DATA.md)).
 - The app treats it as one more source, with its citation.
 - The feature belongs to phase 3.
@@ -200,20 +200,25 @@ Each value keeps `{ src, code, how: 'measured' | 'calculated' | 'borrowed' }`.
 
 ## 6. Permission request to NIN (draft)
 
-For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Hyderabad.
+For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Jamai-Osmania P.O., Hyderabad 500007, by post or by the email on NIN's website (nin.res.in), which should be checked for the current address. Updated 16 Dec 2026: the app is SwasthOS at swasthos.web.app, and its repository is private.
 
-> **Subject:** Permission to use IFCT 2017 and ICMR-NIN 2020 values in a free, non-commercial family health app
+> **Subject:** Request for permission to use IFCT 2017 and ICMR-NIN 2020 values in a private, non-commercial family health app
 >
 > Dear Director,
 >
-> I am a medical doctor building Health Director, a free, non-commercial, open-source web app with which my family plans meals and follows nutrition and exercise. All personal data stays on each person's own device. [link to the source code]
+> I am a medical doctor [registration number], and I write to request written permission to use values from two NIN publications inside a small health app that I am building for my own family.
 >
-> I request written permission to use, inside the app:
+> **About the app.** SwasthOS helps my family, including my elderly mother, who reads only Hindi, to plan meals, note what they eat and follow the exercise advised for them. It is personal and non-commercial: free, with no advertising, no accounts, nothing sold and no data collected; each person's records stay on their own phone. Its source code is in a private repository. Because it is a web app, family phones install it from a web address, swasthos.web.app. That address is not advertised or listed anywhere, but anyone who has it can open it, which is why I am writing rather than relying on personal use.
 >
-> 1. food composition values from the *Indian Food Composition Tables 2017* (Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K; National Institute of Nutrition, 2017), for the foods we eat; and
-> 2. the reference values (EAR, RDA, AI and TUL) from *Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements* (ICMR-NIN Expert Group, 2020).
+> **What I would like to use:**
 >
-> Both would be cited in full wherever their values are shown, and neither would be used commercially. I will gladly follow any conditions you set.
+> 1. food composition values from the *Indian Food Composition Tables 2017* (Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K; National Institute of Nutrition, 2017), only for the foods my family eats (a few hundred at most), to work out their daily nutrient intake; and
+> 2. the reference values (EAR, RDA, AI and TUL) from *Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements* (ICMR-NIN Expert Group, 2020), for my family members' age and sex groups, to compare their intake against.
 >
-> Yours sincerely,
-> [name, qualification, registration number, contact]
+> **How they would be used.** The values would appear only inside the app, as the nutrients of a food and a person's targets, never as a table or a downloadable dataset. ICMR-NIN would be cited in full wherever its values are shown and on the app's About page. Nothing would be used commercially, and I would remove the values promptly if you withdrew permission. If you prefer, I can keep NIN's values off the web address altogether, loading them only onto my family's phones from a private file, or place the app behind a sign-in. I will gladly follow any conditions you set.
+>
+> Thank you for your time and for these invaluable references.
+>
+> Yours faithfully,
+> [name], [qualification], [registration number]
+> [address, phone, email]

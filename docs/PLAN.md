@@ -62,7 +62,7 @@ Collected from the conversation, in the owner's terms.
   - Functional as fast as possible.
 - **What to leave out for now:** print, JSON export and import, and downloads.
 - Optional, but **not so optional that features become invisible**.
-- The public repo is fine.
+- The public repo is fine. *(16 Dec 2026: the repository is now private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
 - **Learning from the other repos** (Practice Director, Study Director, Calendar, Ayana) is learning only, filtered through what this app needs. It has its own identity.
 - **IndexedDB** is the main database. `localStorage` is fine for startup mirrors and recovery markers.
