@@ -4,7 +4,7 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 
 The repository is private since 16 Dec 2026 (owner), so the study's requirements for the app are written here. The study's full protocol, its literature and her guide's notes stay with the owner's sister, in the claude.ai project "SHRISTI". This file holds only what the app must do, and changes when her protocol does. Where it says *to confirm*, her protocol decides.
 
-**First principles (owner, 16 Dec 2026):** the study needs one thing from the app, to **deliver seven days of graded motor imagery, or the sham task, on participants' phones, and record that it was done.** Everything else is done the usual way or waits. The app is built for that alone (packages S.1 to S.3, [STATUS](STATUS.md) §2); more can be added later if it proves worth it.
+**What the app is for in the study (the owner's sister, 16 Dec 2026):** the **set of exercises patients do before their surgery** (prehabilitation), the same for every patient. **Graded motor imagery is separate: she gives it offline, in the traditional way, not through the app.** The app is built for that alone, from first principles (owner, 16 Dec 2026; packages S.1 to S.3, [STATUS](STATUS.md) §2); more can be added later if it proves worth it.
 
 ## 1. The study (as of 16 Dec 2026; not final)
 
@@ -13,50 +13,42 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
   - a randomised crossover with washout;
   - the graded motor imagery (GMI) programme lasts 7 days;
   - GMI and blood-flow-restriction (BFR) training are alternative proposals, never combined.
-- **The leading proposal** (status note of 12 Nov 2026):
-  - 7 days of **app-delivered GMI against a sham app task**, in an AB/BA crossover;
-  - about 50 recruited, about 42 completing;
-  - primary outcome: pain during movement on day 7 of each period.
-- **Two versions under consideration:**
-  - staged bilateral TKR: one knee per period, the washout being the gap between the two operations;
-  - unilateral TKR: days 1–7, washout days 8–14, then days 15–21.
+- **Her design (status note of 12 Nov 2026, as corrected on 16 Dec):**
+  - every patient gets the same prehabilitation before surgery: education and demonstrated exercises, in the app;
+  - the trial itself compares GMI with a sham, delivered offline by her, in an AB/BA crossover;
+  - about 50 recruited, about 42 completing.
 - **Her preferences:** about 40–50 participants; a research budget of about ₹1 lakh.
 - **The ethics committee is to see the app in about three months,** around mid-March 2027, and recruitment follows its approval (owner, 16 Dec 2026). The app is built and piloted with her before then.
-- **If BFR is chosen instead,** the app has no part in the intervention, and this file is revisited.
 
 ## 2. What the app does for the study
 
-1. **Installs and works offline** on participants' own phones, Android or iPhone (package 1.7). There is no tablet (owner, 16 Dec 2026).
+1. **Installs and works offline** on patients' own phones, Android or iPhone (package 1.7). There is no tablet (owner, 16 Dec 2026).
 2. **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joins the word list with package S.1; every Kannada line is reviewed by a native reader, as the Hindi lines were.
-3. **A study setup on the participant's phone,** done by the owner's sister and kept out of the participant's way (behind a door, like the For family door; how it is guarded is settled in S.1):
-   - the study code (no name or other identifying detail);
-   - the period, and which programme it runs: GMI or the sham.
-4. **The 7-day programme** (*the content of each part is hers to specify*), in the participant's own day, with large text and one thing per screen:
-   1. **Left/right judgement:** a photograph of a left or right knee or leg, at varied angles, is shown; the participant taps Left or Right. Accuracy and response time are recorded for each picture. The pictures are photographs (her own, of consenting volunteers, or a set whose licence allows it), each mirrored to make the other side, as standard GMI apps do.
-   2. **Imagined movement:** short guided scripts with a timer.
-   3. **Mirror work:** instructions with a timer, for a physical mirror.
-   4. **The sham task:** matched in time and attention, without motor imagery.
-5. **Adherence:** each session done, partly or not today, with the task results. No guilt ([PLAN §4](PLAN.md)); celebration stays calm.
-6. **An export file** per participant and period (study code, period, programme, each session's adherence and task results), which the owner's sister collects at the day-7 visit, by the phone's own share sheet.
+3. **A study setup on the patient's phone,** done by the owner's sister and kept out of the patient's way (behind a door, like the For family door; how it is guarded is settled in S.1): the study code (no name or other identifying detail) and, if the programme is timed to it, the operation date.
+4. **The prehabilitation programme** (*hers to specify*), in the patient's own day, with large text and one thing per screen:
+   - the set of exercises, each with its dose (repetitions, sets, how often) and a demonstration;
+   - short education before surgery, if she wants it (her November design had it: what happens in surgery and on the ward; that pain is expected and moving is safe).
+5. **Adherence:** each session done, partly or not today. No guilt ([PLAN §4](PLAN.md)); celebration stays calm.
+6. **An export file** per patient (study code, each session's adherence), which the owner's sister collects at a visit, by the phone's own share sheet.
 7. **A pilot** with her before the ethics committee sees the app.
 
-**Outside the app, for now** (owner, 16 Dec 2026; may move into the app later): allocation (for example, sealed envelopes prepared by someone independent); the outcome measures (pain, goniometer range and any others), recorded on her case record forms or a spreadsheet, as trials usually do; analysis, in SPSS, R or Python. **Not used for the study:** the 3D figure, OpenSim and the Care workspace.
+**Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Not used for the study:** the 3D figure, OpenSim and the Care workspace. (When the figure exists, its animations could later replace the exercise demonstrations; nothing waits on that.)
 
 ## 3. Ethics and data
 
-- **Before the first participant:** the institutional ethics committee's approval and the study's registration (for example, CTRI), with consent wording that covers the app and its data. The committee is to see the app in about three months (owner, 16 Dec 2026).
-- **Data:** the participant's phone holds only their study code and their programme's records; the export file leaves it only by the owner's sister's hand. India's Digital Personal Data Protection Act, 2023 applies.
+- **Before the first patient:** the institutional ethics committee's approval and the study's registration (for example, CTRI), with consent wording that covers the app and its data. The committee is to see the app in about three months (owner, 16 Dec 2026).
+- **Data:** the patient's phone holds only their study code and their programme's records; the export file leaves it only by the owner's sister's hand. India's Digital Personal Data Protection Act, 2023 applies.
 - **No diagnosis:** the app delivers a programme and records that it was done; it never names a diagnosis ([PLAN §10](PLAN.md)).
 
 ## 4. What the app needs from the owner's sister
 
-**Answered** (owner, 16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app.
+**Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app.
 
 **For package S.2 (the programme), by about January 2027:**
 
-1. The photographs for left/right judgement, or permission to take them, and how many a session shows.
-2. The imagined-movement scripts, and the mirror-work instructions.
-3. The daily dose of each stage over the 7 days.
-4. The sham task.
+1. **The exercises** (she will tell): each with its dose, how often, and for how long before surgery.
+2. **How each exercise is demonstrated:** short videos of her demonstrating (quickest, and exactly right), or animations (her November design said animated; these need an animator, or the 3D figure, which comes later).
+3. **The education content,** if any, and in which languages it is spoken or written.
+4. **Whether anything else is logged,** for example the weekly step count her November design had.
 
-**Also open:** GMI or BFR as the final proposal, and the bilateral-staged or unilateral version; who reviews the Kannada lines; supervised on the ward or at home.
+**Also open:** who reviews the Kannada lines; whether sessions are supervised or done at home.

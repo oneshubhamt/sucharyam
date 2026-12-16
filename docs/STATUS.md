@@ -20,6 +20,8 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *Trimmed the same day (owner):* the study needs the app only to deliver 7 days of graded motor imagery, or the sham task, on participants' phones and to record that it was done, so **the study's app is its own small build, packages S.1 to S.3 (§2)**, with no 3D figure, OpenSim or Care workspace; outcome measures and allocation stay outside the app for now (RESEARCH). **The order is now 1.7, S.1 to S.3, then 1.4b, 1.5, 1.6 and 1.8, and phases 2 to 5.** **OpenCap is dropped** (it measures biomechanics, which nothing here needs). **The figure is above all for the owner's training** (PLAN §10). Care's research core C.1 to C.4, approved earlier the same day, is withdrawn; its Care features return to phase 5 (PLAN §10, "Care, later").
 
+*Corrected the same day (the owner's sister):* **graded motor imagery is given by her offline, in the traditional way, not in the app.** The app's part is **the set of exercises patients do before surgery** (prehabilitation, the same for every patient), which she will specify, each demonstrated, with adherence and an export file. The app-delivered GMI and sham written above were a misreading of her design and are withdrawn (DECISIONS, 16 Dec; RESEARCH).
+
 **Next:** package 1.7, then S.1.
 
 *Checks:* documents only; `npm run check` passes (see the commit).
@@ -262,7 +264,7 @@ Each phase leaves something usable daily.
 | **2 Your mother** | Slots, choices, schedules, quotas and occurrences. Her plans, hardwired. The Simple presentation in Hindi: one-tap recording, "not today", the pain faces. "Set up for someone else", the For family door, reminders. **Done when she has used it unaided.** | Your mother |
 | **3 Food and nutrients** | The nutrient registry; the food library seed; dishes with yield; home measures; supplements. ICMR-NIN targets with the average requirement, RDA and upper limits. Intake with coverage, and 7- and 28-day averages. Food search. The plan-check registry. The Everything presentation. | You, your father |
 | **4 Exercise library and art** | The single library, exercise pages, and the figure's poses and animation for every exercise, with glowing muscles (the figure itself is built in 1.4b). How hard each muscle works, from OpenSim, worked out when an exercise is prepared, and muscles that bulge with it (PLAN §10) | Everyone |
-| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), right after 1.7 and before 1.4b, 1.5, 1.6 and 1.8: a study setup on the participant's phone, the 7-day programme (graded motor imagery on photographs, or the sham), adherence, an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Shown to the study's ethics committee in about mid-March 2027 | Your sister's participants |
+| **The owner's sister's study** (owner, 16 Dec 2026) | Packages S.1 to S.3 (§2), right after 1.7 and before 1.4b, 1.5, 1.6 and 1.8: a study setup on the patient's phone, the exercises patients do before surgery (with doses and demonstrations, and any education), adherence, an export file, English, Hindi and Kannada, and a pilot ([RESEARCH](RESEARCH.md)). Graded motor imagery is given offline by her, not in the app. Shown to the study's ethics committee in about mid-March 2027 | Your sister's patients |
 | **5 Care** | The rest of the Care presentation, a plan builder, plans sent between phones as files and imported, seeing how a plan went. The clinical aids on the figure: a body chart, what lies under a spot, what loads it, measurements over time; the app never names a diagnosis (PLAN §10) | Your sister, you |
 
 Each phase is checked in screenshots at 390, 820 and 1440 px, in both themes and in every presentation it touches. The core logic has tests.
@@ -289,9 +291,9 @@ Built right after 1.7, before 1.4b, 1.5, 1.6 and 1.8, so the study's ethics comm
 
 | Package | Builds | Read first | Done when |
 |---|---|---|---|
-| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts`, its typeface, and the first lines reviewed by a native reader. The participant's presentation (data): large text, one thing per screen, Today showing the day's programme. The study setup on the participant's phone, behind a door the participant does not use (how it is guarded, decided here): study code, period, and GMI or sham. Its kinds written into DATA. | RESEARCH, PLAN §5, DATA | The owner's sister sets up a test participant's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone |
-| **S.2 The programme** | The 7-day programme in the participant's day: left/right judgement on photographs (each mirrored for the other side) with accuracy and time per picture; imagined movement with scripts and a timer; mirror work with instructions and a timer; the sham task; adherence (done, partly, not today) with calm Cheer. Needs her content (RESEARCH §4). | RESEARCH §2 | A 7-day programme of each kind runs offline on an Android phone and an iPhone, and its records are whole |
-| **S.3 Export and pilot** | The export file per participant and period, shared by the phone's share sheet. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
+| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts`, its typeface, and the first lines reviewed by a native reader. The patient's presentation (data): large text, one thing per screen, Today showing the day's exercises. The study setup on the patient's phone, behind a door the patient does not use (how it is guarded, decided here): the study code and, if the programme is timed to it, the operation date. Its kinds written into DATA. | RESEARCH, PLAN §5, DATA | The owner's sister sets up a test patient's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone |
+| **S.2 The programme** | The exercises patients do before surgery, in the patient's day: each with its dose and its demonstration (short videos or animations, as she chooses), any education she wants, and adherence (done, partly, not today) with calm Cheer. Needs her content (RESEARCH §4). | RESEARCH §2 | The programme runs offline on an Android phone and an iPhone, with every demonstration playing, and its records are whole |
+| **S.3 Export and pilot** | The export file per patient (study code and each session's adherence), shared by the phone's share sheet. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
 
 ## 3. What the owner still has to supply
 
@@ -310,7 +312,7 @@ Built right after 1.7, before 1.4b, 1.5, 1.6 and 1.8, so the study's ethics comm
 
 **For the study's app (packages S.1 to S.3; 16 Dec 2026):**
 
-- **From your sister** ([RESEARCH §4](RESEARCH.md)), for S.2 by about January 2027: the left/right photographs (or permission to take them), the imagined-movement scripts and mirror-work instructions, the daily dose, and the sham task. Also: who reviews the Kannada lines; supervised on the ward or at home.
+- **From your sister** ([RESEARCH §4](RESEARCH.md)), for S.2 by about January 2027: the exercises (each with dose, frequency and how long before surgery), how each is demonstrated (her videos or animations), any education content, and whether anything else is logged (for example weekly steps). Also: who reviews the Kannada lines; supervised or at home.
 - **The study's ethics approval and consent wording,** before any real participant's data is recorded, and what India's Digital Personal Data Protection Act, 2023 asks of it.
 
 ---

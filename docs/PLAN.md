@@ -29,7 +29,7 @@ One app, many people. Each person sees only the parts that matter to them.
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
 | The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (her study's app after package 1.7; Care in phase 5) |
-| Her patients and research participants | From the study's app (packages S.1 to S.3, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's 7 days of graded motor imagery or its sham), calm and easy; they never see Care (owner, 16 Dec 2026) |
+| Her patients and research participants | From the study's app (packages S.1 to S.3, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's exercises before surgery), calm and easy; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
 | The owner's friend | Wrote the original app (Plate Log) for gym tracking; has given permission; flexible | Gym only. **Must not be annoyed by new features.** |
@@ -288,7 +288,7 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ### The owner's sister's study (packages S.1 to S.3, right after 1.7; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only to **deliver 7 days of graded motor imagery, or the sham task, on participants' phones, and record that it was done**: a study setup on the participant's phone, the programme (left/right judgement on photographs, imagined movement, mirror work, the sham), adherence, an export file, English, Hindi and Kannada, and a pilot. Its outcome measures and allocation stay outside the app for now. It uses neither the 3D figure nor OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). Outcome measures and allocation stay outside the app for now. It uses neither the 3D figure nor OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### How it looks
 
