@@ -6,7 +6,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 **The app is renamed Sucharyam (owner, 22 Dec 2026),** from SwasthOS, on `working` (this entry's commit): every screen, the install name, the stored names and the current documents ([DECISIONS](DECISIONS.md), 22 Dec). `npm run check` passes. Notes below from before today keep the old name.
 
-*For the owner:* the web address is still `swasthos.web.app`. If it should carry the new name, that is settled **before the first deployment** (item H below).
+The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will be `sucharyam.web.app`; `release.config.ts` has it.
 
 **Package S.1 Study setup and Kannada is built (22 Dec 2026),** on `working` (this entry's commit). Three things in its "done when" are people's to do: your sister trying it, the look on an Android phone and an iPhone, and the Kannada review.
 
@@ -51,7 +51,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *For the owner:*
 
-- **The Firebase project (H):** it exists under exactly the id `swasthos` (owner, 22 Dec), as `release.config.ts` has it. The first deployment is the owner's, by hand.
+- **The Firebase project (H):** it existed under the id `swasthos` when this was written; since the rename it is `sucharyam` (above). The first deployment is the owner's, by hand.
 - **To deploy:** `npm run stage`, `npm run launch` to look, then the Firebase command it prints ([BUILD §2](BUILD.md)).
 - **On a phone, once live:** install it from the browser's menu (on an iPhone, Safari's Share, Add to Home Screen), open it, switch to flight mode, open it again.
 - **The icon,** and three new Hindi lines: नया वर्ज़न तैयार है। / अपडेट करें / अपडेट हो रहा है…, with the install description in `hi.ts`.
@@ -289,7 +289,7 @@ Next was phase 1, starting with package 1.1.
 
 | F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **Sucharyam** (owner, 22 Dec): both the full name and the name under the icon. It replaces SwasthOS (7 Dec). |
-| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Confirmed** (owner, 22 Dec): it exists under exactly this id. **Open since the app became Sucharyam (22 Dec):** keep this address, or add a hosting site named for the app to the same project (or make a new project). To be settled before the first deployment: an installed app and its data stay with the address they came from. |
+| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `sucharyam`** (owner, 22 Dec), so the address is `sucharyam.web.app`. It replaces `swasthos` (7 Dec), where nothing was deployed. |
 
 | I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
 

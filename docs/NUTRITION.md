@@ -200,7 +200,7 @@ Each value keeps `{ src, code, how: 'measured' | 'calculated' | 'borrowed' }`.
 
 ## 6. Permission request to NIN (draft)
 
-For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Jamai-Osmania P.O., Hyderabad 500007, by post or by the email on NIN's website (nin.res.in), which should be checked for the current address. Updated 22 Dec 2026: the app is Sucharyam (named SwasthOS until then) at swasthos.web.app, its repository is private, and the owner's sister's study uses its exercise part ([RESEARCH](RESEARCH.md)), which needs no NIN values.
+For the owner to adapt and send to the Director, ICMR-National Institute of Nutrition, Jamai-Osmania P.O., Hyderabad 500007, by post or by the email on NIN's website (nin.res.in), which should be checked for the current address. Updated 22 Dec 2026: the app is Sucharyam (named SwasthOS until then) at sucharyam.web.app, its repository is private, and the owner's sister's study uses its exercise part ([RESEARCH](RESEARCH.md)), which needs no NIN values.
 
 > **Subject:** Request for permission to use IFCT 2017 and ICMR-NIN 2020 values in a private, non-commercial family health app
 >
@@ -208,7 +208,7 @@ For the owner to adapt and send to the Director, ICMR-National Institute of Nutr
 >
 > I am a medical doctor [registration number], and I write to request written permission to use values from two NIN publications inside a small health app that I am building for my own family.
 >
-> **About the app.** Sucharyam helps my family, including my elderly mother, who reads only Hindi, to plan meals, note what they eat and follow the exercise advised for them. It is non-commercial: free, with no advertising, nothing sold and no data collected; each person's records stay on their own phone. Its source code is in a private repository. Because it is a web app, phones install it from a web address, swasthos.web.app. That address is not advertised or listed anywhere, but anyone who has it can open it, which is why I am writing rather than relying on personal use. My sister, a physiotherapy research scholar, also uses the app's exercise part in her study; that part does not use NIN's values.
+> **About the app.** Sucharyam helps my family, including my elderly mother, who reads only Hindi, to plan meals, note what they eat and follow the exercise advised for them. It is non-commercial: free, with no advertising, nothing sold and no data collected; each person's records stay on their own phone. Its source code is in a private repository. Because it is a web app, phones install it from a web address, sucharyam.web.app. That address is not advertised or listed anywhere, but anyone who has it can open it, which is why I am writing rather than relying on personal use. My sister, a physiotherapy research scholar, also uses the app's exercise part in her study; that part does not use NIN's values.
 >
 > **What I would like to use:**
 >
