@@ -30,7 +30,7 @@ export type Precaution = (typeof PRECAUTIONS)[number];
 
 /**
  * Words in the app's languages. Hindi and Kannada are left out until they have been through the review in
- * docs/LANGUAGE.md; an exercise in anyone's plan needs all three (package S.2).
+ * docs/LANGUAGE.md; an exercise in anyone's plan needs all three (package S.2a).
  */
 export interface Words {
   readonly en: string;

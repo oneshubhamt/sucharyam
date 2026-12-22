@@ -3,7 +3,7 @@
  * and the data it needs. Presentations name them by id, in the order Today shows them. A section shown
  * by a presentation without numbers (Simple) uses `simple.` words only, which a test holds.
  *
- * Simple's day draws itself: the date, and a waiting card until the person has a plan (S.2). The other
+ * Simple's day draws itself: the date, and a waiting card until the person has a plan (S.2a). The other
  * sections draw their real content from the packages that bring it: the workout cockpit, muscle map
  * and weekly plan with the Gym presentation (1.5–1.6), the slots and day with phase 2, nutrients with
  * phase 3. Until then each says what it will hold.

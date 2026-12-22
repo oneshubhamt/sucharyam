@@ -15,7 +15,7 @@ import { SECTIONS } from './sections.ts';
 
 /** The sections that draw themselves. */
 const DRAWN: { readonly [K in SectionId]?: (view: ScreenView) => HTMLElement } = {
-  // The date above the day (PLAN §6). The strip of the day joins it with the plan (S.2).
+  // The date above the day (PLAN §6). The strip of the day joins it with the plan (S.2a).
   'day-strip': (view) => el('section', { class: 'day-date' }, [el('p', {}, [dayName(view.today, view.lang)])]),
   'day-cards': (view) => el('section', {}, [waitingCard(view.words['simple.day-cards.line'], 'simple')]),
 };

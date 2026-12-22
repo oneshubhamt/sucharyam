@@ -4,6 +4,7 @@ Notable changes to Health Director are recorded here alongside current-state doc
 
 ## Unreleased
 
+- **The plan's order and gaps (docs only; owner, 22 Dec 2026):** The owner's mother starts right after the programme is built; the gym screens come before the 3D figure; the largest extras wait for daily use. Added to the plan: a message for bad pain, save and restore, reminders for patients, steps that can be heard, and a try-out by people over 60. S.2 is now S.2a to S.2c.
 - **A tap is not lost to the undo line (22 Dec 2026):** On a phone, the line that says a change was saved could slide over a button while a finger was on it, and the tap did nothing. It now waits for the finger to lift, as do the notices at the top. Found by GitHub's run of the browser tests.
 - **The study's address is `swasthos.web.app` (owner, 22 Dec 2026),** a Firebase project of its own. After "partly", the app is to ask how many sets, with "did some" for whoever can't recall (package S.2).
 - **Three changes for the study (owner, 22 Dec 2026):** A session's record names the versions of the plan and exercise that were shown, and how much was done when that is said. The study gets a web address of its own: `npm run stage -- study` stages it apart from the family's, and a deployment reaches one address only. A simple export of a patient's records moves from package S.3 to S.2.

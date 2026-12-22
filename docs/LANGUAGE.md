@@ -100,6 +100,6 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `start.choose` | ನಿಮ್ಮ ಹೆಸರು ಆರಿಸಿ | Sucharyam ಬಳಸುತ್ತಿರುವವರು ಯಾರು? |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
-## Exercises (from package S.2)
+## Exercises (from package S.2c)
 
 The names, steps, doses and precautions of exercises go through the same rounds, with one addition: the back-reading of every instruction is checked by the owner's sister, because a misunderstood instruction can hurt someone.

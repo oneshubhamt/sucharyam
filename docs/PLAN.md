@@ -28,7 +28,7 @@ One app, many people. Each person sees only the parts that matter to them.
 | Person | Role | What matters to them |
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
-| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (her study's app after package 1.7; Care in phase 5) |
+| The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (her study's app first; Care in phase 5) |
 | Her patients and research participants | From the study's app (packages S.1 to S.3, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's exercises before surgery), calm and easy; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
@@ -61,7 +61,7 @@ Collected from the conversation, in the owner's terms.
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
   - Functional as fast as possible.
-- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: the study's app needs one exception, an export file of each participant's adherence and task results; RESEARCH §2.)*
+- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: the study's app needs one exception, an export file of each participant's adherence and task results; RESEARCH §2.)* *(22 Dec 2026: and a file to save and restore a person's records, for everyone; §14.)*
 - Optional, but **not so optional that features become invisible**.
 - The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
@@ -132,8 +132,8 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
   2. "Who is this for?", with the presentations as picture cards.
 
   Nothing is stored until a presentation is chosen. The profile is then made with that language and presentation, the presentation's text size, the device's light or dark and time zone, and the name "Me" (मैं), which can be changed later. Nothing else is asked (§4).
-- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package S.2, also how bodies are shown (the woman or the man, and from 1.4b-2 the simple drawing or 3D anatomy; §10). Each change shows at once, is saved behind it, and can be undone for a few seconds. With a keyboard, the arrow keys move between the presentations and Space or Enter chooses, so none is passed through on the way to another. Moving to another presentation also gives its text size.
-- **"Set up for someone else"** (its first part built in package S.1): a screen behind the For family door. You pick Simple at first run or in settings, then fill it in and press "Hand over the phone", which returns to the day and closes the door. It holds the study's fields first (its code, the operation date, the optional logs; [RESEARCH](RESEARCH.md)); choosing a plan joins with S.2, and her reminders with phase 2.
+- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package S.2a, also how bodies are shown (the woman or the man, and from 1.4b-2 the simple drawing or 3D anatomy; §10). Each change shows at once, is saved behind it, and can be undone for a few seconds. With a keyboard, the arrow keys move between the presentations and Space or Enter chooses, so none is passed through on the way to another. Moving to another presentation also gives its text size.
+- **"Set up for someone else"** (its first part built in package S.1): a screen behind the For family door. You pick Simple at first run or in settings, then fill it in and press "Hand over the phone", which returns to the day and closes the door. It holds the study's fields first (its code, the operation date, the optional logs; [RESEARCH](RESEARCH.md)); choosing a plan joins with S.2a, and reminders with S.2b, for patients and the mother alike (owner, 22 Dec 2026).
 - **The For family door:** in the Simple presentation, settings sit behind a small "For family" door at the very bottom. It is a quiet link. **How it is guarded (package S.1):** it opens a page of its own, with one line ("This changes the app"), a big "Back to my day" and a quiet "Open settings". The door closes again on Today, so neither the phone's back button nor an old address leads into the settings. It is two taps, not a lock (no passwords, above): nothing to remember, and it works by touch, keyboard and screen reader. On a phone set up for the study it reads "For the physio". Whether it also needs a long press is decided with your mother in phase 2.
 - Anyone can be moved to another presentation from settings. Giving someone one more screen, and changing Cheer or how many numbers appear, come with the screens and features they change (they are additions to the settings, not a change of format).
 
@@ -161,14 +161,15 @@ Her screen is one scrolling day of cards in time order. The card that is due now
 
   These are checked in code: a Simple label over the limit, or a missing Hindi word, fails the test run.
 - **"कुछ और खाया" (ate something else):** 3–4 pictures from her plan, plus "something else".
-- **Pain check:** after an exercise, an optional "दर्द?" (pain?) with three faces.
+- **Pain check:** after an exercise, an optional "दर्द?" (pain?) with three faces. After the worst face, what to do (§10, "When the pain is bad").
+- **The steps can be heard:** a button on an exercise plays its steps aloud (§10, "Heard as well as read").
 - **Sizes:** base text about 20–22 px, main buttons 56–64 px tall, one action per card, high contrast.
 - **No numbers** unless the family turns them on.
 - **Dates and times** in Hindi via the browser's `hi-IN` formatting. Digits as she reads best ([STATUS §3](STATUS.md)).
 - **Cheer: Lively.** A tick pops and a kind word appears; confetti only when the whole day is kept.
 - **Reminders:** §11.
 - **Done means she used it unaided.**
-- **Shared with patients** (owner, 16 Dec 2026): the owner's sister's patients use the same presentation for their prescribed exercises, in English, Hindi or Kannada, set up by her as family sets it up for the mother (§10, "The owner's sister's study"). Its exercise part is built first, in packages S.1 and S.2; phase 2 adds the food slots, choices, reminders and the mother's own plans.
+- **Shared with patients** (owner, 16 Dec 2026): the owner's sister's patients use the same presentation for their prescribed exercises, in English, Hindi or Kannada, set up by her as family sets it up for the mother (§10, "The owner's sister's study"). Its exercise part is built first, in packages S.1 and S.2a to S.2c. **The mother starts straight after them, in package 2.1, with a few exercises and a walk** (owner, 22 Dec 2026); the rest of phase 2 adds the food slots and choices.
 
 ## 7. Your friend: the Gym presentation
 
@@ -178,7 +179,7 @@ Her screen is one scrolling day of cards in time order. The card that is due now
   - the weekly plan by muscle;
   - Lifts cards with charts;
   - Body: measurements, strength standards, DOTS, the pull-up standard;
-  - More: insights, the 12-week heatmap, settings, Copy backup / Restore;
+  - More: insights, the 12-week heatmap, settings, saving and restoring (S.2b's file, in place of Copy backup / Restore);
   - the rest timer, plate calculator and welcome splash.
 - His quick-log grammar stays as it is (today's `parseQuickLog`).
 - **Cheer: Lively,** as today: the streak flame (weeks trained), confetti on finishing a workout, the gold PR banner.
@@ -243,6 +244,12 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 Done, partly or not today, with the optional pain faces, the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)). **After "partly", the app asks how many sets,** as large numbers to tap, never typed, with "did some" always beside them for whoever can't recall (owner, 22 Dec 2026). A dose of one set has nothing to count, so there it is not asked (session, for the owner's sister to confirm).
 
+**When the pain is bad** (owner, 22 Dec 2026): after the worst of the three faces, the app shows a short message saying what to do, such as stopping and whom to call. The owner's sister writes it, for her patients and for the mother; the app never makes one up, and names no diagnosis. Nobody is given a programme before its message is written, and the ethics committee sees it with the app.
+
+### Heard as well as read (owner, 22 Dec 2026)
+
+Simple should not depend on reading, so each exercise's steps can be played aloud, by a button, never by themselves. They are **recorded by a person**, in each language, because a phone may have no voice of its own for Kannada or Hindi. A recording is made only once a native reader has passed the words ([LANGUAGE](LANGUAGE.md)), names the wording it was made from, and is not played once those words change. The recordings for a person's programme are kept on the phone, so they play offline. Whoever records them agrees to it, and is not named in the app.
+
 ### The figure (owner, 13 and 16 Dec 2026)
 
 **Two ways to show a body, from one set of exercise data (owner, 16 Dec 2026):** a **simple drawing**, an SVG figurine (clean, clothed, flat or line-drawn, the muscles at work shown as softly tinted regions), and the **3D anatomy figure** described below. Each person chooses in settings ("body pictures"); the simple drawing is the default in the Simple presentation and on any phone that cannot draw 3D, and anyone can switch. Both are drawn from the same data (the skeleton, each exercise's poses and timings, the muscles worked and how hard), so an exercise is made once and shows both ways. The simple drawing suits modest phones, older eyes, and anyone who would rather not see anatomy, and is designed to be agreeable across India: modest sportswear, female and male, no skin or anatomy detail. *Reverses* 13 Dec's "one 3D figure for all body art" and "no SVG fallback design".
@@ -274,6 +281,8 @@ Done, partly or not today, with the optional pain faces, the versions of the pla
 
 ### Muscles at work (phase 4; owner, 16 Dec 2026)
 
+**It waits until people use the app daily** (owner, 22 Dec 2026): the glow comes from each exercise's list of muscles until then.
+
 - **How hard each muscle works comes from OpenSim** (open source, Apache 2.0), run here when an exercise is prepared, never on the phone. From published musculoskeletal models and the exercise's motion, it works out each muscle's length and activity through the rep. The results are stored as data beside the exercise, and the phone only plays them back: the glow rises and falls with real muscle activity, in place of hand-written primary and secondary lists. Each model's terms are checked before it is used.
 - **Muscles bulge and change shape:** each surface muscle has a bulge shape prepared in Blender, set at every moment from OpenSim's numbers. A muscle working and shortened swells; one stretched flattens, keeping its volume. Illustrated, cheap enough for a phone; not a soft-tissue simulation, which needs studio software and hardware far beyond a phone.
 - **Motion:** each exercise's key poses (§10 above), and, where their licences allow, recorded motion from open libraries, such as CMU's motion-capture database (free for all uses) or the AddBiomechanics Dataset (licence to be checked); reused first, made only where missing (owner, 16 Dec 2026). OpenCap, which measures movement from video, is not needed (owner, 16 Dec 2026).
@@ -294,11 +303,12 @@ Done, partly or not today, with the optional pain faces, the versions of the pla
 
 ### When
 
-- **Package 1.4b-1, the figure's data and the simple drawing,** after S.1 and before S.2 (owner, 16 Dec 2026): the skeleton and its named joints, poses as data, the motion code, the simple drawing (female and male) with its muscle regions and muscle map. S.2 brings the setting and animates the study's exercises with it.
-- **Package 1.4b-2, the 3D anatomy figure,** after S.3 (owner, 16 Dec 2026; first planned right after the design kit): both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
-- **Package 1.6 uses the muscle map,** in whichever way the person has chosen.
+- **Package 1.4b-1, the figure's data and the simple drawing,** after S.1 and before S.2 (owner, 16 Dec 2026): the skeleton and its named joints, poses as data, the motion code, the simple drawing (female and male) with its muscle regions and muscle map. S.2a brings the setting, and S.2c animates the study's exercises with it.
+- **Package 1.4b-2, the 3D anatomy figure,** after the gym screens (1.5, 1.6 and 1.8; owner, 22 Dec 2026, in place of "after S.3"): both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
+- **Package 1.6 uses the simple drawing's muscle map;** the 3D one joins as a choice with 1.4b-2 (owner, 22 Dec 2026).
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
+- **OpenSim, the bulging and the clinical aids wait until the owner's friend and mother use the app daily** (owner, 22 Dec 2026). They are large, and nobody needs them before then.
 
 ### Later
 
@@ -312,7 +322,7 @@ Her first study, on knee replacement, needs the app only for **the set of exerci
 
 The Care presentation feels like a separate app for clinicians: its own screens and home, reached deliberately. Nothing of it shows in the other presentations, and patients never see it. Use by anyone for food, exercise and activity stays the app's first purpose.
 
-**The clinical aids,** for the owner's sister and the owner as clinicians, on the same figure:
+**The clinical aids** (after the app is in daily use; "When" above), for the owner's sister and the owner as clinicians, on the same figure:
 
 - **A body chart:** tap where it hurts on the body, with how bad it is and when it happens, recorded over time.
 - **What lies under a spot:** the muscles, tendons, ligaments and joints beneath it, from the atlas (for the front of the knee: the patellar tendon, the kneecap's joint, the fat pad).
@@ -332,6 +342,8 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ## 11. Reminders
 
+**Built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
+
 **Simple but effective.** A web app cannot ring while it is closed without a server, so reminders live in the phone's own calendar.
 
 - **"Add reminders" at setup** (usually by family, in "set up for someone else") turns each slot time into a repeating calendar event with an alert:
@@ -340,7 +352,7 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 - **A slot's time changes:** the app says "update the reminders" and offers the same step again.
 - **While the app is open:** the due slot leads Today. That is the in-app reminder.
 - **Fallback:** phone alarms set by family.
-- **Checked on her actual phone** in phase 2.
+- **Checked on real phones:** an Android phone and an iPhone in the pilot (S.3), and the mother's own in package 2.1.
 - **The calendar file is written by a small writer of our own** (about 60 lines), not Calendar's `ics.ts`, which depends on that library's core, sync and internal modules.
 
 **Why Calendar is not copied in now (7 Dec):** the app plans by slot, not by time block, so a week is 7 days × slots, which we draw ourselves. Repeats with no time-zone handling are a few dozen lines. How closely plans were followed is our own arithmetic. Copying about 21,000 lines to use a sliver would be bloat. Its week and month views are reconsidered when the Care presentation needs long-range planning; the repeat-rule shape is kept compatible for that.
@@ -378,7 +390,7 @@ To reach a working app fast and save effort, there is **no mock-up pass**:
 - **The design system is built straight in code:** colour roles, type, spacing and motion tokens, and the kit's components.
 - **A development-only kit gallery** shows every component in both themes and at the Simple scale. It serves as a living design sheet at almost no cost.
 - **Review happens on real screens:** screenshots at 390, 820 and 1440 px in both themes, looked at by the owner.
-- **The risk** is rework if the direction is wrong. It is reduced by showing the first real Today screens early: the end of phase 1 for your friend, the middle of phase 2 for your mother.
+- **The risk** is rework if the direction is wrong. It is reduced by showing the first real Today screens early: package S.2a, then your mother's own use in 2.1; package 1.6 for your friend. Three to five people over 60 also try the Simple screens before the study's pilot (owner, 22 Dec 2026).
 
 ## 14. Deliberately later
 
@@ -391,15 +403,24 @@ None of these is lost; each is built when a real need appears.
 | **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
 | **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |
 | Sync between devices | Study Director's **new sync engine** (`Sync` branch, `docs/sync-design.md`): per-device change files overwritten in place, version vectors, a conflict rule per kind (`laterWins` for most of this app's kinds), month shards for facts. Health Director becomes its third consumer, after Study Director and Practice Director ([REFERENCES](REFERENCES.md)). |
-| Backups and safety-net snapshots | The same engine's repository: immutable, verified, content-addressed versions; retention set by this app (for example latest, daily for a week, weekly for a month); a protected safety version before every restore; Drive, the Device Folder, or an "on this device" location; encryption by password. A real backup replaces Copy backup / Restore. |
+| Automatic backups and safety-net snapshots | **A simple file to save and restore comes early, in S.2b** (owner, 22 Dec 2026; below). Later, the same engine's repository: immutable, verified, content-addressed versions; retention set by this app (for example latest, daily for a week, weekly for a month); a protected safety version before every restore; Drive, the Device Folder, or an "on this device" location; encryption by password. |
 | Reminders inside the app | Only if calendar events and alarms prove not enough |
 | Calendar views (week, month) | Calendar's library reconsidered when Care needs long-range planning |
 | The one-line reader (+ bar) | Only once the app is fully functional, if ever |
-| Hindi read-aloud and voice | After testing with your mother |
+| Reading everything else aloud, and voice | After testing with your mother. Exercise steps are heard from S.2c (§10) |
 | The person switcher | When a device is shared |
 | Your friend's old data | A one-off converter outside the core, only if he wants it |
 | **Hindu calendar and fasting days** | A programme of its own, much later but certain. Below. |
 | Print | — |
+
+### Save and restore, by hand (package S.2b; owner, 22 Dec 2026)
+
+Until automatic backups exist, a lost phone or a cleared browser would lose everything. So everyone can keep a copy before they rely on the app:
+
+- **Save** writes one file with everything the app holds about the person, and hands it to the phone's share sheet, to keep where the family chooses. The app sends it nowhere. In Simple it is behind the For family door.
+- **Restore** puts a file back, on the same phone or a new one. The whole file is checked before anything changes. It replaces what is there and never merges; where there are records already, it says so, asks, and keeps a copy to go back to ([DATA §2](DATA.md)).
+- **It is not the study's export,** which is a spreadsheet for reading and restores nothing.
+- **It is not encrypted,** and says so: whoever has the file can read it.
 
 ### The Hindu calendar and fasting days
 

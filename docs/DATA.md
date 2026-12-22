@@ -43,7 +43,7 @@ Every kind is declared once in `domain/`, with its fields, its codec (checked on
 
 The table is `KINDS` in `source/domain/kinds-table.ts` (how a kind is declared and read is `kinds.ts`). It started empty in package 1.2: each kind arrives with the package that brings it, and the write path is proven on kinds that exist only in tests. Profiles and settings are declared on their own (`profile.ts`, `settings.ts`), since they live in their own stores.
 
-**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2, so their form can still change until then. The session gained the versions shown and how much was done on 22 Dec 2026 (owner), still format 1, since none had been written.
+**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2a, so their form can still change until then. The session gained the versions shown and how much was done on 22 Dec 2026 (owner), still format 1, since none had been written.
 
 | Kind | Fields | Rules |
 |---|---|---|
@@ -117,7 +117,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 2. **Newer work is never overwritten.** Writes check the revision they read; stale completions and replays fail rather than clobber.
 3. **Derived state comes only from complete inputs.** Totals, adherence and search are rebuilt from authoritative data, never patched from caches or screen state.
 4. **Data this version cannot read is held, not changed.** It is kept out of reads and refused for writes, and the person is told once.
-5. **Before sync or backups ship:** deletions must become explicit (a small deletion marker that travels), and destructive operations (clear, restore) must journal a rollback first. Neither is needed while data lives on one device only.
+5. **Before sync or backups ship:** deletions must become explicit (a small deletion marker that travels), and destructive operations (clear, restore) must journal a rollback first. Neither is needed while data lives on one device only. **Save and restore by hand** (package S.2b; [PLAN §14](PLAN.md)) comes first: its restore replaces and never merges, so it needs the rollback, not yet the deletion markers.
 
 ### localStorage, disposable and device-only
 
@@ -125,7 +125,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 |---|---|---|
 | **Startup mirror** | `sucharyam.startup-mirror` | Theme, language, text scale, presentation and active profile, read by the early boot script ([BUILD §2](BUILD.md)) so the first paint has no flash. It is repaired from IndexedDB, and a test fails if it is ever read as the truth. |
 | **This device only** | `sucharyam.device-only` | Hints seen, permissions asked |
-| **Storage health** | `sucharyam.storage-health` | When data was last saved here. If IndexedDB is later found empty while this says data existed, the app says plainly that the browser cleared it. Until backups exist ([PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
+| **Storage health** | `sucharyam.storage-health` | When data was last saved here. If IndexedDB is later found empty while this says data existed, the app says plainly that the browser cleared it. Until save and restore exists (package S.2b; [PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
 
 **Every place data lives is listed once** in a registry, and a test fails on any store or key used without being listed (`tests/storage-registry.test.ts`). The names, with the stores, indexes, channel and locks, are in `contracts/canonical-identities.ts`, which is the authority; every one begins with `sucharyam`, the app's name (owner, 22 Dec 2026).
 

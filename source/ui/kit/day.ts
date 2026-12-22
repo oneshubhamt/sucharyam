@@ -4,7 +4,7 @@
  * day compact below it. Words come from the caller. A dose is shown only where the presentation shows
  * numbers. Nothing is ever "missed": what is over and not done says "not today".
  *
- * Package S.2 draws a programme with these; until a person has one, Today shows the waiting card.
+ * Package S.2a draws a programme with these; until a person has one, Today shows the waiting card.
  */
 
 import type { NumberLevel } from '../../domain/presentation.ts';

@@ -5,7 +5,7 @@
  * `content/measures.ts`; the codec checks only the form, so a measure a newer version declares is read
  * here too. A command checks the value against the measure before it writes.
  *
- * Declared in package S.1; the first that is recorded is weekly steps, in package S.2.
+ * Declared in package S.1; the first that is recorded is weekly steps, in package S.2a.
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';

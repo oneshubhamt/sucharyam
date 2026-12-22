@@ -7,7 +7,7 @@
  * It names the versions of the plan and of the exercise that were shown, so what a patient was asked to do can
  * be looked up later, whatever has changed since; and how much was done, when that was said (owner, 22 Dec 2026).
  *
- * Declared in package S.1; recorded from package S.2, which brings the plan it keeps.
+ * Declared in package S.1; recorded from package S.2a, which brings the plan it keeps.
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';

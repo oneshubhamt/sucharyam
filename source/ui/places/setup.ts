@@ -2,7 +2,7 @@
  * Set up for someone else (PLAN §5; STATUS, package S.1), behind the For family door: the study's own
  * fields on a patient's phone (RESEARCH §2). The study code, the operation date if the exercises are
  * timed to it, and which optional logs are on. The language and the text size are in settings, one step
- * back; the plan and the reminders join with the packages that bring them (S.2, phase 2).
+ * back; the plan and the reminders join with the packages that bring them (S.2a and S.2b).
  *
  * Once saved it is shown to be read over, with one big way on: hand over the phone, which closes the door.
  *
