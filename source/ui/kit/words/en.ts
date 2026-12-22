@@ -32,7 +32,7 @@ export const en = {
   'presentation.gym.line': 'Log sets fast and see your progress.',
   'presentation.everything': 'Everything',
   'presentation.everything.line': 'Food, training and nutrients, in full.',
-  'presentation.simple': 'Simple · सरल',
+  'presentation.simple': 'Simple · आसान',
   'presentation.simple.line': 'Very large text, and one tap for each thing.',
 
   // Places, and what each will hold.

@@ -357,12 +357,21 @@ function replaceOnce(find: string, replacement: string): (text: string) => strin
   };
 }
 
+/** Removes one word from a word list, whatever it says, so rewording a line never breaks a probe. */
+function removeWord(key: string): (text: string) => string {
+  return (text) => {
+    const line = text.split('\n').filter((one) => one.startsWith(`  '${key}': '`) && one.endsWith("',"));
+    assert.equal(line.length, 1, `${key} is on one line, once`);
+    return text.replace(`${line.join('')}\n`, () => '');
+  };
+}
+
 const MUTATIONS: readonly Mutation[] = [
   {
     name: 'a Hindi word missing',
     file: 'source/ui/kit/words/hi.ts',
     project: 'browser',
-    change: replaceOnce("  'firstRun.who': 'यह किसके लिए है?',\n", ''),
+    change: removeWord('firstRun.who'),
     expect: 'TS2741',
   },
   {
@@ -376,7 +385,7 @@ const MUTATIONS: readonly Mutation[] = [
     name: 'a Kannada word missing',
     file: 'source/ui/kit/words/kn.ts',
     project: 'browser',
-    change: replaceOnce("  'firstRun.who': 'ಇದು ಯಾರಿಗಾಗಿ?',\n", ''),
+    change: removeWord('firstRun.who'),
     expect: 'TS2741',
   },
   {

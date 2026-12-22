@@ -106,7 +106,7 @@ A presentation is plain data: which screens appear and in what order, what Today
 |---|---|---|
 | **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
-| **Simple · सरल** | your mother, and the owner's sister's patients (owner, 16 Dec 2026) | her language (Hindi for your mother; English, Hindi or Kannada for patients), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
+| **Simple · आसान** | your mother, and the owner's sister's patients (owner, 16 Dec 2026) | her language (Hindi for your mother; English, Hindi or Kannada for patients), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
 | **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.

@@ -49,6 +49,7 @@ npm test            # Unit tests beside the code, the repository-wide tests and 
                     #   then, alone, the tests that time the app in Chromium
 npm run build       # The new app into dist/ (never committed)
 npm run stage       # A release for Firebase, into dist/firebase/ (needs everything committed, and the network); deploys nothing
+npm run words       # What the Hindi and Kannada lines still need (docs/LANGUAGE.md)
 npm run launch      # The staged app on this computer, with the hosting's headers
 npm run icons       # Draws the icon files again after source/icons/app-icon.svg changes
 npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally

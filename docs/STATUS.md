@@ -4,6 +4,15 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**The Hindi and Kannada words are reviewed blind, and always will be (owner, 22 Dec 2026),** on `working` (this entry's commit). The procedure is [LANGUAGE](LANGUAGE.md); `tests/word-review.test.ts` fails on any line whose wording, or whose English, has not been through it; `npm run words` says what is left. Its first full run changed 72 of 114 Hindi lines and 68 of 114 Kannada ones, looked at on the real screens at 390 px in the light theme. `npm run check` passes.
+
+*For the owner:*
+
+- **The native readers' round is still to do, in both languages,** starting with the lines the reviewers could not agree on ([LANGUAGE](LANGUAGE.md), "The first full run"). Until it is done, no patient is given the app in Kannada.
+- **The Simple presentation's Hindi name is now आसान,** in place of सरल: say if सरल should stay.
+
+*Also:* a data test that waited a fixed 10 ms could fail on a busy computer; it now waits for turns of the event loop.
+
 **The app is renamed Sucharyam (owner, 22 Dec 2026),** from SwasthOS, on `working` (this entry's commit): every screen, the install name, the stored names and the current documents ([DECISIONS](DECISIONS.md), 22 Dec). `npm run check` passes. Notes below from before today keep the old name.
 
 The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will be `sucharyam.web.app`; `release.config.ts` has it.
@@ -27,8 +36,7 @@ The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will 
 
 *For the owner:*
 
-- **The Kannada lines are ready for review: all 114 of them,** `source/ui/kit/words/kn.ts`, a draft by this session. Until a native reader has been through them, no patient is given the app in Kannada. The reader is also asked about the typeface.
-- **New Hindi lines to read:** the `simple.` ones from `simple.done` to `simple.door.open`, all of `setup.`, `log.weekly-steps`, `undo.setup` and `undo.setup-removed`, in `hi.ts`.
+- **The Hindi and Kannada lines** went through the blind review later the same day (the entry above); the native readers' round is still to do. The Kannada reader is also asked about the typeface.
 - **From your sister:** the three points "To confirm, from package S.1" in [RESEARCH §4](RESEARCH.md).
 - **On phones, once deployed:** set one up for the study on Android and on an iPhone, the date field above all, which each phone draws its own way.
 
@@ -295,7 +303,7 @@ Next was phase 1, starting with package 1.1.
 
 | J | **The order of work for the study** (16 Dec) | **Settled** (owner): 1.7, S.1, 1.4b-1, S.2, S.3, 1.4b-2, then 1.5, 1.6, 1.8 and phases 2 to 5 (DECISIONS, 16 Dec) |
 
-The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
+The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind reviews (13 and 22 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
 Nothing blocks package 1.4b-1; the first deployment is ready for the owner to make. Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 

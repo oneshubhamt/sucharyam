@@ -66,7 +66,7 @@ These are set out in [docs/BUILD.md](docs/BUILD.md) §1; all of them hold from p
 4. Dependencies point one way: `ui` → `app` → `core` → `domain` ← `data`. A test enforces it.
 5. Nothing that can be worked out is stored.
 6. Every number lives in `core/rules.ts`, with its reason and source; engineering limits and budgets live in `contracts/` the same way ([docs/BUILD.md](docs/BUILD.md) §2). Reference tables live in `content/`, with their source.
-7. Every word on screen comes from the typed word list: English, Hindi and Kannada (owner, 16 Dec 2026). Simple-presentation labels respect the word limit.
+7. Every word on screen comes from the typed word list: English, Hindi and Kannada (owner, 16 Dec 2026). Simple-presentation labels respect the word limit. **A Hindi or Kannada line that is added or edited goes through the blind review in [docs/LANGUAGE.md](docs/LANGUAGE.md)** (owner, 22 Dec 2026), which uses separate reviewing agents; `npm run check` fails until it has.
 8. Presentations are data.
 9. TypeScript stays strict (TypeScript 7, every current compiler flag), with type-aware linting: no `any`, and no `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck`.
 

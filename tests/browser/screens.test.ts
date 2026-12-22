@@ -20,9 +20,12 @@ import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { decodeStartupMirror } from '../../source/domain/startup-mirror.ts';
+import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
 import type { NewPerson } from './harness.ts';
 import { journey, makePerson, openApp, openHarness, readMirror, rootOf, site, storedSettings } from './pages.ts';
+
+const hindi = wordsFor('hi');
 
 const FRIEND: NewPerson = { name: 'Friend', lang: 'en', presentation: 'gym', theme: 'auto', scale: 1 };
 const OWNER: NewPerson = { name: 'Owner', lang: 'en', presentation: 'everything', theme: 'auto', scale: 1 };
@@ -88,7 +91,7 @@ describe('first run', () => {
         await page.tap('#first-run-hi');
         await waitForScreen(page, 'first-run-who');
         assert.equal((await rootOf(page)).lang, 'hi', 'the page speaks Hindi at once');
-        assert.equal(await headingOf(page), 'यह किसके लिए है?');
+        assert.equal(await headingOf(page), hindi['firstRun.who']);
         await page.tap('#first-run-simple');
         await page.waitForFunction(() => document.documentElement.dataset['start'] === 'ready');
         await waitForScreen(page, 'today');
@@ -101,7 +104,7 @@ describe('first run', () => {
         assert.deepEqual(await tabsOf(page), [], 'Simple has no tab bar');
         assert.deepEqual(await sectionsOf(page), ['day-strip', 'day-cards']);
         assert.equal(await headingOf(page), 'आज');
-        assert.equal(await page.locator('#family-door').textContent(), 'परिवार के लिए');
+        assert.equal(await page.locator('#family-door').textContent(), hindi['simple.family']);
 
         const mirror = decodeStartupMirror(await readMirror(page));
         assert.equal(mirror.status, 'read');
@@ -221,10 +224,10 @@ describe('each preset opens its own screens', () => {
       await page.click('#family-door');
       await waitForScreen(page, 'family');
       await short();
-      assert.equal(await headingOf(page), 'परिवार के लिए');
+      assert.equal(await headingOf(page), hindi['simple.family']);
       await page.click('#door-open');
       await waitForScreen(page, 'settings');
-      assert.equal(await headingOf(page), 'सेटिंग्स');
+      assert.equal(await headingOf(page), hindi['settings.title']);
       assert.equal(await page.locator('#family-door').isVisible(), false, 'the door is not shown on settings itself');
       await page.click('#settings-back');
       await waitForScreen(page, 'today');
@@ -325,12 +328,12 @@ describe('settings', () => {
       const { page, profile } = await openAs(context, OWNER, '#/settings');
       await waitForScreen(page, 'settings');
       await page.click('label[for="lang-hi"]');
-      await page.waitForFunction(() => document.querySelector('main h1')?.textContent === 'सेटिंग्स');
+      await page.waitForFunction((title) => document.querySelector('main h1')?.textContent === title, hindi['settings.title']);
       assert.equal((await rootOf(page)).lang, 'hi');
       assert.equal(await page.locator('nav.tabs a').first().textContent(), 'आज', 'the tab bar speaks Hindi too');
       const mirror = decodeStartupMirror(await readMirror(page));
       assert.ok(mirror.status === 'read' && mirror.mirror.lang === 'hi', 'the mirror follows');
-      assert.equal(await page.locator('#undo').textContent(), 'पहले जैसा करें');
+      assert.equal(await page.locator('#undo').textContent(), hindi['undo.button']);
       await page.click('#undo');
       await page.waitForFunction(() => document.documentElement.lang === 'en');
       await page.waitForFunction(() => document.querySelector('main h1')?.textContent === 'Settings');

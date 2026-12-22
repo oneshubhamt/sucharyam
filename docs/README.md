@@ -13,6 +13,7 @@ Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 | [CHECKS.md](CHECKS.md) | The plan-check registry |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app: participants, measures, the programme's tasks, ethics, open questions |
 | [BUILD.md](BUILD.md) | Code shape and rules, build, hosting, release, sessions, budgets, tests |
+| [LANGUAGE.md](LANGUAGE.md) | How every Hindi and Kannada line is written, reviewed blind and changed |
 | [STATUS.md](STATUS.md) | Where the building stands, work packages, what waits on the owner |
 | [REFERENCES.md](REFERENCES.md) | What was learned from each of the owner's other repositories |
 

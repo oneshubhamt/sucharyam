@@ -122,9 +122,13 @@ describe('the one write path', () => {
       person.write(
         command('waits', async (tx) => {
           tx.create(NOTE, { text: 'before the wait' });
-          await new Promise((resolve) => {
-            setTimeout(resolve, 10);
-          });
+          // Turns of the event loop, not a length of time: on a busy computer one timer can fire before the
+          // database has had the turn in which it commits.
+          for (let turn = 0; turn < 20; turn += 1) {
+            await new Promise((resolve) => {
+              setTimeout(resolve, 1);
+            });
+          }
           tx.create(NOTE, { text: 'after the wait' });
         }),
       ),

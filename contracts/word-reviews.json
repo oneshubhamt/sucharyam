@@ -1,0 +1,1146 @@
+{
+  "hi": {
+    "app.description": {
+      "en": "Meals, exercise and the day’s plan, for each person in the family. Works offline.",
+      "text": "खाना, कसरत और दिन का प्लान, घर में सबके लिए। बिना इंटरनेट के भी चलता है।",
+      "blind": "2026-12-22"
+    },
+    "firstRun.who": {
+      "en": "Who is this for?",
+      "text": "यह ऐप किसके लिए है?",
+      "blind": "2026-12-22"
+    },
+    "firstRun.back": {
+      "en": "Back",
+      "text": "वापस",
+      "blind": "2026-12-22"
+    },
+    "firstRun.saving": {
+      "en": "Getting ready",
+      "text": "ऐप तैयार हो रहा है",
+      "blind": "2026-12-22"
+    },
+    "firstRun.failed": {
+      "en": "This device could not save that. Try again.",
+      "text": "आपकी पसंद सेव नहीं हो पाई। फिर से कोशिश करें।",
+      "blind": "2026-12-22"
+    },
+    "profile.defaultName": {
+      "en": "Me",
+      "text": "मैं",
+      "blind": "2026-12-22"
+    },
+    "presentation.gym": {
+      "en": "Gym",
+      "text": "जिम",
+      "blind": "2026-12-22"
+    },
+    "presentation.gym.line": {
+      "en": "Log sets fast and see your progress.",
+      "text": "सेट जल्दी लिखें और अपनी तरक़्क़ी देखें।",
+      "blind": "2026-12-22"
+    },
+    "presentation.everything": {
+      "en": "Everything",
+      "text": "सब कुछ",
+      "blind": "2026-12-22"
+    },
+    "presentation.everything.line": {
+      "en": "Food, training and nutrients, in full.",
+      "text": "खाना, कसरत और पोषण, पूरी जानकारी के साथ।",
+      "blind": "2026-12-22"
+    },
+    "presentation.simple": {
+      "en": "Simple · आसान",
+      "text": "आसान",
+      "blind": "2026-12-22"
+    },
+    "presentation.simple.line": {
+      "en": "Very large text, and one tap for each thing.",
+      "text": "बहुत बड़े अक्षर, और हर काम बस एक बार दबाने से।",
+      "blind": "2026-12-22"
+    },
+    "place.tabs": {
+      "en": "Screens",
+      "text": "ऐप की स्क्रीनें",
+      "blind": "2026-12-22"
+    },
+    "place.today": {
+      "en": "Today",
+      "text": "आज",
+      "blind": "2026-12-22"
+    },
+    "place.food": {
+      "en": "Food",
+      "text": "खाना",
+      "blind": "2026-12-22"
+    },
+    "place.training": {
+      "en": "Training",
+      "text": "कसरत",
+      "blind": "2026-12-22"
+    },
+    "place.lifts": {
+      "en": "Lifts",
+      "text": "वेट्स",
+      "blind": "2026-12-22"
+    },
+    "place.body": {
+      "en": "Body",
+      "text": "शरीर",
+      "blind": "2026-12-22"
+    },
+    "place.more": {
+      "en": "More",
+      "text": "और भी",
+      "blind": "2026-12-22"
+    },
+    "place.food.line": {
+      "en": "Your slots, your choices and the food library will be here.",
+      "text": "आपके खाने के समय, आपकी पसंद और खाने की चीज़ों की लिस्ट यहाँ दिखेगी।",
+      "blind": "2026-12-22"
+    },
+    "place.training.line": {
+      "en": "Your lifts and their charts will be here.",
+      "text": "आपकी वेट्स वाली कसरत और उसके चार्ट यहाँ दिखेंगे।",
+      "blind": "2026-12-22"
+    },
+    "place.body.line": {
+      "en": "Your measurements will be here.",
+      "text": "आपका वज़न और शरीर के नाप यहाँ दिखेंगे।",
+      "blind": "2026-12-22"
+    },
+    "place.more.settings": {
+      "en": "Settings",
+      "text": "सेटिंग",
+      "blind": "2026-12-22"
+    },
+    "section.slots": {
+      "en": "Your day",
+      "text": "आपका दिन",
+      "blind": "2026-12-22"
+    },
+    "section.slots.line": {
+      "en": "Your slots will be here, the one due now first.",
+      "text": "दिन में कब क्या करना या खाना है, यहाँ दिखेगा। जिसका समय अभी है, वह सबसे पहले।",
+      "blind": "2026-12-22"
+    },
+    "section.workout": {
+      "en": "Workout",
+      "text": "कसरत",
+      "blind": "2026-12-22"
+    },
+    "section.workout.line": {
+      "en": "Your workout will be here: log a set, repeat the last one, or type it.",
+      "text": "आपकी कसरत यहाँ दिखेगी: सेट जोड़ें, पिछला सेट दोहराएँ, या टाइप करें।",
+      "blind": "2026-12-22"
+    },
+    "section.muscle-map": {
+      "en": "Muscles",
+      "text": "मसल्स",
+      "blind": "2026-12-22"
+    },
+    "section.muscle-map.line": {
+      "en": "The muscles you trained this week will be shown here.",
+      "text": "इस हफ़्ते जिन मसल्स की कसरत हुई, वे यहाँ दिखेंगी।",
+      "blind": "2026-12-22"
+    },
+    "section.week-plan": {
+      "en": "This week",
+      "text": "इस हफ़्ते",
+      "blind": "2026-12-22"
+    },
+    "section.week-plan.line": {
+      "en": "Your plan for the week, by muscle, will be here.",
+      "text": "मसल्स के हिसाब से हफ़्ते भर की कसरत का प्लान यहाँ दिखेगा।",
+      "blind": "2026-12-22"
+    },
+    "section.nutrients": {
+      "en": "Nutrients",
+      "text": "पोषण",
+      "blind": "2026-12-22"
+    },
+    "section.nutrients.line": {
+      "en": "Today's and this week's nutrients will be here.",
+      "text": "आज का और इस हफ़्ते का पोषण यहाँ दिखेगा, जैसे प्रोटीन और विटामिन।",
+      "blind": "2026-12-22"
+    },
+    "simple.today": {
+      "en": "Today",
+      "text": "आज",
+      "blind": "2026-12-22"
+    },
+    "simple.day-strip": {
+      "en": "My day",
+      "text": "मेरा दिन",
+      "blind": "2026-12-22"
+    },
+    "simple.day-cards": {
+      "en": "Now",
+      "text": "अभी",
+      "blind": "2026-12-22"
+    },
+    "simple.day-cards.line": {
+      "en": "Coming soon",
+      "text": "कसरत जल्द यहाँ दिखेगी",
+      "blind": "2026-12-22"
+    },
+    "simple.done": {
+      "en": "Done",
+      "text": "हो गया",
+      "blind": "2026-12-22"
+    },
+    "simple.partly": {
+      "en": "Did some",
+      "text": "थोड़ा हुआ",
+      "blind": "2026-12-22"
+    },
+    "simple.not-today": {
+      "en": "Not today",
+      "text": "आज नहीं",
+      "blind": "2026-12-22"
+    },
+    "simple.to-come": {
+      "en": "Still to come",
+      "text": "अभी समय नहीं हुआ",
+      "blind": "2026-12-22"
+    },
+    "simple.family": {
+      "en": "For family",
+      "text": "घरवालों के लिए",
+      "blind": "2026-12-22"
+    },
+    "simple.study-door": {
+      "en": "For the physio",
+      "text": "फ़िज़ियो के लिए",
+      "blind": "2026-12-22"
+    },
+    "simple.door.line": {
+      "en": "This changes the app",
+      "text": "इससे ऐप बदल जाएगा",
+      "blind": "2026-12-22"
+    },
+    "simple.door.back": {
+      "en": "Back to my day",
+      "text": "वापस मेरा दिन दिखाएँ",
+      "blind": "2026-12-22"
+    },
+    "simple.door.open": {
+      "en": "Open settings",
+      "text": "सेटिंग खोलें",
+      "blind": "2026-12-22"
+    },
+    "settings.title": {
+      "en": "Settings",
+      "text": "सेटिंग",
+      "blind": "2026-12-22"
+    },
+    "settings.back": {
+      "en": "Back",
+      "text": "वापस",
+      "blind": "2026-12-22"
+    },
+    "settings.language": {
+      "en": "Language",
+      "text": "भाषा",
+      "blind": "2026-12-22"
+    },
+    "settings.theme": {
+      "en": "Light or dark",
+      "text": "स्क्रीन का रंग",
+      "blind": "2026-12-22"
+    },
+    "theme.auto": {
+      "en": "As the device",
+      "text": "फ़ोन या कंप्यूटर जैसा",
+      "blind": "2026-12-22"
+    },
+    "theme.light": {
+      "en": "Light",
+      "text": "हल्का",
+      "blind": "2026-12-22"
+    },
+    "theme.dark": {
+      "en": "Dark",
+      "text": "गहरा",
+      "blind": "2026-12-22"
+    },
+    "settings.size": {
+      "en": "Text size",
+      "text": "अक्षरों का साइज़",
+      "blind": "2026-12-22"
+    },
+    "settings.smaller": {
+      "en": "Smaller",
+      "text": "अक्षर छोटे करें",
+      "blind": "2026-12-22"
+    },
+    "settings.larger": {
+      "en": "Larger",
+      "text": "अक्षर बड़े करें",
+      "blind": "2026-12-22"
+    },
+    "settings.who": {
+      "en": "Who it is for",
+      "text": "ऐप किसके लिए है",
+      "blind": "2026-12-22"
+    },
+    "settings.who.line": {
+      "en": "This changes the screens, Today and the text size.",
+      "text": "इसे बदलने से ऐप की स्क्रीनें, ‘आज’ में दिखने वाली चीज़ें और अक्षरों का साइज़ बदल जाएगा।",
+      "blind": "2026-12-22"
+    },
+    "settings.readOnly": {
+      "en": "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
+      "text": "यह जानकारी Sucharyam के नए वर्ज़न में सेव हुई है। सेटिंग बदलने के लिए ऐप अपडेट करें।",
+      "blind": "2026-12-22"
+    },
+    "setup.title": {
+      "en": "Set up for someone else",
+      "text": "किसी और के लिए ऐप सेट करें",
+      "blind": "2026-12-22"
+    },
+    "setup.row.line": {
+      "en": "For a study: its code, the operation date and what to record.",
+      "text": "रिसर्च के लिए: कोड, ऑपरेशन की तारीख़ और क्या-क्या लिखना है।",
+      "blind": "2026-12-22"
+    },
+    "setup.study": {
+      "en": "For a study",
+      "text": "रिसर्च के लिए",
+      "blind": "2026-12-22"
+    },
+    "setup.code": {
+      "en": "Study code",
+      "text": "रिसर्च का कोड",
+      "blind": "2026-12-22"
+    },
+    "setup.code.hint": {
+      "en": "Only the code the study uses. Never a name, a phone number or a hospital number.",
+      "text": "सिर्फ़ वही कोड लिखें जो रिसर्च में दिया गया है। नाम, फ़ोन नंबर या अस्पताल से मिला नंबर कभी न लिखें।",
+      "blind": "2026-12-22"
+    },
+    "setup.code.wrong": {
+      "en": "Write the code with letters and a number, such as TKR-012. It has at most six digits.",
+      "text": "कोड TKR-012 की तरह लिखें: अंग्रेज़ी के बड़े अक्षर, फिर नंबर। नंबर में छह से ज़्यादा अंक न हों।",
+      "blind": "2026-12-22"
+    },
+    "setup.operation": {
+      "en": "Operation date",
+      "text": "ऑपरेशन की तारीख़",
+      "blind": "2026-12-22"
+    },
+    "setup.operation.hint": {
+      "en": "Only if the exercises are timed to it.",
+      "text": "सिर्फ़ तब भरें जब कसरत का प्लान इसी तारीख़ के हिसाब से हो।",
+      "blind": "2026-12-22"
+    },
+    "setup.operation.wrong": {
+      "en": "Choose a date within a year of today, or leave it empty.",
+      "text": "आज से एक साल पहले और एक साल बाद के बीच की तारीख़ चुनें, या इसे ख़ाली छोड़ दें।",
+      "blind": "2026-12-22"
+    },
+    "setup.logs": {
+      "en": "What else to record",
+      "text": "और क्या-क्या लिखना है",
+      "blind": "2026-12-22"
+    },
+    "setup.save": {
+      "en": "Save",
+      "text": "सेव करें",
+      "blind": "2026-12-22"
+    },
+    "setup.change": {
+      "en": "Change",
+      "text": "बदलें",
+      "blind": "2026-12-22"
+    },
+    "setup.remove": {
+      "en": "Not for a study",
+      "text": "रिसर्च की सेटिंग हटाएँ",
+      "blind": "2026-12-22"
+    },
+    "setup.handover": {
+      "en": "Hand over the phone",
+      "text": "फ़ोन मरीज़ को दें",
+      "blind": "2026-12-22"
+    },
+    "setup.none": {
+      "en": "None",
+      "text": "कुछ नहीं",
+      "blind": "2026-12-22"
+    },
+    "setup.held": {
+      "en": "A newer version of Sucharyam saved this setup. Update the app to see it or change it.",
+      "text": "यह सेटिंग Sucharyam के नए वर्ज़न में सेव हुई है। इसे देखने या बदलने के लिए ऐप अपडेट करें।",
+      "blind": "2026-12-22"
+    },
+    "log.weekly-steps": {
+      "en": "Steps each week",
+      "text": "हफ़्ते भर के क़दम",
+      "blind": "2026-12-22"
+    },
+    "undo.button": {
+      "en": "Undo",
+      "text": "पहले जैसा करें",
+      "blind": "2026-12-22"
+    },
+    "undo.lang": {
+      "en": "Language changed.",
+      "text": "भाषा बदल गई।",
+      "blind": "2026-12-22"
+    },
+    "undo.theme": {
+      "en": "Light or dark changed.",
+      "text": "स्क्रीन का रंग बदल गया।",
+      "blind": "2026-12-22"
+    },
+    "undo.scale": {
+      "en": "Text size changed.",
+      "text": "अक्षरों का साइज़ बदल गया।",
+      "blind": "2026-12-22"
+    },
+    "undo.presentation": {
+      "en": "Screens changed.",
+      "text": "ऐप की स्क्रीनें बदल गईं।",
+      "blind": "2026-12-22"
+    },
+    "undo.setup": {
+      "en": "Study setup saved.",
+      "text": "रिसर्च की सेटिंग सेव हो गई।",
+      "blind": "2026-12-22"
+    },
+    "undo.setup-removed": {
+      "en": "Study setup removed.",
+      "text": "रिसर्च की सेटिंग हट गई।",
+      "blind": "2026-12-22"
+    },
+    "undo.failed": {
+      "en": "Not undone: it changed since.",
+      "text": "पहले जैसा नहीं हो सका: इस बीच यह बदल गया था।",
+      "blind": "2026-12-22"
+    },
+    "save.failed": {
+      "en": "Not saved. Try again.",
+      "text": "सेव नहीं हो पाया। फिर से कोशिश करें।",
+      "blind": "2026-12-22"
+    },
+    "start.choose": {
+      "en": "Who is using Sucharyam?",
+      "text": "अपना नाम चुनें",
+      "blind": "2026-12-22"
+    },
+    "start.cleared": {
+      "en": "The browser removed the data saved here",
+      "text": "ब्राउज़र ने यहाँ सेव की हुई जानकारी हटा दी है",
+      "blind": "2026-12-22"
+    },
+    "start.cleared.line": {
+      "en": "What was recorded on this device is gone, and there is no copy to bring back yet. Plans written by family come back with the app.",
+      "text": "इस फ़ोन या कंप्यूटर पर जो लिखा गया था, वह अब नहीं है। उसे वापस लाने के लिए अभी कोई कॉपी भी नहीं है। घरवालों के लिखे प्लान ऐप के साथ वापस आ जाएँगे।",
+      "blind": "2026-12-22"
+    },
+    "start.again": {
+      "en": "Start again",
+      "text": "फिर से शुरू करें",
+      "blind": "2026-12-22"
+    },
+    "start.stopped": {
+      "en": "Sucharyam cannot open its data",
+      "text": "Sucharyam में सेव की हुई जानकारी नहीं खुल रही है",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.damaged": {
+      "en": "The saved data is damaged. Nothing was changed.",
+      "text": "सेव की हुई जानकारी ख़राब हो गई है। ऐप ने उसमें कुछ नहीं बदला है।",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.old-layout": {
+      "en": "The saved data is laid out in a way this version cannot read. Nothing was changed.",
+      "text": "सेव की हुई जानकारी ऐसे ढंग से रखी है कि ऐप का यह वर्ज़न उसे पढ़ नहीं सकता। ऐप ने उसमें कुछ नहीं बदला है।",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.blocked": {
+      "en": "Another Sucharyam tab is holding the data. Close it, then try again.",
+      "text": "Sucharyam एक और टैब में खुला है, इसलिए यहाँ नहीं खुल रहा। वह टैब बंद करके फिर से कोशिश करें।",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.unavailable": {
+      "en": "This browser does not let Sucharyam save anything here, as in a private window.",
+      "text": "यह ब्राउज़र Sucharyam को यहाँ कुछ सेव नहीं करने दे रहा। प्राइवेट विंडो में ऐसा होता है।",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.missing": {
+      "en": "The saved data is not there.",
+      "text": "सेव की हुई जानकारी यहाँ नहीं मिली।",
+      "blind": "2026-12-22"
+    },
+    "start.error": {
+      "en": "Something went wrong while Sucharyam was starting.",
+      "text": "Sucharyam शुरू होते समय कुछ गड़बड़ हो गई।",
+      "blind": "2026-12-22"
+    },
+    "start.retry": {
+      "en": "Try again",
+      "text": "फिर से कोशिश करें",
+      "blind": "2026-12-22"
+    },
+    "start.held": {
+      "en": "A newer version of Sucharyam saved these settings. Update the app to open them.",
+      "text": "यह सेटिंग Sucharyam के नए वर्ज़न में सेव हुई है। इसे खोलने के लिए ऐप अपडेट करें।",
+      "blind": "2026-12-22"
+    },
+    "start.incomplete": {
+      "en": "Some of these settings are missing, so Sucharyam cannot show them.",
+      "text": "सेटिंग का कुछ हिस्सा नहीं मिला, इसलिए Sucharyam इसे नहीं दिखा सकता।",
+      "blind": "2026-12-22"
+    },
+    "notice.read-only": {
+      "en": "A newer version of Sucharyam saved this data. Update the app to make changes.",
+      "text": "यह जानकारी Sucharyam के नए वर्ज़न में सेव हुई है। कुछ बदलने के लिए ऐप अपडेट करें।",
+      "blind": "2026-12-22"
+    },
+    "notice.device-read-only": {
+      "en": "A newer version of Sucharyam saved this device's list of people. Update the app.",
+      "text": "इस फ़ोन या कंप्यूटर पर ऐप चलाने वालों की लिस्ट Sucharyam के नए वर्ज़न में सेव हुई है। ऐप अपडेट करें।",
+      "blind": "2026-12-22"
+    },
+    "notice.behind": {
+      "en": "This device holds older data than it last saved: the browser may have put back an old copy.",
+      "text": "यहाँ की जानकारी पुरानी है। पिछली बार इससे नई जानकारी सेव हुई थी। शायद ब्राउज़र ने पुरानी कॉपी वापस रख दी है।",
+      "blind": "2026-12-22"
+    },
+    "notice.persistence": {
+      "en": "The browser may clear Sucharyam's data when the device runs short of space.",
+      "text": "फ़ोन या कंप्यूटर में जगह कम होने पर ब्राउज़र Sucharyam में सेव की हुई जानकारी हटा सकता है।",
+      "blind": "2026-12-22"
+    },
+    "notice.close": {
+      "en": "Close",
+      "text": "बंद करें",
+      "blind": "2026-12-22"
+    },
+    "notice.update": {
+      "en": "A new version is ready.",
+      "text": "ऐप का नया वर्ज़न आ गया है।",
+      "blind": "2026-12-22"
+    },
+    "notice.update.apply": {
+      "en": "Update",
+      "text": "अपडेट करें",
+      "blind": "2026-12-22"
+    },
+    "notice.updating": {
+      "en": "Updating…",
+      "text": "अपडेट हो रहा है…",
+      "blind": "2026-12-22"
+    },
+    "kit.less": {
+      "en": "Less",
+      "text": "घटाएँ",
+      "blind": "2026-12-22"
+    },
+    "kit.more": {
+      "en": "More",
+      "text": "बढ़ाएँ",
+      "blind": "2026-12-22"
+    },
+    "kit.close": {
+      "en": "Close",
+      "text": "बंद करें",
+      "blind": "2026-12-22"
+    },
+    "kit.search": {
+      "en": "Search",
+      "text": "ढूँढ़ें",
+      "blind": "2026-12-22"
+    },
+    "unsupported.title": {
+      "en": "This browser cannot run Sucharyam",
+      "text": "इस ब्राउज़र में Sucharyam नहीं चल सकता",
+      "blind": "2026-12-22"
+    },
+    "unsupported.missing": {
+      "en": "It lacks {…}.",
+      "text": "इसमें {…} नहीं है।",
+      "blind": "2026-12-22"
+    },
+    "unsupported.update": {
+      "en": "Update the browser, or open Sucharyam in another one.",
+      "text": "ब्राउज़र अपडेट करें, या Sucharyam किसी दूसरे ब्राउज़र में खोलें।",
+      "blind": "2026-12-22"
+    }
+  },
+  "kn": {
+    "app.description": {
+      "en": "Meals, exercise and the day’s plan, for each person in the family. Works offline.",
+      "text": "ಕುಟುಂಬದ ಪ್ರತಿಯೊಬ್ಬರಿಗೂ ಊಟ-ತಿಂಡಿ, ವ್ಯಾಯಾಮ ಮತ್ತು ದಿನದ ಯೋಜನೆ. ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆಯೂ ಕೆಲಸ ಮಾಡುತ್ತದೆ.",
+      "blind": "2026-12-22"
+    },
+    "firstRun.who": {
+      "en": "Who is this for?",
+      "text": "ಈ ಆ್ಯಪ್ ಯಾರಿಗಾಗಿ?",
+      "blind": "2026-12-22"
+    },
+    "firstRun.back": {
+      "en": "Back",
+      "text": "ಹಿಂದಕ್ಕೆ",
+      "blind": "2026-12-22"
+    },
+    "firstRun.saving": {
+      "en": "Getting ready",
+      "text": "ಸಿದ್ಧವಾಗುತ್ತಿದೆ",
+      "blind": "2026-12-22"
+    },
+    "firstRun.failed": {
+      "en": "This device could not save that. Try again.",
+      "text": "ಇಲ್ಲಿ ಸೇವ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "blind": "2026-12-22"
+    },
+    "profile.defaultName": {
+      "en": "Me",
+      "text": "ನಾನು",
+      "blind": "2026-12-22"
+    },
+    "presentation.gym": {
+      "en": "Gym",
+      "text": "ಜಿಮ್",
+      "blind": "2026-12-22"
+    },
+    "presentation.gym.line": {
+      "en": "Log sets fast and see your progress.",
+      "text": "ಸೆಟ್‌ಗಳನ್ನು ಬೇಗ ಬರೆದಿಡಿ, ನಿಮ್ಮ ಪ್ರಗತಿ ನೋಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "presentation.everything": {
+      "en": "Everything",
+      "text": "ಎಲ್ಲವೂ",
+      "blind": "2026-12-22"
+    },
+    "presentation.everything.line": {
+      "en": "Food, training and nutrients, in full.",
+      "text": "ಆಹಾರ, ವ್ಯಾಯಾಮ ಮತ್ತು ಪೋಷಕಾಂಶಗಳ ಪೂರ್ತಿ ವಿವರ.",
+      "blind": "2026-12-22"
+    },
+    "presentation.simple": {
+      "en": "Simple · आसान",
+      "text": "ಸರಳ",
+      "blind": "2026-12-22"
+    },
+    "presentation.simple.line": {
+      "en": "Very large text, and one tap for each thing.",
+      "text": "ತುಂಬಾ ದೊಡ್ಡ ಅಕ್ಷರಗಳು. ಪ್ರತಿ ಕೆಲಸಕ್ಕೂ ಒಮ್ಮೆ ಒತ್ತಿದರೆ ಸಾಕು.",
+      "blind": "2026-12-22"
+    },
+    "place.tabs": {
+      "en": "Screens",
+      "text": "ಪುಟಗಳು",
+      "blind": "2026-12-22"
+    },
+    "place.today": {
+      "en": "Today",
+      "text": "ಇವತ್ತು",
+      "blind": "2026-12-22"
+    },
+    "place.food": {
+      "en": "Food",
+      "text": "ಆಹಾರ",
+      "blind": "2026-12-22"
+    },
+    "place.training": {
+      "en": "Training",
+      "text": "ವ್ಯಾಯಾಮ",
+      "blind": "2026-12-22"
+    },
+    "place.lifts": {
+      "en": "Lifts",
+      "text": "ವೇಟ್ಸ್",
+      "blind": "2026-12-22"
+    },
+    "place.body": {
+      "en": "Body",
+      "text": "ದೇಹ",
+      "blind": "2026-12-22"
+    },
+    "place.more": {
+      "en": "More",
+      "text": "ಇತರ",
+      "blind": "2026-12-22"
+    },
+    "place.food.line": {
+      "en": "Your slots, your choices and the food library will be here.",
+      "text": "ಊಟ-ತಿಂಡಿಯ ಸಮಯಗಳು, ನಿಮ್ಮ ಆಯ್ಕೆಗಳು ಮತ್ತು ಆಹಾರಗಳ ಪಟ್ಟಿ ಇಲ್ಲಿ ಬರಲಿವೆ.",
+      "blind": "2026-12-22"
+    },
+    "place.training.line": {
+      "en": "Your lifts and their charts will be here.",
+      "text": "ನಿಮ್ಮ ವೇಟ್ಸ್ ವ್ಯಾಯಾಮಗಳು ಮತ್ತು ಅವುಗಳ ಚಾರ್ಟ್‌ಗಳು ಇಲ್ಲಿ ಬರಲಿವೆ.",
+      "blind": "2026-12-22"
+    },
+    "place.body.line": {
+      "en": "Your measurements will be here.",
+      "text": "ನಿಮ್ಮ ತೂಕ ಮತ್ತು ದೇಹದ ಅಳತೆಗಳು ಇಲ್ಲಿ ಬರಲಿವೆ.",
+      "blind": "2026-12-22"
+    },
+    "place.more.settings": {
+      "en": "Settings",
+      "text": "ಸೆಟ್ಟಿಂಗ್ಸ್",
+      "blind": "2026-12-22"
+    },
+    "section.slots": {
+      "en": "Your day",
+      "text": "ನಿಮ್ಮ ದಿನ",
+      "blind": "2026-12-22"
+    },
+    "section.slots.line": {
+      "en": "Your slots will be here, the one due now first.",
+      "text": "ದಿನದ ಯಾವ ಸಮಯಕ್ಕೆ ಏನು ಎಂಬುದು ಇಲ್ಲಿ ಬರಲಿದೆ. ಈಗಿನದು ಮೊದಲು ಕಾಣುತ್ತದೆ.",
+      "blind": "2026-12-22"
+    },
+    "section.workout": {
+      "en": "Workout",
+      "text": "ವ್ಯಾಯಾಮ",
+      "blind": "2026-12-22"
+    },
+    "section.workout.line": {
+      "en": "Your workout will be here: log a set, repeat the last one, or type it.",
+      "text": "ನಿಮ್ಮ ವ್ಯಾಯಾಮ ಇಲ್ಲಿ ಬರಲಿದೆ: ಸೆಟ್ ಬರೆದಿಡಬಹುದು, ಹಿಂದಿನ ಸೆಟ್ ಅನ್ನೇ ಮತ್ತೆ ಸೇರಿಸಬಹುದು ಅಥವಾ ಟೈಪ್ ಮಾಡಬಹುದು.",
+      "blind": "2026-12-22"
+    },
+    "section.muscle-map": {
+      "en": "Muscles",
+      "text": "ಸ್ನಾಯುಗಳು",
+      "blind": "2026-12-22"
+    },
+    "section.muscle-map.line": {
+      "en": "The muscles you trained this week will be shown here.",
+      "text": "ಈ ವಾರ ಯಾವ ಸ್ನಾಯುಗಳಿಗೆ ವ್ಯಾಯಾಮ ಆಗಿದೆ ಎಂಬುದು ಇಲ್ಲಿ ಬರಲಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "section.week-plan": {
+      "en": "This week",
+      "text": "ಈ ವಾರ",
+      "blind": "2026-12-22"
+    },
+    "section.week-plan.line": {
+      "en": "Your plan for the week, by muscle, will be here.",
+      "text": "ಯಾವ ಸ್ನಾಯುವಿಗೆ ಯಾವ ವ್ಯಾಯಾಮ ಎಂಬ ವಾರದ ಯೋಜನೆ ಇಲ್ಲಿ ಬರಲಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "section.nutrients": {
+      "en": "Nutrients",
+      "text": "ಪೋಷಕಾಂಶಗಳು",
+      "blind": "2026-12-22"
+    },
+    "section.nutrients.line": {
+      "en": "Today's and this week's nutrients will be here.",
+      "text": "ಇವತ್ತಿನ ಮತ್ತು ಈ ವಾರದ ಪೋಷಕಾಂಶಗಳ ವಿವರ ಇಲ್ಲಿ ಬರಲಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "simple.today": {
+      "en": "Today",
+      "text": "ಇವತ್ತು",
+      "blind": "2026-12-22"
+    },
+    "simple.day-strip": {
+      "en": "My day",
+      "text": "ನನ್ನ ದಿನ",
+      "blind": "2026-12-22"
+    },
+    "simple.day-cards": {
+      "en": "Now",
+      "text": "ಈಗ",
+      "blind": "2026-12-22"
+    },
+    "simple.day-cards.line": {
+      "en": "Coming soon",
+      "text": "ವ್ಯಾಯಾಮಗಳು ಸದ್ಯದಲ್ಲೇ ಬರಲಿವೆ",
+      "blind": "2026-12-22"
+    },
+    "simple.done": {
+      "en": "Done",
+      "text": "ಆಯಿತು",
+      "blind": "2026-12-22"
+    },
+    "simple.partly": {
+      "en": "Did some",
+      "text": "ಸ್ವಲ್ಪ ಆಯಿತು",
+      "blind": "2026-12-22"
+    },
+    "simple.not-today": {
+      "en": "Not today",
+      "text": "ಇದು ಇವತ್ತು ಬೇಡ",
+      "blind": "2026-12-22"
+    },
+    "simple.to-come": {
+      "en": "Still to come",
+      "text": "ಆಮೇಲೆ",
+      "blind": "2026-12-22"
+    },
+    "simple.family": {
+      "en": "For family",
+      "text": "ಕುಟುಂಬದವರಿಗೆ",
+      "blind": "2026-12-22"
+    },
+    "simple.study-door": {
+      "en": "For the physio",
+      "text": "ಫಿಸಿಯೋ ಅವರಿಗೆ",
+      "blind": "2026-12-22"
+    },
+    "simple.door.line": {
+      "en": "This changes the app",
+      "text": "ಇದರಿಂದ ಆ್ಯಪ್ ಬದಲಾಗುತ್ತದೆ",
+      "blind": "2026-12-22"
+    },
+    "simple.door.back": {
+      "en": "Back to my day",
+      "text": "ನನ್ನ ದಿನಕ್ಕೆ ವಾಪಸ್",
+      "blind": "2026-12-22"
+    },
+    "simple.door.open": {
+      "en": "Open settings",
+      "text": "ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ",
+      "blind": "2026-12-22"
+    },
+    "settings.title": {
+      "en": "Settings",
+      "text": "ಸೆಟ್ಟಿಂಗ್ಸ್",
+      "blind": "2026-12-22"
+    },
+    "settings.back": {
+      "en": "Back",
+      "text": "ಹಿಂದಕ್ಕೆ",
+      "blind": "2026-12-22"
+    },
+    "settings.language": {
+      "en": "Language",
+      "text": "ಭಾಷೆ",
+      "blind": "2026-12-22"
+    },
+    "settings.theme": {
+      "en": "Light or dark",
+      "text": "ಸ್ಕ್ರೀನ್ ಬಣ್ಣ",
+      "blind": "2026-12-22"
+    },
+    "theme.auto": {
+      "en": "As the device",
+      "text": "ಫೋನ್‌ನಲ್ಲಿರುವಂತೆ",
+      "blind": "2026-12-22"
+    },
+    "theme.light": {
+      "en": "Light",
+      "text": "ಬಿಳಿ",
+      "blind": "2026-12-22"
+    },
+    "theme.dark": {
+      "en": "Dark",
+      "text": "ಕಪ್ಪು",
+      "blind": "2026-12-22"
+    },
+    "settings.size": {
+      "en": "Text size",
+      "text": "ಅಕ್ಷರಗಳ ಗಾತ್ರ",
+      "blind": "2026-12-22"
+    },
+    "settings.smaller": {
+      "en": "Smaller",
+      "text": "ಅಕ್ಷರ ಚಿಕ್ಕದು ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "settings.larger": {
+      "en": "Larger",
+      "text": "ಅಕ್ಷರ ದೊಡ್ಡದು ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "settings.who": {
+      "en": "Who it is for",
+      "text": "ಈ ಆ್ಯಪ್ ಯಾರಿಗಾಗಿ",
+      "blind": "2026-12-22"
+    },
+    "settings.who.line": {
+      "en": "This changes the screens, Today and the text size.",
+      "text": "ಇದನ್ನು ಬದಲಿಸಿದರೆ ಪುಟಗಳು, ‘ಇವತ್ತು’ ಪುಟ ಮತ್ತು ಅಕ್ಷರಗಳ ಗಾತ್ರ ಬದಲಾಗುತ್ತವೆ.",
+      "blind": "2026-12-22"
+    },
+    "settings.readOnly": {
+      "en": "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
+      "text": "ಇವರ ಮಾಹಿತಿ ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್ ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "setup.title": {
+      "en": "Set up for someone else",
+      "text": "ಇನ್ನೊಬ್ಬರಿಗಾಗಿ ಆ್ಯಪ್ ಸಿದ್ಧ ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.row.line": {
+      "en": "For a study: its code, the operation date and what to record.",
+      "text": "ಸಂಶೋಧನೆಗಾಗಿ: ಅದರ ಕೋಡ್, ಆಪರೇಷನ್ ದಿನಾಂಕ ಮತ್ತು ಏನೇನು ಬರೆದಿಡಬೇಕು ಎಂಬುದು.",
+      "blind": "2026-12-22"
+    },
+    "setup.study": {
+      "en": "For a study",
+      "text": "ಸಂಶೋಧನೆಗಾಗಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.code": {
+      "en": "Study code",
+      "text": "ಸಂಶೋಧನೆಯ ಕೋಡ್",
+      "blind": "2026-12-22"
+    },
+    "setup.code.hint": {
+      "en": "Only the code the study uses. Never a name, a phone number or a hospital number.",
+      "text": "ಸಂಶೋಧನೆಯಲ್ಲಿ ಬಳಸುವ ಕೋಡ್ ಮಾತ್ರ ಬರೆಯಿರಿ. ಹೆಸರು, ಫೋನ್ ನಂಬರ್ ಅಥವಾ ಆಸ್ಪತ್ರೆ ಕೊಟ್ಟ ನಂಬರ್ ಬರೆಯಬೇಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "setup.code.wrong": {
+      "en": "Write the code with letters and a number, such as TKR-012. It has at most six digits.",
+      "text": "ಕೋಡ್ ಅನ್ನು ಇಂಗ್ಲಿಷ್ ದೊಡ್ಡ ಅಕ್ಷರಗಳು ಮತ್ತು ಅಂಕಿಗಳಲ್ಲಿ ಬರೆಯಿರಿ, ಉದಾಹರಣೆಗೆ TKR-012. ಹೆಚ್ಚೆಂದರೆ ಆರು ಅಂಕಿಗಳು ಇರಬಹುದು.",
+      "blind": "2026-12-22"
+    },
+    "setup.operation": {
+      "en": "Operation date",
+      "text": "ಆಪರೇಷನ್ ದಿನಾಂಕ",
+      "blind": "2026-12-22"
+    },
+    "setup.operation.hint": {
+      "en": "Only if the exercises are timed to it.",
+      "text": "ವ್ಯಾಯಾಮಗಳನ್ನು ಆಪರೇಷನ್ ದಿನಕ್ಕೆ ಹೊಂದಿಸಿದ್ದರೆ ಮಾತ್ರ ಬರೆಯಿರಿ.",
+      "blind": "2026-12-22"
+    },
+    "setup.operation.wrong": {
+      "en": "Choose a date within a year of today, or leave it empty.",
+      "text": "ಇವತ್ತಿನಿಂದ ಹಿಂದಿನ ಅಥವಾ ಮುಂದಿನ ಒಂದು ವರ್ಷದೊಳಗಿನ ದಿನಾಂಕ ಆರಿಸಿ, ಇಲ್ಲವೇ ಖಾಲಿ ಬಿಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "setup.logs": {
+      "en": "What else to record",
+      "text": "ಇನ್ನೂ ಏನೇನು ಬರೆದಿಡಬೇಕು",
+      "blind": "2026-12-22"
+    },
+    "setup.save": {
+      "en": "Save",
+      "text": "ಸೇವ್ ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.change": {
+      "en": "Change",
+      "text": "ಬದಲಿಸಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.remove": {
+      "en": "Not for a study",
+      "text": "ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆಯಿರಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.handover": {
+      "en": "Hand over the phone",
+      "text": "ಫೋನ್ ಅವರಿಗೆ ಕೊಡಿ",
+      "blind": "2026-12-22"
+    },
+    "setup.none": {
+      "en": "None",
+      "text": "ಇಲ್ಲ",
+      "blind": "2026-12-22"
+    },
+    "setup.held": {
+      "en": "A newer version of Sucharyam saved this setup. Update the app to see it or change it.",
+      "text": "ಈ ವಿವರಗಳು ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿವೆ. ನೋಡಲು ಅಥವಾ ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "log.weekly-steps": {
+      "en": "Steps each week",
+      "text": "ವಾರದಲ್ಲಿ ನಡೆದ ಹೆಜ್ಜೆಗಳು",
+      "blind": "2026-12-22"
+    },
+    "undo.button": {
+      "en": "Undo",
+      "text": "ಮೊದಲಿನಂತೆ ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "undo.lang": {
+      "en": "Language changed.",
+      "text": "ಭಾಷೆ ಬದಲಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.theme": {
+      "en": "Light or dark changed.",
+      "text": "ಸ್ಕ್ರೀನ್ ಬಣ್ಣ ಬದಲಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.scale": {
+      "en": "Text size changed.",
+      "text": "ಅಕ್ಷರಗಳ ಗಾತ್ರ ಬದಲಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.presentation": {
+      "en": "Screens changed.",
+      "text": "ಪುಟಗಳು ಬದಲಾಗಿವೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.setup": {
+      "en": "Study setup saved.",
+      "text": "ಸಂಶೋಧನೆಯ ವಿವರಗಳು ಸೇವ್ ಆಗಿವೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.setup-removed": {
+      "en": "Study setup removed.",
+      "text": "ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "undo.failed": {
+      "en": "Not undone: it changed since.",
+      "text": "ಮೊದಲಿನಂತೆ ಮಾಡಲು ಆಗಲಿಲ್ಲ: ಅಷ್ಟರಲ್ಲಿ ಅದು ಮತ್ತೆ ಬದಲಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "save.failed": {
+      "en": "Not saved. Try again.",
+      "text": "ಸೇವ್ ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "blind": "2026-12-22"
+    },
+    "start.choose": {
+      "en": "Who is using Sucharyam?",
+      "text": "Sucharyam ಬಳಸುತ್ತಿರುವವರು ಯಾರು?",
+      "blind": "2026-12-22"
+    },
+    "start.cleared": {
+      "en": "The browser removed the data saved here",
+      "text": "ಇಲ್ಲಿ ಸೇವ್ ಆಗಿದ್ದ ಮಾಹಿತಿಯನ್ನು ಬ್ರೌಸರ್ ಅಳಿಸಿದೆ",
+      "blind": "2026-12-22"
+    },
+    "start.cleared.line": {
+      "en": "What was recorded on this device is gone, and there is no copy to bring back yet. Plans written by family come back with the app.",
+      "text": "ಇಲ್ಲಿ ಬರೆದಿಟ್ಟದ್ದು ಅಳಿಸಿಹೋಗಿದೆ. ಅದನ್ನು ಮರಳಿ ತರಲು ಬೇರೆ ಪ್ರತಿ ಸದ್ಯಕ್ಕೆ ಇಲ್ಲ. ಕುಟುಂಬದವರು ಬರೆದ ಯೋಜನೆಗಳು ಆ್ಯಪ್ ಜೊತೆಗೆ ಮತ್ತೆ ಬರುತ್ತವೆ.",
+      "blind": "2026-12-22"
+    },
+    "start.again": {
+      "en": "Start again",
+      "text": "ಹೊಸದಾಗಿ ಶುರು ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "start.stopped": {
+      "en": "Sucharyam cannot open its data",
+      "text": "Sucharyam ಆ್ಯಪ್‌ಗೆ ಮಾಹಿತಿ ತೆರೆಯಲು ಆಗುತ್ತಿಲ್ಲ",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.damaged": {
+      "en": "The saved data is damaged. Nothing was changed.",
+      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿ ಹಾಳಾಗಿದೆ. ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.old-layout": {
+      "en": "The saved data is laid out in a way this version cannot read. Nothing was changed.",
+      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಈ ಆವೃತ್ತಿಗೆ ಓದಲು ಆಗುವುದಿಲ್ಲ. ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.blocked": {
+      "en": "Another Sucharyam tab is holding the data. Close it, then try again.",
+      "text": "Sucharyam ಇನ್ನೊಂದು ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆದಿದೆ. ಆ ಟ್ಯಾಬ್ ಮುಚ್ಚಿ, ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.unavailable": {
+      "en": "This browser does not let Sucharyam save anything here, as in a private window.",
+      "text": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Sucharyam ಆ್ಯಪ್‌ಗೆ ಏನನ್ನೂ ಸೇವ್ ಮಾಡಲು ಆಗುತ್ತಿಲ್ಲ. ಪ್ರೈವೇಟ್ ವಿಂಡೋದಲ್ಲಿ ಹೀಗಾಗುತ್ತದೆ.",
+      "blind": "2026-12-22"
+    },
+    "start.stopped.missing": {
+      "en": "The saved data is not there.",
+      "text": "ಸೇವ್ ಆಗಿದ್ದ ಮಾಹಿತಿ ಸಿಗುತ್ತಿಲ್ಲ.",
+      "blind": "2026-12-22"
+    },
+    "start.error": {
+      "en": "Something went wrong while Sucharyam was starting.",
+      "text": "Sucharyam ಶುರುವಾಗುವಾಗ ಏನೋ ತೊಂದರೆಯಾಯಿತು.",
+      "blind": "2026-12-22"
+    },
+    "start.retry": {
+      "en": "Try again",
+      "text": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
+      "blind": "2026-12-22"
+    },
+    "start.held": {
+      "en": "A newer version of Sucharyam saved these settings. Update the app to open them.",
+      "text": "ಈ ಸೆಟ್ಟಿಂಗ್ಸ್ ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿವೆ. ತೆರೆಯಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "start.incomplete": {
+      "en": "Some of these settings are missing, so Sucharyam cannot show them.",
+      "text": "ಕೆಲವು ಸೆಟ್ಟಿಂಗ್ಸ್ ಸಿಗುತ್ತಿಲ್ಲ, ಹಾಗಾಗಿ Sucharyam ಆ್ಯಪ್‌ಗೆ ಯಾವ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನೂ ತೋರಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
+      "blind": "2026-12-22"
+    },
+    "notice.read-only": {
+      "en": "A newer version of Sucharyam saved this data. Update the app to make changes.",
+      "text": "ಈ ಮಾಹಿತಿ ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಬದಲಾವಣೆ ಮಾಡಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "notice.device-read-only": {
+      "en": "A newer version of Sucharyam saved this device's list of people. Update the app.",
+      "text": "ಇಲ್ಲಿ ಆ್ಯಪ್ ಬಳಸುವವರ ಪಟ್ಟಿ ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-22"
+    },
+    "notice.behind": {
+      "en": "This device holds older data than it last saved: the browser may have put back an old copy.",
+      "text": "ಇಲ್ಲಿರುವ ಮಾಹಿತಿ ಕೊನೆಯ ಬಾರಿ ಸೇವ್ ಆದದ್ದಕ್ಕಿಂತ ಹಳೆಯದು: ಬ್ರೌಸರ್ ಹಳೆಯ ಪ್ರತಿಯನ್ನು ಮರಳಿ ತಂದಿರಬಹುದು.",
+      "blind": "2026-12-22"
+    },
+    "notice.persistence": {
+      "en": "The browser may clear Sucharyam's data when the device runs short of space.",
+      "text": "ಫೋನ್‌ನಲ್ಲಿ ಜಾಗ ಕಡಿಮೆಯಾದರೆ ಬ್ರೌಸರ್ Sucharyam ಆ್ಯಪ್‌ನ ಮಾಹಿತಿಯನ್ನು ಅಳಿಸಬಹುದು.",
+      "blind": "2026-12-22"
+    },
+    "notice.close": {
+      "en": "Close",
+      "text": "ಮುಚ್ಚಿ",
+      "blind": "2026-12-22"
+    },
+    "notice.update": {
+      "en": "A new version is ready.",
+      "text": "ಆ್ಯಪ್‌ನ ಹೊಸ ಆವೃತ್ತಿ ಸಿದ್ಧವಾಗಿದೆ.",
+      "blind": "2026-12-22"
+    },
+    "notice.update.apply": {
+      "en": "Update",
+      "text": "ಅಪ್‌ಡೇಟ್ ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "notice.updating": {
+      "en": "Updating…",
+      "text": "ಅಪ್‌ಡೇಟ್ ಆಗುತ್ತಿದೆ…",
+      "blind": "2026-12-22"
+    },
+    "kit.less": {
+      "en": "Less",
+      "text": "ಕಡಿಮೆ ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "kit.more": {
+      "en": "More",
+      "text": "ಹೆಚ್ಚು ಮಾಡಿ",
+      "blind": "2026-12-22"
+    },
+    "kit.close": {
+      "en": "Close",
+      "text": "ಮುಚ್ಚಿ",
+      "blind": "2026-12-22"
+    },
+    "kit.search": {
+      "en": "Search",
+      "text": "ಹುಡುಕಿ",
+      "blind": "2026-12-22"
+    },
+    "unsupported.title": {
+      "en": "This browser cannot run Sucharyam",
+      "text": "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Sucharyam ಕೆಲಸ ಮಾಡುವುದಿಲ್ಲ",
+      "blind": "2026-12-22"
+    },
+    "unsupported.missing": {
+      "en": "It lacks {…}.",
+      "text": "ಇದರಲ್ಲಿ {…} ಇಲ್ಲ.",
+      "blind": "2026-12-22"
+    },
+    "unsupported.update": {
+      "en": "Update the browser, or open Sucharyam in another one.",
+      "text": "ಬ್ರೌಸರ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ, ಅಥವಾ ಬೇರೆ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Sucharyam ತೆರೆಯಿರಿ.",
+      "blind": "2026-12-22"
+    }
+  }
+}
