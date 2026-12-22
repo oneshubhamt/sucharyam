@@ -1050,3 +1050,26 @@ button.row:focus-visible {
 .strip text {
   font-size: 12px;
 }
+
+/* The figure (PLAN §10): the simple drawing, its player, stills and muscle map. */
+.figure-player { position: relative; }
+.figure-drawing { display: block; inline-size: 100%; max-block-size: 22rem; }
+.figure-toggle { position: absolute; inset-block-end: 0; inset-inline-end: 0; }
+.figure-stills,
+.muscle-map { display: flex; gap: var(--space-2); align-items: end; }
+.figure-stills > *,
+.muscle-map > * { flex: 1 1 0; min-inline-size: 0; }
+.figure-line,
+.figure-smile { fill: none; stroke: var(--figure-line); stroke-width: 14; stroke-linejoin: round; stroke-linecap: round; }
+.figure-smile { stroke: var(--figure-hair); stroke-width: 9; }
+.figure-skin { fill: var(--figure-skin); }
+.figure-shirt { fill: var(--figure-shirt); }
+.figure-trousers { fill: var(--figure-trousers); }
+.figure-hair,
+.figure-face { fill: var(--figure-hair); }
+.figure-shade { fill: var(--figure-shade); }
+.figure-wood { fill: var(--figure-wood); }
+.figure-wood-side { fill: var(--figure-wood-side); }
+.figure-primary { fill: var(--muscle-primary); }
+.figure-secondary { fill: var(--muscle-secondary); }
+.figure-tertiary { fill: var(--muscle-tertiary); }

@@ -34,6 +34,15 @@ export const PERFORMANCE_BUDGETS = {
       'a tap feels unanswered and is tapped again (Nielsen, Usability Engineering, 1993).',
     source: 'BUILD §3 (owner)',
   },
+  figureMoment: {
+    measures: 'Drawing the moving figure once, on a phone',
+    limit: 16,
+    unit: 'ms',
+    reason:
+      'A phone shows sixty pictures a second, one every 16.7 ms. Drawn within that, a movement is smooth; ' +
+      'slower, it stutters, and an exercise shown in jerks is hard to copy.',
+    source: 'BUILD §3 (package 1.4b-1)',
+  },
   yearOfFacts: {
     measures: 'Working out a year of facts, on a phone',
     limit: 200,

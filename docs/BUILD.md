@@ -218,6 +218,7 @@ A session stops and asks when:
 |---|---|
 | Tapping the icon to a usable Today, offline, after the first visit | Under 1 second on a phone |
 | Any tap to a visible response | Under 0.1 second |
+| Drawing the moving figure once, on a phone | Under 16 ms, so sixty pictures a second |
 | Working out a year of facts | Under 0.2 second on a phone |
 | App shell and Today, compressed | Under 150 KB |
 | One person's data after a year | Under 5 MB |

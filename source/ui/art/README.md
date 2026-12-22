@@ -1,3 +1,8 @@
 # `source/ui/art/`
 
-The figure's view: one 3D figure, drawn by three.js behind one interface (set pose, set camera, set highlights, draw a still), in an illustrated, vector-like style ([PLAN §10](../../../docs/PLAN.md)). Its motion is worked out in `core/`. First filled by package 1.4b, the 3D figure.
+The figure ([PLAN §10](../../../docs/PLAN.md)): two ways to show a body, behind one interface (`view.ts`: set the pose, the camera, the highlights and the props, draw, take a still). Its motion is worked out in `source/core/motion/`; its data is in `content/` (`bodies.ts`, `joints.ts`, `muscles.ts`, `exercises/`).
+
+- `simple-drawing.ts`: the simple drawing on the page, in SVG (package 1.4b-1). What it draws is worked out in `drawing/`, which is pure: `tube.ts` (the geometry), `flesh.ts` (the two people's shapes), `muscle-areas.ts` (where each muscle shows) and `picture.ts` (everything, back to front).
+- `exercise-player.ts`: an exercise playing, with a pause button, or its key poses as stills.
+- `muscle-map.ts`: the figure from in front and behind, lit by what was worked.
+- The 3D anatomy figure, drawn by three.js, joins in package 1.4b-2.

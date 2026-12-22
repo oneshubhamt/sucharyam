@@ -7,7 +7,12 @@
  */
 
 import { RULES } from '../../core/rules.ts';
+import { bodyOf, exerciseOf } from '../../app/library.ts';
 import { LANGUAGES, isOneOf, type Language } from '../../domain/choices.ts';
+import type { Exercise } from '../../domain/exercise.ts';
+import { BODY_IDS } from '../../domain/figure.ts';
+import { exercisePlayer, exerciseStills, highlightsOf } from '../art/exercise-player.ts';
+import { muscleMap } from '../art/muscle-map.ts';
 import { band, barChart, heatmap, lineChart, ring, sparkline, weekStrip, type StripDay } from './charts/charts.ts';
 import { choiceGroup } from './choice.ts';
 import { action, chip, field, stepper, toggle } from './controls.ts';
@@ -95,7 +100,12 @@ const SPECIMENS_EN = {
   icons: 'Icons',
   figure: 'Muscle colours',
   figureLine: 'The body calm, the muscles helping lighter, the muscles working hardest strongest. Never red.',
-  figureLabel: 'A figure with the thighs working hardest and the shoulders and calves helping',
+  figurePlays: 'Sit to stand, playing',
+  figureStill: 'Sit to stand, as still pictures',
+  play: 'Play',
+  pause: 'Pause',
+  figureMap: 'The muscle map: the thighs and buttocks work hardest',
+  figureDoes: 'A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.',
   days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
 } as const;
 
@@ -171,7 +181,12 @@ const SPECIMENS_HI: Specimens = {
   icons: 'चिह्न',
   figure: 'मांसपेशियों के रंग',
   figureLine: 'शरीर शांत, मदद करती मांसपेशियाँ हल्की, सबसे ज़्यादा काम करती मांसपेशियाँ सबसे गहरी। लाल कभी नहीं।',
-  figureLabel: 'एक आकृति, जिसकी जाँघें सबसे ज़्यादा काम कर रही हैं और कंधे और पिंडलियाँ मदद कर रही हैं',
+  figurePlays: 'कुर्सी से उठना-बैठना, चलते हुए',
+  figureStill: 'कुर्सी से उठना-बैठना, रुकी तस्वीरों में',
+  play: 'चलाएँ',
+  pause: 'रोकें',
+  figureMap: 'मसल्स का नक़्शा: जाँघें और कूल्हे सबसे ज़्यादा काम कर रहे हैं',
+  figureDoes: 'कुर्सी पर बैठा व्यक्ति आगे झुकता है, हाथों के बिना खड़ा होता है, फिर धीरे-धीरे बैठता है।',
   days: ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'],
 };
 
@@ -243,7 +258,12 @@ const SPECIMENS_KN: Specimens = {
   icons: 'ಚಿಹ್ನೆಗಳು',
   figure: 'ಸ್ನಾಯುಗಳ ಬಣ್ಣಗಳು',
   figureLine: 'ದೇಹ ಶಾಂತ, ಸಹಾಯ ಮಾಡುವ ಸ್ನಾಯುಗಳು ತಿಳಿ, ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುವವು ಗಾಢ. ಕೆಂಪು ಎಂದೂ ಇಲ್ಲ.',
-  figureLabel: 'ಒಂದು ಆಕೃತಿ: ತೊಡೆಗಳು ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ, ಭುಜಗಳು ಮತ್ತು ಮೀನಖಂಡಗಳು ಸಹಾಯ ಮಾಡುತ್ತಿವೆ',
+  figurePlays: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ಚಲಿಸುವ ಚಿತ್ರ',
+  figureStill: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ನಿಂತ ಚಿತ್ರಗಳು',
+  play: 'ಚಲಿಸಿ',
+  pause: 'ನಿಲ್ಲಿಸಿ',
+  figureMap: 'ಸ್ನಾಯುಗಳ ನಕ್ಷೆ: ತೊಡೆಗಳು ಮತ್ತು ಪೃಷ್ಠ ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ',
+  figureDoes: 'ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತವರು ಮುಂದಕ್ಕೆ ಬಾಗಿ, ಕೈ ಬಳಸದೆ ಎದ್ದು ನಿಂತು, ನಿಧಾನವಾಗಿ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ.',
   days: ['ಸೋ', 'ಮಂ', 'ಬು', 'ಗು', 'ಶು', 'ಶ', 'ಭಾ'],
 };
 
@@ -267,7 +287,8 @@ const GALLERY_CSS = `
 .gallery .rings svg { inline-size: 7rem; }
 .gallery .icons { display: flex; flex-wrap: wrap; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 .gallery .icons li { display: grid; justify-items: center; gap: var(--space-1); font-size: var(--text-xs); color: var(--ink-muted); }
-.gallery .figure { inline-size: 8rem; }
+.gallery .figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: var(--space-5); align-items: end; }
+.gallery .figures > * { min-inline-size: 0; }
 `;
 
 /** The look the address asks for: `?theme=dark&lang=hi&scale=1.375`; anything else is the base look. */
@@ -314,37 +335,15 @@ function live<T>(initial: T, draw: (value: T, set: (next: T) => void) => HTMLEle
   return node;
 }
 
-function figure(label: string): SVGSVGElement {
-  const SVG = 'http://www.w3.org/2000/svg';
-  const shape = (tag: 'circle' | 'rect' | 'path', attributes: Readonly<Record<string, string | number>>, tone: 'body' | 'secondary' | 'primary'): SVGElement => {
-    const node = document.createElementNS(SVG, tag);
-    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, String(value));
-    node.setAttribute('style', `fill: var(--muscle-${tone})`);
-    return node;
-  };
-  const svg = document.createElementNS(SVG, 'svg');
-  svg.setAttribute('viewBox', '0 0 100 200');
-  svg.setAttribute('class', 'figure');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', label);
-  svg.append(
-    shape('circle', { cx: 50, cy: 18, r: 12 }, 'body'),
-    shape('rect', { x: 32, y: 34, width: 36, height: 56, rx: 12 }, 'body'),
-    shape('circle', { cx: 30, cy: 42, r: 8 }, 'secondary'),
-    shape('circle', { cx: 70, cy: 42, r: 8 }, 'secondary'),
-    shape('rect', { x: 18, y: 46, width: 10, height: 50, rx: 5 }, 'body'),
-    shape('rect', { x: 72, y: 46, width: 10, height: 50, rx: 5 }, 'body'),
-    shape('rect', { x: 34, y: 88, width: 14, height: 50, rx: 7 }, 'primary'),
-    shape('rect', { x: 52, y: 88, width: 14, height: 50, rx: 7 }, 'primary'),
-    shape('rect', { x: 35, y: 140, width: 12, height: 40, rx: 6 }, 'secondary'),
-    shape('rect', { x: 53, y: 140, width: 12, height: 40, rx: 6 }, 'secondary'),
-    shape('rect', { x: 33, y: 182, width: 15, height: 8, rx: 4 }, 'body'),
-    shape('rect', { x: 52, y: 182, width: 15, height: 8, rx: 4 }, 'body'),
-  );
-  return svg;
+/** The exercise the gallery shows the figure doing. */
+function shownExercise(): Exercise {
+  const exercise = exerciseOf('sit-to-stand');
+  if (exercise === undefined) throw new Error('The library has no sit to stand.');
+  return exercise;
 }
 
 export function drawGallery(root: HTMLElement, look: GalleryLook): void {
+  const shown = shownExercise();
   const s = SPECIMENS[look.lang];
   const words = wordsFor(look.lang);
   const locale = localeOf(look.lang);
@@ -495,7 +494,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     dueCard({
       item: { ...item, id },
       numbers,
-      picture: figure(s.figureLabel),
+      picture: exerciseStills(shown, bodyOf('female'), s.figureDoes),
       done: { label: words['simple.done'], run: () => undefined },
       notToday: { label: words['simple.not-today'], run: () => undefined },
     });
@@ -508,7 +507,16 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
 
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);
 
-  const muscles = section('figure', s.figure, [el('p', { class: 'muted' }, [s.figureLine]), el('div', { class: 'row-of' }, [figure(s.figureLabel), el('ul', { class: 'swatches' }, (['muscle-body', 'muscle-secondary', 'muscle-primary'] as const).map((role) => el('li', { class: 'swatch' }, [el('span', { style: `background: var(--${role})` }), el('code', {}, [role]), el('span', { class: 'muted' }, [palette[role]])])))])]);
+  const muscles = section('figure', s.figure, [
+    el('p', { class: 'muted' }, [s.figureLine]),
+    el('ul', { class: 'swatches' }, (['figure-skin', 'muscle-tertiary', 'muscle-secondary', 'muscle-primary'] as const).map((role) => el('li', { class: 'swatch' }, [el('span', { style: `background: var(--${role})` }), el('code', {}, [role]), el('span', { class: 'muted' }, [palette[role]])]))),
+    el('h3', {}, [s.figurePlays]),
+    el('div', { class: 'figures' }, BODY_IDS.map((id) => exercisePlayer({ exercise: shown, body: bodyOf(id), words: { description: s.figureDoes, play: s.play, pause: s.pause }, still: matchMedia('(prefers-reduced-motion: reduce)').matches }).element)),
+    el('h3', {}, [s.figureStill]),
+    el('div', { class: 'figures' }, BODY_IDS.map((id) => exerciseStills(shown, bodyOf(id), s.figureDoes))),
+    el('h3', {}, [s.figureMap]),
+    el('div', { class: 'figures' }, BODY_IDS.map((id) => muscleMap(bodyOf(id), highlightsOf(shown), s.figureMap))),
+  ]);
 
   document.title = s.title;
   document.head.append(el('style', {}, [GALLERY_CSS]));

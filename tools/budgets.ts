@@ -123,6 +123,14 @@ export const MEASUREMENTS: { readonly [K in BudgetId]: Measurement } = {
       'page shows its answer, for each kind of control: a first-run button, a tab, a setting and Undo. The slowest counts.',
     by: 'tests/browser/taps.test.ts',
   },
+  figureMoment: {
+    status: 'in-browser',
+    how:
+      'In Chromium with the CPU slowed four times, as on a phone: the time the page works for each picture of sit to stand, ' +
+      'with its muscles and chair, over two seconds of it playing: working it out, writing it and laying it out. The middle ' +
+      'one counts. The owner\'s own phones are the last word.',
+    by: 'tests/browser/figure.test.ts',
+  },
   yearOfFacts: {
     status: 'pending',
     until: '1.5',

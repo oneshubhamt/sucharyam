@@ -1,0 +1,90 @@
+/**
+ * The shape of an exercise in the library (PLAN §10, "One library"): made once, for the gym,
+ * physiotherapy and yoga alike, and shown as the simple drawing or the 3D figure from the same data.
+ * Entries live in `content/exercises/`; `tests/exercises.test.ts` holds each to what it says of itself.
+ */
+
+import type { JointAngle, Motion } from './figure.ts';
+import type { MuscleId } from './muscles.ts';
+
+/** Where browsing can start; never a wall (owner, 16 Dec 2026). The list can grow. */
+export const COLLECTIONS = ['gym', 'physio', 'yoga'] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+
+export const EXERCISE_KINDS = ['strength', 'cardio', 'yoga', 'mobility', 'balance', 'stretch', 'breathing'] as const;
+export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
+
+export const POSITIONS = ['chair', 'floor', 'standing'] as const;
+export type Position = (typeof POSITIONS)[number];
+
+export const EQUIPMENT = ['chair', 'mat', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
+export type Equipment = (typeof EQUIPMENT)[number];
+
+/** How an amount of it is given. */
+export const DOSE_TYPES = ['reps', 'time', 'distance'] as const;
+export type DoseType = (typeof DOSE_TYPES)[number];
+
+/** What to take care over before prescribing it. A plan's checks read these. */
+export const PRECAUTIONS = ['balance', 'knee-load', 'hip-load', 'back-load', 'shoulder-load', 'deep-knee-bend', 'deep-hip-bend', 'breath-holding'] as const;
+export type Precaution = (typeof PRECAUTIONS)[number];
+
+/**
+ * Words in the app's languages. Hindi and Kannada are left out until they have been through the review in
+ * docs/LANGUAGE.md; an exercise in anyone's plan needs all three (package S.2).
+ */
+export interface Words {
+  readonly en: string;
+  readonly hi?: string;
+  readonly kn?: string;
+}
+
+/** The least and most a joint moves through, in degrees (`figure.ts`). */
+export type Range = readonly [least: number, most: number];
+
+export interface Source {
+  readonly title: string;
+  readonly url?: string;
+  /** What was taken from it. */
+  readonly gives: string;
+}
+
+export interface Exercise {
+  /** Lowercase words joined by hyphens. Never renamed or used again. */
+  readonly id: string;
+  /** 1, then one more for each change to a checked exercise. Earlier versions stay in the library. */
+  readonly version: number;
+  readonly name: Words;
+  readonly otherNames: readonly Words[];
+  /** What the figure is doing, in one sentence, for a screen reader. */
+  readonly description: Words;
+  readonly steps: readonly Words[];
+  readonly kind: ExerciseKind;
+  readonly collections: readonly Collection[];
+  /** The hardest working first: tinted most, less and least. */
+  readonly muscles: {
+    readonly primary: readonly MuscleId[];
+    readonly secondary: readonly MuscleId[];
+    readonly tertiary: readonly MuscleId[];
+  };
+  readonly equipment: readonly Equipment[];
+  readonly position: Position;
+  readonly dose: DoseType;
+  readonly precautions: readonly Precaution[];
+  /** How it is done, precisely. */
+  readonly how: {
+    readonly start: Words;
+    readonly movement: Words;
+    /** The range at each joint that matters; the animation stays inside every one. */
+    readonly ranges: Readonly<Partial<Record<JointAngle, Range>>>;
+    readonly tempo: Words;
+    readonly breathing: Words;
+    readonly mistakes: readonly Words[];
+    readonly avoid: readonly Words[];
+  };
+  readonly sources: readonly Source[];
+  /** Who checked it and when, or null while nobody has. The physio collection needs the owner's sister's check. */
+  readonly checked: { readonly by: string; readonly on: string } | null;
+  /** The exercise this one varies; it inherits nothing from it. */
+  readonly variantOf?: string;
+  readonly motion: Motion;
+}

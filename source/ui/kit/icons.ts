@@ -34,6 +34,8 @@ const DRAWINGS = {
   close: ['M6 6l12 12M18 6 6 18'],
   check: ['M5 12.5l4.5 4.5L19 7.5'],
   search: ['M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 1 1 0-13z', 'M15.5 15.5 20 20'],
+  play: ['M8 5l11 7-11 7z'],
+  pause: ['M8 5v14M16 5v14'],
   chevron: ['M9 5l7 7-7 7'],
   info: ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M12 11v6M12 7.5v.5'],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
