@@ -28,13 +28,37 @@ The owner's rule is the go-ahead to use separate agents for this. **Every line c
 2. **Write blind.** Three writers, one of them a different model, each get only the `brief` packet (the English, where it shows, who reads it) and write their own line for each. They never see ours.
 3. **Read back blind.** One reader gets only the `bare` packet (our lines, numbered) and says in English what each plainly means, what pressing it would do, and any second reading. Every mismatch with what was meant is a fault.
 4. **Attack.** One critic gets the `full` packet and tries to prove each line wrong: meaning, bookish or stiff words, phrasing carried over from English or Hindi, grammar and spelling, an embarrassing or frightening second reading, coldness or blame, the wrong word for its place, one idea under two words. A needless change counts as a fault too.
-5. **Judge blind.** Where versions differ, two judges, one of them a different model, get them shuffled and unlabelled and choose. About one line in ten also carries a **planted fault** (a wrong meaning, a grammar slip, a stiff word). A judge who misses more than one planted fault in five is not trusted, and another is asked.
+5. **Judge blind.** Where versions differ, two judges, one of them a different model, get them shuffled and unlabelled and choose. About one line in ten also carries a **planted fault**, made as set out below. A judge who misses more than one planted fault in five is not trusted, and another is asked.
 6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list. The owner's word settles any line: सरल, the Simple presentation's name, is the owner's choice over the reviewers' आसान, so later reviews leave it.
 7. **Read the result back** (step 3 again, for the changed lines, by a new reader who also reads the whole list as one voice) and repair what is found.
 8. **Look** at the changed lines on the real screens at 390 px, in Simple at its text size: nothing cut, wrapped badly or misplaced.
 9. **Record:** `npm run words -- record hi blind 2026-12-22`, and in [STATUS](STATUS.md) what changed and what the reviewers could not agree on. Those lines go first to the native reader.
 
-**A small edit takes a smaller review.** For up to about five lines: two blind writers, one blind reader-back and one judge, who is also the critic. It is never the author of the line alone.
+**A small edit takes a smaller review.** For up to about five lines, four agents: two blind writers, one of them a different model, one blind reader-back, and one judge, who is also the critic and gets at least two planted faults. It is never the author of the line alone.
+
+### Planted faults
+
+They must be hard enough to tell a good judge from a careless one. In the first run every judge caught all twelve, because most were plain: a meaning reversed, a wrong gender, an official word.
+
+- **At least half are subtle:** a line that is good by itself but wrong for its place or reader; a shade of meaning lost ("only the coming year" for "a year either way"); a second reading heard only when the line stands alone on a button; a faint reproach; a word that breaks the one-idea-one-word rule; one wrong case ending, nukta or joined letter.
+- **The rest are plain,** to catch a judge who is not reading.
+- Faults the reviews have really found are the best source ("The first full run", below).
+- Each is written before judging, with what is wrong with it, and is truly a fault, not a matter of taste.
+- Plain and subtle catches are counted apart, and STATUS gives both. The one-in-five limit is on all of them together. If every judge catches every subtle one, the next review's are made harder.
+
+### Models and effort
+
+Set these when starting the agents (owner, 22 Dec 2026); left alone, an agent takes the session's own effort or its model's.
+
+| Role | Model | Effort |
+|---|---|---|
+| Blind writers | The session's; one writer a different model | medium |
+| Blind reader-back (step 3) | The session's | medium |
+| Critic | The session's | high |
+| Judges | The session's; one judge a different model | high |
+| Last reader (step 7) | The session's | high |
+
+A different model here is still a near relative, so agreement among the reviewers is weaker evidence than it looks: in the first run all of them chose आसान, and the owner chose सरल. More agents or more effort do not cure that; rounds 2 and 3 do.
 
 Reviewers are told to open nothing but their own folder, and their packets hold no names, nor anything about the family or the patients beyond the two descriptions above. **The blindness has a limit:** an agent starts with this repository's instructions in view, so it knows what kind of app this is; what it does not see is our wording, or whose version is whose.
 
