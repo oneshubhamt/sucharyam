@@ -107,7 +107,7 @@ The exercise library, figures, recordings, words, fonts and food tables are the 
 - A missing key stops the app and changes nothing.
 - A command that fails part-way, two tabs, and undo behave as they do today, in Chromium and in Safari's engine.
 - Both kinds of file are opened by a second program (Node's own cryptography), so the format is what this page says and not only what the app does.
-- A year of facts still loads within its budget on a slowed phone ([BUILD §3](BUILD.md)). *Unknown until measured.*
+- A year of facts still opens quickly on a slowed phone ([BUILD §3](BUILD.md)). *Tried alone on 22 Dec 2026, outside the app:* 6,000 entries of 256 bytes decrypt in about 0.4 second in Chromium slowed six times (reading them from the database takes 0.3 second more, encrypted or not), one day's in 3 ms, and encrypting an entry takes about 0.1 ms. So the app opens on today's entries first and reads the year behind it. A real phone is still to be measured.
 
 ## 8. Still to be decided
 
