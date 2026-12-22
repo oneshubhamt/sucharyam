@@ -25,7 +25,7 @@
 
 | | What | Who | When | Before |
 |---|---|---|---|---|
-| 15 | **The man standing still,** beside the library's own muscles: does he look right? | You, then your sister | When Claude sends the picture | Any more anatomy |
+| 15 | **The man standing still,** beside the library's own muscles: does he look right? | You, then your sister | **Now:** the picture was sent on 22 Dec | Any more anatomy |
 | 16 | **The figure's look and smoothness** on your phone | You | When the new bodies are on the page | Drawing exercises in quantity |
 | 17 | **Check each exercise as it moves:** position, range, what to avoid | Your sister, in person | In batches of about ten | A patient or your mother is given it |
 | 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |
@@ -38,6 +38,7 @@
 | 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
+| 28 | **Ask Z-Anatomy's makers** whether three of their muscles may be used in this app (Claude drafts the letter). Their licence asks that what is made from their shapes is shared on the same terms; a page of theirs, which only one of two readers could open, is said to ask the same of an app's code | You | Now, if the man is approved | Detailed is offered in the app |
 
 ## Done
 

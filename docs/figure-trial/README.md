@@ -12,6 +12,8 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **A tr
 
 `corrections-unfinished.tar.gz` holds the source files three agents were changing when the work was paused (owner, 22 Dec 2026), whole files, not finished, not reviewed and not to be run unread: `one/` (arms, and resting on the bed and chair), `bodies/` (slimmer, healthier bodies and closer clothes; furthest along) and `torso/` (the redrawn muscle outline, likely to be dropped).
 
+`standing-man.tar.gz` holds the first step of the new start (22 Dec 2026): the man standing, made from BodyParts3D's own 3D shapes, not moved, with three shapes borrowed from Z-Anatomy (rectus abdominis, latissimus dorsi, thoracolumbar fascia). The scripts, a picture beside the atlas, and `REAL.md`: what was done, what is still wrong, and what bending will need.
+
 **Left out, to be fetched again:** the knee's finished files, until its licence is settled (below), and the sources: MakeHuman's base mesh, targets, rig and textures (from MPFB; CC0 by the project's own licence page), BodyParts3D (CC BY 4.0) and Open Knee(s), specimen oks003 (CC BY 4.0 in its archive; an older file on the same site says share-alike, so its authors are asked before it ships). Paths in the scripts point at the machine they were made on.
 
 **One trap:** the hair pack's bun, `rehmanpolanski_hair_bun_brown`, is CC0 in its index and AGPL in its own file. It is not used; the hair is drawn from the skull's shape. Read each file's own header, not only the index.
