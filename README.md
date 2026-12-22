@@ -47,6 +47,7 @@ npm run typecheck   # The type gate: admission of every file, then the five comp
 npm run lint        # oxlint's type-aware rules, once per project
 npm test            # Unit tests beside the code, the repository-wide tests and the browser journeys (TZ=Asia/Kolkata);
                     #   then, alone, the tests that time the app in Chromium
+npm run test:safari # The browser journeys again, in Safari's engine (needs: npx playwright install webkit)
 npm run build       # The new app into dist/ (never committed)
 npm run stage       # A release for Firebase, into dist/firebase/ (needs everything committed, and the network); deploys nothing. "-- study" for the study's address
 npm run words       # What the Hindi and Kannada lines still need (docs/LANGUAGE.md)

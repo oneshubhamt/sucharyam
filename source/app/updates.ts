@@ -34,8 +34,8 @@ export interface UpdatesParts {
   readonly workers: Workers | null;
   /** Resolves once no write is under way. */
   readonly settled: () => Promise<void>;
-  /** The addresses of the files the page has fetched so far, once any font still on its way has arrived. */
-  readonly fetched: () => Promise<readonly string[]>;
+  /** Tells the addresses of the files the page has fetched so far, then of each further one as it arrives. */
+  readonly watchFetched: (tell: (addresses: readonly string[]) => void) => void;
   readonly reload: () => void;
   readonly now: () => Temporal.Instant;
 }
@@ -91,10 +91,13 @@ export class Updates {
     });
     this.watch(registration, registration.waiting ?? registration.installing);
     const { active } = await workers.ready;
-    // Once it is in charge it sees every request; what was fetched before that, it is told of.
-    if (active !== null) await reached(active, 'activated');
-    const fetched = await this.parts.fetched();
-    if (active !== null) ask(active, { ask: 'keep', paths: fetched.slice(0, PRODUCTION_LIMITS.workerKeepMaxPaths) });
+    if (active === null) return;
+    // Once it is in charge it sees every request. What was asked for before that, it is told of, a font
+    // that arrives only afterwards included.
+    await reached(active, 'activated');
+    this.parts.watchFetched((addresses) => {
+      ask(active, { ask: 'keep', paths: addresses.slice(0, PRODUCTION_LIMITS.workerKeepMaxPaths) });
+    });
   }
 
   /** The person came back to the app: looks for a new version, unless it looked within the last hour. */

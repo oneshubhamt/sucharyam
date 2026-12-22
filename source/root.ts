@@ -246,9 +246,14 @@ export async function start(): Promise<void> {
     {
       workers: 'serviceWorker' in navigator ? navigator.serviceWorker : null,
       settled: async () => open.session?.settled(),
-      fetched: async () => {
-        await document.fonts.ready;
-        return performance.getEntriesByType('resource').map((entry) => entry.name);
+      watchFetched: (tell) => {
+        const pass = (entries: PerformanceEntryList): void => {
+          tell(entries.map((entry) => entry.name));
+        };
+        new PerformanceObserver((list) => {
+          pass(list.getEntries());
+        }).observe({ type: 'resource' });
+        pass(performance.getEntriesByType('resource'));
       },
       reload: retry,
       now: () => environment.now(),

@@ -284,6 +284,8 @@ describe('the study setup', () => {
       await page.waitForTimeout(500);
       assert.equal(await page.locator('#undo').count(), 0, 'the line waits for the finger');
       const top = await page.evaluate(() => {
+        // At the foot of the screen, where the line would lie over it.
+        document.querySelector('#setup-change')?.scrollIntoView({ block: 'end' });
         const box = document.querySelector('#setup-change')?.getBoundingClientRect();
         if (box === undefined) return null;
         return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('button')?.id;

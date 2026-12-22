@@ -6,11 +6,12 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium, type Browser } from 'playwright';
+import type { Browser } from 'playwright';
 import { buildApp, type BuildResult } from '../../tools/build-app.ts';
 import { headerRules } from '../../tools/hosting.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder } from '../../tools/serve.ts';
+import { launchBrowser } from './engine.ts';
 
 export interface Versions {
   readonly origin: string;
@@ -19,7 +20,9 @@ export interface Versions {
   readonly next: BuildResult;
   /** The folder being served, for a test that spoils a deployment. */
   readonly live: string;
+  /** Puts a version on the address, and the host back on the network. */
   deploy(version: BuildResult): void;
+  unplug(): void;
   close(): Promise<void>;
 }
 
@@ -43,14 +46,20 @@ export async function serveVersions(): Promise<Versions> {
   };
   deploy(first);
   const served = await serveFolder(live, { rules: headerRules(first.bootHash) });
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
   return {
     origin: served.origin,
     browser,
     first,
     next,
     live,
-    deploy,
+    deploy: (version) => {
+      deploy(version);
+      served.plug();
+    },
+    unplug: () => {
+      served.unplug();
+    },
     close: async () => {
       await browser.close();
       await served.close();

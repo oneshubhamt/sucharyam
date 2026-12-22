@@ -13,7 +13,15 @@ What is true now, what comes next, and what waits on whom. Kept by each session 
 - **The largest text fits the smallest phone** (200% at 320 px, in all three languages). Before, the tab bar ran off the screen, and More, the way to settings, could not be reached.
 - **The arrow keys** move between the presentations without choosing one; Space or Enter chooses.
 
-*Proof:* `npm run check` passes. Each new browser test was watched to fail without its fix. Tried in Chromium only, not on a real phone or in Safari.
+*Proof:* `npm run check` passes. Each new browser test was watched to fail without its fix.
+
+**The journeys also run in Safari's engine** (owner, 22 Dec 2026): `npm run test:safari`, and on GitHub at every push. The first run found faults, now fixed:
+
+- A second tap within a few milliseconds of the first could be lost (any browser).
+- The page jumped after each save, and the text-size button could leave the finger (Safari).
+- On a first visit in Kannada, its typeface was sometimes not kept for offline use (any browser).
+
+This is close to an iPhone, not one: the owner's own try on a phone still matters.
 
 **Ready for the study (owner, 22 Dec 2026):** the session record now holds the versions shown and how much was done, and the app can be staged for the study's own address. The third accepted change, a simple export, is part of S.2b.
 
@@ -36,7 +44,6 @@ What is true now, what comes next, and what waits on whom. Kept by each session 
 
 | Recommendation | Why |
 |---|---|
-| The browser tests also run in Safari's engine | The iPhone is untested; it needs a second test browser |
 | Claude drafts the exercise list from published NHS leaflets, for your sister to correct | S.2c waits on it |
 | One 3D body with two looks, clothed and anatomical, after a small trial of one leg bending on a phone | One figure to make and check instead of two; it changes the plan of 16 Dec ([PLAN §10](PLAN.md)). The simple drawing stays for the study either way |
 

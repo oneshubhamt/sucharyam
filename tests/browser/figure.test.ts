@@ -7,12 +7,13 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { after, before, describe, it } from 'node:test';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
 import { PERFORMANCE_BUDGETS } from '../../contracts/performance-budgets.ts';
 import { judge } from '../../tools/budgets.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
+import { chromiumOnly, launchBrowser } from './engine.ts';
 
 let scratch = '';
 let served: Served;
@@ -22,7 +23,7 @@ before(async () => {
   scratch = makeScratchDir('figure');
   const built = await buildGallery({ outDir: relativeTo(ROOT, scratch) });
   served = await serveFolder(built.outDir);
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 after(async () => {
@@ -103,7 +104,7 @@ describe('the moving figure', () => {
     }
   });
 
-  it('draws each picture within its budget on a slowed phone', async (t) => {
+  it('draws each picture within its budget on a slowed phone', { skip: chromiumOnly("only it can be slowed to a phone's speed") }, async (t) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
       // Times each picture's own work, whoever asks for it, from before anything on the page can ask.

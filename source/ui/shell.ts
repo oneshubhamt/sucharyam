@@ -89,6 +89,8 @@ export class AppShell {
   private wrote: TextKey | null = null;
   /** Resolves once nothing is pressed: a control drawn anew under a finger, or covered by the undo line, would lose its tap. */
   private released: Promise<void> = Promise.resolve();
+  /** The id of the control last focused, tapped or clicked. */
+  private used: string | null = null;
 
   private readonly noticesArea = el('div', { class: 'notices' });
   private readonly main = el('main', { id: 'screen' });
@@ -145,7 +147,20 @@ export class AppShell {
     }, session.untilNextDay(timeZone));
   }
 
+  /** Waits until nothing is pressed. A press that begins while an earlier one is being waited for is waited for too. */
+  private async untilReleased(): Promise<void> {
+    for (let press: Promise<void> | null = null; press !== this.released; ) {
+      press = this.released;
+      await press;
+    }
+  }
+
   private watchPresses(): void {
+    // Safari gives a button no focus when it is tapped, so what was last used is remembered here.
+    const use = (event: Event): void => {
+      this.used = event.target instanceof Element ? (event.target.closest('[id]')?.id ?? null) : null;
+    };
+    for (const using of ['focusin', 'click']) this.parts.container.addEventListener(using, use, true);
     let release: (() => void) | null = null;
     this.parts.container.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button !== 0 || release !== null) return;
@@ -166,7 +181,7 @@ export class AppShell {
   /** Reads the settings and the study setup again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
     const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
-    await this.released;
+    await this.untilReleased();
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
     if (stored === null || this.saving > 0) return;
     this.settings = stored;
@@ -179,7 +194,7 @@ export class AppShell {
 
   /** A new version is ready: says so in one line, even if the line for an earlier one was closed. */
   async offerUpdate(): Promise<void> {
-    await this.released;
+    await this.untilReleased();
     this.updateClosed = false;
     this.drawNotices();
   }
@@ -225,7 +240,7 @@ export class AppShell {
     this.generation += 1;
     const generation = this.generation;
     const loaded = await SCREENS[screen].load();
-    await this.released;
+    await this.untilReleased();
     if (generation !== this.generation) return;
 
     const focused = document.activeElement;
@@ -240,7 +255,8 @@ export class AppShell {
     } else if (keepFocus !== null) {
       const again = document.getElementById(keepFocus);
       if (again === null) focusHeading(this.main);
-      else again.focus();
+      // Drawn again, not moved: the page stays where the person left it (Safari would centre the control).
+      else again.focus({ preventScroll: true });
     }
   }
 
@@ -289,16 +305,17 @@ export class AppShell {
     }
     if (this.saving > 0) return;
     await this.follow();
-    await this.released;
+    await this.untilReleased();
     if (this.wrote === null) this.drawFoot();
     else this.offerUndo(this.wrote);
   }
 
   /** Shows a change before it is saved. The control that made it stays where it was, under the finger, as sizes change. */
   private show(preview: Preview): void {
+    const id = this.used;
     const place = (): number | null => {
-      const focused = document.activeElement;
-      return focused !== null && this.main.contains(focused) ? focused.getBoundingClientRect().top : null;
+      const control = id === null ? null : document.getElementById(id);
+      return control !== null && this.main.contains(control) ? control.getBoundingClientRect().top : null;
     };
     const before = place();
     const steady = (): void => {
@@ -329,7 +346,7 @@ export class AppShell {
   /** Takes the undo line away when its time is up, but not from under a finger already on it. */
   private async endUndo(label: TextKey): Promise<void> {
     const timer = this.undoTimer;
-    await this.released;
+    await this.untilReleased();
     // Pressed, or offered again for a later change, while it waited.
     if (this.undoTimer !== timer || this.undoLabel !== label) return;
     this.undoLabel = null;
@@ -384,7 +401,7 @@ export class AppShell {
             focusHeading(this.main);
           },
         });
-    this.noticesArea.replaceChildren(
+    const drawn = el('div', {}, [
       ...(update === null ? [] : [update]),
       ...showing
         .filter((key) => !this.closed.has(key))
@@ -400,7 +417,9 @@ export class AppShell {
           shown.dataset['notice'] = key;
           return shown;
         }),
-    );
+    ]);
+    // Lines already there are left alone: drawing them anew above what is being read moves the page in Safari.
+    if (drawn.innerHTML !== this.noticesArea.innerHTML) this.noticesArea.replaceChildren(...drawn.childNodes);
   }
 
   private drawTabs(): void {

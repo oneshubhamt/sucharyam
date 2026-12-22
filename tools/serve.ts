@@ -22,6 +22,9 @@ const TYPES: Readonly<Record<string, string>> = {
 
 export interface Served {
   readonly origin: string;
+  /** Stops answering, as a host does for a phone with no network, until `plug`. For the journeys that go offline. */
+  unplug(): void;
+  plug(): void;
   close(): Promise<void>;
 }
 
@@ -33,7 +36,12 @@ export interface ServeOptions {
 }
 
 export async function serveFolder(folder: string, { port = 0, rules }: ServeOptions = {}): Promise<Served> {
+  let plugged = true;
   const server = http.createServer((request, response) => {
+    if (!plugged) {
+      request.socket.destroy();
+      return;
+    }
     const { pathname } = new URL(request.url ?? '/', 'http://127.0.0.1');
     if (pathname === '/favicon.ico') {
       response.writeHead(204).end();
@@ -57,6 +65,13 @@ export async function serveFolder(folder: string, { port = 0, rules }: ServeOpti
   if (address === null || typeof address !== 'object') throw new Error('The server has no address.');
   return {
     origin: `http://127.0.0.1:${String(address.port)}`,
+    unplug: () => {
+      plugged = false;
+      server.closeAllConnections();
+    },
+    plug: () => {
+      plugged = true;
+    },
     close: () =>
       new Promise((resolve) => {
         server.closeAllConnections();

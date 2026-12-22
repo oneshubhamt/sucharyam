@@ -9,13 +9,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { PERFORMANCE_BUDGETS } from '../../contracts/performance-budgets.ts';
 import { judge } from '../../tools/budgets.ts';
+import { chromiumOnly, goOffline } from './engine.ts';
 import { journey, makePerson, openApp, openHarness, site } from './pages.ts';
 
 const PHONE_SLOWDOWN = 4;
 const TRIES = 5;
 
 describe('the offline-start budget', () => {
-  it('shows a usable Today within the budget, offline, on a slowed CPU', async (t) => {
+  it('shows a usable Today within the budget, offline, on a slowed CPU', { skip: chromiumOnly("only it can be slowed to a phone's speed") }, async (t) => {
     const times: number[] = [];
     await journey(async (context) => {
       const harness = await openHarness(context);
@@ -24,7 +25,7 @@ describe('the offline-start budget', () => {
       const visit = await openApp(context);
       await visit.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
       await visit.close();
-      await context.setOffline(true);
+      await goOffline(context, site);
 
       await context.addInitScript(() => {
         const watch = new MutationObserver(() => {

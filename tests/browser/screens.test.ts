@@ -22,6 +22,7 @@ import { RULES } from '../../source/core/rules.ts';
 import { decodeStartupMirror } from '../../source/domain/startup-mirror.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
+import { ENGINE } from './engine.ts';
 import type { NewPerson } from './harness.ts';
 import { journey, makePerson, openApp, openHarness, readMirror, rootOf, site, storedSettings } from './pages.ts';
 
@@ -386,13 +387,13 @@ describe('the day', () => {
         await page.click('#first-run-simple');
         await waitForScreen(page, 'today');
         const shown = async (): Promise<string | null> => page.locator('.day-date').textContent();
-        assert.equal(await shown(), 'Tuesday, 22 December', '03:30 on Wednesday is still Tuesday');
+        assert.match((await shown()) ?? '', /^Tuesday,? 22 December$/u, '03:30 on Wednesday is still Tuesday');
         await page.clock.runFor(29 * 60 * 1000);
-        assert.equal(await shown(), 'Tuesday, 22 December', '03:59');
+        assert.match((await shown()) ?? '', /^Tuesday,? 22 December$/u, '03:59');
         await page.clock.runFor(2 * 60 * 1000);
-        await page.waitForFunction(() => document.querySelector('.day-date')?.textContent === 'Wednesday, 23 December');
+        await page.waitForFunction(() => /^Wednesday,? 23 December$/u.test(document.querySelector('.day-date')?.textContent ?? ''));
         await page.clock.runFor(24 * 60 * 60 * 1000);
-        await page.waitForFunction(() => document.querySelector('.day-date')?.textContent === 'Thursday, 24 December');
+        await page.waitForFunction(() => /^Thursday,? 24 December$/u.test(document.querySelector('.day-date')?.textContent ?? ''));
       },
       { timezoneId: 'Asia/Kolkata' },
     );
@@ -410,6 +411,8 @@ describe('settings', () => {
       await page.waitForFunction((title) => document.querySelector('main h1')?.textContent === title, hindi['settings.title']);
       assert.equal((await rootOf(page)).lang, 'hi');
       assert.equal(await page.locator('nav.tabs a').first().textContent(), 'आज', 'the tab bar speaks Hindi too');
+      // The change shows before it is saved; the undo line comes once it is.
+      await page.waitForSelector('#undo');
       const mirror = decodeStartupMirror(await readMirror(page));
       assert.ok(mirror.status === 'read' && mirror.mirror.lang === 'hi', 'the mirror follows');
       assert.equal(await page.locator('#undo').textContent(), hindi['undo.button']);
@@ -442,8 +445,11 @@ describe('settings', () => {
       async (context) => {
         const { page, profile } = await openAs(context, OWNER, '#/settings');
         await waitForScreen(page, 'settings');
-        const slow = await context.newCDPSession(page);
-        await slow.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+        if (ENGINE === 'chromium') await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: 6 });
+        // Measured once the fonts are in: their arrival moves everything below them.
+        await page.evaluate(async () => {
+          await document.fonts.ready;
+        });
         const box = await page.locator('#scale-more').boundingBox();
         assert.ok(box !== null);
         const taps = 5;

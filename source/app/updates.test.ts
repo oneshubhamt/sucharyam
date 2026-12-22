@@ -8,7 +8,7 @@ describe('new versions', () => {
   it('are nothing to a browser without service workers: the app goes on, and applying only reloads', async () => {
     let reloads = 0;
     const updates = new Updates(
-      { workers: null, settled: () => Promise.resolve(), fetched: () => Promise.resolve([]), reload: () => (reloads += 1), now: () => Temporal.Instant.from('2026-12-22T05:30:00Z') },
+      { workers: null, settled: () => Promise.resolve(), watchFetched: () => null, reload: () => (reloads += 1), now: () => Temporal.Instant.from('2026-12-22T05:30:00Z') },
       () => assert.fail('nothing can be ready'),
     );
     await updates.start();
@@ -31,7 +31,7 @@ describe('new versions', () => {
       },
     });
     const updates = new Updates(
-      { workers: { register: () => Promise.resolve(registration), ready: Promise.resolve(registration) }, settled: () => Promise.resolve(), fetched: () => Promise.resolve([]), reload: () => null, now: () => now },
+      { workers: { register: () => Promise.resolve(registration), ready: Promise.resolve(registration) }, settled: () => Promise.resolve(), watchFetched: () => null, reload: () => null, now: () => now },
       () => null,
     );
     await updates.start();

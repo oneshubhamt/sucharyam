@@ -14,13 +14,14 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { after, before, describe, it } from 'node:test';
-import { chromium, type Browser, type Page } from 'playwright';
+import type { Browser, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { REM_PX } from '../../source/ui/kit/tokens.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
+import { launchBrowser } from './engine.ts';
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
@@ -48,7 +49,7 @@ before(async () => {
   scratch = makeScratchDir('gallery');
   const built = await buildGallery({ outDir: relativeTo(ROOT, scratch) });
   served = await serveFolder(built.outDir);
-  browser = await chromium.launch();
+  browser = await launchBrowser();
 });
 
 after(async () => {

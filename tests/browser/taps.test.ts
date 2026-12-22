@@ -12,6 +12,7 @@ import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
 import { PERFORMANCE_BUDGETS } from '../../contracts/performance-budgets.ts';
 import { judge } from '../../tools/budgets.ts';
+import { chromiumOnly } from './engine.ts';
 import type { NewPerson } from './harness.ts';
 import { journey, makePerson, openApp, openHarness } from './pages.ts';
 
@@ -88,7 +89,7 @@ async function openOwner(context: BrowserContext, hash: string): Promise<Page> {
 }
 
 describe('the tap-response budget', () => {
-  it('answers every kind of tap within the budget on a slowed CPU', async (t) => {
+  it('answers every kind of tap within the budget on a slowed CPU', { skip: chromiumOnly("only it can be slowed to a phone's speed") }, async (t) => {
     const times = new Map<string, number[]>();
     const note = (control: string, value: number): void => {
       times.set(control, [...(times.get(control) ?? []), value]);

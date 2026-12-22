@@ -51,6 +51,36 @@ jobs:
       - name: Run every gate
         run: npm run check
 
+  safari:
+    # The same browser journeys in the engine of Safari and every iPhone browser (owner, 22 Dec 2026).
+    name: npm run test:safari
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
+      - name: Install the pinned npm (package.json's packageManager)
+        working-directory: ${{ runner.temp }}
+        run: npm install --global "$(node -p "require(process.env.GITHUB_WORKSPACE + '/package.json').packageManager")"
+
+      - name: Install the pinned toolchain
+        run: npm ci
+
+      - name: Install Safari's engine for the browser journeys
+        run: npx playwright install --with-deps webkit
+
+      - name: Run the browser journeys in it
+        run: npm run test:safari
+
   audit:
     # Known advisories in the lockfile. It needs the network, so it runs here rather than in npm run check.
     name: npm audit

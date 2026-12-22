@@ -8,20 +8,22 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
-import { chromium, type Browser } from 'playwright';
+import type { Browser } from 'playwright';
 import { buildApp, type BuildResult } from '../../tools/build-app.ts';
 import { headerRules } from '../../tools/hosting.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder } from '../../tools/serve.ts';
+import { launchBrowser } from './engine.ts';
 
 export interface Site {
   readonly origin: string;
   readonly browser: Browser;
   readonly built: BuildResult;
+  unplug(): void;
   close(): Promise<void>;
 }
 
-/** Builds the app (and the harness page, `harness.html`), serves it, and launches Chromium. */
+/** Builds the app (and the harness page, `harness.html`), serves it, and launches the browser. */
 export async function serveSite(name: string): Promise<Site> {
   const scratch = makeScratchDir(name);
   const site = path.join(scratch, 'site');
@@ -43,12 +45,15 @@ export async function serveSite(name: string): Promise<Site> {
   );
 
   const served = await serveFolder(site, { rules: headerRules(built.bootHash) });
-  const browser = await chromium.launch();
+  const browser = await launchBrowser();
 
   return {
     origin: served.origin,
     browser,
     built,
+    unplug: () => {
+      served.unplug();
+    },
     close: async () => {
       await browser.close();
       await served.close();

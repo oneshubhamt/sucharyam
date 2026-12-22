@@ -21,6 +21,7 @@ import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
+import { ENGINE, chromiumOnly, goOffline } from './engine.ts';
 import { serveVersions } from './versions.ts';
 
 const versions = await serveVersions();
@@ -56,7 +57,7 @@ async function journey(work: (context: BrowserContext) => Promise<void>, options
 }
 
 /** A font whose letters were never on screen while online is not there offline: the phone's own letters stand in. */
-const UNUSED_FONT = /ERR_FAILED .*\.woff2$/u;
+const UNUSED_FONT = ENGINE === 'chromium' ? [/ERR_FAILED .*\.woff2$/u] : [/^TypeError: Load failed$/u, /\/assets\/[^ ]*\.woff2\.?$/u];
 
 async function started(page: Page): Promise<void> {
   await page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined);
@@ -132,20 +133,20 @@ describe('opening offline', () => {
   it('works after one visit, on every screen, with none opened before but Today', async () => {
     await journey(async (context) => {
       await (await firstVisit(context)).close();
-      await context.setOffline(true);
+      await goOffline(context, versions);
       for (const screen of [...PLACE_IDS, 'settings'] as const) {
         const page = await open(context, `#/${screen}`);
         await page.waitForSelector(`main[data-screen="${screen}"] h1`);
         assert.equal(await page.getAttribute('html', 'data-start'), 'ready');
         await page.close();
       }
-    }, {}, [UNUSED_FONT]);
+    }, {}, UNUSED_FONT);
   });
 
   it("works on a patient's phone: the door and the study setup open and save with no network, in Kannada", async () => {
     await journey(async (context) => {
       await (await firstVisit(context, 'kn', 'simple')).close();
-      await context.setOffline(true);
+      await goOffline(context, versions);
       const page = await open(context);
       await page.click('#family-door');
       await page.click('#door-open');
@@ -155,14 +156,14 @@ describe('opening offline', () => {
       await page.click('#setup-handover');
       await page.waitForSelector('main[data-screen="today"]');
       assert.equal(await page.textContent('#family-door'), wordsFor('kn')['simple.study-door']);
-    }, {}, [UNUSED_FONT]);
+    }, {}, UNUSED_FONT);
   });
 
   it('works for a visitor who left before the first run, and saves what they then choose', async () => {
     await journey(async (context) => {
       const page = await open(context);
       await keptForOffline(page);
-      await context.setOffline(true);
+      await goOffline(context, versions);
       await page.reload();
       await started(page);
       await page.click('#first-run-hi');
@@ -171,7 +172,7 @@ describe('opening offline', () => {
       await page.reload();
       await started(page);
       assert.deepEqual([await page.getAttribute('html', 'lang'), await page.getAttribute('html', 'data-start')], ['hi', 'ready']);
-    }, {}, [UNUSED_FONT]);
+    }, {}, UNUSED_FONT);
   });
 
   it('keeps the Hindi fonts once they are used, and shows Hindi in them offline', async () => {
@@ -183,7 +184,7 @@ describe('opening offline', () => {
       const font = versions.first.offline.find((file) => file.path.includes('noto-sans-devanagari-400'));
       assert.ok(font?.keep === 'later');
       await untilKept(page, () => Promise.resolve([`${versions.origin}/${font.path}`]));
-      await context.setOffline(true);
+      await goOffline(context, versions);
       const offline = await open(context);
       await offline.waitForFunction(() => [...document.fonts].some((face) => face.family.includes('Devanagari') && face.status === 'loaded'));
     });
@@ -199,7 +200,7 @@ describe('opening offline', () => {
       const fallback = versions.first.offline.filter((file) => file.keep === 'no-temporal').map((file) => `${versions.origin}/${file.path}`);
       assert.ok(fallback.length > 0);
       await untilKept(page, () => Promise.resolve(fallback));
-      await context.setOffline(true);
+      await goOffline(context, versions);
       assert.equal(await (await open(context)).getAttribute('html', 'data-start'), 'ready');
     });
   });
@@ -232,7 +233,7 @@ describe('a new version', () => {
       assert.equal(await page.getAttribute('html', 'data-start'), 'ready', 'the person is still there');
       assert.equal(await page.locator('#update').count(), 0);
 
-      await context.setOffline(true);
+      await goOffline(context, versions);
       await page.goto(`${versions.origin}/#/body`);
       await page.waitForFunction(() => document.documentElement.dataset['nextVersion'] === 'yes');
     });
@@ -244,7 +245,7 @@ describe('a new version', () => {
       await findNewVersion(page);
       await page.click('[data-notice="notice.update"] .quiet');
       assert.equal(await page.locator('#update').count(), 0);
-      await context.setOffline(true);
+      await goOffline(context, versions);
       await page.click('#tab-training');
       await page.waitForSelector('main[data-screen="training"]');
       assert.equal(await releaseOf(page), versions.first.release);
@@ -312,7 +313,7 @@ describe('a new version', () => {
       await one.click('#update');
       await one.waitForFunction((release) => document.querySelector('meta[name="release"]')?.getAttribute('content') === release, versions.next.release);
       // The host no longer has the old version's changed screen, and neither has the browser's own cache: only the worker's.
-      await (await context.newCDPSession(two)).send('Network.clearBrowserCache');
+      if (ENGINE === 'chromium') await (await context.newCDPSession(two)).send('Network.clearBrowserCache');
       await two.click('#tab-body');
       await two.waitForSelector('main[data-screen="body"]');
       assert.equal(await releaseOf(two), versions.first.release);
@@ -375,7 +376,7 @@ describe('a new version', () => {
         });
         assert.equal(state, 'redundant');
         assert.deepEqual(Object.keys(await kept(page)), [`${CACHES.app}${fingerprint(versions.first.release)}`], 'nothing of it is left behind');
-        await context.setOffline(true);
+        await goOffline(context, versions);
         await page.reload();
         await started(page);
         assert.equal(await releaseOf(page), versions.first.release);
@@ -387,7 +388,7 @@ describe('a new version', () => {
 });
 
 describe('installing', () => {
-  it('is possible: the browser finds the manifest, its icons and no fault in them', async () => {
+  it('is possible: the browser finds the manifest, its icons and no fault in them', { skip: chromiumOnly("it reads the browser's own verdict") }, async () => {
     await journey(async (context) => {
       const page = await firstVisit(context);
       const session = await context.newCDPSession(page);
@@ -429,7 +430,7 @@ describe('installing', () => {
     );
   });
 
-  it('uses icon files that are the one drawing', async () => {
+  it('uses icon files that are the one drawing', { skip: chromiumOnly('the files are drawn in it') }, async () => {
     const svg = fs.readFileSync(path.join(ROOT, DRAWING), 'utf8');
     const page = await versions.browser.newPage();
     try {

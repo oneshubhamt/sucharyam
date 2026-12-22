@@ -25,6 +25,7 @@
     "typecheck": "node build/typecheck.mts",
     "lint": "node build/lint.mts",
     "test": "node build/test.mts",
+    "test:safari": "node build/safari.mts",
     "build": "node build/build.mts",
     "gallery": "node build/gallery.mts",
     "icons": "node tests/browser/icons-run.ts",
