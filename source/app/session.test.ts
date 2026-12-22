@@ -15,7 +15,7 @@ import { instantText } from '../domain/time.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser, FakePersistence } from '../../tests/browser/fake-browser.ts';
 import { snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
-import { choosePresentation, setScale, setSetting } from './commands.ts';
+import { choosePresentation, changeScale, setSetting } from './commands.ts';
 import { ErrorLog } from './diagnostics.ts';
 import { Session } from './session.ts';
 
@@ -128,8 +128,16 @@ describe('a session', () => {
   it('keeps the text size within the rules', async () => {
     const opened = await withPerson();
     const session = sessionFor(opened);
-    await session.run('Bigger', setScale(9));
-    assert.equal((await opened.person.read((tx) => tx.setting('scale')))?.value, RULES.textScaleMax);
+    const scale = async (): Promise<number | undefined> => (await opened.person.read((tx) => tx.setting('scale')))?.value;
+    const steps = (RULES.textScaleMax - RULES.textScaleMin) / RULES.textScaleStep;
+    for (let step = 0; step <= steps; step += 1) await session.run('Smaller', changeScale(-1));
+    assert.equal(await scale(), RULES.textScaleMin);
+    // Asked for together, each step counts from the one before it.
+    await Promise.all(Array.from({ length: steps - 1 }, () => session.run('Bigger', changeScale(1))));
+    assert.equal(await scale(), RULES.textScaleMax - RULES.textScaleStep);
+    await session.run('Bigger', changeScale(1));
+    await session.run('Bigger', changeScale(1));
+    assert.equal(await scale(), RULES.textScaleMax);
   });
 
   it('notes a failed command for diagnostics, by its name and reason only, and passes the error on', async () => {

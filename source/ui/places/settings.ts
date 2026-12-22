@@ -5,7 +5,7 @@
  */
 
 import { stepScale } from '../../core/first-paint.ts';
-import { choosePresentation, setScale, setSetting } from '../../app/commands.ts';
+import { changeScale, choosePresentation, setSetting } from '../../app/commands.ts';
 import { THEMES, type Language, type Theme } from '../../domain/choices.ts';
 import { choiceGroup } from '../kit/choice.ts';
 import { stepper } from '../kit/controls.ts';
@@ -36,8 +36,8 @@ function textSize(view: ScreenView): HTMLElement {
     lessLabel: words['settings.smaller'],
     moreLabel: words['settings.larger'],
     disabled: !view.canWrite,
-    onChange: (scale) => {
-      void view.act('undo.scale', setScale(scale), { scale });
+    onStep: (direction) => {
+      void view.act('undo.scale', changeScale(direction), (now) => ({ scale: stepScale(now.scale, direction) }));
     },
   });
 }
@@ -82,6 +82,7 @@ export const settings: Screen = {
         name: 'presentation',
         legend: words['settings.who'],
         variant: 'cards',
+        arrows: 'move',
         options: PRESET_ORDER.map((id) => {
           const preset = PRESETS[id];
           return {

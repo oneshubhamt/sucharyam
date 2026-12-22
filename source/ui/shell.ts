@@ -8,10 +8,12 @@
  *   tap overtook is dropped. After a move, focus goes to the new screen's heading.
  * - **Writing:** a screen asks `act` to run a command. A setting is shown at once, saved behind it, and
  *   then the page is set again from what was stored, so a refused or failed save never stays on screen.
+ *   While changes come faster than they are saved, the page waits for the last before it is set again.
  * - **The door:** where settings sit behind the For family door, they open only through its page, and the
  *   door closes again on Today, so the browser's back never leads a patient into them (package S.1).
  * - **Following:** when the settings change (here or in another tab), the look, the tab bar and the
  *   screen are drawn again from the stored settings; a screen the new presentation lacks goes home.
+ * - **The day:** a new day is shown when it starts, at 04:00, even if the app has been open all night.
  */
 
 import { paintFromSettings } from '../core/first-paint.ts';
@@ -34,7 +36,7 @@ import { applyThemeColour } from './kit/theme-colour.ts';
 import { hashOf, hasDoor, isBehindDoor, resolve, tabFor, type ScreenId } from './kit/routes.ts';
 import { wordsFor, type TextKey, type WordList } from './kit/words/words.ts';
 import { labelOf, needsOf, SCREENS } from './places/registry.ts';
-import type { Preview, ScreenView, StoreNeed } from './places/screen.ts';
+import type { Preview, PreviewFrom, ScreenView, StoreNeed } from './places/screen.ts';
 import type { Preset } from './presentations/preset.ts';
 import { presetFor } from './presentations/presets.ts';
 import { updateLine } from './update-line.ts';
@@ -69,8 +71,9 @@ export class AppShell {
   private readonly parts: ShellParts;
   private settings: SettingValues;
   private study: StudyReading = NO_STUDY;
-  /** The day last drawn: coming back to the app on a later one draws it again. */
+  /** The day last drawn: once a later one starts, the screen is drawn again. */
   private today: IsoDay;
+  private dayTimer: ReturnType<typeof setTimeout> | undefined;
   /** Whether the door to the settings has been opened since the person was last on Today. */
   private doorOpen = false;
   private screen: ScreenId | null = null;
@@ -81,6 +84,11 @@ export class AppShell {
   private undoLabel: TextKey | null = null;
   private undoTimer: ReturnType<typeof setTimeout> | undefined;
   private problem: TextKey | null = null;
+  /** How many changes are still being saved, and the undo label of the last of them that wrote anything. */
+  private saving = 0;
+  private wrote: TextKey | null = null;
+  /** Resolves once nothing on the screen is pressed: a control drawn anew under a finger would lose its tap. */
+  private released: Promise<void> = Promise.resolve();
 
   private readonly noticesArea = el('div', { class: 'notices' });
   private readonly main = el('main', { id: 'screen' });
@@ -113,19 +121,53 @@ export class AppShell {
         this.parts.report('route', error);
       });
     });
+    // A timer sleeps with the phone, so the day is looked at again on coming back to the app.
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState !== 'visible' || this.parts.session.today(this.settings.timeZone) === this.today) return;
+      if (document.visibilityState === 'visible') this.watchDay();
+    });
+    this.watchDay();
+    this.watchPresses();
+    await this.route(false);
+  }
+
+  /** Draws a new day if one has started, and waits for the next. */
+  private watchDay(): void {
+    const { session, report } = this.parts;
+    const { timeZone } = this.settings;
+    if (session.today(timeZone) !== this.today) {
       this.follow().catch((error: unknown) => {
-        this.parts.report('a new day', error);
+        report('a new day', error);
+      });
+    }
+    clearTimeout(this.dayTimer);
+    this.dayTimer = setTimeout(() => {
+      this.watchDay();
+    }, session.untilNextDay(timeZone));
+  }
+
+  private watchPresses(): void {
+    let release: (() => void) | null = null;
+    this.main.addEventListener('pointerdown', (event) => {
+      if (!event.isPrimary || event.button !== 0 || release !== null) return;
+      this.released = new Promise((done) => {
+        release = done;
       });
     });
-    await this.route(false);
+    const end = (): void => {
+      const done = release;
+      release = null;
+      // The tap itself comes just after the finger lifts, so what waited goes after the tap.
+      if (done !== null) setTimeout(done);
+    };
+    // A press may end without a lift: a menu opened, or the browser took the gesture over to scroll.
+    for (const ending of ['pointerup', 'pointercancel', 'contextmenu', 'blur']) window.addEventListener(ending, end);
   }
 
   /** Reads the settings and the study setup again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
     const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
-    if (stored === null) return;
+    // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
+    if (stored === null || this.saving > 0) return;
     this.settings = stored;
     this.study = study;
     this.today = this.parts.session.today(stored.timeZone);
@@ -181,6 +223,7 @@ export class AppShell {
     this.generation += 1;
     const generation = this.generation;
     const loaded = await SCREENS[screen].load();
+    await this.released;
     if (generation !== this.generation) return;
 
     const focused = document.activeElement;
@@ -226,25 +269,47 @@ export class AppShell {
 
   // ── Writing ────────────────────────────────────────────────────────────────────────────────
 
-  private async act(label: TextKey, command: Command<void>, preview?: Preview): Promise<void> {
-    this.problem = null;
-    if (preview !== undefined) {
-      this.settings = { ...this.settings, ...preview };
-      this.applyLook();
-      this.drawChrome();
-      this.markTab();
+  private async act(label: TextKey, command: Command<void>, preview?: PreviewFrom): Promise<void> {
+    if (this.saving === 0) {
+      this.problem = null;
+      this.wrote = null;
     }
-    let wrote = false;
+    this.saving += 1;
+    if (preview !== undefined) this.show(typeof preview === 'function' ? preview(this.settings) : preview);
     try {
       const written = await this.parts.session.run(label, command);
-      wrote = written.changes.length > 0;
+      if (written.changes.length > 0) this.wrote = label;
     } catch (error) {
       this.parts.report(command.name, error);
       this.problem = 'save.failed';
+    } finally {
+      this.saving -= 1;
     }
+    if (this.saving > 0) return;
     await this.follow();
-    if (wrote) this.offerUndo(label);
-    else this.drawFoot();
+    if (this.wrote === null) this.drawFoot();
+    else this.offerUndo(this.wrote);
+  }
+
+  /** Shows a change before it is saved. The control that made it stays where it was, under the finger, as sizes change. */
+  private show(preview: Preview): void {
+    const place = (): number | null => {
+      const focused = document.activeElement;
+      return focused !== null && this.main.contains(focused) ? focused.getBoundingClientRect().top : null;
+    };
+    const before = place();
+    const steady = (): void => {
+      const after = place();
+      if (before !== null && after !== null) window.scrollBy(0, after - before);
+    };
+    this.settings = { ...this.settings, ...preview };
+    this.applyLook();
+    this.drawChrome();
+    this.markTab();
+    steady();
+    this.drawScreen(false).then(steady, (error: unknown) => {
+      this.parts.report('preview', error);
+    });
   }
 
   private offerUndo(label: TextKey): void {

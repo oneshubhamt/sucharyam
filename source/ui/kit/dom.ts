@@ -22,7 +22,7 @@ export function el<K extends keyof HTMLElementTagNameMap>(
 }
 
 /** A button that runs `action` when pressed, by touch, mouse or keyboard. */
-export function button(attributes: Attributes, children: readonly Child[], action: () => void): HTMLButtonElement {
+export function button(attributes: Attributes, children: readonly Child[], action: (event: MouseEvent) => void): HTMLButtonElement {
   const node = el('button', { type: 'button', ...attributes }, children);
   node.addEventListener('click', action);
   return node;

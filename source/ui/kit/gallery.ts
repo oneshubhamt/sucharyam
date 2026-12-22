@@ -425,7 +425,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
 
   const controls = section('controls', s.controls, [
     live(3, (value, set) =>
-      stepper({ id: 'sets', label: s.sets, value, show: (n) => number.format(n), less: Math.max(1, value - 1), more: Math.min(9, value + 1), lessLabel: words['kit.less'], moreLabel: words['kit.more'], onChange: set }),
+      stepper({ id: 'sets', label: s.sets, value, show: (n) => number.format(n), less: Math.max(1, value - 1), more: Math.min(9, value + 1), lessLabel: words['kit.less'], moreLabel: words['kit.more'], onStep: (direction) => { set(value + direction); } }),
     ),
     live(true, (on, set) => toggle({ id: 'numbers', label: s.showNumbers, on, onChange: set })),
     live<readonly string[]>(['pulses'], (pressed, set) =>

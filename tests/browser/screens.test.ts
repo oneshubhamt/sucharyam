@@ -320,6 +320,85 @@ describe("every screen passes the kit's audit", () => {
   }
 });
 
+/**
+ * Large text on a small phone (WCAG 1.4.10): at the largest size, on the narrowest screen, in each language, no screen
+ * is cut off at the side, and each control stays large enough.
+ */
+const SMALL_PHONE = { viewport: { width: 320, height: 640 } };
+
+describe('the largest text on a small phone', () => {
+  for (const lang of ['en', 'hi', 'kn'] as const) {
+    it(`Simple, ${lang}: the day, the door, settings and their undo line, the study setup`, async () => {
+      await journey(async (context) => {
+        const scale = RULES.textScaleMax;
+        const { page } = await openAs(context, { ...MAA, lang, scale });
+        await check(page, scale, 'the day');
+        await page.click('#family-door');
+        await waitForScreen(page, 'family');
+        await check(page, scale, 'the door');
+        await page.click('#door-open');
+        await waitForScreen(page, 'settings');
+        await page.click('label[for="theme-dark"]');
+        await page.waitForSelector('#undo');
+        await check(page, scale, 'settings, with the undo line');
+        await page.click('#settings-setup');
+        await waitForScreen(page, 'setup');
+        await page.click('#setup-save');
+        await page.waitForSelector('#study-code-problem');
+        await check(page, scale, 'the study setup, with what is wrong');
+        await page.fill('#study-code', 'TKR-012');
+        await page.click('#setup-save');
+        await page.waitForSelector('#study-saved');
+        await page.waitForSelector('#undo');
+        await check(page, scale, 'the study setup, saved');
+      }, SMALL_PHONE);
+    });
+
+    it(`Everything, ${lang}: each tab stays on the screen, and settings`, async () => {
+      await journey(async (context) => {
+        const scale = RULES.textScaleMax;
+        const { page } = await openAs(context, { ...OWNER, lang, scale });
+        for (const screen of ['food', 'training', 'body', 'more', 'today'] as const) {
+          await page.click(`#tab-${screen}`);
+          await waitForScreen(page, screen);
+          await check(page, scale, screen);
+        }
+        await page.click('#tab-more');
+        await waitForScreen(page, 'more');
+        await page.evaluate(() => {
+          location.hash = '#/settings';
+        });
+        await waitForScreen(page, 'settings');
+        await check(page, scale, 'settings');
+      }, SMALL_PHONE);
+    });
+  }
+});
+
+// ── The day ───────────────────────────────────────────────────────────────────────────────────
+
+describe('the day', () => {
+  it('moves on at 04:00 while the app stays open, and not before', async () => {
+    await journey(
+      async (context) => {
+        const page = await openApp(context, { from: '2026-12-22T22:00:00Z' });
+        await page.click('#first-run-en');
+        await page.click('#first-run-simple');
+        await waitForScreen(page, 'today');
+        const shown = async (): Promise<string | null> => page.locator('.day-date').textContent();
+        assert.equal(await shown(), 'Tuesday, 22 December', '03:30 on Wednesday is still Tuesday');
+        await page.clock.runFor(29 * 60 * 1000);
+        assert.equal(await shown(), 'Tuesday, 22 December', '03:59');
+        await page.clock.runFor(2 * 60 * 1000);
+        await page.waitForFunction(() => document.querySelector('.day-date')?.textContent === 'Wednesday, 23 December');
+        await page.clock.runFor(24 * 60 * 60 * 1000);
+        await page.waitForFunction(() => document.querySelector('.day-date')?.textContent === 'Thursday, 24 December');
+      },
+      { timezoneId: 'Asia/Kolkata' },
+    );
+  });
+});
+
 // ── Settings ──────────────────────────────────────────────────────────────────────────────────
 
 describe('settings', () => {
@@ -355,6 +434,69 @@ describe('settings', () => {
       const harness = await openHarness(context);
       const stored = await storedSettings(harness, profile);
       assert.deepEqual([stored['theme'], stored['scale']], ['dark', 1 + RULES.textScaleStep]);
+    });
+  });
+
+  it('counts every tap on the text size, however fast, and keeps the button where it was', async () => {
+    await journey(
+      async (context) => {
+        const { page, profile } = await openAs(context, OWNER, '#/settings');
+        await waitForScreen(page, 'settings');
+        const slow = await context.newCDPSession(page);
+        await slow.send('Emulation.setCPUThrottlingRate', { rate: 6 });
+        const box = await page.locator('#scale-more').boundingBox();
+        assert.ok(box !== null);
+        const taps = 5;
+        // The finger stays where it is: the button must still be under it as the text grows.
+        for (let tap = 0; tap < taps; tap += 1) await page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+        const size = 1 + taps * RULES.textScaleStep;
+        await page.waitForFunction((scale) => document.documentElement.style.getPropertyValue('--scale') === String(scale), size);
+        await page.waitForSelector('#undo');
+        const harness = await openHarness(context);
+        assert.equal((await storedSettings(harness, profile))['scale'], size, 'every tap is saved');
+        assert.match((await page.locator('#scale-value').textContent()) ?? '', /163%/u);
+      },
+      { ...PHONE, hasTouch: true, isMobile: true },
+    );
+  });
+
+  it('keeps a click whose button is drawn again while the mouse is down', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await openAs(context, OWNER, '#/settings');
+      await waitForScreen(page, 'settings');
+      await page.hover('#scale-more');
+      for (let click = 0; click < 3; click += 1) {
+        // Pressed at once after the click before it, and held while that one is saved and drawn.
+        await page.mouse.down();
+        await page.waitForTimeout(150);
+        await page.mouse.up();
+      }
+      const size = 1 + 3 * RULES.textScaleStep;
+      await page.waitForFunction((scale) => document.documentElement.style.getPropertyValue('--scale') === String(scale), size);
+      const harness = await openHarness(context);
+      await page.waitForSelector('#undo');
+      assert.equal((await storedSettings(harness, profile))['scale'], size);
+    }, PHONE);
+  });
+
+  it('moves between the presentations with the arrow keys without choosing one; Space or Enter chooses', async () => {
+    await journey(async (context) => {
+      const { page } = await openAs(context, OWNER, '#/settings');
+      await waitForScreen(page, 'settings');
+      await page.focus('#presentation-everything');
+      const order = await page.locator('input[name="presentation"]').evaluateAll((inputs) => inputs.map((input) => input.id));
+      for (const step of [1, 2, 3]) {
+        await page.keyboard.press('ArrowDown');
+        assert.equal(await focusedId(page), order[(order.indexOf('presentation-everything') + step) % order.length], 'round to the start again');
+      }
+      assert.equal((await rootOf(page)).presentation, 'everything');
+      assert.equal(await page.locator('#undo').count(), 0, 'nothing was saved');
+      await page.focus('#presentation-gym');
+      await page.keyboard.press('Enter');
+      await page.waitForFunction(() => document.documentElement.dataset['presentation'] === 'gym');
+      await page.focus('#presentation-everything');
+      await page.keyboard.press('Space');
+      await page.waitForFunction(() => document.documentElement.dataset['presentation'] === 'everything');
     });
   });
 

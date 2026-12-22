@@ -17,6 +17,9 @@ import type { Preset } from '../presentations/preset.ts';
 /** A setting change shown at once, before the command that saves it has finished ("instant, then true"). */
 export type Preview = Partial<SettingValues>;
 
+/** A preview, or one worked out from the settings as shown now, for a change made relative to them (a step up or down). */
+export type PreviewFrom = Preview | ((now: SettingValues) => Preview);
+
 export interface ScreenView {
   readonly words: WordList;
   readonly lang: Language;
@@ -35,7 +38,7 @@ export interface ScreenView {
   /** Opens the door to the settings, until the person is back on Today. */
   readonly openDoor: () => void;
   /** Runs a command; `label` names it on the undo line. */
-  readonly act: (label: TextKey, command: Command<void>, preview?: Preview) => Promise<void>;
+  readonly act: (label: TextKey, command: Command<void>, preview?: PreviewFrom) => Promise<void>;
 }
 
 export interface Screen {

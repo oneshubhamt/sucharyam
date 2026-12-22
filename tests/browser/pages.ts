@@ -61,6 +61,11 @@ export interface AppOptions {
   readonly without?: readonly string[];
   /** The address to open, such as `#/settings`. */
   readonly hash?: string;
+  /**
+   * The moment the page's clock starts at; the test then moves it on (`page.clock`). The page is left to the
+   * fallback for Temporal, which reads that clock: the browser's own Temporal reads the computer's.
+   */
+  readonly from?: string;
 }
 
 /** Opens the app and waits until start-up has said what it found; fails at once if the page throws first. */
@@ -71,7 +76,9 @@ export async function openApp(context: BrowserContext, options: AppOptions = {})
       localStorage.setItem(key, value);
     }, [LOCAL_STORAGE_KEYS.startupMirror, options.mirror] as const);
   }
-  if (options.without !== undefined) {
+  if (options.from !== undefined) await page.clock.install({ time: new Date(options.from) });
+  const without = [...(options.without ?? []), ...(options.from === undefined ? [] : ['Temporal'])];
+  if (without.length > 0) {
     await page.addInitScript((paths) => {
       for (const name of paths) {
         const parts = name.split('.');
@@ -86,7 +93,7 @@ export async function openApp(context: BrowserContext, options: AppOptions = {})
         while (owner !== null && !Object.hasOwn(owner, last)) owner = Reflect.getPrototypeOf(owner);
         if (owner !== null) Reflect.deleteProperty(owner, last);
       }
-    }, options.without);
+    }, without);
   }
   // Settles with the error's message, or with null once the page closes: never left to reject unheard.
   const threw = page.waitForEvent('pageerror', { timeout: 0 }).then(

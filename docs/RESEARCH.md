@@ -38,7 +38,7 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 ## 3. Ethics and data
 
 - **Before the first patient:** the institutional ethics committee's approval and the study's registration (for example, CTRI), with consent wording that covers the app and its data. The committee is to see the app in about three months (owner, 16 Dec 2026).
-- **Data:** the patient's phone holds only their study code and their programme's records; the export file leaves it only by the owner's sister's hand. India's Digital Personal Data Protection Act, 2023 applies.
+- **Data:** the patient's phone holds only their study code and their programme's records; the export file leaves it only by the owner's sister's hand. India's Digital Personal Data Protection Act, 2023 applies. Its Rules were notified in November 2025, and most duties begin 18 months later, in about May 2027, close to when recruitment may start ([PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2190655), [SCC Online](https://www.scconline.com/blog/post/2025/12/26/digital-personal-data-protection-rules-2025-key-highlights/)); what they ask of the study is for her ethics committee to say.
 - **No diagnosis:** the app delivers a programme and records that it was done; it never names a diagnosis ([PLAN §10](PLAN.md)).
 
 ## 4. What the app needs from the owner's sister

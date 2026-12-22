@@ -26,7 +26,8 @@ export interface StepperOptions {
   readonly lessLabel: string;
   readonly moreLabel: string;
   readonly disabled?: boolean;
-  readonly onChange: (value: number) => void;
+  /** One tap, down or up. A step, not a value: a tap that comes before the last one is drawn still counts. */
+  readonly onStep: (direction: -1 | 1) => void;
 }
 
 /**
@@ -46,8 +47,10 @@ export function stepper(options: StepperOptions): HTMLElement {
         disabled: options.disabled === true || to === options.value,
       },
       [icon(which === 'less' ? 'minus' : 'plus')],
-      () => {
-        options.onChange(to);
+      (event) => {
+        // Safari does not focus a button that is clicked; focused, it keeps its place when the screen is drawn again.
+        if (event.currentTarget instanceof HTMLElement) event.currentTarget.focus({ preventScroll: true });
+        options.onStep(which === 'less' ? -1 : 1);
       },
     );
   return el('div', { class: 'stepper', role: 'group', 'aria-labelledby': labelId, 'data-control': options.id }, [

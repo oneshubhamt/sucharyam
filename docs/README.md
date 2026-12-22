@@ -14,7 +14,8 @@ Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app: participants, measures, the programme's tasks, ethics, open questions |
 | [BUILD.md](BUILD.md) | Code shape and rules, build, hosting, release, sessions, budgets, tests |
 | [LANGUAGE.md](LANGUAGE.md) | How every Hindi and Kannada line is written, reviewed blind and changed |
-| [STATUS.md](STATUS.md) | Where the building stands, work packages, what waits on the owner |
+| [STATUS.md](STATUS.md) | Where the building stands now, work packages, what waits on the owner |
+| [HISTORY.md](HISTORY.md) | How each package went, newest first |
 | [REFERENCES.md](REFERENCES.md) | What was learned from each of the owner's other repositories |
 
 ## Today's code (until package 1.8 retires these pages)

@@ -22,7 +22,8 @@
 | [CHECKS.md](CHECKS.md) | The plan checks, each with its source |
 | [BUILD.md](BUILD.md) | The shape of the code, its rules, build, hosting, release, how sessions run, budgets and tests |
 | [LANGUAGE.md](LANGUAGE.md) | How every Hindi and Kannada line is written, reviewed blind and changed |
-| [STATUS.md](STATUS.md) | Where the building stands, the work packages, and what waits on the owner |
+| [STATUS.md](STATUS.md) | Where the building stands now, the work packages, and what waits on the owner |
+| [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
 

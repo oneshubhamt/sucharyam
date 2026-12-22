@@ -15,6 +15,9 @@
   line-height: var(--leading);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Space at the sides grows with the text only as far as a narrow screen can spare it. */
+  --space-side: min(var(--space-5), 6vw);
+  --space-inset: min(var(--space-4), 5vw);
 }
 
 *,
@@ -27,6 +30,8 @@ body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
+  /* A word longer than its line (large text on a small phone) goes on to the next, never off the screen. */
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -39,7 +44,7 @@ h3 {
 }
 
 h1 {
-  font-size: var(--text-xxl);
+  font-size: min(var(--text-xxl), 12vw);
   margin-bottom: var(--space-5);
 }
 

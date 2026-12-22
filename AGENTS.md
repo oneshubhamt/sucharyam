@@ -53,7 +53,7 @@ The full routine, the meaning of "done", the budgets and the tests are in [docs/
 2. Say what you will build; ask only what is truly the owner's to decide.
 3. Build, with tests beside the code.
 4. Prove it: the checks pass, and screens are looked at in screenshots at 390, 820 and 1440 px in both themes.
-5. Update `docs/STATUS.md`, commit, push to `working`.
+5. Update `docs/STATUS.md` (what is true now), add the package's note to `docs/HISTORY.md`, commit, push to `working`.
 6. Report: what works, what to try, what was left out, any question.
 
 ## The rules of the new code

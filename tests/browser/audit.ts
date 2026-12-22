@@ -2,7 +2,7 @@
  * An accessibility audit run inside a page (PLAN §12, §13; WCAG 2.1 AA), for the kit gallery and the
  * app's screens: every control and image has a name, every touch target is at least 44 CSS pixels and
  * buttons grow with the text size, all text meets its contrast against what is actually behind it, and
- * nothing scrolls sideways.
+ * nothing scrolls sideways or runs off the side of the screen.
  *
  * This module runs in the page: `audit-run.ts` bundles it and adds it to the page, where it sets
  * `window.kitAudit`. The tests import only its types.
@@ -144,6 +144,22 @@ export function auditPage(options: AuditOptions): Finding[] {
   // Nothing scrolls sideways.
   const extra = document.documentElement.scrollWidth - document.documentElement.clientWidth;
   if (extra > 0) findings.push({ check: 'overflow', where: 'page', detail: `${String(extra)} px wider than the screen` });
+  // What is fixed to the screen (the tab bar, the undo line) is cut off without making the page any wider.
+  const width = document.documentElement.clientWidth;
+  const past = (box: DOMRect): number => (box.width === 0 ? 0 : Math.max(box.right - width, -box.left));
+  for (const node of document.querySelectorAll('a[href], button, input, select, textarea, svg')) {
+    const by = shown(node) ? past(node.getBoundingClientRect()) : 0;
+    if (by > 0.5) findings.push({ check: 'overflow', where: describeNode(node), detail: `${by.toFixed(1)} px past the side of the screen` });
+  }
+  const words = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let text = words.nextNode(); text !== null; text = words.nextNode()) {
+    const parent = text.parentElement;
+    if (parent === null || (text.textContent ?? '').trim() === '' || !shown(parent) || parent.closest('style, script, .spoken') !== null) continue;
+    range.selectNodeContents(text);
+    const by = past(range.getBoundingClientRect());
+    if (by > 0.5) findings.push({ check: 'overflow', where: describeNode(parent), detail: `its words run ${by.toFixed(1)} px past the side of the screen` });
+  }
 
   return findings;
 }

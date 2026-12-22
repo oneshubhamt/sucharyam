@@ -32,7 +32,7 @@ The owner's rule is the go-ahead to use separate agents for this. **Every line c
 6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list. The owner's word settles any line: सरल, the Simple presentation's name, is the owner's choice over the reviewers' आसान, so later reviews leave it.
 7. **Read the result back** (step 3 again, for the changed lines, by a new reader who also reads the whole list as one voice) and repair what is found.
 8. **Look** at the changed lines on the real screens at 390 px, in Simple at its text size: nothing cut, wrapped badly or misplaced.
-9. **Record:** `npm run words -- record hi blind 2026-12-22`, and in [STATUS](STATUS.md) what changed and what the reviewers could not agree on. Those lines go first to the native reader.
+9. **Record:** `npm run words -- record hi blind 2026-12-22`, and in [HISTORY](HISTORY.md) what changed and what the reviewers could not agree on. Those lines go first to the native reader.
 
 **A small edit takes a smaller review.** For up to about five lines, four agents: two blind writers, one of them a different model, one blind reader-back, and one judge, who is also the critic and gets at least two planted faults. It is never the author of the line alone.
 
@@ -44,7 +44,7 @@ They must be hard enough to tell a good judge from a careless one. In the first 
 - **The rest are plain,** to catch a judge who is not reading.
 - Faults the reviews have really found are the best source ("The first full run", below).
 - Each is written before judging, with what is wrong with it, and is truly a fault, not a matter of taste.
-- Plain and subtle catches are counted apart, and STATUS gives both. The one-in-five limit is on all of them together. If every judge catches every subtle one, the next review's are made harder.
+- Plain and subtle catches are counted apart, and HISTORY gives both. The one-in-five limit is on all of them together. If every judge catches every subtle one, the next review's are made harder.
 
 ### Models and effort
 

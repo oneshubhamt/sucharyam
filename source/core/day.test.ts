@@ -3,12 +3,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { isIsoDay, timeZoneOf, type IsoDay } from '../domain/time.ts';
-import { dayOf, daysBetween } from './day.ts';
+import { dayOf, daysBetween, nextDayStart } from './day.ts';
 
 const KOLKATA = timeZoneOf('Asia/Kolkata');
 
 function at(local: string, zone = 'Asia/Kolkata'): Temporal.Instant {
   return Temporal.PlainDateTime.from(local).toZonedDateTime(zone).toInstant();
+}
+
+/** When the next day starts, as the clock there shows it. */
+function next(local: string, zone: string): string {
+  return nextDayStart(at(local, zone), timeZoneOf(zone)).toZonedDateTimeISO(zone).toPlainDateTime().toString();
 }
 
 function day(text: string): IsoDay {
@@ -35,6 +40,14 @@ describe('the day something counts on', () => {
       assert.equal(dayOf(at(`${date}T04:00`, zone), timeZoneOf(zone)), date);
       assert.notEqual(dayOf(at(`${date}T03:59`, zone), timeZoneOf(zone)), date);
     }
+  });
+
+  it('says when the next day starts: always later, never a day away twice, on the days the clocks change too', () => {
+    assert.equal(next('2026-12-22T03:59', 'Asia/Kolkata'), '2026-12-22T04:00:00');
+    assert.equal(next('2026-12-22T04:00', 'Asia/Kolkata'), '2026-12-23T04:00:00', 'at 04:00 the new day has started');
+    assert.equal(next('2026-12-31T23:00', 'Asia/Kolkata'), '2027-01-01T04:00:00');
+    assert.equal(next('2026-03-28T12:00', 'Europe/London'), '2026-03-29T04:00:00', 'the clocks go forward that night');
+    assert.equal(next('2026-10-24T12:00', 'Europe/London'), '2026-10-25T04:00:00', 'and back');
   });
 
   it('counts whole days between two days, over months and years, negative going back', () => {

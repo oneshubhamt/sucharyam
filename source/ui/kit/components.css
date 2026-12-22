@@ -17,8 +17,8 @@ main {
   width: 100%;
   max-width: var(--size-measure);
   margin: 0 auto;
-  padding: max(var(--space-6), env(safe-area-inset-top)) max(var(--space-5), env(safe-area-inset-right)) var(--space-7)
-    max(var(--space-5), env(safe-area-inset-left));
+  padding: max(var(--space-6), env(safe-area-inset-top)) max(var(--space-side), env(safe-area-inset-right)) var(--space-7)
+    max(var(--space-side), env(safe-area-inset-left));
 }
 
 #app.with-tabs main {
@@ -29,7 +29,7 @@ main {
   width: 100%;
   max-width: var(--size-measure);
   margin: 0 auto;
-  padding: var(--space-4) var(--space-5) 0;
+  padding: var(--space-4) var(--space-side) 0;
 }
 
 .notices:empty {
@@ -45,7 +45,8 @@ main {
   gap: var(--space-2);
   min-height: var(--size-touch);
   min-width: var(--size-touch);
-  padding: var(--space-2) var(--space-5);
+  max-width: 100%;
+  padding: var(--space-2) var(--space-side);
   border: 1px solid var(--control-line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -130,22 +131,24 @@ a.button[aria-current='page'] {
 
 .picks {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
 }
 
 @media (min-width: 52rem) {
   .picks {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 .pick {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   align-content: start;
   gap: var(--space-1);
   min-height: var(--size-touch);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-side);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   background: var(--surface);
@@ -186,7 +189,7 @@ a.button[aria-current='page'] {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-side);
   margin: 0 0 var(--space-3);
 }
 
@@ -212,9 +215,10 @@ a.button[aria-current='page'] {
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  container-type: inline-size;
   width: 100%;
   min-height: 3.25rem;
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-inset);
   border: 0;
   background: transparent;
   color: var(--ink);
@@ -246,6 +250,7 @@ button.row:focus-visible {
 .row-text {
   display: grid;
   flex: 1;
+  min-width: 0;
 }
 
 .row-detail {
@@ -275,7 +280,8 @@ button.row:focus-visible {
   align-items: center;
   gap: var(--space-3);
   margin: 0 0 var(--space-3);
-  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4);
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-inset);
+  container-type: inline-size;
   border-radius: var(--radius-md);
   background: var(--accent-soft);
   color: var(--ink);
@@ -283,6 +289,7 @@ button.row:focus-visible {
 
 .line > span {
   flex: 1;
+  min-width: 0;
 }
 
 /* With a button, or two, the words keep a row of their own where the screen is narrow. */
@@ -331,8 +338,9 @@ button.row:focus-visible {
   align-items: center;
   gap: var(--space-3);
   min-height: var(--size-touch);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-inset);
   margin: 0 0 var(--space-2);
+  container-type: inline-size;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -360,10 +368,13 @@ button.row:focus-visible {
 
 .option-text {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  min-width: 0;
 }
 
 .choices.cards .option-text {
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   column-gap: var(--space-3);
   align-items: center;
 }
@@ -375,29 +386,51 @@ button.row:focus-visible {
   color: var(--accent);
 }
 
+/* Large text on a small phone: the words need the width. A choice's picture goes above them; an icon that only repeats
+   them is left out. */
+@container (max-width: 12rem) {
+  .line > .icon,
+  .row > .icon:first-child {
+    display: none;
+  }
+
+  .choices.cards .option-text {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .choices.cards .option-text .icon {
+    grid-row: auto;
+  }
+}
+
 /* ── Stepper, switch, chips, fields ──────────────────────────────────────────────────────── */
 
 .stepper {
   margin: 0 0 var(--space-6);
 }
 
+/* The two buttons sit at the ends of a row that does not widen with the text, so on a phone they hold still under the finger as it grows. */
 .stepper-row {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  justify-content: space-between;
+  gap: var(--space-1);
+  max-width: 352px;
 }
 
 .stepper .step {
-  width: 3.25rem;
-  min-height: 3.25rem;
+  width: min(3.25rem, 28vw);
+  min-width: 0;
+  min-height: min(3.25rem, 28vw);
   padding: 0;
   border-radius: var(--radius-full);
 }
 
 .stepper .value {
-  min-width: 4.5ch;
+  min-width: 0;
   text-align: center;
-  font-size: var(--text-xl);
+  font-size: min(var(--text-xl), 9vw);
+  white-space: nowrap;
   font-weight: var(--weight-strong);
 }
 
@@ -408,7 +441,7 @@ button.row:focus-visible {
   gap: var(--space-4);
   width: 100%;
   min-height: var(--size-touch);
-  padding: var(--space-2) var(--space-4);
+  padding: var(--space-2) var(--space-inset);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -416,6 +449,10 @@ button.row:focus-visible {
   font: inherit;
   text-align: start;
   cursor: pointer;
+}
+
+.toggle-label {
+  min-width: 0;
 }
 
 .toggle .track {
@@ -532,6 +569,10 @@ button.row:focus-visible {
   border-radius: var(--radius-sm);
   background: var(--caution-soft);
   color: var(--ink);
+}
+
+.field .wrong > span {
+  min-width: 0;
 }
 
 .field .wrong .icon {
@@ -764,15 +805,22 @@ button.row:focus-visible {
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
+  justify-content: flex-end;
+  gap: var(--space-2) var(--space-4);
   width: min(40rem, calc(100% - 2 * var(--space-4)));
-  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-side);
   border-radius: var(--radius-lg);
   background: var(--inverse);
   color: var(--on-inverse);
   animation: rise var(--duration-base) var(--ease);
+}
+
+/* The words take the room beside the button, or a row of their own where the screen is narrow. */
+.foot > span {
+  flex: 1 1 min(9rem, 100%);
+  min-width: 0;
 }
 
 /* While the undo line shows, the page can be scrolled clear of it. */
@@ -809,6 +857,7 @@ button.row:focus-visible {
 
 .tabs a {
   flex: 1;
+  min-width: 0;
   max-width: 7rem;
   display: flex;
   flex-direction: column;
@@ -818,15 +867,18 @@ button.row:focus-visible {
   padding: var(--space-1) 0;
   border-radius: var(--radius-md);
   color: var(--ink-muted);
-  font-size: var(--text-xs);
+  /* All the tabs must fit across the screen, so their names grow with the text only as far as it allows. */
+  font-size: clamp(12px, 3.75vw, var(--text-xs));
   font-weight: var(--weight-strong);
+  text-align: center;
   text-decoration: none;
 }
 
 .tabs .icon {
-  width: 3.5rem;
+  width: 100%;
+  max-width: 3.5rem;
   height: 2rem;
-  padding: 0.25rem 1rem;
+  padding: 0.25rem 0;
   border-radius: var(--radius-full);
   transition: background-color var(--duration-base) var(--ease);
 }

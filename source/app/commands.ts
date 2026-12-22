@@ -5,7 +5,8 @@
  * facts arrive with their kinds.
  */
 
-import { clampScale } from '../core/first-paint.ts';
+import { clampScale, stepScale } from '../core/first-paint.ts';
+import { RULES } from '../core/rules.ts';
 import type { PresentationId } from '../domain/choices.ts';
 import type { SettingKey, SettingValues } from '../domain/settings.ts';
 import type { Command } from '../domain/store.ts';
@@ -21,9 +22,18 @@ export function setSetting<K extends SettingKey>(key: K, value: SettingValues[K]
   };
 }
 
-/** Sets the text and touch size, kept within the rules' bounds (`RULES.textScaleMin`–`textScaleMax`). */
-export function setScale(scale: number): Command<void> {
-  return setSetting('scale', clampScale(scale));
+/**
+ * Moves the text and touch size one step up or down from the size as it is stored now, within the rules'
+ * bounds (`RULES.textScaleMin`–`textScaleMax`), so every tap counts however fast they come.
+ */
+export function changeScale(direction: -1 | 1): Command<void> {
+  return {
+    name: 'change scale',
+    run: async (tx) => {
+      const seen = await tx.setting('scale');
+      await tx.setSetting('scale', stepScale(seen?.value ?? RULES.textScaleMin, direction), seen);
+    },
+  };
 }
 
 /**
