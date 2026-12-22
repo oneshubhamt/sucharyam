@@ -1,5 +1,5 @@
 /**
- * Opening and creating a person's database, `swasthos~<profile id>` (DATA §2).
+ * Opening and creating a person's database, `sucharyam~<profile id>` (DATA §2).
  *
  * - **Created** whole, in its one upgrade transaction: the stores and indexes, the `library` and
  *   `counter` markers, and every setting, so a half-made database never exists.

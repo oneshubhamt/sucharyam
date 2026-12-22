@@ -82,8 +82,8 @@ type Measurement = { measure: string; value: number; site?: string;
 
 | Database | Stores | Holds |
 |---|---|---|
-| `swasthos` (one per device) | `profiles`, `device` | The profile list; in `device`, the device marker (this device's id) and the active profile |
-| `swasthos~<profile scope>` (one per person) | `records` | Records. Index: kind |
+| `sucharyam` (one per device) | `profiles`, `device` | The profile list; in `device`, the device marker (this device's id) and the active profile |
+| `sucharyam~<profile scope>` (one per person) | `records` | Records. Index: kind |
 | | `facts` | Facts. Indexes: day; kind and day; occurrence key |
 | | `settings` | One entry per setting |
 | | `meta` | The library marker (whose database this is: the profile id) and this device's change counter |
@@ -91,7 +91,7 @@ type Measurement = { measure: string; value: number; site?: string;
 The **device id** takes Study Director's form, `inst_<type>_<browser>_<first use>_<random>` (for example `inst_iphone_safari_mj8w2k1c_3f9c2b1e`), so any device can be named ("iPhone · Safari") from its id alone. It is made once, in the upgrade that creates the device's database. A database's layout version (each starts at 1) is separate from its kinds' format numbers; both are in `contracts/format-ledger.ts`.
 
 - **One write path:** a command reads, decides and writes in one transaction, whole or not at all, with every value checked by its kind's codec. Screens never touch the database.
-- **Tabs:** writes are serialised with Web Locks (`swasthos` for the device's database, `swasthos~<profile id>` for a person's), and other tabs are told of changes over `BroadcastChannel` (`swasthos.changes`), so two tabs never interleave half a write. The lock is held until the write's storage-health marker and notice are out, so another tab's write cannot come between a commit and its marker.
+- **Tabs:** writes are serialised with Web Locks (`sucharyam` for the device's database, `sucharyam~<profile id>` for a person's), and other tabs are told of changes over `BroadcastChannel` (`sucharyam.changes`), so two tabs never interleave half a write. The lock is held until the write's storage-health marker and notice are out, so another tab's write cannot come between a commit and its marker.
 - **Persistent storage** is requested (`navigator.storage.persist()`) at the first real save. If refused, one plain line explains it.
 - **Durable writes** of records, facts and settings ask for `durability: 'strict'` (as Revision Director does); high-frequency operational state uses the browser default.
 - **A change clock (epoch)** in `meta`, raised by one in every committed write. It is the basis for "this needs a backup" later (Study Director), and costs one integer now.
@@ -123,17 +123,17 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 
 | Use | Key | Holds |
 |---|---|---|
-| **Startup mirror** | `swasthos.startup-mirror` | Theme, language, text scale, presentation and active profile, read by the early boot script ([BUILD §2](BUILD.md)) so the first paint has no flash. It is repaired from IndexedDB, and a test fails if it is ever read as the truth. |
-| **This device only** | `swasthos.device-only` | Hints seen, permissions asked |
-| **Storage health** | `swasthos.storage-health` | When data was last saved here. If IndexedDB is later found empty while this says data existed, the app says plainly that the browser cleared it. Until backups exist ([PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
+| **Startup mirror** | `sucharyam.startup-mirror` | Theme, language, text scale, presentation and active profile, read by the early boot script ([BUILD §2](BUILD.md)) so the first paint has no flash. It is repaired from IndexedDB, and a test fails if it is ever read as the truth. |
+| **This device only** | `sucharyam.device-only` | Hints seen, permissions asked |
+| **Storage health** | `sucharyam.storage-health` | When data was last saved here. If IndexedDB is later found empty while this says data existed, the app says plainly that the browser cleared it. Until backups exist ([PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
 
-**Every place data lives is listed once** in a registry, and a test fails on any store or key used without being listed (`tests/storage-registry.test.ts`). The names, with the stores, indexes, channel and locks, are in `contracts/canonical-identities.ts`, which is the authority; every one begins with `swasthos` (owner, 7 Dec 2026).
+**Every place data lives is listed once** in a registry, and a test fails on any store or key used without being listed (`tests/storage-registry.test.ts`). The names, with the stores, indexes, channel and locks, are in `contracts/canonical-identities.ts`, which is the authority; every one begins with `sucharyam`, the app's name (owner, 22 Dec 2026).
 
 ## 3. Where everything lives
 
 | What | Where |
 |---|---|
-| App code and styles | Built files on Firebase, kept by the service worker for offline use in Cache Storage (`swasthos.app-<fingerprint>`, one cache per version), never data ([BUILD §2](BUILD.md)) |
+| App code and styles | Built files on Firebase, kept by the service worker for offline use in Cache Storage (`sucharyam.app-<fingerprint>`, one cache per version), never data ([BUILD §2](BUILD.md)) |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
 | The figure's views: the SVG simple drawing, and three.js for 3D ([PLAN §10](PLAN.md)) | `source/ui/art/` |

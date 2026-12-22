@@ -101,7 +101,7 @@ describe('start-up', () => {
 
   it('says the browser cleared everything when the device database is new but the marker says data existed', async () => {
     const { browser, profile } = await deviceWithMaa();
-    await deleteDatabase(browser, 'swasthos');
+    await deleteDatabase(browser, 'sucharyam');
     await deleteDatabase(browser, personDatabaseName(profile));
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'cleared', started.status);
@@ -151,7 +151,7 @@ describe('start-up', () => {
     await createProfile(storage, opening.store, { name: 'Papa', lang: 'en', presentation: 'everything', timeZone: KOLKATA }, browser.clock.now, () => '0a1b2c3d');
     opening.store.close();
     const database = await new Promise<IDBDatabase>((resolve) => {
-      const request = browser.indexedDB.open('swasthos');
+      const request = browser.indexedDB.open('sucharyam');
       request.addEventListener('success', () => {
         resolve(request.result);
       });

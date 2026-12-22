@@ -45,7 +45,7 @@ describe('profile ids', () => {
     const longest = `prof_${'z'.repeat(24)}_${'z'.repeat(12)}_${'f'.repeat(8)}`;
     assert.equal(isProfileId(longest), true);
     assert.equal(longest.length, 51);
-    assert.equal(`${DATABASES.person.name}${longest}`.length, 60);
+    assert.equal(`${DATABASES.person.name}${longest}`.length, 'sucharyam~'.length + 51);
   });
 });
 

@@ -342,7 +342,7 @@ describe('a new version', () => {
           transaction.addEventListener('complete', resolve);
         });
         database.close();
-      }, `swasthos~${profile ?? ''}`);
+      }, `sucharyam~${profile ?? ''}`);
       versions.deploy(versions.next);
       await page.reload();
       await page.waitForSelector('main[data-screen="settings-held"]');
@@ -396,7 +396,7 @@ describe('installing', () => {
       assert.deepEqual(errors, []);
       const manifest: unknown = JSON.parse(data ?? '');
       assert.ok(typeof manifest === 'object' && manifest !== null && 'icons' in manifest && Array.isArray(manifest.icons) && 'name' in manifest);
-      assert.equal(manifest.name, 'SwasthOS');
+      assert.equal(manifest.name, 'Sucharyam');
       const icons: readonly unknown[] = manifest.icons;
       assert.equal(icons.length, 4);
       for (const icon of icons) {

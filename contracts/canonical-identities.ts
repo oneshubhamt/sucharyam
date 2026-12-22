@@ -37,10 +37,10 @@ export const INDEXES = {
 
 export const DATABASES = {
   /** One per device: the profile list, the active profile, the device id. */
-  device: { name: 'swasthos', perProfile: false, stores: ['profiles', 'device'] },
-  /** One per person: `swasthos~<profile scope>`. */
+  device: { name: 'sucharyam', perProfile: false, stores: ['profiles', 'device'] },
+  /** One per person: `sucharyam~<profile scope>`. */
   person: {
-    name: 'swasthos~',
+    name: 'sucharyam~',
     perProfile: true,
     stores: ['records', 'facts', 'settings', 'meta'],
   },
@@ -63,7 +63,7 @@ export const STORE_LAYOUTS = {
 
 /** The `BroadcastChannel` that tells the app's other tabs what changed (DATA §2). */
 export const CHANNELS = {
-  changes: 'swasthos.changes',
+  changes: 'sucharyam.changes',
 } as const satisfies Readonly<Record<string, string>>;
 
 /**
@@ -71,8 +71,8 @@ export const CHANNELS = {
  * half a write (DATA §2). A person's lock is the prefix followed by their profile id.
  */
 export const LOCKS = {
-  device: 'swasthos',
-  person: 'swasthos~',
+  device: 'sucharyam',
+  person: 'sucharyam~',
 } as const satisfies Readonly<Record<string, string>>;
 
 /**
@@ -80,16 +80,16 @@ export const LOCKS = {
  * followed by the version's fingerprint). Never data: the browser can fetch every byte again.
  */
 export const CACHES = {
-  app: 'swasthos.app-',
+  app: 'sucharyam.app-',
 } as const satisfies Readonly<Record<string, string>>;
 
 export const LOCAL_STORAGE_KEYS = {
   /** Theme, language, scale, presentation and active profile, for a first paint with no flash. */
-  startupMirror: 'swasthos.startup-mirror',
+  startupMirror: 'sucharyam.startup-mirror',
   /** Choices that belong to this device only: hints seen, permissions asked. */
-  deviceOnly: 'swasthos.device-only',
+  deviceOnly: 'sucharyam.device-only',
   /** When data was last saved here: the engine's recovery marker (DATA §2). */
-  storageHealth: 'swasthos.storage-health',
+  storageHealth: 'sucharyam.storage-health',
 } as const satisfies Readonly<Record<string, string>>;
 
 /**

@@ -11,7 +11,7 @@
 export interface ReleaseConfig {
   /** Three whole numbers. The first is 0 until the new app replaces the gym tracker (package 1.8). */
   readonly release: string;
-  /** The Firebase project that hosts the app (owner, 7 Dec 2026), at `<project>.web.app`. Not a secret. */
+  /** The Firebase project that hosts the app (owner, 7 Dec 2026), at `<project>.web.app`. Not a secret. It keeps the app's first name, since a project's id cannot be changed. */
   readonly firebaseProject: string;
 }
 

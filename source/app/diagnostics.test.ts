@@ -33,7 +33,7 @@ describe('copy diagnostics', () => {
       errors: errors.list(),
     });
 
-    assert.match(text, /^SwasthOS diagnostics\n/u);
+    assert.match(text, /^Sucharyam diagnostics\n/u);
     assert.match(text, /Device: iphone · safari/u);
     assert.match(text, /Change counter: 2/u);
     assert.match(text, /Counts: setting 5, test-note 1/u);

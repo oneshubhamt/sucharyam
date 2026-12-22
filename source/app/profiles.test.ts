@@ -46,7 +46,7 @@ describe('making a profile', () => {
         JSON.stringify(name),
       );
     }
-    assert.deepEqual((await browser.indexedDB.databases()).map((database) => database.name), ['swasthos']);
+    assert.deepEqual((await browser.indexedDB.databases()).map((database) => database.name), ['sucharyam']);
     assert.deepEqual((await opening.store.state()).profiles, []);
   });
 
@@ -63,6 +63,6 @@ describe('making a profile', () => {
     );
     assert.deepEqual((await opening.store.state()).profiles, [first.profile]);
     const names = (await browser.indexedDB.databases()).map((database) => String(database.name)).sort((a, b) => a.localeCompare(b));
-    assert.deepEqual(names, ['swasthos', personDatabaseName(first.profile.id)]);
+    assert.deepEqual(names, ['sucharyam', personDatabaseName(first.profile.id)]);
   });
 });

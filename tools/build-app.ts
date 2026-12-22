@@ -26,14 +26,14 @@ export const STYLES_ENTRY = 'source/ui/kit/base.css';
 
 /**
  * The design tokens' stylesheet, generated from `source/ui/kit/tokens.ts`, their one source, when the
- * stylesheet imports `swasthos:tokens`. Its input in the bundler's record is `tokens:tokens.css`.
+ * stylesheet imports `sucharyam:tokens`. Its input in the bundler's record is `tokens:tokens.css`.
  */
 export const TOKENS_INPUT = 'tokens:tokens.css';
 
 const tokensPlugin: Plugin = {
   name: 'tokens',
   setup(builder) {
-    builder.onResolve({ filter: /^swasthos:tokens$/ }, () => ({ path: 'tokens.css', namespace: 'tokens' }));
+    builder.onResolve({ filter: /^sucharyam:tokens$/ }, () => ({ path: 'tokens.css', namespace: 'tokens' }));
     builder.onLoad({ filter: /.*/, namespace: 'tokens' }, () => ({ contents: tokensCss(), loader: 'css' }));
   },
 };

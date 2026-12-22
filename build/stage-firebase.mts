@@ -25,7 +25,7 @@ const audit = spawnSync('npm audit', { cwd: ROOT, encoding: 'utf8', shell: true 
 if (audit.status !== 0) stop(`npm audit found something, or could not reach the network:\n${audit.stdout}${audit.stderr}`);
 
 const { built } = await stageFirebase(STAGE_FOLDER, run('git', ['rev-parse', 'HEAD']).stdout.trim());
-console.log(`SwasthOS ${built.release} is staged in ${STAGE_FOLDER}/ (${String(built.files.length)} files) for the Firebase project "${RELEASE_CONFIG.firebaseProject}".
+console.log(`Sucharyam ${built.release} is staged in ${STAGE_FOLDER}/ (${String(built.files.length)} files) for the Firebase project "${RELEASE_CONFIG.firebaseProject}".
 
 Try it here first:   npm run launch
 Deploy it by hand:   cd ${STAGE_FOLDER}, then: firebase deploy --only hosting`);

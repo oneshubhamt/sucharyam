@@ -4,6 +4,10 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**The app is renamed Sucharyam (owner, 22 Dec 2026),** from SwasthOS, on `working` (this entry's commit): every screen, the install name, the stored names and the current documents ([DECISIONS](DECISIONS.md), 22 Dec). `npm run check` passes. Notes below from before today keep the old name.
+
+*For the owner:* the web address is still `swasthos.web.app`. If it should carry the new name, that is settled **before the first deployment** (item H below).
+
 **Package S.1 Study setup and Kannada is built (22 Dec 2026),** on `working` (this entry's commit). Three things in its "done when" are people's to do: your sister trying it, the look on an Android phone and an iPhone, and the Kannada review.
 
 *Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1: 412 tests (410 and the 2 timed ones): 411 pass, 1 budget to-do (1.5). The shell and Today are 39 KB compressed of 150 (30 before: three word lists instead of two, and the study's kinds); the boot script is 2,884 bytes of 3,000.
@@ -284,8 +288,8 @@ Next was phase 1, starting with package 1.1.
 | E | **Sync readiness** ([DATA §2](DATA.md), "Ready for the sync engine"): per-kind sync declarations, a per-device change counter, a version vector on every record from format 1, write-path observers, the recovery marker | **Yes: ready from day one** (built in package 1.2) |
 
 | F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
-| G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
-| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Confirmed** (owner, 22 Dec): it exists under exactly this id. |
+| G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **Sucharyam** (owner, 22 Dec): both the full name and the name under the icon. It replaces SwasthOS (7 Dec). |
+| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Confirmed** (owner, 22 Dec): it exists under exactly this id. **Open since the app became Sucharyam (22 Dec):** keep this address, or add a hosting site named for the app to the same project (or make a new project). To be settled before the first deployment: an installed app and its data stay with the address they came from. |
 
 | I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
 

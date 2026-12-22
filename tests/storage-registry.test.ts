@@ -2,7 +2,7 @@
  * Every place data lives is listed once, in `contracts/canonical-identities.ts` (DATA §2; Ayana's
  * storage registry test). This test reads every file of the app and fails on a storage name written
  * anywhere else: a store, index, database, localStorage key, channel or lock spelt out in the code, or
- * any `swasthos` name. It also holds the list of the startup mirror's readers, so the mirror can never
+ * any `sucharyam` name. It also holds the list of the startup mirror's readers, so the mirror can never
  * become something the app reads as the truth.
  */
 
@@ -19,12 +19,12 @@ const REGISTRY = 'contracts/canonical-identities.ts';
 const NAMED_IN_PLACE = [
   { pattern: /\b(?:objectStore|createObjectStore|deleteObjectStore|index|createIndex|deleteIndex)\(\s*['"`]/u, what: 'a store or index named in place' },
   { pattern: /\b(?:transaction)\(\s*(?:\[\s*)?['"`]/u, what: 'a transaction over stores named in place' },
-  { pattern: /\b(?:open|deleteDatabase)\(\s*['"`]swasthos/u, what: 'a database named in place' },
+  { pattern: /\b(?:open|deleteDatabase)\(\s*['"`]sucharyam/u, what: 'a database named in place' },
   { pattern: /\b(?:getItem|setItem|removeItem)\(\s*['"`]/u, what: 'a localStorage key named in place' },
   { pattern: /\bnew\s+BroadcastChannel\(\s*['"`]/u, what: 'a channel named in place' },
   { pattern: /\blocks\.(?:request|query)\(\s*['"`]/u, what: 'a lock named in place' },
   { pattern: /\bcaches\.(?:open|delete|has)\(\s*['"`]/u, what: 'a cache named in place' },
-  { pattern: /['"`]swasthos(?:[.~-][^'"`]*)?['"`]/u, what: 'a storage name outside the registry' },
+  { pattern: /['"`]sucharyam(?:[.~-][^'"`]*)?['"`]/u, what: 'a storage name outside the registry' },
 ] as const;
 
 /** The app's own files: everything under source/ but the tests beside it. */
@@ -51,23 +51,23 @@ describe('the registry of storage names', () => {
       "transaction.objectStore('meta')",
       "store.index('kind-day')",
       "database.transaction(['profiles', 'device'], 'readonly')",
-      "localStorage.getItem('swasthos.device-only')",
+      "localStorage.getItem('sucharyam.device-only')",
       "new BroadcastChannel('changes')",
-      "navigator.locks.request('swasthos', work)",
-      "indexedDB.open('swasthos~prof_maa')",
+      "navigator.locks.request('sucharyam', work)",
+      "indexedDB.open('sucharyam~prof_maa')",
       "caches.open('app')",
-      "const key = 'swasthos.secret-store';",
+      "const key = 'sucharyam.secret-store';",
     ]) {
       assert.ok(findUnregisteredNames(fault).length > 0, fault);
     }
     for (const clean of [
-      '/** The device database, `swasthos`. */',
-      "// Opens 'swasthos~' databases.",
+      '/** The device database, `sucharyam`. */',
+      "// Opens 'sucharyam~' databases.",
       'transaction.objectStore(STORES.meta)',
       'store.index(INDEXES.kindDay)',
       "database.transaction([STORES.profiles, STORES.device], 'readonly')",
       'storage.getItem(LOCAL_STORAGE_KEYS.deviceOnly)',
-      "'app.name': 'SwasthOS',",
+      "'app.name': 'Sucharyam',",
     ]) {
       assert.deepEqual(findUnregisteredNames(clean), [], clean);
     }

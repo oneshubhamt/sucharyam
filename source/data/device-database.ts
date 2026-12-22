@@ -1,5 +1,5 @@
 /**
- * The device's own database, `swasthos` (DATA §2): the profile list, the active profile and the device
+ * The device's own database, `sucharyam` (DATA §2): the profile list, the active profile and the device
  * id. It is created at the first start, with its stores and this installation's device id in the same
  * upgrade transaction; afterwards a missing device id means the database is damaged.
  */

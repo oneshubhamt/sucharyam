@@ -60,7 +60,7 @@ export interface DiagnosticsInput {
 /** The text that Copy diagnostics puts on the clipboard. */
 export function diagnosticsText(input: DiagnosticsInput): string {
   const lines = [
-    'SwasthOS diagnostics',
+    'Sucharyam diagnostics',
     `Release: ${input.release}`,
     `Written: ${instantText(input.at)}`,
     `Device: ${input.device === null ? 'unknown' : `${input.device.type} · ${input.device.browser}`}`,

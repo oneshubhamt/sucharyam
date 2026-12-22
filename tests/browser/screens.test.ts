@@ -155,7 +155,7 @@ describe('first run', () => {
       await waitForScreen(page, 'first-run-language');
       assert.equal((await rootOf(page)).lang, 'en', 'back to the first paint');
       assert.equal(await focusedId(page), 'H1');
-      assert.deepEqual(await databases(page), ['swasthos'], "only the device's own database, with nobody in it");
+      assert.deepEqual(await databases(page), ['sucharyam'], "only the device's own database, with nobody in it");
       assert.equal(await readMirror(page), null, 'no mirror is written');
       await page.reload();
       await page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined);
@@ -190,7 +190,7 @@ describe('each preset opens its own screens', () => {
         assert.equal(await headingOf(page), heading);
         assert.equal(await focusedId(page), 'H1', "the new screen's heading takes focus");
       }
-      assert.equal(await page.title(), 'Today · SwasthOS');
+      assert.equal(await page.title(), 'Today · Sucharyam');
     });
   });
 
@@ -396,7 +396,7 @@ describe('start-up says what it found', () => {
     await journey(async (context) => {
       const page = await openApp(context, { without: ['indexedDB'] });
       assert.equal((await rootOf(page)).start, 'unsupported');
-      assert.equal(await headingOf(page), 'This browser cannot run SwasthOS');
+      assert.equal(await headingOf(page), 'This browser cannot run Sucharyam');
       assert.match((await page.locator('main').textContent()) ?? '', /It lacks IndexedDB\./u);
       const other = await openApp(context, { without: ['Intl.Segmenter', 'crypto.randomUUID'] });
       assert.match((await other.locator('main').textContent()) ?? '', /It lacks Web Crypto \(randomUUID\), Intl\.Segmenter\./u);

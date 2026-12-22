@@ -10,7 +10,7 @@
 
 export const en = {
   /** The app's name: the same for everyone and in every language (DECISIONS, 7 Dec 2026). */
-  'app.name': 'SwasthOS',
+  'app.name': 'Sucharyam',
   // Shown by the browser when it offers to install the app.
   'app.description': 'Meals, exercise and the day’s plan, for each person in the family. Works offline.',
 
@@ -90,7 +90,7 @@ export const en = {
   'settings.larger': 'Larger',
   'settings.who': 'Who it is for',
   'settings.who.line': 'This changes the screens, Today and the text size.',
-  'settings.readOnly': "A newer version of SwasthOS saved this person's data. Update the app to change settings.",
+  'settings.readOnly': "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
 
   // Set up for someone else (PLAN §5), with the study's own fields (RESEARCH §2).
   'setup.title': 'Set up for someone else',
@@ -108,7 +108,7 @@ export const en = {
   'setup.remove': 'Not for a study',
   'setup.handover': 'Hand over the phone',
   'setup.none': 'None',
-  'setup.held': 'A newer version of SwasthOS saved this setup. Update the app to see it or change it.',
+  'setup.held': 'A newer version of Sucharyam saved this setup. Update the app to see it or change it.',
   'log.weekly-steps': 'Steps each week',
 
   // The undo line at the foot of the screen (DATA §1).
@@ -123,27 +123,27 @@ export const en = {
   'save.failed': 'Not saved. Try again.',
 
   // What start-up found (DATA §2).
-  'start.choose': 'Who is using SwasthOS?',
+  'start.choose': 'Who is using Sucharyam?',
   'start.cleared': 'The browser removed the data saved here',
   'start.cleared.line':
     'What was recorded on this device is gone, and there is no copy to bring back yet. Plans written by family come back with the app.',
   'start.again': 'Start again',
-  'start.stopped': 'SwasthOS cannot open its data',
+  'start.stopped': 'Sucharyam cannot open its data',
   'start.stopped.damaged': 'The saved data is damaged. Nothing was changed.',
   'start.stopped.old-layout': 'The saved data is laid out in a way this version cannot read. Nothing was changed.',
-  'start.stopped.blocked': 'Another SwasthOS tab is holding the data. Close it, then try again.',
-  'start.stopped.unavailable': 'This browser does not let SwasthOS save anything here, as in a private window.',
+  'start.stopped.blocked': 'Another Sucharyam tab is holding the data. Close it, then try again.',
+  'start.stopped.unavailable': 'This browser does not let Sucharyam save anything here, as in a private window.',
   'start.stopped.missing': 'The saved data is not there.',
-  'start.error': 'Something went wrong while SwasthOS was starting.',
+  'start.error': 'Something went wrong while Sucharyam was starting.',
   'start.retry': 'Try again',
-  'start.held': 'A newer version of SwasthOS saved these settings. Update the app to open them.',
-  'start.incomplete': 'Some of these settings are missing, so SwasthOS cannot show them.',
+  'start.held': 'A newer version of Sucharyam saved these settings. Update the app to open them.',
+  'start.incomplete': 'Some of these settings are missing, so Sucharyam cannot show them.',
 
   // Lines at the top of the screen, while what they say holds.
-  'notice.read-only': 'A newer version of SwasthOS saved this data. Update the app to make changes.',
-  'notice.device-read-only': "A newer version of SwasthOS saved this device's list of people. Update the app.",
+  'notice.read-only': 'A newer version of Sucharyam saved this data. Update the app to make changes.',
+  'notice.device-read-only': "A newer version of Sucharyam saved this device's list of people. Update the app.",
   'notice.behind': 'This device holds older data than it last saved: the browser may have put back an old copy.',
-  'notice.persistence': "The browser may clear SwasthOS's data when the device runs short of space.",
+  'notice.persistence': "The browser may clear Sucharyam's data when the device runs short of space.",
   'notice.close': 'Close',
   'notice.update': 'A new version is ready.',
   'notice.update.apply': 'Update',
@@ -156,7 +156,7 @@ export const en = {
   'kit.search': 'Search',
 
   // The start-up capability check (BUILD §2).
-  'unsupported.title': 'This browser cannot run SwasthOS',
+  'unsupported.title': 'This browser cannot run Sucharyam',
   'unsupported.missing': (names: string) => `It lacks ${names}.`,
-  'unsupported.update': 'Update the browser, or open SwasthOS in another one.',
+  'unsupported.update': 'Update the browser, or open Sucharyam in another one.',
 } as const;

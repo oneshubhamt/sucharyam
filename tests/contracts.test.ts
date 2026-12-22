@@ -212,8 +212,8 @@ describe('the data architecture and the canonical identities', () => {
     ...Object.values(CACHES),
   ];
 
-  it('names every database, key, channel, lock and cache for the app, SwasthOS', () => {
-    for (const name of appNames) assert.match(name, /^swasthos(?:$|[~.])/u, name);
+  it('names every database, key, channel, lock and cache for the app, Sucharyam', () => {
+    for (const name of appNames) assert.match(name, /^sucharyam(?:$|[~.])/u, name);
   });
 
   it('keeps every name unique', () => {

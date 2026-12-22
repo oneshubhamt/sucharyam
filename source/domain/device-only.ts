@@ -1,5 +1,5 @@
 /**
- * Choices that belong to this device only (DATA §2, `swasthos.device-only`): never the truth about
+ * Choices that belong to this device only (DATA §2, `sucharyam.device-only`): never the truth about
  * anyone's data, never sent anywhere, safe to lose. Package 1.2 keeps whether persistent storage was
  * asked for, and the browser's answer, so it is asked once (Firefox asks the person) and the one plain
  * line about it can be shown. Hints seen join with the screens that show them.

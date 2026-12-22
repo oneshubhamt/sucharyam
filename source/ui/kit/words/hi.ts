@@ -12,7 +12,7 @@
 import type { WordList } from './words.ts';
 
 export const hi: WordList = {
-  'app.name': 'SwasthOS',
+  'app.name': 'Sucharyam',
   'app.description': 'खाना, व्यायाम और दिन का प्लान, परिवार के हर व्यक्ति के लिए। इंटरनेट के बिना भी चलता है।',
 
   'language.hi': 'हिंदी',
@@ -81,7 +81,7 @@ export const hi: WordList = {
   'settings.larger': 'बड़ा करें',
   'settings.who': 'किसके लिए',
   'settings.who.line': 'इससे स्क्रीन, ‘आज’ वाला पन्ना और अक्षरों का आकार बदल जाते हैं।',
-  'settings.readOnly': 'इस व्यक्ति की जानकारी SwasthOS के नए वर्ज़न ने सेव की है। सेटिंग्स बदलने के लिए ऐप अपडेट करें।',
+  'settings.readOnly': 'इस व्यक्ति की जानकारी Sucharyam के नए वर्ज़न ने सेव की है। सेटिंग्स बदलने के लिए ऐप अपडेट करें।',
 
   'setup.title': 'किसी और के लिए तैयार करें',
   'setup.row.line': 'अध्ययन के लिए: उसका कोड, ऑपरेशन की तारीख़ और क्या-क्या लिखना है।',
@@ -98,7 +98,7 @@ export const hi: WordList = {
   'setup.remove': 'अध्ययन के लिए नहीं है',
   'setup.handover': 'फ़ोन उन्हें दे दें',
   'setup.none': 'कुछ नहीं',
-  'setup.held': 'यह तैयारी SwasthOS के नए वर्ज़न ने सेव की है। इसे देखने या बदलने के लिए ऐप अपडेट करें।',
+  'setup.held': 'यह तैयारी Sucharyam के नए वर्ज़न ने सेव की है। इसे देखने या बदलने के लिए ऐप अपडेट करें।',
   'log.weekly-steps': 'हर हफ़्ते के क़दम',
 
   'undo.button': 'पहले जैसा करें',
@@ -111,26 +111,26 @@ export const hi: WordList = {
   'undo.failed': 'पहले जैसा नहीं हो सका: इस बीच यह बदल गया था।',
   'save.failed': 'सेव नहीं हुआ। फिर से कोशिश करें।',
 
-  'start.choose': 'SwasthOS कौन इस्तेमाल कर रहा है?',
+  'start.choose': 'Sucharyam कौन इस्तेमाल कर रहा है?',
   'start.cleared': 'ब्राउज़र ने यहाँ सेव की हुई जानकारी हटा दी',
   'start.cleared.line':
     'यहाँ जो लिखा था, वह चला गया, और उसकी कोई कॉपी अभी नहीं है। परिवार के लिखे प्लान ऐप के साथ वापस आ जाते हैं।',
   'start.again': 'फिर से शुरू करें',
-  'start.stopped': 'SwasthOS अपनी जानकारी नहीं खोल पा रहा',
+  'start.stopped': 'Sucharyam अपनी जानकारी नहीं खोल पा रहा',
   'start.stopped.damaged': 'सेव की हुई जानकारी ख़राब है। कुछ नहीं बदला गया।',
   'start.stopped.old-layout': 'सेव की हुई जानकारी ऐसे ढंग से रखी है कि यह वर्ज़न उसे पढ़ नहीं सकता। कुछ नहीं बदला गया।',
-  'start.stopped.blocked': 'SwasthOS एक और टैब में भी खुला है, और जानकारी उसी के पास है। उसे बंद करके फिर से कोशिश करें।',
-  'start.stopped.unavailable': 'यह ब्राउज़र SwasthOS को यहाँ कुछ सेव नहीं करने देता, जैसे प्राइवेट विंडो में।',
+  'start.stopped.blocked': 'Sucharyam एक और टैब में भी खुला है, और जानकारी उसी के पास है। उसे बंद करके फिर से कोशिश करें।',
+  'start.stopped.unavailable': 'यह ब्राउज़र Sucharyam को यहाँ कुछ सेव नहीं करने देता, जैसे प्राइवेट विंडो में।',
   'start.stopped.missing': 'सेव की हुई जानकारी यहाँ नहीं है।',
-  'start.error': 'SwasthOS शुरू होते समय कुछ गड़बड़ हो गई।',
+  'start.error': 'Sucharyam शुरू होते समय कुछ गड़बड़ हो गई।',
   'start.retry': 'फिर से कोशिश करें',
-  'start.held': 'ये सेटिंग्स SwasthOS के नए वर्ज़न ने सेव की हैं। इन्हें खोलने के लिए ऐप अपडेट करें।',
-  'start.incomplete': 'इनमें से कुछ सेटिंग्स नहीं मिलीं, इसलिए SwasthOS इन्हें नहीं दिखा सकता।',
+  'start.held': 'ये सेटिंग्स Sucharyam के नए वर्ज़न ने सेव की हैं। इन्हें खोलने के लिए ऐप अपडेट करें।',
+  'start.incomplete': 'इनमें से कुछ सेटिंग्स नहीं मिलीं, इसलिए Sucharyam इन्हें नहीं दिखा सकता।',
 
-  'notice.read-only': 'यह जानकारी SwasthOS के नए वर्ज़न ने सेव की है। बदलाव करने के लिए ऐप अपडेट करें।',
-  'notice.device-read-only': 'यहाँ के लोगों की सूची SwasthOS के नए वर्ज़न ने सेव की है। ऐप अपडेट करें।',
+  'notice.read-only': 'यह जानकारी Sucharyam के नए वर्ज़न ने सेव की है। बदलाव करने के लिए ऐप अपडेट करें।',
+  'notice.device-read-only': 'यहाँ के लोगों की सूची Sucharyam के नए वर्ज़न ने सेव की है। ऐप अपडेट करें।',
   'notice.behind': 'यहाँ की जानकारी पिछली बार सेव की हुई जानकारी से पुरानी है: हो सकता है ब्राउज़र ने पुरानी कॉपी लौटा दी हो।',
-  'notice.persistence': 'जगह कम होने पर ब्राउज़र SwasthOS की जानकारी हटा सकता है।',
+  'notice.persistence': 'जगह कम होने पर ब्राउज़र Sucharyam की जानकारी हटा सकता है।',
   'notice.close': 'बंद करें',
   'notice.update': 'नया वर्ज़न तैयार है।',
   'notice.update.apply': 'अपडेट करें',
@@ -141,7 +141,7 @@ export const hi: WordList = {
   'kit.close': 'बंद करें',
   'kit.search': 'खोजें',
 
-  'unsupported.title': 'यह ब्राउज़र SwasthOS नहीं चला सकता',
+  'unsupported.title': 'यह ब्राउज़र Sucharyam नहीं चला सकता',
   'unsupported.missing': (names: string) => `इसमें ${names} नहीं है।`,
-  'unsupported.update': 'ब्राउज़र अपडेट करें, या SwasthOS किसी दूसरे ब्राउज़र में खोलें।',
+  'unsupported.update': 'ब्राउज़र अपडेट करें, या Sucharyam किसी दूसरे ब्राउज़र में खोलें।',
 };

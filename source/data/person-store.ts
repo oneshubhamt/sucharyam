@@ -1,5 +1,5 @@
 /**
- * One person's database, `swasthos~<profile id>`, and the one write path (DATA §2).
+ * One person's database, `sucharyam~<profile id>`, and the one write path (DATA §2).
  *
  * A command runs under the person's Web Lock, in one read-write transaction over every store, asking
  * for strict durability. Its reads go to the database as they happen; its writes are gathered, checked
