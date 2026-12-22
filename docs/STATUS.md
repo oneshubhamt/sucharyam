@@ -21,7 +21,7 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *For the owner:*
 
-- **The Firebase project (H):** say whether `swasthos` exists under exactly that id. On 22 Dec `swasthos.web.app` answered "Site Not Found", which a project not yet deployed to and one that does not exist both give. If Google gave another id, change `firebaseProject` in `release.config.ts`.
+- **The Firebase project (H):** it exists under exactly the id `swasthos` (owner, 22 Dec), as `release.config.ts` has it. The first deployment is the owner's, by hand.
 - **To deploy:** `npm run stage`, `npm run launch` to look, then the Firebase command it prints ([BUILD §2](BUILD.md)).
 - **On a phone, once live:** install it from the browser's menu (on an iPhone, Safari's Share, Add to Home Screen), open it, switch to flight mode, open it again.
 - **The icon,** and three new Hindi lines: नया वर्ज़न तैयार है। / अपडेट करें / अपडेट हो रहा है…, with the install description in `hi.ts`.
@@ -262,7 +262,7 @@ Next was phase 1, starting with package 1.1.
 
 | F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
-| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Still to confirm** (22 Dec): that it exists under exactly this id, before the first deployment. |
+| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Confirmed** (owner, 22 Dec): it exists under exactly this id. |
 
 | I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
 
@@ -270,7 +270,7 @@ Next was phase 1, starting with package 1.1.
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
-Nothing blocks package S.1; the first deployment waits on the Firebase project (H). Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+Nothing blocks package S.1; the first deployment is ready for the owner to make. Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
 ## 1. Phases
 
