@@ -15,6 +15,10 @@ export const PRODUCTION_LIMITS = {
   profileNameMaxChars: 40,
   versionVectorMaxDevices: 32,
   occurrenceKeyMaxChars: 120,
+  libraryIdMaxChars: 64,
+  libraryVersionMax: 9999,
+  sessionSetsMax: 100,
+  sessionEachMax: 100_000,
   studyCodeMaxChars: 12,
   studyCodeMaxDigits: 6,
   studyLogsMax: 20,
@@ -29,7 +33,7 @@ export const PRODUCTION_LIMITS = {
 export type LimitId = keyof typeof PRODUCTION_LIMITS;
 
 export interface LimitNote {
-  readonly unit: 'chars' | 'digits' | 'bytes' | 'entries' | 'milliseconds' | 'attempts';
+  readonly unit: 'chars' | 'digits' | 'bytes' | 'entries' | 'count' | 'milliseconds' | 'attempts';
   readonly reason: string;
 }
 
@@ -67,6 +71,24 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
     reason:
       'An occurrence key is a plan item, a day and a slot joined by colons (PLAN §9): two ids of at most a few dozen ' +
       'characters and a date. A longer one was not written by this app.',
+  },
+  libraryIdMaxChars: {
+    unit: 'chars',
+    reason: 'The id of a measure, an exercise or a plan is a few plain words joined by hyphens. A longer one was not written by this app.',
+  },
+  libraryVersionMax: {
+    unit: 'count',
+    reason: 'A checked exercise or plan gets a new version when it changes, a handful of times in its life. A larger number was not written by this app.',
+  },
+  sessionSetsMax: {
+    unit: 'count',
+    reason: 'A programme asks for a few sets of an exercise. A hundred leaves room for any plan and refuses a slip of the finger.',
+  },
+  sessionEachMax: {
+    unit: 'count',
+    reason:
+      "How much each set held, in the exercise's own unit: repetitions, seconds or metres. A hundred thousand covers a day's " +
+      'walk in metres or in seconds; more is a slip of the finger.',
   },
   studyCodeMaxChars: {
     unit: 'chars',

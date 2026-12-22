@@ -43,12 +43,12 @@ Every kind is declared once in `domain/`, with its fields, its codec (checked on
 
 The table is `KINDS` in `source/domain/kinds-table.ts` (how a kind is declared and read is `kinds.ts`). It started empty in package 1.2: each kind arrives with the package that brings it, and the write path is proven on kinds that exist only in tests. Profiles and settings are declared on their own (`profile.ts`, `settings.ts`), since they live in their own stores.
 
-**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2, so their form can still change until then.
+**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2, so their form can still change until then. The session gained the versions shown and how much was done on 22 Dec 2026 (owner), still format 1, since none had been written.
 
 | Kind | Fields | Rules |
 |---|---|---|
 | `study-setup`, a record, one per person | `code`, `operationDay?`, `logs` | **The code** is capitals and digits in parts joined by hyphens (`TKR-012`), at most 12 characters, with one to six digits: a name has no digit and a phone, hospital or Aadhaar number has more, so those slips are refused. **The operation day** is there only if the programme is timed to it, within a year of today. **The logs** are the measures that are on. No name, and no field that could hold one |
-| `session`, a fact | `occ`, `state`, `supervised?`, `pain?` | `state` is `done`, `partly` or `not-today`, never "missed". `supervised: true` only when it was; `pain` 0 to 2, the three faces, only when given |
+| `session`, a fact | `occ`, `state`, `plan`, `exercise`, `did?`, `supervised?`, `pain?` | `state` is `done`, `partly` or `not-today`, never "missed". `plan` and `exercise` are each an id and a version: what was shown, so it can be looked up later. `did` is how much was done, when that was said: the sets, and what each held if known, in the exercise's own unit (repetitions, seconds or metres). Without it, `done` means the dose that version of the plan asks for, and `partly` some of it, how much unknown. `supervised: true` only when it was; `pain` 0 to 2, the three faces, only when given |
 | `measurement`, a fact | `measure`, `value`, `site?`, `how` | One shape for every measure. `site` is an atlas structure and its side (`knee:left`). The measures are in `content/measures.ts` (`weekly-steps` first) with their unit, bounds and source; the codec checks only the form, so a measure a newer version adds is read without a new format |
 
 What the setup changes on screen (doses shown, celebration calm, the door named for the physio) is worked out from it, never stored.

@@ -6,9 +6,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { RELEASE_CONFIG } from '../release.config.ts';
+import { RELEASE_CONFIG, type HostingTarget } from '../release.config.ts';
 import { buildApp, invariant, type BuildResult } from './build-app.ts';
-import { firebaseConfig } from './hosting.ts';
+import { firebaseConfig, firebaseProjects } from './hosting.ts';
 import { ROOT, relativeTo } from './repo.ts';
 
 export const STAGE_FOLDER = 'dist/firebase';
@@ -31,8 +31,8 @@ export function filesUnder(folder: string): string[] {
     .sort();
 }
 
-/** Builds the app into `<folder>/public` and writes the Firebase files beside it. `commit` is the source's. */
-export async function stageFirebase(folder: string, commit: string): Promise<Staged> {
+/** Builds the app into `<folder>/public` and writes the Firebase files for one address beside it. `commit` is the source's. */
+export async function stageFirebase(folder: string, commit: string, target: HostingTarget): Promise<Staged> {
   invariant(/^[a-f0-9]{40}$/u.test(commit), 'Staging needs the full commit the app is built from.');
   const stage = path.resolve(ROOT, folder);
   const place = relativeTo(ROOT, stage);
@@ -40,10 +40,10 @@ export async function stageFirebase(folder: string, commit: string): Promise<Sta
   fs.rmSync(stage, { recursive: true, force: true });
 
   const built = await buildApp({ outDir: path.join(stage, 'public') });
-  const { firebaseProject } = RELEASE_CONFIG;
-  fs.writeFileSync(path.join(stage, 'firebase.json'), json(firebaseConfig(built)), 'utf8');
-  fs.writeFileSync(path.join(stage, '.firebaserc'), json({ projects: { default: firebaseProject } }), 'utf8');
-  fs.writeFileSync(path.join(stage, 'release.json'), json({ release: built.release, commit, project: firebaseProject, files: built.files }), 'utf8');
+  const { firebaseProject, sites } = RELEASE_CONFIG;
+  fs.writeFileSync(path.join(stage, 'firebase.json'), json(firebaseConfig(built, target)), 'utf8');
+  fs.writeFileSync(path.join(stage, '.firebaserc'), json(firebaseProjects(target)), 'utf8');
+  fs.writeFileSync(path.join(stage, 'release.json'), json({ release: built.release, commit, project: firebaseProject, site: sites[target], files: built.files }), 'utf8');
 
   invariant(
     JSON.stringify(filesUnder(built.outDir)) === JSON.stringify(built.files.map((file) => file.path).sort()),

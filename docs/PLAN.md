@@ -241,7 +241,7 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 ### Facts
 
-Done, partly or not today, with the optional pain faces.
+Done, partly or not today, with the optional pain faces, the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)).
 
 ### The figure (owner, 13 and 16 Dec 2026)
 

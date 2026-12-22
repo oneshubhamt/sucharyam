@@ -48,17 +48,35 @@ describe('the study setup', () => {
 
 describe('a session', () => {
   const occ = 'sit-to-stand:2026-12-22:morning';
+  const SHOWN = { ...WHEN, plan: { id: 'before-surgery', version: 1 }, exercise: { id: 'sit-to-stand', version: 2 } } as const;
 
   it('is done, partly or not today, supervised or not, with or without the pain face', () => {
-    for (const state of ['done', 'partly', 'not-today']) assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state }), null, state);
-    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'done', supervised: true, pain: 2 }), null);
+    for (const state of ['done', 'partly', 'not-today']) assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state }), null, state);
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', supervised: true, pain: 2 }), null);
   });
 
   it('is never missed, never supervised: false (missing is stored as missing), and always keeps an occurrence', () => {
-    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'missed' }), 'state');
-    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'done', supervised: false }), 'supervised');
-    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'done', pain: 3 }), 'pain');
-    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, state: 'done' }), 'occ');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'missed' }), 'state');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', supervised: false }), 'supervised');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', pain: 3 }), 'pain');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, state: 'done' }), 'occ');
+  });
+
+  it('always names the versions of the plan and the exercise that were shown', () => {
+    const { plan, exercise } = SHOWN;
+    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'done', exercise }), 'plan');
+    assert.equal(refused(EXERCISE_SESSION, { ...WHEN, occ, state: 'done', plan }), 'exercise');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', exercise: { id: 'sit-to-stand' } }), 'exercise.version');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', exercise: { id: 'Sit to stand', version: 1 } }), 'exercise.id');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'done', plan: { id: 'before-surgery', version: 0 } }), 'plan.version');
+  });
+
+  it('says how much was done only when that was said: the sets, and what each held if known', () => {
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'partly', did: { sets: 2 } }), null);
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'partly', did: { sets: 2, each: 8 } }), null);
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'partly', did: { each: 8 } }), 'did.sets');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'partly', did: { sets: 0 } }), 'did.sets');
+    assert.equal(refused(EXERCISE_SESSION, { ...SHOWN, occ, state: 'partly', did: { sets: 2, each: 7.5 } }), 'did.each');
   });
 });
 

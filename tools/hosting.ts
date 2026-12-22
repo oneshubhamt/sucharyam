@@ -7,6 +7,7 @@
  * a file an older version asks for must be missing rather than answer with a page.
  */
 
+import { RELEASE_CONFIG, type HostingTarget } from '../release.config.ts';
 import { MANIFEST_FILE, WORKER_FILE, type BuildResult } from './build-app.ts';
 
 export interface Header {
@@ -77,9 +78,15 @@ export function headersFor(rules: readonly HeaderRule[], pathname: string): Read
   return found;
 }
 
-/** `firebase.json`: what `firebase deploy` reads. */
-export function firebaseConfig(built: Pick<BuildResult, 'bootHash'>): object {
-  return { hosting: { public: 'public', ignore: ['firebase.json', '**/.*', '**/node_modules/**'], headers: headerRules(built.bootHash) } };
+/** `firebase.json`: what `firebase deploy` reads. It names one address, so a deployment can reach no other. */
+export function firebaseConfig(built: Pick<BuildResult, 'bootHash'>, target: HostingTarget): object {
+  return { hosting: { target, public: 'public', ignore: ['firebase.json', '**/.*', '**/node_modules/**'], headers: headerRules(built.bootHash) } };
+}
+
+/** `.firebaserc`: the project, and which of its sites the one address is. */
+export function firebaseProjects(target: HostingTarget): object {
+  const { firebaseProject, sites } = RELEASE_CONFIG;
+  return { projects: { default: firebaseProject }, targets: { [firebaseProject]: { hosting: { [target]: [sites[target]] } } } };
 }
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {

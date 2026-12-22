@@ -9,21 +9,21 @@
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
+import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { guarded, oneOf, optional } from './codec.ts';
 import { declareFact } from './kinds.ts';
+import { isLibraryId } from './library-id.ts';
 
-const MEASURE_ID = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/u;
 const SITE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?::(?:left|right))?$/u;
-const ID_MAX_CHARS = 64;
 
 /** The form of a measure's id: lowercase words joined by hyphens, such as `weekly-steps`. */
 export function isMeasureId(value: unknown): value is string {
-  return typeof value === 'string' && value.length <= ID_MAX_CHARS && MEASURE_ID.test(value);
+  return isLibraryId(value);
 }
 
 /** Where on the body: a structure of the atlas and, where it has one, its side (`knee:left`). */
 export function isSite(value: unknown): value is string {
-  return typeof value === 'string' && value.length <= ID_MAX_CHARS && SITE.test(value);
+  return typeof value === 'string' && value.length <= PRODUCTION_LIMITS.libraryIdMaxChars && SITE.test(value);
 }
 
 /** How a measurement was taken. */

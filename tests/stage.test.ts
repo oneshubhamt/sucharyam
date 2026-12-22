@@ -8,8 +8,8 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
-import { RELEASE_CONFIG } from '../release.config.ts';
-import { headerRules, headersFor, rulesOf } from '../tools/hosting.ts';
+import { HOSTING_TARGETS, RELEASE_CONFIG } from '../release.config.ts';
+import { firebaseConfig, firebaseProjects, headerRules, headersFor, rulesOf } from '../tools/hosting.ts';
 import { ROOT, listFirstPartyFiles, makeScratchDir } from '../tools/repo.ts';
 import { filesUnder, stageFirebase } from '../tools/stage.ts';
 
@@ -19,7 +19,7 @@ after(() => {
 });
 
 const COMMIT = 'a'.repeat(40);
-const { folder, built } = await stageFirebase(path.join(scratch, 'firebase'), COMMIT);
+const { folder, built } = await stageFirebase(path.join(scratch, 'firebase'), COMMIT, 'family');
 const read = (file: string): string => fs.readFileSync(path.join(folder, file), 'utf8');
 const rules = rulesOf(read('firebase.json'));
 
@@ -31,17 +31,30 @@ describe('the staged folder', () => {
   });
 
   it('names the project, the release and the commit', () => {
-    assert.deepEqual(JSON.parse(read('.firebaserc')), { projects: { default: RELEASE_CONFIG.firebaseProject } });
+    assert.deepEqual(JSON.parse(read('.firebaserc')), { projects: { default: 'sucharyam' }, targets: { sucharyam: { hosting: { family: ['sucharyam'] } } } });
     const record: unknown = JSON.parse(read('release.json'));
-    assert.deepEqual(record, { release: built.release, commit: COMMIT, project: RELEASE_CONFIG.firebaseProject, files: built.files });
+    assert.deepEqual(record, { release: built.release, commit: COMMIT, project: RELEASE_CONFIG.firebaseProject, site: RELEASE_CONFIG.sites.family, files: built.files });
     assert.ok(read('public/index.html').includes(`<meta name="release" content="${built.release}" />`));
     assert.match(built.release, /^\d+\.\d+\.\d+\+[a-f0-9]{16}$/u);
   });
 
   it('refuses a source without its full commit, and any other place', async () => {
-    await assert.rejects(stageFirebase(path.join(scratch, 'other'), 'abc123'), /full commit/u);
-    await assert.rejects(stageFirebase('source', COMMIT), /Refusing to stage/u);
+    await assert.rejects(stageFirebase(path.join(scratch, 'other'), 'abc123', 'family'), /full commit/u);
+    await assert.rejects(stageFirebase('source', COMMIT, 'family'), /Refusing to stage/u);
     assert.ok(fs.existsSync(path.join(ROOT, 'source/main.ts')));
+  });
+
+  it("reaches one address only: the study's never carries the family's, nor the other way round", () => {
+    const { firebaseProject, sites } = RELEASE_CONFIG;
+    assert.equal(new Set(Object.values(sites)).size, HOSTING_TARGETS.length, 'each has a site of its own');
+    for (const site of Object.values(sites)) assert.match(site, /^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$/u, 'a site id Firebase takes');
+    for (const target of HOSTING_TARGETS) {
+      const config: unknown = JSON.parse(JSON.stringify(firebaseConfig(built, target)));
+      assert.ok(typeof config === 'object' && config !== null && 'hosting' in config);
+      assert.ok(typeof config.hosting === 'object' && config.hosting !== null && 'target' in config.hosting, 'one address, not a list');
+      assert.equal(config.hosting.target, target);
+      assert.deepEqual(firebaseProjects(target), { projects: { default: firebaseProject }, targets: { [firebaseProject]: { hosting: { [target]: [sites[target]] } } } });
+    }
   });
 
   it('never answers a missing file with the page', () => {
