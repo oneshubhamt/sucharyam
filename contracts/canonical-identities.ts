@@ -75,6 +75,14 @@ export const LOCKS = {
   person: 'swasthos~',
 } as const satisfies Readonly<Record<string, string>>;
 
+/**
+ * Cache Storage: the service worker's copies of the app's own files, one cache per version (the prefix
+ * followed by the version's fingerprint). Never data: the browser can fetch every byte again.
+ */
+export const CACHES = {
+  app: 'swasthos.app-',
+} as const satisfies Readonly<Record<string, string>>;
+
 export const LOCAL_STORAGE_KEYS = {
   /** Theme, language, scale, presentation and active profile, for a first paint with no flash. */
   startupMirror: 'swasthos.startup-mirror',
@@ -108,6 +116,7 @@ export const CANONICAL_IDENTITIES = {
   layouts: STORE_LAYOUTS,
   channels: CHANNELS,
   locks: LOCKS,
+  caches: CACHES,
   localStorage: LOCAL_STORAGE_KEYS,
   profileId: PROFILE_ID_PATTERN,
   deviceId: DEVICE_ID_PATTERN,

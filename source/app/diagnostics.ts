@@ -41,7 +41,7 @@ export class ErrorLog {
 }
 
 export interface DiagnosticsInput {
-  /** The release string, the app's provenance (package 1.7 gives it; until then, the build's). */
+  /** The release string, the app's provenance (the page's `release` line, which the build writes from `release.config.ts`). */
   readonly release: string;
   readonly at: Temporal.Instant;
   /** What start-up found (`ready`, `first-run`, `cleared` …). */

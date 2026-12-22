@@ -18,6 +18,8 @@ export const PRODUCTION_LIMITS = {
   storageHealthMaxProfiles: 32,
   databaseOpenTimeoutMs: 2500,
   databaseOpenAttempts: 2,
+  workerKeepMaxPaths: 500,
+  updateCheckMinMs: 3_600_000,
 } as const;
 
 export type LimitId = keyof typeof PRODUCTION_LIMITS;
@@ -75,5 +77,17 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   databaseOpenAttempts: {
     unit: 'attempts',
     reason: 'One retry clears a slow first open after the browser wakes; a second failure is reported, not hidden.',
+  },
+  workerKeepMaxPaths: {
+    unit: 'entries',
+    reason:
+      'The page tells the service worker which files it fetched before the worker was there. The app has a few dozen files; ' +
+      'a longer list was not sent by this app, so it is ignored.',
+  },
+  updateCheckMinMs: {
+    unit: 'milliseconds',
+    reason:
+      'A browser looks for a new version when the app is opened, but an installed app can stay open for days. Coming back to ' +
+      'it looks again, at most once an hour, so a new version is found the same day without a request on every return.',
   },
 };

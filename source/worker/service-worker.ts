@@ -1,12 +1,121 @@
 /**
- * The service worker (BUILD §2), checked against the WebWorker libraries by its own compiler project.
+ * The service worker (BUILD §2): it keeps the app's own files so the app opens with no network. It is
+ * never a data authority: it holds no one's records and answers only for the files the build listed.
  *
- * Package 1.7 gives it its work: the app shell first, then each screen's files and the library as
- * they are first used; never a data authority; an update waits for pending writes. Until then the
- * build does not emit it and the app does not register it.
+ * - **Installing** fetches the version's `now` files (the shell and every screen) into a cache of its
+ *   own, each checked against the hash the build gave, or takes them from the last version's cache where
+ *   they are the same. If any fails, the version is not installed and the one in use stays.
+ * - **`later` files** (the fonts, the Temporal fallback, the library) are kept as they are first used.
+ *   The Temporal fallback is kept at once by a browser that lacks Temporal, which cannot start without it.
+ * - **A new version waits** until every window of the old one has closed, or the page asks it to take
+ *   over because the person chose to update. The first version ever installed takes over at once.
+ * - **Taking over** keeps one version back, so another tab still showing it can load its screens.
  */
+
+import { CACHES } from '../../contracts/canonical-identities.ts';
+import { readWorkerMessage } from '../domain/worker-message.ts';
 
 declare const self: ServiceWorkerGlobalScope;
 
-/** The scope this worker controls, typed as a service worker rather than a plain worker. */
-export const workerScope: ServiceWorkerGlobalScope = self;
+/** One of the app's files: its path from the app's root (`''` is the page itself) and its hash. */
+export interface AppFile {
+  readonly path: string;
+  /** `sha256-<base64>`, which the browser checks as it fetches. */
+  readonly integrity: string;
+  /** `now`: kept when the version installs. `later`: when first used. `no-temporal`: now, where Temporal is missing. */
+  readonly keep: 'now' | 'later' | 'no-temporal';
+}
+
+/** What the build puts at the top of the built worker (`tools/build-app.ts`). */
+declare const APP_BUILD: { readonly fingerprint: string; readonly files: readonly AppFile[] };
+
+const CACHE = `${CACHES.app}${APP_BUILD.fingerprint}`;
+const ROOT = self.registration.scope;
+const FILES = new Map(APP_BUILD.files.map((file) => [new URL(file.path, ROOT).href, file]));
+
+/** Fetches one of the app's files, asking the server whether its copy is current, and refuses any other bytes. */
+async function fetchFile(url: string, file: AppFile): Promise<Response> {
+  const response = await fetch(url, { cache: 'no-cache', integrity: file.integrity, credentials: 'same-origin' });
+  if (!response.ok) throw new Error(`${file.path} answered ${String(response.status)}`);
+  return response;
+}
+
+async function install(): Promise<void> {
+  const existed = await caches.has(CACHE);
+  try {
+    await fill();
+  } catch (error) {
+    if (!existed) await caches.delete(CACHE);
+    throw error;
+  }
+}
+
+async function fill(): Promise<void> {
+  const cache = await caches.open(CACHE);
+  const lacksTemporal = !Reflect.has(self, 'Temporal');
+  await Promise.all(
+    [...FILES].map(async ([url, file]) => {
+      // Files in assets/ are named by their content, so the same name in any cache is the same file.
+      const held = file.path.startsWith('assets/') ? await caches.match(url) : undefined;
+      if (held !== undefined) await cache.put(url, held);
+      else if (file.keep === 'now' || (file.keep === 'no-temporal' && lacksTemporal)) await cache.put(url, await fetchFile(url, file));
+    }),
+  );
+}
+
+async function activate(): Promise<void> {
+  const others = (await caches.keys()).filter((name) => name.startsWith(CACHES.app) && name !== CACHE);
+  await Promise.all(others.slice(0, -1).map((name) => caches.delete(name)));
+  await self.clients.claim();
+}
+
+async function keep(paths: readonly string[]): Promise<void> {
+  const cache = await caches.open(CACHE);
+  await Promise.all(
+    paths.map(async (path) => {
+      const { href } = new URL(path, ROOT);
+      const file = FILES.get(href);
+      if (file !== undefined && (await cache.match(href)) === undefined) await cache.put(href, await fetchFile(href, file));
+    }),
+  );
+}
+
+/** The app's file from this version's cache (or, for an older tab's screen, the last one's), else from the network. */
+async function answer(event: FetchEvent, url: string): Promise<Response> {
+  const cache = await caches.open(CACHE);
+  const held = (await cache.match(url)) ?? (url.startsWith(`${ROOT}assets/`) ? await caches.match(url) : undefined);
+  if (held !== undefined) return held;
+  const file = FILES.get(url);
+  if (file === undefined) return fetch(event.request);
+  // Not the file the build made, perhaps from a newer deployment: the browser's own request decides.
+  const fetched = await fetchFile(url, file).catch(() => null);
+  if (fetched === null) return fetch(event.request);
+  // A full disk must not cost the person the file they asked for.
+  event.waitUntil(cache.put(url, fetched.clone()).catch(() => null));
+  return fetched;
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(install());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(activate());
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  url.search = '';
+  url.hash = '';
+  // Every address of the app is the one page (`#/today`), so opening it is asking for the page.
+  const href = url.href === new URL('index.html', ROOT).href ? ROOT : url.href;
+  if (FILES.has(href) || href.startsWith(`${ROOT}assets/`)) event.respondWith(answer(event, href));
+});
+
+self.addEventListener('message', (event) => {
+  const message = readWorkerMessage(event.data);
+  if (message?.ask === 'activate') event.waitUntil(self.skipWaiting());
+  // A file that cannot be fetched now is kept when it is next used.
+  if (message?.ask === 'keep') event.waitUntil(keep(message.paths).catch(() => null));
+});

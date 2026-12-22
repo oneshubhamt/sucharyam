@@ -30,6 +30,7 @@ describe('layers', () => {
     assert.equal(layerOf('source/core/rules.test.ts'), 'tooling');
     assert.equal(layerOf('tools/layers.ts'), 'tooling');
     assert.equal(layerOf('build/check.mts'), 'tooling');
+    assert.equal(layerOf('release.config.ts'), 'tooling');
     assert.equal(layerOf('node_modules/esbuild/lib/main.d.ts'), 'package');
     assert.equal(layerOf('../../node_modules/esbuild/lib/main.d.ts'), 'package');
     assert.equal(layerOf('legacy/source/main.ts'), null);

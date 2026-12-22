@@ -48,6 +48,9 @@ npm run lint        # oxlint's type-aware rules, once per project
 npm test            # Unit tests beside the code, the repository-wide tests and the browser journeys (TZ=Asia/Kolkata);
                     #   then, alone, the tests that time the app in Chromium
 npm run build       # The new app into dist/ (never committed)
+npm run stage       # A release for Firebase, into dist/firebase/ (needs everything committed, and the network); deploys nothing
+npm run launch      # The staged app on this computer, with the hosting's headers
+npm run icons       # Draws the icon files again after source/icons/app-icon.svg changes
 npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally
 
 npm run legacy:build    # Today's gym tracker: legacy/source/ -> legacy/index.html
@@ -57,7 +60,7 @@ npm run legacy:test     # Its smoke and unit tests only
 
 ## Run
 
-- **The new app:** `npm run build`, then serve `dist/` over HTTP (for example `python3 -m http.server 8080 --directory dist`).
+- **The new app:** `npm run stage`, then `npm run launch`, and open the address it prints. Deploying is the owner's, by hand ([docs/BUILD.md](docs/BUILD.md) §2).
 - **Today's gym tracker:** open `legacy/index.html` in a browser, or serve `legacy/` over HTTP.
 
 > **CDN note (gym tracker only):** `legacy/index.html` loads Chart.js 4.4.1 from cdnjs and the Space Grotesk font from Google Fonts. Offline, the font falls back to the system's and charts are skipped, while logging and backup still work. The new app loads nothing from elsewhere.

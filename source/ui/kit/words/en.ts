@@ -11,6 +11,8 @@
 export const en = {
   /** The app's name: the same for everyone and in every language (DECISIONS, 7 Dec 2026). */
   'app.name': 'SwasthOS',
+  // Shown by the browser when it offers to install the app.
+  'app.description': 'Meals, exercise and the day’s plan, for each person in the family. Works offline.',
 
   // Each language is named in its own script, wherever it is offered.
   'language.hi': 'हिंदी',
@@ -112,6 +114,9 @@ export const en = {
   'notice.behind': 'This device holds older data than it last saved: the browser may have put back an old copy.',
   'notice.persistence': "The browser may clear SwasthOS's data when the device runs short of space.",
   'notice.close': 'Close',
+  'notice.update': 'A new version is ready.',
+  'notice.update.apply': 'Update',
+  'notice.updating': 'Updating…',
 
   // The design kit's own words: controls that every screen shares.
   'kit.less': 'Less',

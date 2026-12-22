@@ -13,6 +13,7 @@ import type { WordList } from './words.ts';
 
 export const hi: WordList = {
   'app.name': 'SwasthOS',
+  'app.description': 'खाना, व्यायाम और दिन का प्लान, परिवार के हर व्यक्ति के लिए। इंटरनेट के बिना भी चलता है।',
 
   'language.hi': 'हिंदी',
   'language.en': 'English',
@@ -103,6 +104,9 @@ export const hi: WordList = {
   'notice.behind': 'यहाँ की जानकारी पिछली बार सेव की हुई जानकारी से पुरानी है: हो सकता है ब्राउज़र ने पुरानी कॉपी लौटा दी हो।',
   'notice.persistence': 'जगह कम होने पर ब्राउज़र SwasthOS की जानकारी हटा सकता है।',
   'notice.close': 'बंद करें',
+  'notice.update': 'नया वर्ज़न तैयार है।',
+  'notice.update.apply': 'अपडेट करें',
+  'notice.updating': 'अपडेट हो रहा है…',
 
   'kit.less': 'कम',
   'kit.more': 'ज़्यादा',

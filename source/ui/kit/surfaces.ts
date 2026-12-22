@@ -48,10 +48,16 @@ export function list(rows: readonly HTMLLIElement[]): HTMLUListElement {
 export type Tone = 'info' | 'caution';
 
 /** One plain line that says something holds, with a way to close it. */
-export function line(text: string, tone: Tone, close?: { readonly label: string; readonly onClose: () => void }): HTMLParagraphElement {
-  return el('p', { class: `line ${tone}`, role: 'status' }, [
+export function line(
+  text: string,
+  tone: Tone,
+  close?: { readonly label: string; readonly onClose: () => void },
+  action?: { readonly label: string; readonly id: string; readonly onAct: () => void },
+): HTMLParagraphElement {
+  return el('p', { class: `line ${tone}${action === undefined ? '' : ' with-action'}`, role: 'status' }, [
     icon('info'),
     el('span', {}, [text]),
+    ...(action === undefined ? [] : [button({ class: 'button', id: action.id }, [action.label], action.onAct)]),
     ...(close === undefined ? [] : [button({ class: 'button quiet' }, [close.label], close.onClose)]),
   ]);
 }

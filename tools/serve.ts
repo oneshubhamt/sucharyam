@@ -1,18 +1,23 @@
 /**
  * Serves a built folder from 127.0.0.1, which the browser treats as secure, as it does the real host:
- * for the browser journeys, the tap-time measurement and the kit gallery. Only the file types the app
+ * for the browser journeys, the tap-time measurement, the kit gallery and the launcher of the staged app.
+ * With the hosting's header rules it answers as Firebase will (`tools/hosting.ts`). Only the file types the app
  * ships are served, never anything outside the folder.
  */
 
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { headersFor, type HeaderRule } from './hosting.ts';
 
 const TYPES: Readonly<Record<string, string>> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.woff2': 'font/woff2',
+  '.png': 'image/png',
+  '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
 };
 
 export interface Served {
@@ -20,7 +25,14 @@ export interface Served {
   close(): Promise<void>;
 }
 
-export async function serveFolder(folder: string, port = 0): Promise<Served> {
+export interface ServeOptions {
+  /** A port of its own, or 0 for any that is free. */
+  readonly port?: number;
+  /** The hosting's headers; without them nothing is cached. */
+  readonly rules?: readonly HeaderRule[];
+}
+
+export async function serveFolder(folder: string, { port = 0, rules }: ServeOptions = {}): Promise<Served> {
   const server = http.createServer((request, response) => {
     const { pathname } = new URL(request.url ?? '/', 'http://127.0.0.1');
     if (pathname === '/favicon.ico') {
@@ -33,10 +45,12 @@ export async function serveFolder(folder: string, port = 0): Promise<Served> {
       response.writeHead(404).end();
       return;
     }
-    response.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' });
+    const headers = rules === undefined ? { 'cache-control': 'no-store' } : Object.fromEntries(headersFor(rules, pathname));
+    response.writeHead(200, { ...headers, 'content-type': type });
     fs.createReadStream(file).pipe(response);
   });
-  await new Promise<void>((resolve) => {
+  await new Promise<void>((resolve, reject) => {
+    server.once('error', reject);
     server.listen(port, '127.0.0.1', resolve);
   });
   const address = server.address();

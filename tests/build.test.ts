@@ -4,6 +4,7 @@
  */
 
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
@@ -12,7 +13,7 @@ import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { SCREEN_IDS } from '../source/ui/kit/routes.ts';
 import { TODAY_SCREEN } from '../tools/budgets.ts';
-import { TOKENS_INPUT, buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
+import { TOKENS_INPUT, WORKER_FILE, buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
 import { GALLERY_ENTRY, buildGallery } from '../tools/build-gallery.ts';
 import { packageOf } from '../tools/layers.ts';
 import { makeScratchDir } from '../tools/repo.ts';
@@ -52,6 +53,22 @@ describe('the built app', () => {
     assert.doesNotThrow(() => {
       validatePage(page, boot);
     });
+  });
+
+  it('lists every file the app loads for offline use, with its hash, the shell and every screen at once', () => {
+    const listed = new Map(first.offline.map((file) => [file.path, file]));
+    for (const file of first.files.filter((built) => built.path.startsWith('assets/'))) assert.ok(listed.has(file.path), file.path);
+    for (const file of first.offline) {
+      const bytes = fs.readFileSync(path.join(first.outDir, file.path === '' ? 'index.html' : file.path));
+      assert.equal(file.integrity, `sha256-${createHash('sha256').update(bytes).digest('base64')}`, file.path);
+    }
+    const later = first.offline.filter((file) => file.keep !== 'now');
+    for (const file of later) assert.ok(file.keep === 'no-temporal' || file.path.endsWith('.woff2'), `${file.path} may wait`);
+    const fallback = first.chunks.find((chunk) => chunk.entryPoint === 'source/temporal-fallback.ts');
+    assert.ok(fallback !== undefined);
+    assert.ok(later.some((file) => file.path === fallback.path && file.keep === 'no-temporal'));
+    const worker = fs.readFileSync(path.join(first.outDir, WORKER_FILE), 'utf8');
+    for (const file of first.offline) assert.ok(worker.includes(JSON.stringify(file)), file.path);
   });
 
   it("takes the page's title from the word list", () => {

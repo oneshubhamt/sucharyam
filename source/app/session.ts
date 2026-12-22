@@ -24,6 +24,7 @@ export class Session {
   readonly undo = new UndoKeeper();
   private readonly parts: SessionParts;
   private persistenceState: PersistenceState = 'not-asked';
+  private readonly writing = new Set<Promise<unknown>>();
 
   constructor(parts: SessionParts) {
     this.parts = parts;
@@ -65,7 +66,22 @@ export class Session {
     return settings === null ? null : this.parts.storage.repairMirror(mirrorFrom(settings, this.parts.profile.id));
   }
 
+  /** Resolves once no write is under way, those begun while it waits included. A failed write counts as ended. */
+  async settled(): Promise<void> {
+    while (this.writing.size > 0) await Promise.allSettled(this.writing);
+  }
+
   private async write<R>(command: Command<R>): Promise<Written<R>> {
+    const work = this.writeNow(command);
+    this.writing.add(work);
+    try {
+      return await work;
+    } finally {
+      this.writing.delete(work);
+    }
+  }
+
+  private async writeNow<R>(command: Command<R>): Promise<Written<R>> {
     let written: Written<R>;
     try {
       written = await this.parts.person.write(command);

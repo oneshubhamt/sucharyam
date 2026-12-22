@@ -4,6 +4,30 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**Package 1.7 Install and hosting is done (22 Dec 2026),** on `working` (this entry's commit). Nothing has been deployed.
+
+*Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1: 365 tests (363 and the 2 timed ones): 364 pass, 1 budget to-do (1.5). The shell and Today are 30 KB compressed of 150.
+
+*The promises:*
+
+- **Installs:** Chromium finds no fault in the manifest or its icons and calls the app installable. **Not tried on a real phone:** that needs the first deployment.
+- **Opens offline:** after one visit, every screen opens with the network off, even one never opened before; so does a first run left unfinished, and a browser that needs the Temporal fallback. Offline, Today is on screen in about 0.1 s of the 1 s budget, in Chromium with the CPU slowed four times (`tests/browser/offline-start.test.ts`). Today is still a frame, so 1.6 measures it again.
+- **New versions** (`tests/browser/offline.test.ts`, with a real second version): one waits and says so in one line; Update waits for a write under way, then reloads with it saved; putting it off, closing and reopening, and a second tab on the old version all work; a deployment whose files do not match is never installed.
+- **Staging output checked** (`tests/stage.test.ts`): exactly the built files, the headers match the page, and nothing in the repository deploys. Every browser journey now runs behind the hosting's own headers.
+
+*Each test fails for its bug* (nine breaks made in scratch copies, watched fail): the old version's files dropped, no hash check, no wait for writes, taking over unasked, screens kept late, the boot script's hash missing, the page not telling the worker what it fetched, `settled` answering at once, the bar's colour not set. The first of these was at first missed, since the browser's own cache hid it; the test now clears that cache.
+
+*Known limit:* a font weight never on screen while online is not there offline (an English user's first look at हिंदी in settings, say); the phone's own font stands in.
+
+*For the owner:*
+
+- **The Firebase project (H):** say whether `swasthos` exists under exactly that id. On 22 Dec `swasthos.web.app` answered "Site Not Found", which a project not yet deployed to and one that does not exist both give. If Google gave another id, change `firebaseProject` in `release.config.ts`.
+- **To deploy:** `npm run stage`, `npm run launch` to look, then the Firebase command it prints ([BUILD §2](BUILD.md)).
+- **On a phone, once live:** install it from the browser's menu (on an iPhone, Safari's Share, Add to Home Screen), open it, switch to flight mode, open it again.
+- **The icon,** and three new Hindi lines: नया वर्ज़न तैयार है। / अपडेट करें / अपडेट हो रहा है…, with the install description in `hi.ts`.
+
+**Next:** S.1.
+
 **The plan for the owner's sister's study, and the order of work (16 Dec 2026), documents only,** on `working` (this entry's commit). Decided by the owner, and for her study by the owner's sister, in a session attached to the claude.ai project "SHRISTI" (project Srishti is that claude.ai project, not a repository). Each decision is in DECISIONS (16 Dec):
 
 - **Her study:** the app delivers the exercises patients do before a knee replacement (prehabilitation, the same for every patient): demonstrations, adherence at home or supervised, optional logs (weekly steps first), an export file, on patients' own phones, in English, Hindi and Kannada. Graded motor imagery is given by her offline, not in the app; allocation and outcome measures stay outside it for now. Her ethics committee is to see the app in about mid-March 2027. The requirements are in [RESEARCH.md](RESEARCH.md); the packages are S.1 to S.3 (§2).
@@ -17,11 +41,9 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 *For packages 1.4b-1 and 1.4b-2, from project Srishti:* the knee comes first. The knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care, and the figure must suit the study's prehabilitation exercises, which S.2 animates. Neither changes their scope.
 
-*Document review* (same day): every document was checked against the others and the day's decisions, brought into line, and the day's log consolidated so each document states the final position once. **Left for package 1.7:** BUILD §2 and the 1.7 row name `build/stage-firebase.mjs` and `release.config.mjs`, but the type gate refuses JavaScript outside `legacy/` unless `JAVASCRIPT_ALLOWED` (`tools/projects.ts`, empty today) lists it with a reason; 1.7 either writes them in TypeScript or lists them.
+*Document review* (same day): every document was checked against the others and the day's decisions, brought into line, and the day's log consolidated so each document states the final position once. The staging and release files left to 1.7 were written in TypeScript there.
 
 *Checks:* documents only; `npm run check` passes (see the commit).
-
-**Next:** package 1.7, then S.1.
 
 **Package 1.4 Design kit is done (13 Dec 2026),** on `working` (this entry's commit).
 
@@ -240,7 +262,7 @@ Next was phase 1, starting with package 1.1.
 
 | F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
 | G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **SwasthOS** (owner, 7 Dec): both the full name and the name under the icon. It replaces "Health Director" / "Health". |
-| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project; package 1.7 confirms the exact id before staging. |
+| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `swasthos`** (owner, 7 Dec), so the address is `swasthos.web.app`. It replaces `thehealth-director`. The owner creates the project. **Still to confirm** (22 Dec): that it exists under exactly this id, before the first deployment. |
 
 | I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
 
@@ -248,7 +270,7 @@ Next was phase 1, starting with package 1.1.
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
-Nothing blocks package 1.7 beyond the Firebase project (H). Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+Nothing blocks package S.1; the first deployment waits on the Firebase project (H). Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
 ## 1. Phases
 
@@ -280,7 +302,7 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 | **1.4b-2 The 3D anatomy figure** (owner, 13 and 16 Dec) | The 3D renderer behind the same interface as the simple drawing, on 1.4b-1's skeleton and poses ([PLAN §10](PLAN.md)): female and male bodies from MakeHuman (CC0) on one skeleton, the female figure's anatomy adapted and checked by the owner's sister; muscles and the physiotherapy structures (tendons, ligaments and others) from the BodyParts3D atlas (CC BY 4.0, credited in the app), fitted onto both as named areas; the illustrated style, the muscle map, the Bulgarian split squat, and the continuous shot if it comes easily. three.js as the second runtime dependency, loaded only when someone has chosen 3D. Blender (and later OpenSim) run here, as tools; BodyParts3D's download site needs allowing in this environment. | PLAN §10, §12 | The owner approves the look, after rounds of screenshots; size and smoothness checked on the owner's mother's phone |
 | **1.5 Training core** | Today's training logic moved into `core/training` with its tests (agg, target, sug, streak, e1, standards, DOTS, plates, quick log). The roughly 90-exercise library as content, in the shape 1.4b-1 declared (gym, and physio or yoga where they overlap), its muscles a detailed list, each in a group, beside the tendons, ligaments and other structures a physiotherapist needs (PLAN §10). | BUILD §4 | The existing behaviour tests pass against the new modules |
 | **1.6 Gym presentation** | Today's workout cockpit, weekly plan by muscle, Lifts, Body, More (with Copy backup / Restore), rest timer, plate calculator, welcome splash, and Cheer at Lively. All in the new look, with the same layout; the muscle map is the figure from 1.4b-1 and 1.4b-2, drawn the way the person has chosen. | PLAN §7 | Browser journeys pass (log a set three ways, build a day, read a lift card, save a body entry); screenshots looked at by the owner |
-| **1.7 Install and hosting** | The manifest and icons. The service worker. The "new version ready" line. `build/stage-firebase.mjs`, `release.config.mjs` and the local launcher. The owner deploys by hand. | BUILD §2 | Installs and opens offline; staging output checked; nothing deploys by itself |
+| **1.7 Install and hosting** (done, 22 Dec) | The manifest and icons. The service worker. The "new version ready" line. `build/stage-firebase.mts`, `release.config.ts` and the local launcher. The owner deploys by hand. | BUILD §2 | Installs and opens offline; staging output checked; nothing deploys by itself |
 | **1.8 Close** | Owner review of real screens. `legacy/` removed (with the owner's yes). `ARCHITECTURE.md` and `DATA_AND_STORAGE.md` retired. STATUS updated. | — | The owner's friend uses it |
 
 ### The owner's sister's study (owner, 16 Dec 2026)

@@ -14,6 +14,8 @@
  *    or a plain line saying what went wrong. After a first run or a choice, start-up runs again, so the
  *    app always starts the one way.
  * 4. When another tab changes this person's data, the screen that needs it is drawn again.
+ * 5. Once something is on screen, the app's files are kept for offline use, and a new version, when one
+ *    is ready, is offered in one line (`app/updates.ts`).
  */
 
 import type { ProfileId } from './domain/profile-id.ts';
@@ -24,6 +26,7 @@ import { ErrorLog } from './app/diagnostics.ts';
 import { createProfile } from './app/profiles.ts';
 import { Session } from './app/session.ts';
 import { startUp, type StartUp } from './app/start-up.ts';
+import { Updates } from './app/updates.ts';
 import { storageFeatures } from './data/capabilities.ts';
 import { browserEnvironment, type StorageEnvironment } from './data/environment.ts';
 import { createStorage, type Storage } from './data/storage.ts';
@@ -33,6 +36,7 @@ import { wordsFor } from './ui/kit/words/words.ts';
 import { showFirstRun } from './ui/first-run.ts';
 import { AppShell } from './ui/shell.ts';
 import { showChoose, showCleared, showError, showSettingsProblem, showStopped, showUnsupported } from './ui/start-screens.ts';
+import { showUpdateLine } from './ui/update-line.ts';
 
 interface App {
   readonly page: HTMLElement;
@@ -41,6 +45,9 @@ interface App {
   readonly storage: Storage;
   readonly errors: ErrorLog;
   readonly firstPaint: FirstPaint;
+  readonly updates: Updates;
+  /** The person's app, once it is what the page shows. */
+  readonly open: { shell: AppShell | null; session: Session | null };
 }
 
 type Ready = Extract<StartUp, { readonly status: 'ready' }>;
@@ -116,12 +123,15 @@ async function showPerson(app: App, started: Ready): Promise<void> {
       profile: started.profile,
       mirror: firstPaint.mirror,
       notices: started.notices,
+      updates: app.updates,
       report: (where, error) => {
         report(app, where, error);
       },
     },
     started.settings,
   );
+  app.open.session = session;
+  app.open.shell = shell;
   app.storage.onNotice((notice) => {
     if (notice.database !== 'person' || notice.profile !== started.profile.id) return;
     if (!notice.stores.includes('settings') && !shell.needsAny(notice.stores)) return;
@@ -130,6 +140,39 @@ async function showPerson(app: App, started: Ready): Promise<void> {
     });
   });
   await shell.start();
+}
+
+/**
+ * Offers a new version, if one is ready: in the person's app, or above a line saying why it did not open
+ * (settings a newer version saved are the case that most needs it). A first run is left alone: its page
+ * has just been fetched.
+ */
+function offerUpdate(app: App): void {
+  if (!app.updates.ready) return;
+  if (app.open.shell !== null) {
+    app.open.shell.offerUpdate();
+    return;
+  }
+  if (app.page.dataset['start'] === 'first-run') return;
+  showUpdateLine(app.container, wordsFor(app.firstPaint.lang), app.updates, (where, error) => {
+    report(app, where, error);
+  });
+}
+
+/** Keeps the app's files for offline use and follows new versions. The app is on screen already. */
+async function keepOffline(app: App): Promise<void> {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState !== 'visible') return;
+    app.updates.returned().catch((error: unknown) => {
+      report(app, 'look for a new version', error);
+    });
+  });
+  try {
+    await app.updates.start();
+  } catch (error) {
+    // The app works online without it; the next start tries again.
+    report(app, 'keep offline', error);
+  }
 }
 
 async function show(app: App, started: StartUp): Promise<void> {
@@ -196,5 +239,23 @@ export async function start(): Promise<void> {
   }
 
   const environment = browserEnvironment();
-  await begin({ page, container, environment, storage: createStorage(environment), errors: new ErrorLog(), firstPaint });
+  const open: App['open'] = { shell: null, session: null };
+  const updates = new Updates(
+    {
+      workers: 'serviceWorker' in navigator ? navigator.serviceWorker : null,
+      settled: async () => open.session?.settled(),
+      fetched: async () => {
+        await document.fonts.ready;
+        return performance.getEntriesByType('resource').map((entry) => entry.name);
+      },
+      reload: retry,
+      now: () => environment.now(),
+    },
+    () => {
+      offerUpdate(app);
+    },
+  );
+  const app: App = { page, container, environment, storage: createStorage(environment), errors: new ErrorLog(), firstPaint, updates, open };
+  await begin(app);
+  await keepOffline(app);
 }

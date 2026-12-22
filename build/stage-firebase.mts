@@ -1,0 +1,31 @@
+/**
+ * npm run stage: makes `dist/firebase/`, from which the owner deploys by hand (BUILD §2). It deploys
+ * nothing itself. It first checks that:
+ *
+ * - every change is committed, so the staged app is the commit it names;
+ * - `npm audit` finds nothing in the lockfile (a release check; it needs the network).
+ */
+
+import { spawnSync } from 'node:child_process';
+import { STAGE_FOLDER, stageFirebase } from '../tools/stage.ts';
+import { RELEASE_CONFIG } from '../release.config.ts';
+import { ROOT, run } from '../tools/repo.ts';
+
+function stop(why: string): never {
+  console.error(`Nothing was staged. ${why}`);
+  process.exit(1);
+}
+
+const changes = run('git', ['status', '--porcelain']);
+if (changes.status !== 0) stop(`git could not say what has changed:\n${changes.stderr}`);
+if (changes.stdout.trim() !== '') stop(`Commit these changes first, so the staged app is what its commit says:\n${changes.stdout}`);
+
+// npm is a script on Windows, which only a shell can start; the command is fixed text.
+const audit = spawnSync('npm audit', { cwd: ROOT, encoding: 'utf8', shell: true });
+if (audit.status !== 0) stop(`npm audit found something, or could not reach the network:\n${audit.stdout}${audit.stderr}`);
+
+const { built } = await stageFirebase(STAGE_FOLDER, run('git', ['rev-parse', 'HEAD']).stdout.trim());
+console.log(`SwasthOS ${built.release} is staged in ${STAGE_FOLDER}/ (${String(built.files.length)} files) for the Firebase project "${RELEASE_CONFIG.firebaseProject}".
+
+Try it here first:   npm run launch
+Deploy it by hand:   cd ${STAGE_FOLDER}, then: firebase deploy --only hosting`);

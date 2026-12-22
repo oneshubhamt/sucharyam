@@ -123,7 +123,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 
 | What | Where |
 |---|---|
-| App code and styles | Built files on Firebase, cached by the service worker for offline use |
+| App code and styles | Built files on Firebase, kept by the service worker for offline use in Cache Storage (`swasthos.app-<fingerprint>`, one cache per version), never data ([BUILD §2](BUILD.md)) |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
 | The figure's views: the SVG simple drawing, and three.js for 3D ([PLAN §10](PLAN.md)) | `source/ui/art/` |

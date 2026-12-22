@@ -1,6 +1,5 @@
 /**
- * Runs the kit's accessibility audit (`audit.ts`) in a page: bundles it once, adds it to the page as
- * a script, and calls it there.
+ * Runs the kit's accessibility audit (`audit.ts`) in a page: bundles it once, runs it in the page, and calls it there.
  */
 
 import { build } from 'esbuild';
@@ -28,7 +27,8 @@ async function script(): Promise<string> {
 
 async function ready(page: Page): Promise<void> {
   if (await page.evaluate(() => 'kitAudit' in window)) return;
-  await page.addScriptTag({ content: await script() });
+  // Through the browser's debugger, not a script tag, which the hosting's security policy rightly refuses.
+  await page.evaluate(await script());
 }
 
 /** Waits for fonts and motion to settle, then audits the page at the text size it is drawn at. */

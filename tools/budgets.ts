@@ -109,11 +109,12 @@ export function measurePersonYear(): Promise<number> {
 
 export const MEASUREMENTS: { readonly [K in BudgetId]: Measurement } = {
   startOffline: {
-    status: 'pending',
-    until: '1.7',
-    why:
-      'Needs a usable Today (1.6) and the service worker for offline start (1.7). Measured then in Chromium ' +
-      'with Playwright, from a warm cache, with the CPU slowed to a phone.',
+    status: 'in-browser',
+    how:
+      'In Chromium with the network off and the CPU slowed four times, as on a phone, after one visit: from opening the ' +
+      'address in a new window (its time origin) to the next frame after Today is drawn from the stored settings. The ' +
+      'middle of five. Today is still a frame for what 1.6 brings; it is measured again as it fills.',
+    by: 'tests/browser/offline-start.test.ts',
   },
   tapResponse: {
     status: 'in-browser',

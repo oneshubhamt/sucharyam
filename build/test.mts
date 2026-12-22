@@ -3,7 +3,7 @@
  * The time zone is pinned to India's, where every date in the app is a local day (BUILD §3).
  *
  * The tests that time the app in a browser (the budget harness names them: `in-browser` measurements)
- * run alone, after the rest, so other tests running beside them do not compete for the CPU and the
+ * run alone, one file at a time, after the rest, so other tests running beside them do not compete for the CPU and the
  * time measured is the app's own.
  */
 
@@ -24,8 +24,8 @@ for (const file of timed) {
   }
 }
 
-function run(group: readonly string[]): number {
-  const result = spawnSync(process.execPath, ['--test', '--test-reporter=spec', ...group], {
+function run(group: readonly string[], options: readonly string[] = []): number {
+  const result = spawnSync(process.execPath, ['--test', '--test-reporter=spec', ...options, ...group], {
     cwd: ROOT,
     stdio: 'inherit',
     env: { ...process.env, TZ: 'Asia/Kolkata' },
@@ -35,5 +35,5 @@ function run(group: readonly string[]): number {
 }
 
 const rest = run(files.filter((file) => !timed.includes(file)));
-const alone = timed.length === 0 ? 0 : run(timed);
+const alone = timed.length === 0 ? 0 : run(timed, ['--test-concurrency=1']);
 process.exit(rest !== 0 ? rest : alone);

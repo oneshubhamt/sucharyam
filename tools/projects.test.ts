@@ -35,6 +35,7 @@ describe('home projects', () => {
       ['tests/probes.test.ts', 'node'],
       ['tools/layers.ts', 'node'],
       ['build/check.mts', 'node'],
+      ['release.config.ts', 'node'],
       ['legacy/source/main.ts', 'legacy'],
       ['scripts/stray.ts', null],
       ['stray.ts', null],

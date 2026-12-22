@@ -109,6 +109,22 @@ describe('a session', () => {
     assert.equal(session.persistence, 'granted');
   });
 
+  it('is settled only once every write under way has ended, one that failed and one begun meanwhile included', async () => {
+    const opened = await withPerson();
+    const session = sessionFor(opened);
+    await session.settled();
+    const ended: string[] = [];
+    const first = session.run('Note', addNote('one')).then(() => {
+      ended.push('first');
+    });
+    const second = session.run('Note', addNote('x'.repeat(5000))).catch(() => {
+      ended.push('refused');
+    });
+    await session.settled();
+    assert.deepEqual([...ended].sort(), ['first', 'refused']);
+    await Promise.all([first, second]);
+  });
+
   it('keeps the text size within the rules', async () => {
     const opened = await withPerson();
     const session = sessionFor(opened);

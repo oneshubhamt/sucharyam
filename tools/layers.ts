@@ -46,6 +46,7 @@ const DIRECTORY_LAYERS: readonly (readonly [string, Layer])[] = [
   ['tools/', 'tooling'],
   ['tests/', 'tooling'],
   ['build/', 'tooling'],
+  ['release.config.ts', 'tooling'],
 ];
 
 /** The package a file in `node_modules/` belongs to (`temporal-polyfill`, `@scope/name`), or `null`. */

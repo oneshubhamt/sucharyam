@@ -7,7 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { CHANNELS, DATABASES, INDEXES, LOCAL_STORAGE_KEYS, LOCKS, STORE_LAYOUTS, STORES } from '../contracts/canonical-identities.ts';
+import { CACHES, CHANNELS, DATABASES, INDEXES, LOCAL_STORAGE_KEYS, LOCKS, STORE_LAYOUTS, STORES } from '../contracts/canonical-identities.ts';
 import { DATA_ARCHITECTURE } from '../contracts/data-architecture.ts';
 import {
   DEV_DEPENDENCIES,
@@ -209,9 +209,10 @@ describe('the data architecture and the canonical identities', () => {
     ...Object.values(LOCAL_STORAGE_KEYS),
     ...Object.values(CHANNELS),
     ...Object.values(LOCKS),
+    ...Object.values(CACHES),
   ];
 
-  it('names every database, key, channel and lock for the app, SwasthOS', () => {
+  it('names every database, key, channel, lock and cache for the app, SwasthOS', () => {
     for (const name of appNames) assert.match(name, /^swasthos(?:$|[~.])/u, name);
   });
 
@@ -220,6 +221,7 @@ describe('the data architecture and the canonical identities', () => {
       ...Object.values(DATABASES).map((database) => database.name),
       ...Object.values(LOCAL_STORAGE_KEYS),
       ...Object.values(CHANNELS),
+      ...Object.values(CACHES),
     ];
     assert.equal(new Set(names).size, names.length);
     assert.equal(new Set(Object.values(STORES)).size, Object.keys(STORES).length);

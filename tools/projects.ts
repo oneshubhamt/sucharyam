@@ -45,6 +45,8 @@ export const NEW_PROJECTS: readonly Project[] = PROJECTS.filter(
 
 const PURE_ROOTS = ['source/domain/', 'source/core/', 'content/', 'contracts/'];
 const NODE_ROOTS = ['build/', 'tools/', 'tests/'];
+/** The release identity (BUILD §2), at the root, where whoever releases looks for it. */
+const NODE_FILES = ['release.config.ts'];
 /** Tooling that needs the browser's types as well as Node's: the fake browser and the Playwright journeys. */
 const BROWSER_TEST_ROOT = 'tests/browser/';
 
@@ -62,7 +64,7 @@ export function homeProject(file: string): ProjectId | null {
   if (file.startsWith('legacy/')) return 'legacy';
   if (file.startsWith(BROWSER_TEST_ROOT)) return 'browser-test';
   if (TEST_FILE.test(file)) return testsBrowserCode(file) ? 'browser-test' : 'node';
-  if (NODE_ROOTS.some((root) => file.startsWith(root))) return 'node';
+  if (NODE_ROOTS.some((root) => file.startsWith(root)) || NODE_FILES.includes(file)) return 'node';
   if (PURE_ROOTS.some((root) => file.startsWith(root))) return 'pure';
   if (file.startsWith('source/worker/')) return 'service-worker';
   if (file.startsWith('source/')) return 'browser';

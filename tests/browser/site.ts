@@ -1,6 +1,7 @@
 /**
  * The app as it ships, served for a real browser (BUILD §3: run the real thing): built into a scratch
- * folder, with the journeys' harness page beside it, served from 127.0.0.1, and Chromium launched to
+ * folder, with the journeys' harness page beside it, served from 127.0.0.1 with the hosting's own headers
+ * (`tools/hosting.ts`), so a policy that broke the app would fail its journeys, and Chromium launched to
  * open it. Used by the browser journeys and by the tap-response budget's measurement.
  */
 
@@ -9,6 +10,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { chromium, type Browser } from 'playwright';
 import { buildApp, type BuildResult } from '../../tools/build-app.ts';
+import { headerRules } from '../../tools/hosting.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder } from '../../tools/serve.ts';
 
@@ -40,7 +42,7 @@ export async function serveSite(name: string): Promise<Site> {
     'utf8',
   );
 
-  const served = await serveFolder(site);
+  const served = await serveFolder(site, { rules: headerRules(built.bootHash) });
   const browser = await chromium.launch();
 
   return {

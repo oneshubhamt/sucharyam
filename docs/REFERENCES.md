@@ -16,6 +16,7 @@ All repositories are the owner's, at `https://github.com/oneshubhamt/<name>`. Cl
 | `ts-exp` | `5805e62` (1 Dec 2026) | `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/TYPESCRIPT.md`, `docs/DATA-CONTRACTS.md`, `docs/typescript/DECISIONS.md`, `docs/VERIFICATION.md`, `docs/BACKUP-ENGINE.md` (shape, engine rules, sync through Drive), `contracts/` (`format-ledger`, `performance-budgets`), the `build/` file list |
 | `ts-exp`, code (7 Dec, package 1.2) | `5805e62` | `source/core/persistence.ts` (the installation identity: the device id's form, and reading the device's type and browser) |
 | `ts-exp`, code (7 Dec, package 1.1, owner's permission) | `5805e62` | `package.json`, every `tsconfig*.json`, `.oxlintrc.json`; all of `contracts/` (`canonical-identities`, `data-architecture` from the start, `dependency-inventory`, `format-ledger`, `performance-budgets`, `production-limits`); `build/typecheck.mts`, `build/typescript-projects.mts`; `source/host/profile-scope.ts` (its early script); the tests `typescript-gates`, `production-limits`, `format-ledger`, `performance-budgets`, `dependency-assurance` and `profile-scope` under `tests/helpers/verification/` |
+| `ts-exp`, code (22 Dec, package 1.7) | `6f286f4` | `source/platform/sw.ts`, `source/platform/manifest.webmanifest`, `source/platform/firebase-hosting-headers.merge.json`, `build/stage-firebase.mts`, `build/serve-local.py`, `release.config.mts`. Taken: files checked by hash as they install, a version that waits until asked, one older version kept for open tabs, the header set, the staged folder with its project files outside `public/`, one release file. Left: its client registry, retirement protocol and acknowledgements (the browser's own worker events suffice here), the catch-all rewrite to the page, and the Python launcher |
 
 **The new backup and sync design (read 7 Dec, after the owner pointed to it):**
 
@@ -98,7 +99,7 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 | `devEngines` with `onFail: error`, beside `engines` | `package.json` |
 | Negative probes that check for the intended diagnostic, not just a failure; lint probes for misused promises, unsafe calls and non-exhaustive switches | `tests/probes.test.ts` |
 | Compile-time proof of the app's own type guarantees (its `types/checks/`) | Mutation probes on the real files, in `tests/probes.test.ts` |
-| `npm audit` before a release | Run by hand in 1.1 (0 findings); a release check from package 1.7 |
+| `npm audit` before a release | Run by hand in 1.1 (0 findings); `npm run stage` runs it since package 1.7 |
 
 **Taken in package 1.2, from its code:**
 

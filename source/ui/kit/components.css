@@ -284,6 +284,17 @@ button.row:focus-visible {
   flex: 1;
 }
 
+/* With something to do as well as close, the words keep a row of their own where the screen is narrow. */
+.line.with-action {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.line.with-action > span {
+  /* Never wider than what is left beside the icon, or the icon would stand alone. */
+  flex: 1 1 min(12rem, 100% - var(--size-icon) - var(--space-3));
+}
+
 .line > .icon {
   color: var(--accent-ink);
 }

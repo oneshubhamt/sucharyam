@@ -1,21 +1,27 @@
 /**
  * Builds the app into a directory (BUILD §2): ES modules with code splitting, a stylesheet, and the
- * page, with the early boot script inlined in its head. Used by `build/build.mts` (into `dist/`), by
+ * page, with the early boot script inlined in its head; then what installs it: the web app manifest, the
+ * icons and the service worker, which carries the list of the app's files, each with its hash. Used by `build/build.mts` (into `dist/`), by
  * the budget harness and by the build tests (into scratch directories).
  */
 
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { compileFunction } from 'node:vm';
 import { build, type BuildOptions as BundlerOptions, type Metafile, type Plugin } from 'esbuild';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
-import { tokensCss } from '../source/ui/kit/tokens.ts';
+import { RELEASE_CONFIG } from '../release.config.ts';
+import { DARK, LIGHT, tokensCss } from '../source/ui/kit/tokens.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { ROOT, relativeTo } from './repo.ts';
 
 const SHELL = 'source/shell.html';
 const BOOT_ENTRY = 'source/boot.ts';
 const APP_ENTRY = 'source/main.ts';
+const WORKER_ENTRY = 'source/worker/service-worker.ts';
+const FALLBACK_ENTRY = 'source/temporal-fallback.ts';
+const ICONS_FOLDER = 'source/icons';
 export const STYLES_ENTRY = 'source/ui/kit/base.css';
 
 /**
@@ -54,8 +60,23 @@ export const KIT_BUNDLING = {
 export const MARKERS = {
   title: '<!-- HD:TITLE -->',
   boot: '<!-- HD:BOOT -->',
+  install: '<!-- HD:INSTALL -->',
   styles: '<!-- HD:STYLES -->',
   entry: '<!-- HD:ENTRY -->',
+} as const;
+
+/** Built files whose names never change: the browser and the home screen look for them by name. */
+export const WORKER_FILE = 'service-worker.js';
+export const MANIFEST_FILE = 'manifest.webmanifest';
+
+/** The app's icons, drawn from `source/icons/app-icon.svg` by `npm run icons`. */
+export const ICONS = {
+  svg: 'icons/app-icon.svg',
+  apple: 'icons/apple-touch-icon.png',
+  any192: 'icons/icon-192.png',
+  any512: 'icons/icon-512.png',
+  maskable192: 'icons/icon-maskable-192.png',
+  maskable512: 'icons/icon-maskable-512.png',
 } as const;
 
 export interface BuiltFile {
@@ -90,6 +111,12 @@ export interface BuildResult {
   readonly shell: readonly string[];
   readonly files: readonly BuiltFile[];
   readonly bootBytes: number;
+  /** The boot script's hash, by which the hosting headers let this one inline script run. */
+  readonly bootHash: string;
+  /** The release and the fingerprint of these files (`0.1.0+3f9a…`), as the page's `release` line says. */
+  readonly release: string;
+  /** The files the service worker keeps for offline use, and when. */
+  readonly offline: readonly OfflineFile[];
   /**
    * Every source file that reached the page (the boot script, the app and its stylesheet), relative to
    * the root, from the bundler's own record. A package would show here as a path in `node_modules/`.
@@ -97,6 +124,13 @@ export interface BuildResult {
   readonly inputs: readonly string[];
   /** The app's JavaScript files, each with what it holds. */
   readonly chunks: readonly BuiltChunk[];
+}
+
+/** One line of the service worker's list (`AppFile` in `source/worker/service-worker.ts`). */
+export interface OfflineFile {
+  readonly path: string;
+  readonly integrity: string;
+  readonly keep: 'now' | 'later' | 'no-temporal';
 }
 
 export function invariant(condition: boolean, message: string): asserts condition {
@@ -109,6 +143,76 @@ function escapeHtml(text: string): string {
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;');
+}
+
+function sha256(content: string | Buffer): string {
+  return `sha256-${createHash('sha256').update(content).digest('base64')}`;
+}
+
+function manifestIcon(src: string, size: number, purpose: 'any' | 'maskable'): object {
+  return { src, sizes: `${String(size)}x${String(size)}`, type: 'image/png', purpose };
+}
+
+/** What the browser needs to install the app (BUILD §2), its words from the word list and colours from the tokens. */
+export function manifestText(): string {
+  return `${JSON.stringify(
+    {
+      id: './',
+      name: en['app.name'],
+      short_name: en['app.name'],
+      description: en['app.description'],
+      lang: 'en',
+      dir: 'ltr',
+      start_url: './',
+      scope: './',
+      display: 'standalone',
+      launch_handler: { client_mode: 'focus-existing' },
+      background_color: LIGHT.canvas,
+      theme_color: LIGHT.canvas,
+      categories: ['health', 'fitness'],
+      icons: [manifestIcon(ICONS.any192, 192, 'any'), manifestIcon(ICONS.any512, 512, 'any'), manifestIcon(ICONS.maskable192, 192, 'maskable'), manifestIcon(ICONS.maskable512, 512, 'maskable')],
+    },
+    null,
+    2,
+  )}\n`;
+}
+
+/** The lines of the page's head that installing needs; Safari on an iPhone reads its own, not the manifest's. */
+function installHead(): string {
+  return [
+    `<link rel="manifest" href="${MANIFEST_FILE}" />`,
+    `<link rel="icon" type="image/svg+xml" href="${ICONS.svg}" />`,
+    `<link rel="apple-touch-icon" href="${ICONS.apple}" />`,
+    `<meta name="apple-mobile-web-app-title" content="${escapeHtml(en['app.name'])}" />`,
+    `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${LIGHT.canvas}" />`,
+    `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${DARK.canvas}" />`,
+  ].join('\n    ');
+}
+
+interface WorkerBundle {
+  readonly code: string;
+  readonly inputs: readonly string[];
+}
+
+/** The service worker's code, without the list of files, which `buildApp` puts at its top. */
+async function bundleWorker(root: string): Promise<WorkerBundle> {
+  const result = await build({
+    absWorkingDir: root,
+    entryPoints: [WORKER_ENTRY],
+    bundle: true,
+    write: false,
+    format: 'iife',
+    platform: 'browser',
+    target: 'es2022',
+    minify: true,
+    charset: 'utf8',
+    legalComments: 'none',
+    metafile: true,
+    logLevel: 'silent',
+  });
+  const [output] = result.outputFiles;
+  invariant(output !== undefined && result.outputFiles.length === 1, 'The service worker must bundle to one file.');
+  return { code: output.text, inputs: Object.keys(result.metafile.inputs) };
 }
 
 interface BootBundle {
@@ -193,14 +297,14 @@ export function validatePage(page: string, boot: string): void {
 
 export interface BuildOptions {
   readonly root?: string;
-  /** Where to write, inside the repository: `dist` or a scratch directory under `.tmp/`. */
+  /** Where to write, inside the repository: `dist`, or a folder in it, or a scratch directory under `.tmp/`. */
   readonly outDir: string;
 }
 
 export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<BuildResult> {
   const out = path.resolve(root, outDir);
   const place = relativeTo(root, out);
-  invariant(place === 'dist' || place.startsWith('.tmp/'), `Refusing to build into ${place}: use dist or .tmp/.`);
+  invariant(place === 'dist' || place.startsWith('dist/') || place.startsWith('.tmp/'), `Refusing to build into ${place}: use dist or .tmp/.`);
   fs.rmSync(out, { recursive: true, force: true });
 
   const { code: boot, inputs: bootInputs } = await bundleBoot(root);
@@ -228,14 +332,47 @@ export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<B
   const page = shell
     .replace(MARKERS.title, () => escapeHtml(en['app.name']))
     .replace(MARKERS.boot, () => `<script>${boot}</script>`)
+    .replace(MARKERS.install, () => installHead())
     .replace(MARKERS.styles, () => `<link rel="stylesheet" href="${stylesheet}" />`)
     .replace(MARKERS.entry, () => `<script type="module" src="${entry}"></script>`);
   validatePage(page, boot);
-  fs.writeFileSync(path.join(out, 'index.html'), page, 'utf8');
+  for (const icon of Object.values(ICONS)) {
+    fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
+    fs.copyFileSync(path.join(root, ICONS_FOLDER, path.basename(icon)), path.join(out, icon));
+  }
+  fs.writeFileSync(path.join(out, MANIFEST_FILE), manifestText(), 'utf8');
 
-  const files = Object.keys(result.metafile.outputs)
-    .map(fromOut)
-    .concat('index.html')
+  // What the service worker keeps. The shell and every screen at once, so a screen never opened before
+  // still opens offline, or after a newer version has replaced its file on the host. Fonts when used.
+  const fallbackFiles = staticClosure(result.metafile, outputFor(result.metafile, FALLBACK_ENTRY)).map(fromOut);
+  const bundled = Object.keys(result.metafile.outputs).map(fromOut).sort();
+  const shellChunks = new Set(staticClosure(result.metafile, entryOutput).map(fromOut));
+  const keepOf = (file: string): OfflineFile['keep'] => {
+    if (fallbackFiles.includes(file) && !shellChunks.has(file)) return 'no-temporal';
+    return file.endsWith('.js') || file.endsWith('.css') ? 'now' : 'later';
+  };
+  const listed = (file: string): OfflineFile => ({ path: file, integrity: sha256(fs.readFileSync(path.join(out, file))), keep: keepOf(file) });
+  const kept = bundled.map(listed);
+  for (const file of [MANIFEST_FILE, ICONS.svg]) kept.push({ ...listed(file), keep: 'now' });
+
+  // The fingerprint covers every byte of the app and its worker, so any change is a new version.
+  const { code: workerCode, inputs: workerInputs } = await bundleWorker(root);
+  const fingerprint = createHash('sha256')
+    .update(JSON.stringify([RELEASE_CONFIG.release, page, kept, workerCode]))
+    .digest('hex')
+    .slice(0, 16);
+  const release = `${RELEASE_CONFIG.release}+${fingerprint}`;
+  const finished = page.replace('</head>', () => `  <meta name="release" content="${escapeHtml(release)}" />\n  </head>`);
+  validatePage(finished, boot);
+  fs.writeFileSync(path.join(out, 'index.html'), finished, 'utf8');
+
+  // The page is kept under the app's root address, '', which is how it is opened.
+  const offline: OfflineFile[] = [{ path: '', integrity: sha256(finished), keep: 'now' }, ...kept];
+  const worker = `const APP_BUILD=${JSON.stringify({ fingerprint, files: offline })};\n${workerCode}`;
+  compileFunction(worker, [], { filename: WORKER_ENTRY });
+  fs.writeFileSync(path.join(out, WORKER_FILE), worker, 'utf8');
+
+  const files = [...bundled, 'index.html', MANIFEST_FILE, WORKER_FILE, ...Object.values(ICONS)]
     .sort()
     .map((file) => ({ path: file, bytes: fs.statSync(path.join(out, file)).size }));
   const shellFiles = ['index.html', stylesheet, ...staticClosure(result.metafile, entryOutput).map(fromOut)];
@@ -259,7 +396,10 @@ export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<B
     shell: shellFiles,
     files,
     bootBytes: Buffer.byteLength(boot, 'utf8'),
-    inputs: [...new Set([...bootInputs, ...Object.keys(result.metafile.inputs)])].sort(),
+    bootHash: sha256(boot),
+    release,
+    offline,
+    inputs: [...new Set([...bootInputs, ...workerInputs, ...Object.keys(result.metafile.inputs)])].sort(),
     chunks,
   };
 }

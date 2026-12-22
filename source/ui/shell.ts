@@ -1,7 +1,7 @@
 /**
  * The app shell for a person whose settings were read (PLAN §5): the tab bar the presentation names (none
  * in Simple, where the For family door at the very bottom leads to settings), the screen the address
- * names, plain lines for what start-up found, and the undo line at the foot of the screen.
+ * names, plain lines for what start-up found and for a new version, and the undo line at the foot of the screen.
  *
  * - **Routing:** the address names a screen (`kit/routes.ts`). A tap on a tab marks it at once, then the
  *   screen's code is fetched (the first time) and drawn: "instant, then true". A slower load that a later
@@ -16,6 +16,7 @@ import { paintFromSettings } from '../core/first-paint.ts';
 import { RULES } from '../core/rules.ts';
 import type { Session } from '../app/session.ts';
 import type { StartNotice } from '../app/start-up.ts';
+import type { Updates } from '../app/updates.ts';
 import type { ProfileEntry } from '../domain/profile.ts';
 import type { SettingValues } from '../domain/settings.ts';
 import type { MirrorStatus } from '../domain/startup-mirror.ts';
@@ -24,12 +25,14 @@ import { button, el, focusHeading } from './kit/dom.ts';
 import { applyFirstPaint } from './kit/first-paint.ts';
 import { icon } from './kit/icons.ts';
 import { line } from './kit/surfaces.ts';
+import { applyThemeColour } from './kit/theme-colour.ts';
 import { hashOf, resolve, tabFor, type ScreenId } from './kit/routes.ts';
 import { wordsFor, type TextKey, type WordList } from './kit/words/words.ts';
 import { labelOf, needsOf, SCREENS } from './places/registry.ts';
 import type { Preview, ScreenView, StoreNeed } from './places/screen.ts';
 import type { Preset } from './presentations/preset.ts';
 import { PRESETS } from './presentations/presets.ts';
+import { updateLine } from './update-line.ts';
 
 export interface ShellParts {
   /** The page's root element, which carries the look. */
@@ -40,6 +43,8 @@ export interface ShellParts {
   /** What reading the startup mirror found, kept on the page for diagnostics. */
   readonly mirror: MirrorStatus;
   readonly notices: readonly StartNotice[];
+  /** Says when a new version is ready, and moves to it when asked. */
+  readonly updates: Updates;
   readonly report: (where: string, error: unknown) => void;
 }
 
@@ -62,6 +67,7 @@ export class AppShell {
   /** Raised by every move; a screen loaded for an older one is not drawn. */
   private generation = 0;
   private readonly closed = new Set<NoticeKey>();
+  private updateClosed = false;
   private undoLabel: TextKey | null = null;
   private undoTimer: ReturnType<typeof setTimeout> | undefined;
   private problem: TextKey | null = null;
@@ -108,6 +114,12 @@ export class AppShell {
     await this.route(false);
   }
 
+  /** A new version is ready: says so in one line, even if the line for an earlier one was closed. */
+  offerUpdate(): void {
+    this.updateClosed = false;
+    this.drawNotices();
+  }
+
   /** Whether a change to `stores` (from another tab) touches what the current screen needs. */
   needsAny(stores: readonly string[]): boolean {
     if (this.screen === null) return false;
@@ -117,6 +129,7 @@ export class AppShell {
 
   private applyLook(): void {
     applyFirstPaint(this.parts.page, paintFromSettings(this.settings, this.parts.profile.id, this.parts.mirror));
+    applyThemeColour(this.settings.theme);
   }
 
   // ── Routing ────────────────────────────────────────────────────────────────────────────────
@@ -235,7 +248,21 @@ export class AppShell {
       if (key !== null) showing.push(key);
     }
     if (this.parts.session.persistence === 'refused') showing.push('notice.persistence');
+    const update = this.updateClosed
+      ? null
+      : updateLine(words, this.parts.updates, this.parts.report, {
+          onPress: () => {
+            this.drawNotices();
+            focusHeading(this.main);
+          },
+          onClose: () => {
+            this.updateClosed = true;
+            this.drawNotices();
+            focusHeading(this.main);
+          },
+        });
     this.noticesArea.replaceChildren(
+      ...(update === null ? [] : [update]),
       ...showing
         .filter((key) => !this.closed.has(key))
         .map((key) => {

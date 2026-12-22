@@ -10,7 +10,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it } from 'node:test';
-import { CHANNELS, LOCAL_STORAGE_KEYS, LOCKS } from '../contracts/canonical-identities.ts';
+import { CACHES, CHANNELS, LOCAL_STORAGE_KEYS, LOCKS } from '../contracts/canonical-identities.ts';
 import { ROOT, TEST_FILE, listFirstPartyFiles } from '../tools/repo.ts';
 
 const REGISTRY = 'contracts/canonical-identities.ts';
@@ -23,6 +23,7 @@ const NAMED_IN_PLACE = [
   { pattern: /\b(?:getItem|setItem|removeItem)\(\s*['"`]/u, what: 'a localStorage key named in place' },
   { pattern: /\bnew\s+BroadcastChannel\(\s*['"`]/u, what: 'a channel named in place' },
   { pattern: /\blocks\.(?:request|query)\(\s*['"`]/u, what: 'a lock named in place' },
+  { pattern: /\bcaches\.(?:open|delete|has)\(\s*['"`]/u, what: 'a cache named in place' },
   { pattern: /['"`]swasthos(?:[.~-][^'"`]*)?['"`]/u, what: 'a storage name outside the registry' },
 ] as const;
 
@@ -54,6 +55,7 @@ describe('the registry of storage names', () => {
       "new BroadcastChannel('changes')",
       "navigator.locks.request('swasthos', work)",
       "indexedDB.open('swasthos~prof_maa')",
+      "caches.open('app')",
       "const key = 'swasthos.secret-store';",
     ]) {
       assert.ok(findUnregisteredNames(fault).length > 0, fault);
@@ -78,12 +80,14 @@ describe('the registry of storage names', () => {
     assert.ok(findUnregisteredNames(read(REGISTRY)).length > 0, 'the registry itself does name them');
   });
 
-  it('has every localStorage key, channel and lock it lists used by the data layer', () => {
+  it('has every localStorage key, channel and lock it lists used by the data layer, and every cache by the worker', () => {
     const data = APP_FILES.filter((file) => file.startsWith('source/data/')).map(read).join('\n');
     const boot = read('source/boot.ts');
     for (const key of Object.keys(LOCAL_STORAGE_KEYS)) assert.ok(data.includes(`LOCAL_STORAGE_KEYS.${key}`), key);
     for (const channel of Object.keys(CHANNELS)) assert.ok(data.includes(`CHANNELS.${channel}`), channel);
     for (const lock of Object.keys(LOCKS)) assert.ok(data.includes(`LOCKS.${lock}`), lock);
+    const worker = APP_FILES.filter((file) => file.startsWith('source/worker/')).map(read).join('\n');
+    for (const cache of Object.keys(CACHES)) assert.ok(worker.includes(`CACHES.${cache}`), cache);
     assert.ok(!boot.includes('LOCAL_STORAGE_KEYS'), 'the boot script reads the mirror through the data layer');
   });
 });
