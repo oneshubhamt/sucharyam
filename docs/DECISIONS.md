@@ -132,10 +132,14 @@ Newest last. Reversals are marked.
 | 22 Dec 2026 | **The figure goes into the app now, ahead of encryption;** what looks odd is put right along the way, from the owner's notes (owner). Encryption still comes before any real record. |
 | 22 Dec 2026 | **The figure is paused** (owner), after its anatomy was found wrong in Detailed on men and women. Its muscles were areas outlined by hand on the skin, not the atlas's own shapes. How it goes on is open. |
 | 22 Dec 2026 | **The documents have one list and one order of work** (owner asked for no sprawl): the list is in [MASTER_PLAN](MASTER_PLAN.md), the order in [STATUS §1](STATUS.md); other pages link to them. |
+| 22 Dec 2026 | **Building goes on while people check** (owner): the readers' words, the sister's exercises, movements and anatomy come in as they arrive. What waits on whom is kept in one [LEDGER](LEDGER.md), and sessions remind the owner of it. *Kept (session):* nothing unchecked reaches a patient or the owner's mother. This eases "nothing in the draft enters the library until she has checked it" of the same day. |
+| 22 Dec 2026 | **Claude proposes and draws the starting library itself** (owner): the gym's, the mother's, and the relevant physiotherapy; the sister adds hers. The list is in [EXERCISES](EXERCISES.md). |
+| 22 Dec 2026 | **Her patients' pain is recorded every day on the 0 to 10 scale, and the exercises can progress** (the owner's sister, by the owner). The scale replaces the three faces for them; the owner's mother keeps the faces (session). Stand-ins until she gives the details are in [RESEARCH §2](RESEARCH.md): asked once a day, can be skipped; levels moved on by the physiotherapist, never by the app itself. |
+| 22 Dec 2026 | **The figure goes on, a step at a time** (session, from the owner's word to keep building): first only the man, standing still, from the atlas's own shapes. |
 
 ### Open
 
-How the 3D figure goes on after its pause of 22 Dec 2026 ([STATUS](STATUS.md), "Now"). Items waiting on the owner, and the owner's answers, are in [STATUS.md](STATUS.md).
+What waits on the owner and others is in the [LEDGER](LEDGER.md).
 
 ## 2. What is taken from each repository, and what is left
 

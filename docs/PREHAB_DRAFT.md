@@ -1,6 +1,6 @@
 # The exercises before knee replacement: a draft for the owner's sister to correct
 
-Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft by Claude, 22 Dec 2026, asked for by the owner. No physiotherapist has checked it, and nothing in it is in the app.** What she decides replaces it.
+Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft by Claude, 22 Dec 2026, asked for by the owner. No physiotherapist has checked it, and nothing in it reaches a patient until she has.** What she decides replaces it.
 
 **Where it comes from.** 31 patient leaflets from hospitals in eight countries, each opened and its exercises counted (a few of the counted ones are web pages), and the research on exercise before knee replacement. Counts show what is common, not what works. No leaflet from an Indian public hospital, and none in Hindi or Kannada, was found.
 
@@ -40,7 +40,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **Above 5: make it easier** (less bend, fewer times). Still above 5: leave that exercise for the day.
 - **Next morning it should be back to that person's usual.** If not, do less next time. If it is still up after a second day, tell her.
 - **Those who already start above 5** need another limit; in the New Delhi trial the average before surgery was 8.9 [5]. Suggested: lying and sitting exercises only, and no more than 2 points above their usual. The 2 comes from research on flares [21], not from an exercise trial.
-- The app asks with three faces, not a number. So what does each face mean on this scale? (Question 3, at the end.)
+- The app will ask every patient for this number each day (her wish, 22 Dec 2026; it was to be three faces).
 
 ## Stop, and get help
 
@@ -524,8 +524,8 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 ## What only she can answer
 
 1. Which exercises stay, at what dose, and how many a day?
-2. Is it the same programme for everyone, or does each patient start at a level she chooses and move up? The study's "same for every patient" may need one or the other.
-3. What do the app's three pain faces mean, and at which should her message come up?
+2. Is it the same programme for everyone, or does each patient start at a level she chooses and move up (she asked for progression, 22 Dec 2026)? What is the rule for moving up, and who does it? The study's "same for every patient" may need one or the other.
+3. On the daily 0 to 10 pain question: its exact words, when it is asked, from which number her message comes up, and what else changes that day?
 4. Her message for when the pain is bad: what to do, and whom to call.
 5. How long before surgery does it start, and does it change as the date comes near?
 6. Both legs or the sore leg only? And if both knees are bad?

@@ -43,7 +43,7 @@ Every kind is declared once in `domain/`, with its fields, its codec (checked on
 
 The table is `KINDS` in `source/domain/kinds-table.ts` (how a kind is declared and read is `kinds.ts`). It started empty in package 1.2: each kind arrives with the package that brings it, and the write path is proven on kinds that exist only in tests. Profiles and settings are declared on their own (`profile.ts`, `settings.ts`), since they live in their own stores.
 
-**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2a, so their form can still change until then. The session gained the versions shown and how much was done on 22 Dec 2026 (owner), still format 1, since none had been written.
+**The study's three kinds** (package S.1, each format 1). The daily pain number (22 Dec 2026) will be a measurement like the weekly steps, covering a day, declared in S.2a; the level a person is on is a record of its own, designed there too. S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2a, so their form can still change until then. The session gained the versions shown and how much was done on 22 Dec 2026 (owner), still format 1, since none had been written.
 
 | Kind | Fields | Rules |
 |---|---|---|

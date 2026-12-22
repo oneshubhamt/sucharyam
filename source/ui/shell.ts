@@ -87,7 +87,7 @@ export class AppShell {
   /** How many changes are still being saved, and the undo label of the last of them that wrote anything. */
   private saving = 0;
   private wrote: TextKey | null = null;
-  /** Resolves once nothing is pressed: a control drawn anew under a finger, or covered by the undo line, would lose its tap. */
+  /** Resolves once nothing is pressed: a control drawn anew under a finger or a held key, or covered by the undo line, would lose its tap. */
   private released: Promise<void> = Promise.resolve();
   /** The id of the control last focused, tapped or clicked. */
   private used: string | null = null;
@@ -162,20 +162,30 @@ export class AppShell {
     };
     for (const using of ['focusin', 'click']) this.parts.container.addEventListener(using, use, true);
     let release: (() => void) | null = null;
-    this.parts.container.addEventListener('pointerdown', (event) => {
-      if (!event.isPrimary || event.button !== 0 || release !== null) return;
+    const begin = (): void => {
+      if (release !== null) return;
       this.released = new Promise((done) => {
         release = done;
       });
+    };
+    this.parts.container.addEventListener('pointerdown', (event) => {
+      if (event.isPrimary && event.button === 0) begin();
+    });
+    // Space acts when it is let go, as a finger does; Enter acts at once.
+    this.parts.container.addEventListener('keydown', (event) => {
+      if (event.key === ' ') begin();
     });
     const end = (): void => {
       const done = release;
       release = null;
-      // The tap itself comes just after the finger lifts, so what waited goes after the tap.
+      // The tap itself comes just after the finger or key lifts, so what waited goes after the tap.
       if (done !== null) setTimeout(done);
     };
     // A press may end without a lift: a menu opened, or the browser took the gesture over to scroll.
     for (const ending of ['pointerup', 'pointercancel', 'contextmenu', 'blur']) window.addEventListener(ending, end);
+    window.addEventListener('keyup', (event) => {
+      if (event.key === ' ') end();
+    });
   }
 
   /** Reads the settings and the study setup again, as stored, and draws everything from them. */

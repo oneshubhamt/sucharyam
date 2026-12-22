@@ -38,6 +38,9 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 11. **Reminders** in the phone's own calendar, set up with the phone (owner, 22 Dec 2026); [PLAN §11](PLAN.md).
 12. **Each exercise's steps can be heard,** recorded by a person in each language (owner, 22 Dec 2026); [PLAN §10](PLAN.md).
 
+13. **Pain, every day, on the 0 to 10 scale** (the owner's sister, by the owner, 22 Dec 2026): the Numeric Pain Rating Scale (NPRS), 0 for no pain and 10 for the worst imaginable, in place of the three faces for her patients. *Until she says otherwise (session):* asked once a day, on rest days too, with eleven large numbers to tap; it can be skipped, and a skipped day is a gap, never a zero. It is a measurement in the app's one shape, one of the optional logs' kind, and goes into the export. Her message (10, above) shows at the number she sets. She also said the app should take the pain **into account:** what it changes that day is hers to say (§4).
+14. **Progression** (the owner's sister, the same day): the exercises can be moved on, with a place that shows it. *Until she says otherwise (session):* the programme has levels; the patient sees the level they are on and what comes next; the app tells the physiotherapist when the rule for moving up is met, and she moves it on, behind the door. It never moves on by itself.
+
 **Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Used for the study:** the figure in Simple, for the demonstrations (package 1.4b-2, then S.2a and S.2c). **Not used:** OpenSim and the Care workspace.
 
 ## 3. Ethics and data
@@ -64,4 +67,9 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 4. **Who records the steps** in English, Hindi and Kannada, once a native reader has passed the words.
 5. **When patients should be reminded:** the usual times of day.
 6. **Who keeps the spare key** to the study's files (her guide, sealed, is suggested), and what the consent form says about the phone ([SECURITY §2, §8](SECURITY.md)).
-7. **To confirm:** after "partly", the app does not ask how many sets when the dose is a single set.
+7. **Pain on the 0 to 10 scale:**
+   - the question's exact words, in each language (pain now, the worst today, or the average of the last 24 hours? at rest, or moving?), and which knee;
+   - when in the day, and also before or after the exercises?
+   - from which number her message shows, and what else changes that day (easier exercises, fewer, or none).
+8. **Progression:** the levels and what is in each; the rule for moving up, and for going back; whether she moves a patient on, or the patient may; and how it fits "the same for every patient" (§1).
+9. **To confirm:** after "partly", the app does not ask how many sets when the dose is a single set.

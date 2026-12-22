@@ -105,7 +105,7 @@ The library starts with the foods in the family's plans, then grows with use. Li
 | **ICMR-NIN 2020** (Nutrient Requirements for Indians: RDA, EAR, TUL) | Targets | © ICMR-NIN; the report says it may not be reproduced without prior written permission ([NIN](https://nin.res.in/RDA_Full_Report_2024.html), [brief note](https://www.nin.res.in/rdabook/brief_note.pdf)). The page titled "RDA Full Report 2024" holds the 2020 report; no newer edition was found. | **Not until NIN gives written permission** |
 | **EFSA** dietary reference values and tolerable upper intake levels | Fallback targets | "Reproduction is authorised provided the source is acknowledged" ([EFSA legal notice](https://www.efsa.europa.eu/tr/legalnotice), [DRV summary](https://www.efsa.europa.eu:443/sites/default/files/2017_09_DRVs_summary_report.pdf)); each document's own notice is checked before use | Yes, if chosen, with the source acknowledged |
 
-**What follows (decision waiting for the owner, [STATUS](STATUS.md)):**
+**What follows** (the letter to NIN waits in the [LEDGER](LEDGER.md)):
 
 1. **Ask NIN for written permission** to use IFCT 2017 values and ICMR-NIN 2020 reference values in a free, non-commercial, private family app, with full citation. One letter covers both, since both are NIN Hyderabad. A draft is in §6; the owner is sending it (16 Dec 2026).
 2. **Until then, the model is source-agnostic** and works with what may be used:

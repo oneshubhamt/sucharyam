@@ -212,8 +212,8 @@ The same five steps serve a whole package and each pass within it (owner, 22 Dec
 
 - `docs/HISTORY.md` records each package's result against the commit and the command that proved it, saying which checks ran.
 - A package with an open objective is recorded as **partial**, with what passed, what failed and what remains.
-- One place owns each fact: this file owns procedure, STATUS owns current state, the topic documents own contracts, and DECISIONS owns policy. Link; don't repeat.
-- Keep STATUS short: what is true now, what is next, what waits on whom. Keep a temporary scratch list outside the repo. Commit coherent checkpoints, distinguishing them from verified closure.
+- One place owns each fact: this file owns procedure, STATUS owns current state and the order of work, LEDGER owns what waits on people, the topic documents own contracts, and DECISIONS owns policy. Link; don't repeat.
+- Keep STATUS short: what is true now and what is next. Keep a temporary scratch list outside the repo. Commit coherent checkpoints, distinguishing them from verified closure.
 
 A session stops and asks when:
 

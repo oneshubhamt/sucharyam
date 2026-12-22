@@ -2,7 +2,7 @@
 
 These rules apply to every AI coding agent working in this repository. The repository owner's explicit instruction in the current conversation is the only thing that overrides them.
 
-**Health Director is being redesigned.** Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next. The redesign documents in `docs/` are the authority for what is being built. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
+**Health Director is being redesigned.** Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next, and [docs/LEDGER.md](docs/LEDGER.md) for what waits on people. The redesign documents in `docs/` are the authority for what is being built. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
 
 ## Branches and automatic sync
 
@@ -50,6 +50,7 @@ Sessions may read, never write, any of the owner's repositories that a document 
 - **CLEER: code is clean, lean, efficient, elegant, robust and reliable.** Between two sound designs, take the one with less to read and less to go wrong. Robust and reliable are never traded for lean.
 - **Work in passes:** audit (unless a current one exists), write the objectives, build, check each objective, then targeted QA of what the change can affect. A pass is not done before that. Full QA follows once changes have become substantial. The steps are in [docs/BUILD.md](docs/BUILD.md) §3.
 - **Leave no dead code and no logic written twice** in what you touch; bring it to its simplest sound form in the same pass. Two things that only look alike stay apart. Elsewhere, report it. `legacy/` is left as it is until 1.8.
+- **Build while people check** (owner, 22 Dec 2026). Words, exercises, movements and anatomy still to be checked don't hold up building: use a sensible stand-in, mark it, and add what is needed to [docs/LEDGER.md](docs/LEDGER.md). Nothing unchecked reaches a patient or the owner's mother.
 - **Lean towards action, and carry the task to its end.** Don't stop at describing what could be done, or at part of it, while there is a way forward.
 - **Make sensible assumptions that can be undone, say what they are, and go on.** Don't reopen what is settled without new evidence; do change course when evidence calls for it. This never overrides "Ask the owner first" above.
 - **Use several agents where they make the work better.** The owner has asked for this, so no session needs to ask again. When, how, and at what strength: [docs/BUILD.md](docs/BUILD.md) §3, "Several agents on one task".
@@ -58,12 +59,12 @@ Sessions may read, never write, any of the owner's repositories that a document 
 
 The full routine, the meaning of "done", the budgets and the tests are in [docs/BUILD.md](docs/BUILD.md) §3. In short:
 
-1. Read `AGENTS.md`, `docs/STATUS.md`, and the documents your package names.
+1. Read `AGENTS.md`, `docs/STATUS.md`, `docs/LEDGER.md`, and the documents your package names.
 2. Say what you will build; ask only what is truly the owner's to decide.
 3. Build, with tests beside the code.
 4. Prove it: the checks pass, and screens are looked at in screenshots at 390, 820 and 1440 px in both themes.
 5. Update `docs/STATUS.md` (what is true now), add the package's note to `docs/HISTORY.md`, commit, push to `working`.
-6. Report: what works, what to try, what was left out, any question.
+6. Report: what works, what to try, what was left out, any question, and **the one to three items of the ledger that matter most next** (owner, 22 Dec 2026).
 
 ## The rules of the new code
 

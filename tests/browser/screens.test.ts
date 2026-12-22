@@ -485,6 +485,22 @@ describe('settings', () => {
     }, PHONE);
   });
 
+  it('keeps a choice made with Space whose option is drawn again while the key is down', async () => {
+    await journey(async (context) => {
+      const { page } = await openAs(context, OWNER, '#/settings');
+      await waitForScreen(page, 'settings');
+      await page.focus('#presentation-gym');
+      await page.keyboard.press('Enter');
+      // Pressed at once, and held while the choice before it is saved and drawn.
+      await page.focus('#presentation-everything');
+      await page.keyboard.down('Space');
+      await page.waitForTimeout(150);
+      await page.keyboard.up('Space');
+      await page.waitForFunction(() => document.documentElement.dataset['presentation'] === 'everything');
+      await page.waitForSelector('#undo');
+    });
+  });
+
   it('moves between the presentations with the arrow keys without choosing one; Space or Enter chooses', async () => {
     await journey(async (context) => {
       const { page } = await openAs(context, OWNER, '#/settings');

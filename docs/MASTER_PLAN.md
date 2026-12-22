@@ -25,7 +25,9 @@
 | [BUILD.md](BUILD.md) | The shape of the code, its rules, build, hosting, release, how sessions run, budgets and tests |
 | [SECURITY.md](SECURITY.md) | How health data is encrypted, on the phone and in files, and what that cannot do |
 | [LANGUAGE.md](LANGUAGE.md) | How every Hindi and Kannada line is written, reviewed blind and changed |
-| [STATUS.md](STATUS.md) | Where the building stands now, the work packages, and what waits on the owner |
+| [STATUS.md](STATUS.md) | Where the building stands now, the order of work and the work packages |
+| [LEDGER.md](LEDGER.md) | What people still have to do or check, what the app has meanwhile, and what each must come before |
+| [EXERCISES.md](EXERCISES.md) | The exercises the app comes with, and the order they are built in |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |
@@ -35,7 +37,7 @@
 
 ## In a new session
 
-1. Read [AGENTS.md](../AGENTS.md), then [STATUS.md](STATUS.md), then the documents your package names.
+1. Read [AGENTS.md](../AGENTS.md), then [STATUS.md](STATUS.md) and the [LEDGER](LEDGER.md), then the documents your package names.
 2. The reference repositories are for learning only ([REFERENCES.md](REFERENCES.md) records what was read and taken). Clone them read-only, outside this project, if a package needs them:
    ```bash
    GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/oneshubhamt/Practice-Director

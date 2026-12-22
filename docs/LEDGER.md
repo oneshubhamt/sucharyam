@@ -1,0 +1,46 @@
+# The ledger: what people still have to do, while the app is being built
+
+**Building does not wait for these** (owner, 22 Dec 2026). The app goes on with a sensible stand-in, marked as such, and changes when the answer comes. **What does wait is real people's use:** the "before" column says what an item must come before. This is the one list of what waits on people; every session reads it, reminds the owner of what matters next, and moves an item to "Done" when its answer is in the app.
+
+## You can do these now
+
+| | What | Who | Meanwhile, the app has | Before |
+|---|---|---|---|---|
+| 1 | **Look over the exercise list** ([EXERCISES.md](EXERCISES.md)): cut, add, and mark the ones you and your friend really do | You, your friend | The whole proposed list, most common first | The gym (step 8) |
+| 2 | **Say which exercises to add** (she has said she will); the draft is there to correct: which stay, doses, order ([PREHAB_DRAFT.md](PREHAB_DRAFT.md), with eight questions at its end) | Your sister | The draft as written | Any patient; your mother |
+| 3 | **The daily pain scale, 0 to 10:** its exact question, when it is asked, from which number her message shows, what else changes that day ([RESEARCH §4](RESEARCH.md)) | Your sister | Once a day, 0 to 10, can be skipped; nothing else changes | The pilot |
+| 4 | **Progression:** the levels, the rule for moving up or back, and who moves the patient on ([RESEARCH §4](RESEARCH.md)) | Your sister | The draft's three levels; she moves them on, never the app | The pilot |
+| 5 | **Choose your mother's first few,** with doses | Your sister | Four suggested ones | Your mother starts (step 6) |
+| 6 | **Read the Kannada words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Any patient, in Kannada |
+| 7 | **Read the Hindi words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Your mother; any patient, in Hindi |
+| 8 | **Ask your mother:** does she say सेव for saving? 1-2-3 or १-२-३? When does she walk and exercise? Which phone? | You | सेव; 1-2-3; common times | Your mother starts |
+| 9 | **What to do when the pain is bad:** a sentence or two, and whom to call. For patients, and for your mother | Your sister | A marked blank place. Claude never writes this one | Any patient; your mother; the ethics committee |
+| 10 | **Confirm the setup:** what her study codes look like, whether exercises are timed to the operation date, and the door's name "For the physio" ([RESEARCH §4](RESEARCH.md)) | Your sister | Codes like TKR-012; an optional date; that name | The pilot (step 7) |
+| 11 | **Who keeps the spare key** to the study's files | Your sister, her guide | Her guide, sealed ([SECURITY §8](SECURITY.md)) | The export is used |
+| 12 | **Put the app online and try it** on an Android phone and an iPhone: install, open, flight mode, open again ([BUILD §2](BUILD.md)) | You | Tested in browser engines only | Anyone's real use |
+| 13 | **The app's icon:** a person moving inside a ring. Is it right? | You | That icon | The first real use |
+| 14 | **Send NIN the letter** for Indian food values ([NUTRITION §6](NUTRITION.md)); has it gone? | You | A private data pack, kept out of the app | Food (step 9) |
+
+## These come up when a piece is ready
+
+| | What | Who | When | Before |
+|---|---|---|---|---|
+| 15 | **The man standing still,** beside the library's own muscles: does he look right? | You, then your sister | When Claude sends the picture | Any more anatomy |
+| 16 | **The figure's look and smoothness** on your phone | You | When the new bodies are on the page | Drawing exercises in quantity |
+| 17 | **Check each exercise as it moves:** position, range, what to avoid | Your sister, in person | In batches of about ten | A patient or your mother is given it |
+| 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |
+| 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter) | You | Before the knee view goes in | The knee view ships |
+| 20 | **New words** in Hindi and Kannada, a package at a time | The native readers | At each package's end | As 6 and 7 |
+| 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
+| 22 | **When patients are reminded:** the usual times | Your sister | With reminders (step 4) | The pilot |
+| 23 | **Any teaching** for patients about the surgery | Your sister | By about January 2027 | The pilot |
+| 24 | **Three to five people over 60** to try the screens; does even this need approval? | Your sister, you | When the exercise day works | The pilot |
+| 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
+| 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
+| 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
+
+## Done
+
+| Date | What | Outcome |
+|---|---|---|
+| 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |
