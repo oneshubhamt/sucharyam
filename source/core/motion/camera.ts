@@ -5,7 +5,7 @@
  */
 
 import type { View } from '../../domain/figure.ts';
-import { cross, mix, radians, type Vec } from './space.ts';
+import { clamp, cross, mix, radians, type Vec } from './space.ts';
 
 export const FRONT: View = { yaw: 0, pitch: 0 };
 export const BEHIND: View = { yaw: 180, pitch: 0 };
@@ -31,6 +31,68 @@ export const ease = (t: number): number => t * t * t * (10 - 15 * t + 6 * t * t)
 /** The view part of the way (`t`, 0 to 1) along the camera's path. */
 export function viewBetween(from: View, to: View, t: number): View {
   const turn = ((((to.yaw - from.yaw) % 360) + 540) % 360) - 180;
-  const eased = ease(Math.min(1, Math.max(0, t)));
+  const eased = ease(clamp(t, 0, 1));
   return { yaw: from.yaw + turn * eased, pitch: mix(from.pitch, to.pitch, eased) };
+}
+
+/** The camera as someone has moved it from the exercise's own view: nearer (`zoom`), and aside by parts of the picture's width and height. */
+export interface Camera extends View {
+  readonly zoom: number;
+  readonly x: number;
+  readonly y: number;
+}
+
+/** How far a picture may be turned and tilted. Without `yaw` it turns all the way round. */
+export interface Freedom {
+  readonly yaw?: readonly [number, number];
+  readonly pitch: readonly [number, number];
+}
+
+/** Nobody gets lost: never under the floor or over the top, never smaller than the whole, nor so near that nothing can be told apart. */
+export const FREE: Freedom = { pitch: [0, 62] };
+const NEAREST = 5;
+/** Dragging across the whole picture turns it this far, in degrees. */
+const TURN_ACROSS = 200;
+
+export const homeOf = ({ yaw, pitch }: View): Camera => ({ yaw, pitch, zoom: 1, x: 0, y: 0 });
+
+/** The camera kept within its freedom, and the middle of the picture inside the whole. */
+export function keptWithin(camera: Camera, freedom: Freedom): Camera {
+  const zoom = clamp(camera.zoom, 1, NEAREST);
+  const room = (1 - 1 / zoom) / 2;
+  const round = ((((camera.yaw + 180) % 360) + 360) % 360) - 180;
+  return {
+    yaw: freedom.yaw === undefined ? round : clamp(camera.yaw, ...freedom.yaw),
+    pitch: clamp(camera.pitch, ...freedom.pitch),
+    zoom,
+    x: clamp(camera.x, -room, room),
+    y: clamp(camera.y, -room, room),
+  };
+}
+
+/** Turned and tilted by a drag, given as parts of the picture's width. */
+export const turned = (camera: Camera, across: number, down: number, freedom: Freedom): Camera =>
+  keptWithin({ ...camera, yaw: camera.yaw - across * TURN_ACROSS, pitch: camera.pitch + (down * TURN_ACROSS) / 2 }, freedom);
+
+export const turnedBy = (camera: Camera, degrees: number, freedom: Freedom): Camera => turned(camera, degrees / TURN_ACROSS, 0, freedom);
+
+/** Nearer or farther, keeping what is under a point (from the middle, -0.5 to 0.5, right and down) where it is. */
+export function zoomed(camera: Camera, by: number, [right, down]: readonly [number, number], freedom: Freedom): Camera {
+  const zoom = clamp(camera.zoom * by, 1, NEAREST);
+  const gained = 1 / camera.zoom - 1 / zoom;
+  return keptWithin({ ...camera, zoom, x: camera.x + right * gained, y: camera.y + down * gained }, freedom);
+}
+
+export const moved = (camera: Camera, across: number, down: number, freedom: Freedom): Camera =>
+  keptWithin({ ...camera, x: camera.x - across / camera.zoom, y: camera.y - down / camera.zoom }, freedom);
+
+export const isHome = (camera: Camera, home: View): boolean =>
+  Math.abs(camera.yaw - home.yaw) < 0.5 && Math.abs(camera.pitch - home.pitch) < 0.5 && camera.zoom < 1.005 && Math.abs(camera.x) + Math.abs(camera.y) < 0.002;
+
+/** Part of the way (`t`, 0 to 1) from one camera to another; where the view may not pass all the way round, it goes back the way it came. */
+export function cameraBetween(from: Camera, to: Camera, t: number, freedom: Freedom): Camera {
+  const eased = ease(clamp(t, 0, 1));
+  const view = freedom.yaw === undefined ? viewBetween(from, to, t) : { yaw: mix(from.yaw, to.yaw, eased), pitch: mix(from.pitch, to.pitch, eased) };
+  const zoom = Math.exp(mix(Math.log(from.zoom), Math.log(to.zoom), eased));
+  return keptWithin({ ...view, zoom, x: mix(from.x, to.x, eased), y: mix(from.y, to.y, eased) }, freedom);
 }
