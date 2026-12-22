@@ -26,6 +26,17 @@ export interface FirstRunParts {
   readonly create: (lang: Language, preset: Preset, name: string) => Promise<void>;
 }
 
+/**
+ * Fetches every language's letters while the person is choosing. Otherwise the tap that chooses a language lays the
+ * next screen out twice, once in the phone's own letters and again when these arrive, which is slow on a modest phone.
+ */
+async function fetchLetters(): Promise<void> {
+  const { fontFamily } = getComputedStyle(document.body);
+  await Promise.all(
+    LANGUAGE_ORDER.flatMap((lang) => [400, 600].map((weight) => document.fonts.load(`${String(weight)} 1em ${fontFamily}`, wordsFor(lang)[`language.${lang}`]))),
+  );
+}
+
 export function showFirstRun(parts: FirstRunParts): void {
   const main = el('main', { id: 'screen', 'data-screen': 'first-run-language' });
   parts.container.classList.remove('with-tabs');
@@ -83,4 +94,7 @@ export function showFirstRun(parts: FirstRunParts): void {
   };
 
   chooseLanguage();
+  document.fonts.ready.then(fetchLetters).catch(() => {
+    // The phone's own letters stand in, as they do whenever a typeface cannot be fetched.
+  });
 }

@@ -175,6 +175,16 @@ describe('opening offline', () => {
     }, {}, UNUSED_FONT);
   });
 
+  it("keeps every language's letters from first run, so another language can be chosen offline", async () => {
+    await journey(async (context) => {
+      await (await firstVisit(context, 'en')).close();
+      await goOffline(context, versions);
+      const page = await open(context, '#/settings');
+      await page.click('label[for="lang-kn"]');
+      await page.waitForFunction(() => ['400', '600'].every((weight) => [...document.fonts].some((face) => face.family.includes('Kannada') && face.weight === weight && face.status === 'loaded')));
+    });
+  });
+
   it('keeps the Hindi fonts once they are used, and shows Hindi in them offline', async () => {
     await journey(async (context) => {
       const page = await firstVisit(context, 'hi', 'simple');
