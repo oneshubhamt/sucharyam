@@ -91,6 +91,22 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 | **2.1 Your mother starts** (owner, 22 Dec 2026) | Her own plan, in Hindi: a few exercises your sister chooses, and a walk. Her reminders, her digits, and the For family door's final form (PLAN §5), settled on her own phone. A saved copy of her records before she relies on it. What she finds hard, put right. | PLAN §5, §6, §11 | She has used it unaided for a week |
 | **S.3 Pilot** | First, three to five people over 60, not her patients, try the Simple screens, and what they misread is put right (owner, 22 Dec 2026). The export's final form, settled with the owner's sister (the simple one is S.2b's), and the app live at the study's own address. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
 
+### Where several agents help most
+
+By the rules in [BUILD §3](BUILD.md) (owner, 22 Dec 2026). What isn't named here is built by one agent, with a fresh reviewer at the end.
+
+| Package | Several agents for |
+|---|---|
+| **1.9** | One builds; one attacks the encryption and the write path; one tries to lose data (cut off part-way, two tabs, a missing key) |
+| **1.4b-2** | Specialists for look, movement and anatomy; critics with an illustrator's and a physiotherapist's eye |
+| **S.2a** | Two or three separate designs of the day's cards and of the questions after an exercise, judged blind for someone over 60; then one builds |
+| **S.2b** | One builds the files; one attacks them, and restores damaged ones |
+| **S.2c** | Exercises shared out in groups, each checked against your sister's corrected list by another agent; words by LANGUAGE.md |
+| **1.5, 1.6** | The exercise library in groups, cross-checked; separate designs of the workout screen |
+| **Phase 3** | Food and nutrient tables read twice by separate agents and compared, value by value |
+| **Phases 4, 5** | The rest of the art; anatomy and clinical measures checked at their sources |
+| **The end of every phase** | The full QA |
+
 ## 3. What the owner still has to supply
 
 **For package 2.1, your mother's start** (owner, 22 Dec 2026):

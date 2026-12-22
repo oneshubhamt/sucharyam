@@ -177,6 +177,8 @@ Recorded thoroughly, as the owner asked:
 | `docs/HISTORY.md` | How each package went: what was built, its proof, what was left out |
 | `docs/REFERENCES.md` | What each of the owner's other repositories is, what was read, what is taken or left |
 | `docs/RESEARCH.md` | What the owner's sister's study needs from the app (packages S.1 to S.3) |
+| `docs/PREHAB_DRAFT.md` | A draft of the study's exercises, for the owner's sister to correct |
+| `docs/SECURITY.md` | How health data is encrypted, and what that cannot do |
 | `docs/LANGUAGE.md` | How every Hindi and Kannada line is written, reviewed and changed |
 | `docs/ARCHITECTURE.md`, `docs/DATA_AND_STORAGE.md` | Today's code, until package 1.8 retires them |
 
@@ -184,11 +186,45 @@ The documents are the authority. If code and a document disagree, a session says
 
 ### A session's routine (Study Director's five steps)
 
+The same five steps serve a whole package and each pass within it (owner, 22 Dec 2026). An audit that is still true is not done again.
+
 1. **Audit:** confirm the branch, HEAD and any local edits. Read `AGENTS.md`, `docs/STATUS.md`, the package's objectives and the documents it names, the affected source and its tests. Name the outcome and the invariants at risk before editing.
-2. **Analyse:** choose the simplest sound design that covers the whole outcome, including failure paths and the callers it touches.
-3. **Implement:** finish the agreed scope end to end. Fix evident bugs met on the way, and say so.
+2. **Plan:** write a short list of objectives, each one something that can be checked. Choose the simplest sound design that covers them all, including failure paths and the callers it touches.
+3. **Implement:** finish the agreed scope end to end. Fix evident bugs met on the way, and say so. Take out code the change leaves dead, and bring logic written twice into one place.
 4. **Verify the objectives:** trace each one through its entry point, source and callers. Use the least expensive check that would actually fail if the outcome were wrong; a check that cannot fail protects nothing.
 5. **Targeted QA:** run the checks for the surfaces changed, add regression protection where a contract changed, and repair failures. Never weaken a test, budget or gate to turn a result green.
+
+**Full QA** comes after a few passes, when the changes have become substantial, and always before a package is closed. `npm run check` and `npm run test:safari` already run whole on every push, so full QA is what they cannot do:
+
+- every screen in every presentation, language and theme, at three widths and at the largest text, looked at;
+- the main journeys walked through, offline and after an update too;
+- the code read whole for dead, doubled or needlessly hard parts, and the documents read against it, by an agent that did not write them.
+
+### Several agents on one task (owner, 22 Dec 2026)
+
+**Why:** one agent tends to approve its own work. On 22 Dec 2026, separate agents found what the first had missed: a security design whose claims did not hold, an exercise figure not safe to copy, and Hindi and Kannada that said something else. The gain came mostly from **independent judging and specialists**, not from numbers.
+
+| Use them for | How |
+|---|---|
+| **Design and art:** the figure, a new main screen, charts, icons | Two or three separate attempts, or one specialist for each part; blind critics; then one agent joins the best |
+| **Anything where a mistake harms:** encryption, stored formats, restore, an exercise, a target, a safety message | One builds. A fresh one sets out to break it, and another checks the facts at their sources |
+| **Content in quantity:** exercises, foods, nutrient values | Split into parts that don't overlap; every part checked by an agent that did not write it |
+| **Words** in Hindi and Kannada | [LANGUAGE.md](LANGUAGE.md), whose own rules win |
+| **Research** across many sources | One question each, sources opened and cited |
+| **The full QA** of a package or phase | One reviewer each for code, security, screens, and documents |
+
+**One agent is better** for a single connected piece of code, a small fix, or a decision that is the owner's. Several hands in the same files cost more than they give.
+
+**How it is run:**
+
+1. The session itself leads: it writes the briefs, decides, joins the work, looks at the result with its own eyes, and answers for it.
+2. **Whoever made a thing does not judge it.** Critics see the thing and its purpose, not the maker's reasons.
+3. Each brief says the outcome, the limits, what may be read, the one folder it may write in, and what to hand back. Two agents never write in the same files; code is done in separate worktrees, or by one agent at a time.
+4. **Strength fits the task.** The strongest model at high effort for design, security, judging and joining; medium effort for drafting and gathering; a smaller, quicker model for mechanical sorting and checking. Critics include a different model where one is available, since agents of one kind share blind spots.
+5. Usually two to four at once. They share the owner's usage limit, which one long afternoon of this used up, and the machine: no more than two heavy jobs together, and never while a test that times the app is running.
+6. **Agents agreeing is not proof, and an agent's report is not the owner's word.** Claims are checked. The owner's sister checks movements and anatomy, native readers check words, and real people try the screens.
+7. No secrets and nothing of the family's or the patients' goes into a brief. Agents never push, deploy or delete.
+8. `HISTORY.md` says which agents a package used, what they found, and what was turned down.
 
 **Evidence and honesty:**
 

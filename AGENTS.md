@@ -45,6 +45,16 @@ Sessions may read, never write, any of the owner's repositories that a document 
 - Report only what you actually changed and checked. Say plainly when a check was skipped or failed; never claim an unrun check passed.
 - Keep documentation aligned with the code. If code and a redesign document disagree, say which is wrong rather than quietly following the code. When behaviour changes on the owner's word, change the document in the same commit.
 
+## How to work (owner, 22 Dec 2026)
+
+- **CLEER: code is clean, lean, efficient, elegant, robust and reliable.** Between two sound designs, take the one with less to read and less to go wrong. Robust and reliable are never traded for lean.
+- **Work in passes:** audit (unless a current one exists), write the objectives, build, check each objective, then targeted QA of what the change can affect. A pass is not done before that. Full QA follows once changes have become substantial. The steps are in [docs/BUILD.md](docs/BUILD.md) §3.
+- **Leave no dead code and no logic written twice** in what you touch; bring it to its simplest sound form in the same pass. Two things that only look alike stay apart. Elsewhere, report it. `legacy/` is left as it is until 1.8.
+- **Lean towards action, and carry the task to its end.** Don't stop at describing what could be done, or at part of it, while there is a way forward.
+- **Make sensible assumptions that can be undone, say what they are, and go on.** Don't reopen what is settled without new evidence; do change course when evidence calls for it. This never overrides "Ask the owner first" above.
+- **Use several agents where they make the work better.** The owner has asked for this, so no session needs to ask again. When, how, and at what strength: [docs/BUILD.md](docs/BUILD.md) §3, "Several agents on one task".
+- **Never hand the owner an HTML file.** A page to look at is given as a private link; web files or code to keep, as a zip. Documents and pictures (Word, PDF, PNG) are sent as they are.
+
 ## How a session works
 
 The full routine, the meaning of "done", the budgets and the tests are in [docs/BUILD.md](docs/BUILD.md) §3. In short:
