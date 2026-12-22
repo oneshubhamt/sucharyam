@@ -65,8 +65,8 @@ describe('design tokens', () => {
     for (const [name, rem] of Object.entries(TYPE.sizes)) assert.ok(css.includes(`--text-${name}:${String(rem)}rem`), name);
     assert.ok(css.includes("@media (prefers-color-scheme:dark){:root:not([data-theme='light'])"), 'the system picks dark unless light is chosen');
     assert.ok(css.includes(":root[data-theme='dark']{"), 'dark, chosen');
-    assert.ok(css.includes(':root:lang(hi){'), 'Hindi gets its own leading');
-    assert.ok(css.includes(`--leading:${String(TYPE.leading.bodyHindi)}`), 'Devanagari gets more room between lines');
+    assert.ok(css.includes(`:root:is(:lang(hi),:lang(kn)){--leading:${String(TYPE.leading.bodyIndic)};`), 'Hindi and Kannada get more room between lines');
+    assert.ok(css.includes(`:root:lang(kn){--font:${TYPE.familyKannada}}`), 'a Kannada page takes the characters both Noto files claim from the Kannada one');
   });
 
   it('stills every motion for those who ask for less', () => {

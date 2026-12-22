@@ -18,6 +18,8 @@ export const RULES = {
   textScaleStep: 0.125,
   simpleScale: 1.375,
   undoSeconds: 8,
+  dayStartHour: 4,
+  operationMaxDaysAway: 365,
 } as const;
 
 export type RuleId = keyof typeof RULES;
@@ -72,5 +74,17 @@ export const RULE_NOTES: { readonly [K in RuleId]: RuleNote } = {
       'Undo reverses the last thing done, from a line at the foot of the screen, for a few seconds (DATA §1). Long ' +
       'enough to notice a wrong tap and reach the line; after that the record itself can be corrected.',
     source: "DATA §1; eight seconds as in Practice Director's rules (§12)",
+  },
+  dayStartHour: {
+    unit: 'hours after midnight, by the clock in the person’s time zone',
+    reason: 'The day runs from 04:00 to 04:00, so a late dinner or a workout past midnight counts on the day it belongs to.',
+    source: 'PLAN §9',
+  },
+  operationMaxDaysAway: {
+    unit: 'days before or after today',
+    reason:
+      'An operation date further off than a year is a slip in the year, not a plan: the study’s exercises are for the weeks ' +
+      'before surgery. A date already past is accepted, so a setup can still be corrected after the operation.',
+    source: 'Package S.1, from RESEARCH §2; to confirm with the owner’s sister',
   },
 };

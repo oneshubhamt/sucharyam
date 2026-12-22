@@ -4,7 +4,8 @@
  * IndexedDB and a stand-in localStorage.
  */
 
-import { KINDS, type AnyKind } from '../domain/kinds.ts';
+import { KINDS } from '../domain/kinds-table.ts';
+import type { AnyKind } from '../domain/kinds.ts';
 import type { StoragePort } from '../domain/store.ts';
 import { openDeviceDatabase } from './device-database.ts';
 import type { StorageEnvironment } from './environment.ts';

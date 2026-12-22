@@ -1,14 +1,15 @@
 /**
- * The typed English/Hindi word list (BUILD §1, rule 7; PLAN §5–6).
+ * The typed word list in English, Hindi and Kannada (BUILD §1, rule 7; PLAN §5–6).
  *
- * English declares the keys; Hindi must have exactly the same ones, which the compiler checks.
- * A word that takes values is a function in both lists, with the same parameters.
+ * English declares the keys; Hindi and Kannada must have exactly the same ones, which the compiler checks.
+ * A word that takes values is a function in every list, with the same parameters.
  */
 
 import type { Language } from '../../../domain/choices.ts';
 import { RULES } from '../../../core/rules.ts';
 import { en } from './en.ts';
 import { hi } from './hi.ts';
+import { kn } from './kn.ts';
 
 type Word = string | ((...values: never[]) => string);
 
@@ -27,7 +28,7 @@ export function isWordKey(value: unknown): value is WordKey {
   return typeof value === 'string' && Object.hasOwn(en, value);
 }
 
-const LISTS: Readonly<Record<Language, WordList>> = { en, hi };
+const LISTS: Readonly<Record<Language, WordList>> = { en, hi, kn };
 
 export function wordsFor(lang: Language): WordList {
   return LISTS[lang];

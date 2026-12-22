@@ -2,7 +2,7 @@
  * The kit gallery (PLAN §12): every component and chart of the design kit on one development-only page,
  * in the theme, language and text size the address asks for, with the contrast of every pair of
  * colours that meet on screen. It is never part of the app (BUILD §2: built only under `.tmp/`), so its
- * own specimen words live here, in both languages, rather than in the app's word list; the components
+ * own specimen words live here, in every language, rather than in the app's word list; the components
  * themselves use the app's words wherever the app has them.
  */
 
@@ -11,8 +11,10 @@ import { LANGUAGES, isOneOf, type Language } from '../../domain/choices.ts';
 import { band, barChart, heatmap, lineChart, ring, sparkline, weekStrip, type StripDay } from './charts/charts.ts';
 import { choiceGroup } from './choice.ts';
 import { action, chip, field, stepper, toggle } from './controls.ts';
+import { dayList, dayStrip, dueCard, waitingCard, type DayItem } from './day.ts';
 import { el, type Child } from './dom.ts';
 import { icon, ICON_NAMES } from './icons.ts';
+import { localeOf } from './locale.ts';
 import { badge, card, line, list, row, sheet } from './surfaces.ts';
 import { COLOUR_ROLES, CONTRAST_PAIRS, DARK, LIGHT, TYPE, contrast, type ColourRole } from './tokens.ts';
 import { wordsFor } from './words/words.ts';
@@ -71,6 +73,14 @@ const SPECIMENS_EN = {
   openSheet: 'Open a sheet',
   sheetTitle: 'Log a set',
   sheetText: 'A sheet rises for one task; Escape closes it.',
+  day: 'A day of big cards',
+  sitToStand: 'Sit to stand',
+  walk: 'Morning walk',
+  heel: 'Heel slides',
+  breathing: 'Breathing',
+  dose: '10 times, 3 rounds',
+  wrongDate: 'Choose a date within a year of today.',
+  date: 'Date',
   charts: 'Charts',
   weight: 'Weight over twelve weeks, with two weeks missing',
   spark: 'Steps this week',
@@ -139,6 +149,14 @@ const SPECIMENS_HI: Specimens = {
   openSheet: 'शीट खोलें',
   sheetTitle: 'सेट लिखें',
   sheetText: 'एक काम के लिए शीट ऊपर आती है; Escape से बंद होती है।',
+  day: 'बड़े कार्डों का दिन',
+  sitToStand: 'कुर्सी से उठना-बैठना',
+  walk: 'सुबह की सैर',
+  heel: 'एड़ी सरकाना',
+  breathing: 'साँस का व्यायाम',
+  dose: '10 बार, 3 दौर',
+  wrongDate: 'आज से एक साल के अंदर की तारीख़ चुनें।',
+  date: 'तारीख़',
   charts: 'चार्ट',
   weight: 'बारह हफ़्तों में वज़न, दो हफ़्ते छूटे हुए',
   spark: 'इस हफ़्ते के क़दम',
@@ -157,7 +175,79 @@ const SPECIMENS_HI: Specimens = {
   days: ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'],
 };
 
-const SPECIMENS: Readonly<Record<Language, Specimens>> = { en: SPECIMENS_EN, hi: SPECIMENS_HI };
+const SPECIMENS_KN: Specimens = {
+  title: 'ಕಿಟ್ ಗ್ಯಾಲರಿ',
+  intro: 'ವಿನ್ಯಾಸದ ಕಿಟ್‌ನ ಪ್ರತಿ ಭಾಗ, ಈ ಬಣ್ಣ, ಭಾಷೆ ಮತ್ತು ಅಕ್ಷರಗಳ ಗಾತ್ರದಲ್ಲಿ. ತಯಾರಿಸುವವರಿಗೆ ಮಾತ್ರ.',
+  look: 'ನೋಟ',
+  light: 'ತಿಳಿ',
+  dark: 'ಗಾಢ',
+  base: 'ಸಾಮಾನ್ಯ ಗಾತ್ರ',
+  simple: 'ಸರಳದ ಗಾತ್ರ',
+  colours: 'ಬಣ್ಣಗಳು',
+  contrast: 'ವ್ಯತ್ಯಾಸ',
+  contrastLine: 'ಪರದೆಯಲ್ಲಿ ಜೊತೆಯಾಗುವ ಬಣ್ಣಗಳ ಪ್ರತಿ ಜೋಡಿ, ಮತ್ತು ಅದಕ್ಕೆ ಬೇಕಾದ ವ್ಯತ್ಯಾಸ.',
+  needs: (ratio: string) => `${ratio} ಬೇಕು`,
+  type: 'ಅಕ್ಷರಗಳು',
+  sample: 'ಒಂದು ಬಟ್ಟಲು ಬೇಳೆ ಸಾರು ಮತ್ತು ಎರಡು ಚಪಾತಿ ತಿಂದೆ.',
+  buttons: 'ಬಟನ್‌ಗಳು',
+  save: 'ಸೇವ್ ಮಾಡಿ',
+  notNow: 'ಈಗ ಬೇಡ',
+  more: 'ಇನ್ನಷ್ಟು ತೋರಿಸಿ',
+  big: 'ನಡಿಗೆ ಶುರು ಮಾಡಿ',
+  disabled: 'ಈಗ ಆಗುವುದಿಲ್ಲ',
+  choices: 'ಆಯ್ಕೆಗಳು',
+  meal: 'ಯಾವ ಊಟ?',
+  breakfast: 'ತಿಂಡಿ',
+  lunch: 'ಮಧ್ಯಾಹ್ನದ ಊಟ',
+  dinner: 'ರಾತ್ರಿ ಊಟ',
+  controls: 'ನಿಯಂತ್ರಣಗಳು',
+  sets: 'ಸೆಟ್‌ಗಳು',
+  showNumbers: 'ಸಂಖ್ಯೆಗಳನ್ನು ತೋರಿಸಿ',
+  millet: 'ಸಿರಿಧಾನ್ಯಗಳು',
+  pulses: 'ಬೇಳೆಕಾಳುಗಳು',
+  greens: 'ಸೊಪ್ಪುಗಳು',
+  food: 'ಆಹಾರ',
+  foodHint: 'ಕನ್ನಡ ಅಥವಾ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹೆಸರು',
+  surfaces: 'ಮೇಲ್ಮೈಗಳು',
+  cardTitle: 'ಬೆಳಗಿನ ನಡಿಗೆ',
+  cardText: 'ಇಪ್ಪತ್ತು ನಿಮಿಷ, ಆರಾಮದ ವೇಗದಲ್ಲಿ.',
+  water: 'ನೀರು',
+  waterValue: '6 ಲೋಟ',
+  protein: 'ಪ್ರೋಟೀನ್',
+  steps: 'ಹೆಜ್ಜೆಗಳು',
+  newBadge: 'ಹೊಸದು',
+  infoLine: 'ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಸೇವ್ ಆಗಿದೆ.',
+  cautionLine: 'ಒಂದು ವಾರದಿಂದ ಕಬ್ಬಿಣಾಂಶ ಕಡಿಮೆ ಇದೆ.',
+  openSheet: 'ಹಾಳೆ ತೆರೆಯಿರಿ',
+  sheetTitle: 'ಸೆಟ್ ಬರೆಯಿರಿ',
+  sheetText: 'ಒಂದು ಕೆಲಸಕ್ಕಾಗಿ ಹಾಳೆ ಮೇಲೆ ಬರುತ್ತದೆ; Escape ಒತ್ತಿದರೆ ಮುಚ್ಚುತ್ತದೆ.',
+  day: 'ದೊಡ್ಡ ಕಾರ್ಡ್‌ಗಳ ದಿನ',
+  sitToStand: 'ಕುರ್ಚಿಯಿಂದ ಎದ್ದು ಕೂರುವುದು',
+  walk: 'ಬೆಳಗಿನ ನಡಿಗೆ',
+  heel: 'ಹಿಮ್ಮಡಿ ಜಾರಿಸುವುದು',
+  breathing: 'ಉಸಿರಾಟದ ವ್ಯಾಯಾಮ',
+  dose: '10 ಬಾರಿ, 3 ಸುತ್ತು',
+  wrongDate: 'ಇಂದಿನಿಂದ ಒಂದು ವರ್ಷದ ಒಳಗಿನ ದಿನಾಂಕ ಆರಿಸಿ.',
+  date: 'ದಿನಾಂಕ',
+  charts: 'ಚಾರ್ಟ್‌ಗಳು',
+  weight: 'ಹನ್ನೆರಡು ವಾರಗಳ ತೂಕ, ಎರಡು ವಾರ ಬರೆದಿಲ್ಲ',
+  spark: 'ಈ ವಾರದ ಹೆಜ್ಜೆಗಳು',
+  barLabel: 'ಈ ವಾರ ಪ್ರತಿ ದಿನದ ಪ್ರೋಟೀನ್',
+  ringLabel: 'ಇಂದಿನ ಪ್ರೋಟೀನ್: 60 ರಲ್ಲಿ 42 ಗ್ರಾಂ',
+  ringOver: 'ಇಂದಿನ ನೀರು: ಗುರಿಗಿಂತ ಹೆಚ್ಚು',
+  ringUnknown: 'ನಿನ್ನೆ ರಾತ್ರಿಯ ನಿದ್ದೆ: ಬರೆದಿಲ್ಲ',
+  bandLabel: 'ಈ ವಾರ ಕಬ್ಬಿಣಾಂಶ: ಸೂಚಿಸಿದ ಮಿತಿಯಲ್ಲಿದೆ',
+  bandNoLimit: 'ಈ ವಾರ ನಾರಿನಂಶ: ಸರಾಸರಿ ಅಗತ್ಯಕ್ಕಿಂತ ಕಡಿಮೆ',
+  heatLabel: 'ಹನ್ನೆರಡು ವಾರಗಳಲ್ಲಿ ವ್ಯಾಯಾಮ ಮಾಡಿದ ದಿನಗಳು',
+  stripLabel: 'ಈ ವಾರ: ನಾಲ್ಕು ದಿನ ಪೂರ್ತಿ, ಒಂದು ದಿನ ಸ್ವಲ್ಪ, ಇಂದು ಬಾಕಿ',
+  icons: 'ಚಿಹ್ನೆಗಳು',
+  figure: 'ಸ್ನಾಯುಗಳ ಬಣ್ಣಗಳು',
+  figureLine: 'ದೇಹ ಶಾಂತ, ಸಹಾಯ ಮಾಡುವ ಸ್ನಾಯುಗಳು ತಿಳಿ, ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುವವು ಗಾಢ. ಕೆಂಪು ಎಂದೂ ಇಲ್ಲ.',
+  figureLabel: 'ಒಂದು ಆಕೃತಿ: ತೊಡೆಗಳು ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ, ಭುಜಗಳು ಮತ್ತು ಮೀನಖಂಡಗಳು ಸಹಾಯ ಮಾಡುತ್ತಿವೆ',
+  days: ['ಸೋ', 'ಮಂ', 'ಬು', 'ಗು', 'ಶು', 'ಶ', 'ಭಾ'],
+};
+
+const SPECIMENS: Readonly<Record<Language, Specimens>> = { en: SPECIMENS_EN, hi: SPECIMENS_HI, kn: SPECIMENS_KN };
 
 /** The gallery's own layout, which the app never needs: kept out of the app's stylesheet. */
 const GALLERY_CSS = `
@@ -257,7 +347,7 @@ function figure(label: string): SVGSVGElement {
 export function drawGallery(root: HTMLElement, look: GalleryLook): void {
   const s = SPECIMENS[look.lang];
   const words = wordsFor(look.lang);
-  const locale = look.lang === 'hi' ? 'hi-IN' : 'en-IN';
+  const locale = localeOf(look.lang);
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
   const ratio = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const palette = look.theme === 'dark' ? DARK : LIGHT;
@@ -351,6 +441,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
       ),
     ),
     field({ id: 'food', label: s.food, value: '', hint: s.foodHint, onInput: () => undefined }),
+    field({ id: 'date', label: s.date, value: '', type: 'date', problem: s.wrongDate, onInput: () => undefined }),
     field({ id: 'search', label: words['kit.search'], value: '', type: 'search', onInput: () => undefined }),
   ]);
 
@@ -393,6 +484,28 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     ]),
   ]);
 
+  const marks = { done: words['simple.done'], partly: words['simple.partly'], 'not-today': words['simple.not-today'], 'to-come': words['simple.to-come'] };
+  const plan: readonly DayItem[] = [
+    { id: 'walk', name: s.walk, icon: 'body', mark: 'done' },
+    { id: 'heel', name: s.heel, icon: 'body', mark: 'partly', dose: s.dose },
+    { id: 'breathing', name: s.breathing, icon: 'simple', mark: 'not-today' },
+    { id: 'sit', name: s.sitToStand, icon: 'training', mark: 'to-come', dose: s.dose },
+  ];
+  const due = (item: DayItem, numbers: 'none' | 'simple', id: string): HTMLElement =>
+    dueCard({
+      item: { ...item, id },
+      numbers,
+      picture: figure(s.figureLabel),
+      done: { label: words['simple.done'], run: () => undefined },
+      notToday: { label: words['simple.not-today'], run: () => undefined },
+    });
+  const day = section('day', s.day, [
+    dayStrip(plan, words['simple.day-strip'], marks),
+    ...plan.slice(-1).flatMap((item) => [due(item, 'simple', 'with-dose'), due(item, 'none', 'no-dose')]),
+    dayList(plan, 'simple', marks),
+    waitingCard(words['simple.day-cards.line'], 'simple'),
+  ]);
+
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);
 
   const muscles = section('figure', s.figure, [el('p', { class: 'muted' }, [s.figureLine]), el('div', { class: 'row-of' }, [figure(s.figureLabel), el('ul', { class: 'swatches' }, (['muscle-body', 'muscle-secondary', 'muscle-primary'] as const).map((role) => el('li', { class: 'swatch' }, [el('span', { style: `background: var(--${role})` }), el('code', {}, [role]), el('span', { class: 'muted' }, [palette[role]])])))])]);
@@ -400,6 +513,6 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
   document.title = s.title;
   document.head.append(el('style', {}, [GALLERY_CSS]));
   root.replaceChildren(
-    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, charts, type, colours, pairs, muscles, icons]),
+    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, day, charts, type, colours, pairs, muscles, icons]),
   );
 }

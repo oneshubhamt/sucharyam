@@ -14,6 +14,10 @@ export const PRODUCTION_LIMITS = {
   diagnosticsErrors: 200,
   profileNameMaxChars: 40,
   versionVectorMaxDevices: 32,
+  occurrenceKeyMaxChars: 120,
+  studyCodeMaxChars: 12,
+  studyCodeMaxDigits: 6,
+  studyLogsMax: 20,
   localMarkerMaxChars: 8192,
   storageHealthMaxProfiles: 32,
   databaseOpenTimeoutMs: 2500,
@@ -25,7 +29,7 @@ export const PRODUCTION_LIMITS = {
 export type LimitId = keyof typeof PRODUCTION_LIMITS;
 
 export interface LimitNote {
-  readonly unit: 'chars' | 'bytes' | 'entries' | 'milliseconds' | 'attempts';
+  readonly unit: 'chars' | 'digits' | 'bytes' | 'entries' | 'milliseconds' | 'attempts';
   readonly reason: string;
 }
 
@@ -57,6 +61,28 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
     reason:
       "Every record carries one counter per device that changed it (DATA §2). A family uses two or three devices per " +
       "person, and the sync engine drops devices dead for 30 days, so a vector longer than this was not written by this app.",
+  },
+  occurrenceKeyMaxChars: {
+    unit: 'chars',
+    reason:
+      'An occurrence key is a plan item, a day and a slot joined by colons (PLAN §9): two ids of at most a few dozen ' +
+      'characters and a date. A longer one was not written by this app.',
+  },
+  studyCodeMaxChars: {
+    unit: 'chars',
+    reason:
+      'A study code is a few letters and a number, such as TKR-012. Twelve characters fit a prefix, a year and a number, ' +
+      'and leave little room for a name.',
+  },
+  studyCodeMaxDigits: {
+    unit: 'digits',
+    reason:
+      'The patient\'s phone holds nothing that says who they are (RESEARCH §3). A mobile number has ten digits and an ' +
+      'Aadhaar number twelve, so a code with more than six is refused as one of those typed by mistake.',
+  },
+  studyLogsMax: {
+    unit: 'entries',
+    reason: 'A setup turns on a few optional logs (weekly steps first); a longer list was not written by this app.',
   },
   localMarkerMaxChars: {
     unit: 'chars',

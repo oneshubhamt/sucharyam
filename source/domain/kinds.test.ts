@@ -9,7 +9,8 @@ import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { text } from './codec.ts';
 import { makeDeviceId } from './device-id.ts';
 import { stampRev } from './envelope.ts';
-import { contentFingerprint, declareRecord, KINDS, readAnyEntry, readKind, type AnyKind } from './kinds.ts';
+import { contentFingerprint, declareRecord, readAnyEntry, readKind, type AnyKind } from './kinds.ts';
+import { KINDS } from './kinds-table.ts';
 import { dayText, instantText } from './time.ts';
 import { NOTE, TALLY, TEST_KINDS } from '../../tests/fixtures/kinds.ts';
 import { Seeded } from '../../tests/fixtures/random.ts';
@@ -61,9 +62,11 @@ function roundTrip(kind: AnyKind, raw: Record<string, unknown>): void {
 }
 
 describe('the table of kinds', () => {
-  it('ships with no kinds yet: each arrives with the package that stores it', () => {
-    assert.deepEqual(KINDS, []);
-    assert.ok(Object.keys(FORMAT_LEDGER.kinds).every((kind) => kind === 'profile' || kind === 'setting'));
+  it('holds every kind the ledger numbers, but profiles and settings, which have stores of their own', () => {
+    const named = KINDS.map((kind) => kind.kind);
+    assert.deepEqual([...named].sort(), Object.keys(FORMAT_LEDGER.kinds).filter((kind) => kind !== 'profile' && kind !== 'setting').sort());
+    assert.equal(new Set(named).size, named.length, 'each once');
+    for (const kind of KINDS) assert.equal(kind.format, Reflect.get(FORMAT_LEDGER.kinds, kind.kind), kind.kind);
   });
 
   it("round-trips every entry through its kind's codec and through JSON: read, write, read again", () => {

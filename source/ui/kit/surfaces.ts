@@ -54,7 +54,7 @@ export function line(
   close?: { readonly label: string; readonly onClose: () => void },
   action?: { readonly label: string; readonly id: string; readonly onAct: () => void },
 ): HTMLParagraphElement {
-  return el('p', { class: `line ${tone}${action === undefined ? '' : ' with-action'}`, role: 'status' }, [
+  return el('p', { class: `line ${tone}${action === undefined && close === undefined ? '' : ' with-action'}`, role: 'status' }, [
     icon('info'),
     el('span', {}, [text]),
     ...(action === undefined ? [] : [button({ class: 'button', id: action.id }, [action.label], action.onAct)]),

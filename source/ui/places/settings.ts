@@ -10,20 +10,18 @@ import { THEMES, type Language, type Theme } from '../../domain/choices.ts';
 import { choiceGroup } from '../kit/choice.ts';
 import { stepper } from '../kit/controls.ts';
 import { el, heading } from '../kit/dom.ts';
-import { line } from '../kit/surfaces.ts';
+import { line, list, row } from '../kit/surfaces.ts';
 import { icon } from '../kit/icons.ts';
-import { backFromSettings } from '../kit/routes.ts';
+import { LANGUAGE_ORDER, localeOf } from '../kit/locale.ts';
+import { backFromSettings, hasDoor } from '../kit/routes.ts';
 import type { TextKey } from '../kit/words/words.ts';
 import { PRESET_ORDER, PRESETS } from '../presentations/presets.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
-const LANGUAGE_NAMES: { readonly [K in Language]: TextKey } = { hi: 'language.hi', en: 'language.en' };
-/** Hindi first, as first run offers them (PLAN §5). */
-const LANGUAGE_ORDER = ['hi', 'en'] as const satisfies readonly Language[];
 const THEME_NAMES: { readonly [K in Theme]: TextKey } = { auto: 'theme.auto', light: 'theme.light', dark: 'theme.dark' };
 
 function percent(scale: number, lang: Language): string {
-  return new Intl.NumberFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', { style: 'percent', maximumFractionDigits: 0 }).format(scale);
+  return new Intl.NumberFormat(localeOf(lang), { style: 'percent', maximumFractionDigits: 0 }).format(scale);
 }
 
 function textSize(view: ScreenView): HTMLElement {
@@ -52,11 +50,17 @@ export const settings: Screen = {
       heading(words['settings.title']),
     );
     if (!canWrite) target.append(line(words['settings.readOnly'], 'caution'));
+    if (hasDoor(view.preset)) {
+      const code = view.study.setup?.code;
+      target.append(
+        list([row({ id: 'settings-setup', icon: 'simple', label: words['setup.title'], detail: code ?? words['setup.row.line'], href: view.href('setup') })]),
+      );
+    }
     target.append(
       choiceGroup({
         name: 'lang',
         legend: words['settings.language'],
-        options: LANGUAGE_ORDER.map((lang) => ({ value: lang, label: [words[LANGUAGE_NAMES[lang]]], lang })),
+        options: LANGUAGE_ORDER.map((lang) => ({ value: lang, label: [words[`language.${lang}`]], lang })),
         chosen: now.lang,
         disabled: !canWrite,
         onChoose: (lang) => {

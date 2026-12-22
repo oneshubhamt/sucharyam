@@ -191,6 +191,9 @@ const INTER_WHY =
 const NOTO_WHY =
   'The Devanagari typeface, chosen in the reading test (PLAN §12): open, even and designed to sit beside Latin. Regular and semibold, Devanagari only; the browser fetches it only for Hindi text.';
 
+const NOTO_KANNADA_WHY =
+  'The Kannada typeface, for patients in Udupi (owner, 16 Dec 2026): the same family as the Devanagari one, so the three scripts sit together. Regular and semibold, Kannada only; the browser fetches it only for Kannada text. To be confirmed by a native reader (PLAN §12).';
+
 export const VENDORED_FILES = {
   'source/ui/kit/fonts/inter/inter-latin-400.woff2': {
     bytes: 23664,
@@ -223,5 +226,21 @@ export const VENDORED_FILES = {
     licenceFile: 'source/ui/kit/fonts/noto-sans-devanagari/OFL.txt',
     from: '@fontsource/noto-sans-devanagari 5.3.2, files/noto-sans-devanagari-devanagari-600-normal.woff2',
     why: NOTO_WHY,
+  },
+  'source/ui/kit/fonts/noto-sans-kannada/noto-sans-kannada-400.woff2': {
+    bytes: 27736,
+    sha256: '34bf66abc80e683d140f2109f703a546662f932a285ee4ef69cf4462e6df34dd',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/noto-sans-kannada/OFL.txt',
+    from: '@fontsource/noto-sans-kannada 5.3.1, files/noto-sans-kannada-kannada-400-normal.woff2',
+    why: NOTO_KANNADA_WHY,
+  },
+  'source/ui/kit/fonts/noto-sans-kannada/noto-sans-kannada-600.woff2': {
+    bytes: 29848,
+    sha256: '63d32e318c3aa4ac7c8db0d7bc0c4aaf13e98be5761ffc6245b82db6f7c2ae8c',
+    licence: 'OFL-1.1',
+    licenceFile: 'source/ui/kit/fonts/noto-sans-kannada/OFL.txt',
+    from: '@fontsource/noto-sans-kannada 5.3.1, files/noto-sans-kannada-kannada-600-normal.woff2',
+    why: NOTO_KANNADA_WHY,
   },
 } as const satisfies Readonly<Record<string, VendoredFile>>;

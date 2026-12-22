@@ -23,8 +23,8 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 ## 2. What the app does for the study
 
 1. **Installs and works offline** on patients' own phones, Android or iPhone (package 1.7). There is no tablet (owner, 16 Dec 2026).
-2. **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joins the word list with package S.1; every Kannada line is reviewed by a native reader, as the Hindi lines were.
-3. **A study setup on the patient's phone,** done by the owner's sister and kept out of the patient's way (behind a door, like the For family door; how it is guarded is settled in S.1): the study code (no name or other identifying detail) and, if the programme is timed to it, the operation date.
+2. **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joined the word list with package S.1; every Kannada line is reviewed by a native reader, as the Hindi lines were.
+3. **A study setup on the patient's phone,** done by the owner's sister and kept out of the patient's way (behind the For family door, which reads "For the physio" once the study is set up; [PLAN §5](PLAN.md); built in S.1): the study code (no name or other identifying detail) and, if the programme is timed to it, the operation date.
 4. **The prehabilitation programme** (*hers to specify*), in the patient's own day. The patient sees the **Simple presentation** ([PLAN §6](PLAN.md)), the same one the owner's mother uses, in their language: one day of big cards, done or not today, the optional pain faces, with the doses shown (owner, 16 Dec 2026: patients and the mother share one design). The programme is a plan written for someone else ([PLAN §9, §10](PLAN.md)):
    - the set of exercises, each with its dose (repetitions, sets, how often) and an **animated demonstration drawn from the app's own exercise data, shown as the simple drawing** (a clean, clothed figure; the 3D anatomy view comes later, as a choice), the same way the app shows every exercise (owner, 16 Dec 2026);
    - short education before surgery, if she wants it (her November design had it: what happens in surgery and on the ward; that pain is expected and moving is safe).
@@ -44,6 +44,12 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 ## 4. What the app needs from the owner's sister
 
 **Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app; demonstrations are animations, shown as the simple drawing; weekly steps is an optional log; sessions at home or supervised; the owner arranges the Kannada review (each package says when its lines are ready).
+
+**To confirm, from package S.1:**
+
+- **The study code's form:** capitals and digits with hyphens, such as TKR-012, at most 12 characters and six digits. If hers is longer or has no digit, the app's rule changes before the pilot.
+- **Whether the programme is timed to the operation date.** The field is optional until she says.
+- **"For the physio"** as the door's name on patients' phones (फ़िज़ियो के लिए, ಫಿಸಿಯೋ ಅವರಿಗೆ).
 
 **For package S.2 (the programme), by about January 2027:**
 

@@ -15,7 +15,9 @@ import path from 'node:path';
 import { after, beforeEach, describe, it } from 'node:test';
 import type { BrowserContext, BrowserContextOptions, Page } from 'playwright';
 import { CACHES, LOCKS } from '../../contracts/canonical-identities.ts';
-import { SCREEN_IDS } from '../../source/ui/kit/routes.ts';
+import type { Language } from '../../source/domain/choices.ts';
+import { PLACE_IDS } from '../../source/domain/presentation.ts';
+import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
@@ -90,7 +92,7 @@ async function keptForOffline(page: Page): Promise<void> {
 }
 
 /** First run by touch or mouse, then waits until the worker has the app's files. */
-async function firstVisit(context: BrowserContext, lang: 'en' | 'hi' = 'en', preset = 'everything'): Promise<Page> {
+async function firstVisit(context: BrowserContext, lang: Language = 'en', preset = 'everything'): Promise<Page> {
   const page = await open(context);
   await page.click(`#first-run-${lang}`);
   await page.click(`#first-run-${preset}`);
@@ -131,12 +133,28 @@ describe('opening offline', () => {
     await journey(async (context) => {
       await (await firstVisit(context)).close();
       await context.setOffline(true);
-      for (const screen of SCREEN_IDS) {
+      for (const screen of [...PLACE_IDS, 'settings'] as const) {
         const page = await open(context, `#/${screen}`);
         await page.waitForSelector(`main[data-screen="${screen}"] h1`);
         assert.equal(await page.getAttribute('html', 'data-start'), 'ready');
         await page.close();
       }
+    }, {}, [UNUSED_FONT]);
+  });
+
+  it("works on a patient's phone: the door and the study setup open and save with no network, in Kannada", async () => {
+    await journey(async (context) => {
+      await (await firstVisit(context, 'kn', 'simple')).close();
+      await context.setOffline(true);
+      const page = await open(context);
+      await page.click('#family-door');
+      await page.click('#door-open');
+      await page.click('#settings-setup');
+      await page.fill('#study-code', 'TKR-012');
+      await page.click('#setup-save');
+      await page.click('#setup-handover');
+      await page.waitForSelector('main[data-screen="today"]');
+      assert.equal(await page.textContent('#family-door'), wordsFor('kn')['simple.study-door']);
     }, {}, [UNUSED_FONT]);
   });
 

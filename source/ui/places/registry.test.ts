@@ -27,7 +27,9 @@ describe('the registries', () => {
   it('register every Today section, with its words', () => {
     assert.deepEqual(Object.keys(SECTIONS).sort(), [...SECTION_IDS].sort());
     for (const section of SECTION_IDS) {
-      assert.ok(isWordKey(SECTIONS[section].title) && isWordKey(SECTIONS[section].line), section);
+      assert.ok(isWordKey(SECTIONS[section].title), section);
+      const { line } = SECTIONS[section];
+      assert.ok(line === undefined || isWordKey(line), section);
     }
   });
 
@@ -37,7 +39,7 @@ describe('the registries', () => {
       for (const section of preset.today) for (const need of SECTIONS[section].needs) assert.ok(needs.includes(need), `${preset.id}: ${need}`);
     }
     assert.deepEqual(needsOf('today', []), SCREENS.today.needs);
-    assert.deepEqual(needsOf('settings', ['workout']), ['settings'], 'sections count only for Today');
+    assert.deepEqual(needsOf('settings', ['workout']), SCREENS.settings.needs, 'sections count only for Today');
   });
 
   it("calls a place by the preset's own name for it", () => {

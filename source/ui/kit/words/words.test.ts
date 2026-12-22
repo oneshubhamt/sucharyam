@@ -4,6 +4,7 @@ import { RULES } from '../../../core/rules.ts';
 import { LANGUAGES } from '../../../domain/choices.ts';
 import { en } from './en.ts';
 import { hi } from './hi.ts';
+import { kn } from './kn.ts';
 import { countWords, simpleLabelProblems, wordsFor } from './words.ts';
 
 /** A label of exactly `n` words. */
@@ -11,9 +12,26 @@ function wordsLong(n: number): string {
   return Array.from({ length: n }, () => 'शब्द').join(' ');
 }
 
-describe('the English/Hindi word list', () => {
-  it('has the same keys in Hindi as in English (the compiler checks this too)', () => {
-    assert.deepEqual(Object.keys(hi).sort(), Object.keys(en).sort());
+/** A language's own name, and Simple's two-script name in English, are the only words in another script. */
+function own(key: string): boolean {
+  return key.startsWith('language.') || key === 'presentation.simple';
+}
+
+function text(word: unknown): string {
+  return typeof word === 'string' ? word : '';
+}
+
+describe('the word list, in English, Hindi and Kannada', () => {
+  it('has the same keys in Hindi and Kannada as in English (the compiler checks this too)', () => {
+    for (const list of [hi, kn]) assert.deepEqual(Object.keys(list).sort(), Object.keys(en).sort());
+  });
+
+  it('speaks each language in its own script: no Hindi left in the Kannada list, nor Kannada in the Hindi', () => {
+    for (const [key, word] of Object.entries(kn)) if (!own(key)) assert.doesNotMatch(text(word), /\p{Script=Devanagari}/u, `kn ${key}`);
+    for (const [key, word] of Object.entries(hi)) if (!own(key)) assert.doesNotMatch(text(word), /\p{Script=Kannada}/u, `hi ${key}`);
+    for (const [key, word] of Object.entries(en)) if (!own(key)) assert.doesNotMatch(text(word), /[\p{Script=Devanagari}\p{Script=Kannada}]/u, `en ${key}`);
+    const same = Object.entries(kn).filter(([key, word]) => key !== 'app.name' && !own(key) && word === Reflect.get(en, key));
+    assert.deepEqual(same, [], 'no English line left in the Kannada list');
   });
 
   it('gives every language a full list', () => {
@@ -24,25 +42,27 @@ describe('the English/Hindi word list', () => {
   });
 
   it('has no empty words and no exclamation marks (PLAN §4: plain words), with or without values', () => {
-    for (const [lang, list] of Object.entries({ en, hi })) {
+    for (const [lang, list] of Object.entries({ en, hi, kn })) {
       for (const [key, word] of Object.entries(list)) {
-        const text = typeof word === 'function' ? word('a value') : word;
-        assert.ok(text.trim().length > 0, `${lang} ${key} is not empty`);
-        assert.ok(!text.includes('!'), `${lang} ${key} has no exclamation mark`);
-        if (typeof word === 'function') assert.ok(text.includes('a value'), `${lang} ${key} shows its value`);
+        const shown = typeof word === 'function' ? word('a value') : word;
+        assert.ok(shown.trim().length > 0, `${lang} ${key} is not empty`);
+        assert.ok(!shown.includes('!'), `${lang} ${key} has no exclamation mark`);
+        if (typeof word === 'function') assert.ok(shown.includes('a value'), `${lang} ${key} shows its value`);
       }
     }
   });
 
-  it('keeps every Simple label within the word limit, in both languages', () => {
-    assert.deepEqual(simpleLabelProblems({ en, hi }), []);
+  it('keeps every Simple label within the word limit, in every language', () => {
+    assert.deepEqual(simpleLabelProblems({ en, hi, kn }), []);
   });
 });
 
 describe('the Simple word-limit check', () => {
   const limit = RULES.simpleLabelMaxWords;
 
-  it('counts words, not symbols, in Hindi and English', () => {
+  it('counts words, not symbols, in every language', () => {
+    assert.equal(countWords('ಫಿಸಿಯೋಗಾಗಿ'), 1);
+    assert.equal(countWords('ಇಂದು ಬೇಡ'), 2);
     assert.equal(countWords('हो गया'), 2);
     assert.equal(countWords('आज नहीं'), 2);
     assert.equal(countWords('दाल · रोटी'), 2);

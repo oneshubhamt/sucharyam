@@ -4,7 +4,8 @@
  * opened (BUILD §2), so a presentation never loads the screens it does not show.
  */
 
-import type { SectionId } from '../../domain/presentation.ts';
+import { isOneOf } from '../../domain/choices.ts';
+import { PLACE_IDS, type SectionId } from '../../domain/presentation.ts';
 import type { IconName } from '../kit/icons.ts';
 import type { ScreenId } from '../kit/routes.ts';
 import type { TextKey } from '../kit/words/words.ts';
@@ -54,8 +55,22 @@ export const SCREENS: { readonly [K in ScreenId]: ScreenEntry } = {
   settings: {
     label: 'settings.title',
     icon: 'settings',
-    needs: ['settings'],
+    // The records, for the study code beside "set up for someone else".
+    needs: ['settings', 'records'],
     load: async () => (await import('./settings.ts')).settings,
+  },
+  family: {
+    // The presentation's own name for its door, where it has one (`labelOf`).
+    label: 'simple.family',
+    icon: 'settings',
+    needs: ['records'],
+    load: async () => (await import('./family.ts')).family,
+  },
+  setup: {
+    label: 'setup.title',
+    icon: 'settings',
+    needs: ['records'],
+    load: async () => (await import('./setup.ts')).setup,
   },
 };
 
@@ -68,5 +83,6 @@ export function needsOf(screen: ScreenId, today: readonly SectionId[]): readonly
 
 /** A screen's name in a presentation: the preset's own name for it, else the screen's. */
 export function labelOf(screen: ScreenId, preset: Preset): TextKey {
-  return (screen === 'settings' ? undefined : preset.labels[screen]) ?? SCREENS[screen].label;
+  if (screen === 'family') return preset.door ?? SCREENS.family.label;
+  return (isOneOf(PLACE_IDS, screen) ? preset.labels[screen] : undefined) ?? SCREENS[screen].label;
 }

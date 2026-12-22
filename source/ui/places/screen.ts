@@ -8,6 +8,8 @@ import type { Command } from '../../domain/store.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { ProfileEntry } from '../../domain/profile.ts';
 import type { SettingValues } from '../../domain/settings.ts';
+import type { StudyReading } from '../../domain/study-setup.ts';
+import type { IsoDay } from '../../domain/time.ts';
 import type { ScreenId } from '../kit/routes.ts';
 import type { TextKey, WordList } from '../kit/words/words.ts';
 import type { Preset } from '../presentations/preset.ts';
@@ -21,10 +23,17 @@ export interface ScreenView {
   readonly preset: Preset;
   readonly settings: SettingValues;
   readonly profile: ProfileEntry;
+  readonly study: StudyReading;
+  /** The day it is for this person (PLAN §9: from 04:00). */
+  readonly today: IsoDay;
   /** Whether the person's data may be changed here: a newer version's database is only read. */
   readonly canWrite: boolean;
   /** The address of a screen, for links. */
   readonly href: (screen: ScreenId) => string;
+  /** Goes to a screen, as its link would. */
+  readonly go: (screen: ScreenId) => void;
+  /** Opens the door to the settings, until the person is back on Today. */
+  readonly openDoor: () => void;
   /** Runs a command; `label` names it on the undo line. */
   readonly act: (label: TextKey, command: Command<void>, preview?: Preview) => Promise<void>;
 }

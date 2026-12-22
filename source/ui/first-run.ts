@@ -1,5 +1,5 @@
 /**
- * First run (PLAN §5): two big buttons, हिंदी and English; then "Who is this for?", with the presentations
+ * First run (PLAN §5): three big buttons, हिंदी, English and ಕನ್ನಡ; then "Who is this for?", with the presentations
  * as picture cards. Nothing else is asked before first use (PLAN §4): the profile is made with the chosen
  * language and presentation, the presentation's text size, the device's theme and time zone, and a name
  * the person can change later.
@@ -13,7 +13,8 @@ import type { Language } from '../domain/choices.ts';
 import { button, el, focusHeading, heading } from './kit/dom.ts';
 import { applyFirstPaint } from './kit/first-paint.ts';
 import { icon } from './kit/icons.ts';
-import { wordsFor, type TextKey } from './kit/words/words.ts';
+import { LANGUAGE_ORDER } from './kit/locale.ts';
+import { wordsFor } from './kit/words/words.ts';
 import type { Preset } from './presentations/preset.ts';
 import { PRESET_ORDER, PRESETS } from './presentations/presets.ts';
 
@@ -24,12 +25,6 @@ export interface FirstRunParts {
   /** Makes the profile; the app then starts as it does on any later start. */
   readonly create: (lang: Language, preset: Preset, name: string) => Promise<void>;
 }
-
-/** Hindi first: each language named in its own script, the same in both lists. */
-const LANGUAGE_BUTTONS: readonly (readonly [Language, TextKey])[] = [
-  ['hi', 'language.hi'],
-  ['en', 'language.en'],
-];
 
 export function showFirstRun(parts: FirstRunParts): void {
   const main = el('main', { id: 'screen', 'data-screen': 'first-run-language' });
@@ -43,8 +38,9 @@ export function showFirstRun(parts: FirstRunParts): void {
       el(
         'div',
         { class: 'big-choices' },
-        LANGUAGE_BUTTONS.map(([lang, name]) =>
-          button({ class: 'button big', lang, id: `first-run-${lang}` }, [wordsFor(lang)[name]], () => {
+        // Each language is named in its own script, the same in every list.
+        LANGUAGE_ORDER.map((lang) =>
+          button({ class: 'button big', lang, id: `first-run-${lang}` }, [wordsFor(lang)[`language.${lang}`]], () => {
             chooseWho(lang);
           }),
         ),

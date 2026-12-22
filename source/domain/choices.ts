@@ -2,8 +2,8 @@
  * The small closed vocabularies that stored data and the screens share.
  */
 
-/** The languages the app speaks (PLAN §5). Hindi is never shown beside English. */
-export const LANGUAGES = ['en', 'hi'] as const;
+/** The languages the app speaks (PLAN §5), Kannada from package S.1. One is shown at a time. */
+export const LANGUAGES = ['en', 'hi', 'kn'] as const;
 export type Language = (typeof LANGUAGES)[number];
 
 /** How light or dark the app looks; `auto` follows the device (PLAN §5, §12). */

@@ -109,6 +109,10 @@ Newest last. Reversals are marked.
 | 22 Dec 2026 | **Every screen is kept offline when a version installs,** not when first opened (session, package 1.7), against BUILD §2 as first written: a screen never opened would fail offline, and an app left open across a deployment would lose the screens it had not yet fetched. Fonts are still kept as they are used. |
 | 22 Dec 2026 | **The release identity and the staging script are TypeScript** (session, package 1.7): `release.config.ts` and `build/stage-firebase.mts` instead of `.mjs`, so no JavaScript exception is needed. |
 | 22 Dec 2026 | **The app icon shows a person moving inside the ring of their day** (session, package 1.7; for the owner to approve). The owner questioned a first drawing, a plant: it said nothing about this app. |
+| 22 Dec 2026 | **The door to the settings is a page of its own, and closes on Today** (session, package S.1, which was to decide it). A tap by mistake lands on a big way back; settings open from there with a second, quiet tap; once the phone is handed over, back and old addresses lead to the page, not the settings. Turned down: a long press (hard for stiff or shaking hands and with a screen reader; still open for the owner's mother in phase 2), and a number to remember (PLAN §5: no passwords). |
+| 22 Dec 2026 | **A study code's form refuses names and phone numbers** (session, package S.1; the form to be confirmed by the owner's sister): capitals and digits with hyphens, at most 12 characters, one to six digits, so nothing that says who the patient is can be typed by mistake (RESEARCH §3). |
+| 22 Dec 2026 | **On a study phone, doses show and celebration is calm because the study setup is there** (session, package S.1), not through settings of their own: what can be worked out is not stored (rule 5). |
+| 22 Dec 2026 | **The warning that the browser may clear the data is shown behind the door, not on the patient's day** (session, package S.1): only whoever keeps the phone can act on it. Installing the app is what usually ends it. |
 
 ### Open
 

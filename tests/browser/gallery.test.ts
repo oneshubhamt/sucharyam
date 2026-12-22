@@ -2,7 +2,7 @@
  * The kit gallery in a real browser (STATUS, package 1.4: "The gallery shows every component in both
  * themes and at the Simple scale; contrast checks pass"; PLAN §12, §13):
  *
- * - every component and chart shows, without an error, in light and dark, in English and Hindi, at the
+ * - every component and chart shows, without an error, in light and dark, in every language, at the
  *   base size and at Simple's, on a phone, a tablet and a wide screen;
  * - every control and image has a name, every target is at least 44 px and buttons grow with the text,
  *   all text meets its contrast against what is really behind it, and nothing scrolls sideways;
@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import { after, before, describe, it } from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
+import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { REM_PX } from '../../source/ui/kit/tokens.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
@@ -23,18 +24,18 @@ import { serveFolder, type Served } from '../../tools/serve.ts';
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
-const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
+const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'day', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
 const CHARTS: Readonly<Record<string, number>> = { 'line-chart': 1, 'bar-chart': 1, sparkline: 1, strip: 1, ring: 3, band: 2, heatmap: 1 };
 const PHONE = { width: 390, height: 844 };
 
 interface Look {
   readonly theme: 'light' | 'dark';
-  readonly lang: 'en' | 'hi';
+  readonly lang: Language;
   readonly scale: number;
 }
 
 const LOOKS: readonly Look[] = (['light', 'dark'] as const).flatMap((theme) =>
-  (['en', 'hi'] as const).flatMap((lang) => [RULES.textScaleMin, RULES.simpleScale].map((scale) => ({ theme, lang, scale }))),
+  LANGUAGES.flatMap((lang) => [RULES.textScaleMin, RULES.simpleScale].map((scale) => ({ theme, lang, scale }))),
 );
 
 const named = (look: Look): string => `${look.theme}, ${look.lang}, ${String(look.scale)}×`;
@@ -160,6 +161,17 @@ describe('the kit gallery', () => {
       assert.equal(await page.evaluate(() => document.querySelector('#gallery-sheet')?.hasAttribute('open')), false);
       assert.equal(await page.evaluate(() => document.activeElement?.id), 'open-sheet', 'focus returns to what opened it');
       assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it('shows a dose only where the presentation shows numbers, and one main thing to do on each card of the day', async () => {
+    const { page } = await open({ theme: 'light', lang: 'en', scale: RULES.simpleScale });
+    try {
+      const cards = await page.$$eval('.due', (all) => all.map((card) => [card.querySelectorAll('.dose').length, card.querySelectorAll('.button.primary').length]));
+      assert.deepEqual(cards, [[1, 1], [0, 1]], 'with numbers, then without');
+      assert.deepEqual(await page.$$eval('.day-strip .spoken', (all) => all.map((item) => item.textContent)), ['Morning walk: Done', 'Heel slides: Did some', 'Breathing: Not today', 'Sit to stand: Still to come'], 'what the strip says aloud');
     } finally {
       await page.close();
     }

@@ -9,8 +9,8 @@ Practice Director's kinds, with Ayana's three ideas.
 | Kind | Examples | How it's kept |
 |---|---|---|
 | **Library** | nutrients, foods, dishes, supplements, exercises, poses, icons, ICMR-NIN tables, strength standards, plans written by family | Versioned files in the repo, shipped with the app; never in anyone's database. Each exercise keeps every version it has had, so a plan pinned to one keeps working ([PLAN §10](PLAN.md)) |
-| **Records** | settings (one per key), slots, plan items with repeat rules, own foods, dishes and exercises, targets the doctor sets, profile details, notes | Replaced in place |
-| **Facts** | eaten, done, partly, not today (with pain), a set logged, an activity, a measurement (a body measurement, weekly steps), a workout started or finished | Written once, corrected in place |
+| **Records** | settings (one per key), the study setup, slots, plan items with repeat rules, own foods, dishes and exercises, targets the doctor sets, profile details, notes | Replaced in place |
+| **Facts** | eaten, done, partly, not today (with pain), a session of a programme, a set logged, an activity, a measurement (a body measurement, weekly steps), a workout started or finished | Written once, corrected in place |
 | **Worked out** | due, kept and not-today states; rotation; nutrient totals, coverage and averages; check findings; personal records; streaks; muscle volume; what leads Today | **Never stored** |
 
 ### The envelope
@@ -41,14 +41,24 @@ Dates and times are Temporal values (owner, 7 Dec 2026), stored as text: `at` is
 
 Every kind is declared once in `domain/`, with its fields, its codec (checked on every read and write) and its format number. Data in a format this version can't read is left untouched and never written over. The app says to update.
 
-The table (`KINDS` in `source/domain/kinds.ts`) starts empty in package 1.2: each kind arrives with the package that uses it, and the write path is proven on kinds that exist only in tests. Profiles and settings are declared on their own (`profile.ts`, `settings.ts`), since they live in their own stores.
+The table is `KINDS` in `source/domain/kinds-table.ts` (how a kind is declared and read is `kinds.ts`). It started empty in package 1.2: each kind arrives with the package that brings it, and the write path is proven on kinds that exist only in tests. Profiles and settings are declared on their own (`profile.ts`, `settings.ts`), since they live in their own stores.
+
+**The study's three kinds** (package S.1, each format 1). S.1 writes only the setup; sessions and measurements are declared, tested and first written in S.2, so their form can still change until then.
+
+| Kind | Fields | Rules |
+|---|---|---|
+| `study-setup`, a record, one per person | `code`, `operationDay?`, `logs` | **The code** is capitals and digits in parts joined by hyphens (`TKR-012`), at most 12 characters, with one to six digits: a name has no digit and a phone, hospital or Aadhaar number has more, so those slips are refused. **The operation day** is there only if the programme is timed to it, within a year of today. **The logs** are the measures that are on. No name, and no field that could hold one |
+| `session`, a fact | `occ`, `state`, `supervised?`, `pain?` | `state` is `done`, `partly` or `not-today`, never "missed". `supervised: true` only when it was; `pain` 0 to 2, the three faces, only when given |
+| `measurement`, a fact | `measure`, `value`, `site?`, `how` | One shape for every measure. `site` is an atlas structure and its side (`knee:left`). The measures are in `content/measures.ts` (`weekly-steps` first) with their unit, bounds and source; the codec checks only the form, so a measure a newer version adds is read without a new format |
+
+What the setup changes on screen (doses shown, celebration calm, the door named for the physio) is worked out from it, never stored.
 
 ### Undo
 
 The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`.
 
 ```ts
-type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada, from package S.1 (owner, 16 Dec 2026)
+type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada (owner, 16 Dec 2026)
 type Quantity = { base: number; unit: BaseUnit; as?: { measure: string; count: number } };
 type Slot     = { id: string; name: Text; time?: string; kind: 'meal' | 'move' | 'other' };
 type Choice   = { ref: string; amount: Quantity };
@@ -60,7 +70,7 @@ type PlanItem = { slot: string; choices: Choice[]; repeat?: Repeat; from?: strin
                   by: string; note?: Text };
 type Fact     = { occ?: string; what?: string; other?: Text; amount?: Quantity;
                   state: 'done' | 'partly' | 'not-today'; pain?: 0 | 1 | 2 };
-// A measurement, in one shape for every measure (DECISIONS, 16 Dec 2026); a fact kind from package S.1,
+// A measurement, in one shape for every measure (DECISIONS, 16 Dec 2026); a fact kind (package S.1),
 // weekly steps first. Each measure (its unit, where it applies, which way is better) is declared once in content/.
 type Measurement = { measure: string; value: number; site?: string;
                      how: 'entered' | 'questionnaire' | 'device' };

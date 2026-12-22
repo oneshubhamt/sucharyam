@@ -125,6 +125,9 @@ describe('first run', () => {
       assert.equal(await focusedId(page), 'first-run-hi');
       await page.keyboard.press('Tab');
       assert.equal(await focusedId(page), 'first-run-en');
+      await page.keyboard.press('Tab');
+      assert.equal(await focusedId(page), 'first-run-kn');
+      await page.keyboard.press('Shift+Tab');
       await page.keyboard.press('Enter');
       await waitForScreen(page, 'first-run-who');
       assert.equal(await focusedId(page), 'H1', "the step's heading takes focus");
@@ -210,9 +213,16 @@ describe('each preset opens its own screens', () => {
       const { page } = await openAs(context, MAA);
       assert.deepEqual(await tabsOf(page), []);
       // Every piece of text Simple shows is a short label (PLAN §6): no line longer than the limit.
-      const texts = await page.locator('main h1, main h2, main p, #family-door').allTextContents();
-      for (const text of texts) assert.ok(text.trim().split(/\s+/u).length <= RULES.simpleLabelMaxWords, text);
+      const short = async (): Promise<void> => {
+        const texts = await page.locator('main h1, main h2, main p, main a, main button, #family-door').allTextContents();
+        for (const text of texts) assert.ok(text.trim().split(/\s+/u).length <= RULES.simpleLabelMaxWords, text);
+      };
+      await short();
       await page.click('#family-door');
+      await waitForScreen(page, 'family');
+      await short();
+      assert.equal(await headingOf(page), 'परिवार के लिए');
+      await page.click('#door-open');
       await waitForScreen(page, 'settings');
       assert.equal(await headingOf(page), 'सेटिंग्स');
       assert.equal(await page.locator('#family-door').isVisible(), false, 'the door is not shown on settings itself');
@@ -278,7 +288,23 @@ describe("every screen passes the kit's audit", () => {
         await journey(async (context) => {
           const { page } = await openAs(context, { ...person, theme });
           const screens = await page.evaluate(() => [...document.querySelectorAll('nav.tabs a')].map((link) => link.getAttribute('href') ?? ''));
-          for (const hash of [...(screens.length === 0 ? ['#/today'] : screens), '#/settings']) {
+          // Behind the For family door, a screen is reached by opening the door.
+          if (screens.length === 0) {
+            await check(page, person.scale, 'the day');
+            await page.click('#family-door');
+            await waitForScreen(page, 'family');
+            await check(page, person.scale, 'the door');
+            await page.click('#door-open');
+            await waitForScreen(page, 'settings');
+            await check(page, person.scale, 'settings');
+            await page.click('#settings-setup');
+            await waitForScreen(page, 'setup');
+            await page.click('#setup-save');
+            await page.waitForSelector('#study-code-problem');
+            await check(page, person.scale, 'the study setup, with what is wrong');
+            return;
+          }
+          for (const hash of [...screens, '#/settings']) {
             await page.evaluate((address) => {
               location.hash = address;
             }, hash);

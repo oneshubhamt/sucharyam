@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { PRESETS } from '../presentations/presets.ts';
-import { SCREEN_IDS, backFromSettings, hashOf, homeOf, reachable, resolve, screenOf, tabFor } from './routes.ts';
+import { BEHIND_DOOR, SCREEN_IDS, backFromSettings, hashOf, homeOf, reachable, resolve, screenOf, tabFor } from './routes.ts';
 
 describe('routes', () => {
   it('reads back every address it writes (a round trip)', () => {
@@ -30,11 +30,23 @@ describe('routes', () => {
 
   it('shows a reached screen as named, and sends anything else home to be replaced', () => {
     const gym = PRESETS.gym;
-    assert.deepEqual(resolve('#/training', gym), { screen: 'training', replace: false });
-    assert.deepEqual(resolve('#/settings', gym), { screen: 'settings', replace: false });
-    assert.deepEqual(resolve('#/food', gym), { screen: 'today', replace: true });
-    assert.deepEqual(resolve('', gym), { screen: 'today', replace: true });
-    assert.deepEqual(resolve('#/training', PRESETS.simple), { screen: 'today', replace: true });
+    assert.deepEqual(resolve('#/training', gym, false), { screen: 'training', replace: false });
+    assert.deepEqual(resolve('#/settings', gym, false), { screen: 'settings', replace: false }, 'no door where there is a tab bar');
+    assert.deepEqual(resolve('#/food', gym, false), { screen: 'today', replace: true });
+    assert.deepEqual(resolve('', gym, false), { screen: 'today', replace: true });
+    assert.deepEqual(resolve('#/setup', gym, true), { screen: 'today', replace: true }, 'setting up for someone else belongs to Simple');
+    assert.deepEqual(resolve('#/family', gym, true), { screen: 'today', replace: true });
+    assert.deepEqual(resolve('#/training', PRESETS.simple, true), { screen: 'today', replace: true });
+  });
+
+  it('shows the page at the door for every screen behind it, until the door is open', () => {
+    const { simple } = PRESETS;
+    for (const screen of BEHIND_DOOR) {
+      assert.deepEqual(resolve(hashOf(screen), simple, false), { screen: 'family', replace: true }, screen);
+      assert.deepEqual(resolve(hashOf(screen), simple, true), { screen, replace: false }, screen);
+    }
+    assert.deepEqual(resolve('#/family', simple, false), { screen: 'family', replace: false });
+    assert.deepEqual(resolve('#/today', simple, false), { screen: 'today', replace: false });
   });
 
   it("marks settings under More where the tab bar has it, and Back leads there; else home", () => {

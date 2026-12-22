@@ -154,14 +154,16 @@ export const CONTRAST_PAIRS: readonly (readonly [ColourRole, ColourRole, number]
   ['heat-4', 'surface', CONTRAST.large],
 ];
 
-/** Type: one family for both scripts, Latin from Inter and Devanagari from Noto Sans Devanagari. */
+/** Type: one family for every script, Latin from Inter, Devanagari and Kannada from Noto Sans. */
 export const TYPE = {
-  family: "'Inter', 'Noto Sans Devanagari', system-ui, sans-serif",
+  family: "'Inter', 'Noto Sans Devanagari', 'Noto Sans Kannada', system-ui, sans-serif",
+  /** Kannada first on a Kannada page: both Noto files claim the joiners and the rupee sign, which must come from the script around them. */
+  familyKannada: "'Inter', 'Noto Sans Kannada', 'Noto Sans Devanagari', system-ui, sans-serif",
   /** Sizes in rem of a 16 px base, scaled by the person's text size; nothing below 12 px (PLAN §12). */
   sizes: { xs: 0.75, sm: 0.875, md: 1, lg: 1.125, xl: 1.375, xxl: 1.75, display: 2.25 },
   weights: { regular: 400, strong: 600 },
-  /** Devanagari's marks above and below need more room than Latin. */
-  leading: { body: 1.5, heading: 1.2, bodyHindi: 1.65, headingHindi: 1.35 },
+  /** The marks above and below Devanagari, and Kannada's letters under letters, need more room than Latin. */
+  leading: { body: 1.5, heading: 1.2, bodyIndic: 1.65, headingIndic: 1.35 },
 } as const;
 
 /** The pixels in a rem at the base size: the browser's own root size, which the person's text size multiplies. */
@@ -214,7 +216,8 @@ export function tokensCss(): string {
     block(':root', shared),
     `@media (prefers-color-scheme:dark){${block(":root:not([data-theme='light'])", dark)}}`,
     block(":root[data-theme='dark']", dark),
-    block(':root:lang(hi)', [`--leading:${String(TYPE.leading.bodyHindi)}`, `--leading-heading:${String(TYPE.leading.headingHindi)}`]),
+    block(':root:is(:lang(hi),:lang(kn))', [`--leading:${String(TYPE.leading.bodyIndic)}`, `--leading-heading:${String(TYPE.leading.headingIndic)}`]),
+    block(':root:lang(kn)', [`--font:${TYPE.familyKannada}`]),
     `@media (prefers-reduced-motion:reduce){${block(':root', stillDurations)}}`,
   ].join('\n');
 }

@@ -8,12 +8,15 @@
  *   tap overtook is dropped. After a move, focus goes to the new screen's heading.
  * - **Writing:** a screen asks `act` to run a command. A setting is shown at once, saved behind it, and
  *   then the page is set again from what was stored, so a refused or failed save never stays on screen.
+ * - **The door:** where settings sit behind the For family door, they open only through its page, and the
+ *   door closes again on Today, so the browser's back never leads a patient into them (package S.1).
  * - **Following:** when the settings change (here or in another tab), the look, the tab bar and the
  *   screen are drawn again from the stored settings; a screen the new presentation lacks goes home.
  */
 
 import { paintFromSettings } from '../core/first-paint.ts';
 import { RULES } from '../core/rules.ts';
+import { NO_STUDY } from '../app/study.ts';
 import type { Session } from '../app/session.ts';
 import type { StartNotice } from '../app/start-up.ts';
 import type { Updates } from '../app/updates.ts';
@@ -21,17 +24,19 @@ import type { ProfileEntry } from '../domain/profile.ts';
 import type { SettingValues } from '../domain/settings.ts';
 import type { MirrorStatus } from '../domain/startup-mirror.ts';
 import type { Command } from '../domain/store.ts';
+import type { StudyReading } from '../domain/study-setup.ts';
+import type { IsoDay } from '../domain/time.ts';
 import { button, el, focusHeading } from './kit/dom.ts';
 import { applyFirstPaint } from './kit/first-paint.ts';
 import { icon } from './kit/icons.ts';
 import { line } from './kit/surfaces.ts';
 import { applyThemeColour } from './kit/theme-colour.ts';
-import { hashOf, resolve, tabFor, type ScreenId } from './kit/routes.ts';
+import { hashOf, hasDoor, isBehindDoor, resolve, tabFor, type ScreenId } from './kit/routes.ts';
 import { wordsFor, type TextKey, type WordList } from './kit/words/words.ts';
 import { labelOf, needsOf, SCREENS } from './places/registry.ts';
 import type { Preview, ScreenView, StoreNeed } from './places/screen.ts';
 import type { Preset } from './presentations/preset.ts';
-import { PRESETS } from './presentations/presets.ts';
+import { presetFor } from './presentations/presets.ts';
 import { updateLine } from './update-line.ts';
 
 export interface ShellParts {
@@ -63,6 +68,11 @@ const START_NOTICES: { readonly [K in StartNotice]: NoticeKey | null } = {
 export class AppShell {
   private readonly parts: ShellParts;
   private settings: SettingValues;
+  private study: StudyReading = NO_STUDY;
+  /** The day last drawn: coming back to the app on a later one draws it again. */
+  private today: IsoDay;
+  /** Whether the door to the settings has been opened since the person was last on Today. */
+  private doorOpen = false;
   private screen: ScreenId | null = null;
   /** Raised by every move; a screen loaded for an older one is not drawn. */
   private generation = 0;
@@ -81,10 +91,11 @@ export class AppShell {
   constructor(parts: ShellParts, settings: SettingValues) {
     this.parts = parts;
     this.settings = settings;
+    this.today = parts.session.today(settings.timeZone);
   }
 
   private get preset(): Preset {
-    return PRESETS[this.settings.presentation];
+    return presetFor(this.settings.presentation, this.study);
   }
 
   private get words(): WordList {
@@ -93,6 +104,7 @@ export class AppShell {
 
   /** Draws the shell and the screen the address names, and follows the address from then on. */
   async start(): Promise<void> {
+    this.study = await this.parts.session.study();
     this.parts.container.replaceChildren(this.noticesArea, this.main, this.door, this.foot, this.tabs);
     this.applyLook();
     this.drawChrome();
@@ -101,14 +113,22 @@ export class AppShell {
         this.parts.report('route', error);
       });
     });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'visible' || this.parts.session.today(this.settings.timeZone) === this.today) return;
+      this.follow().catch((error: unknown) => {
+        this.parts.report('a new day', error);
+      });
+    });
     await this.route(false);
   }
 
-  /** Reads the settings again, as stored, and draws everything from them. */
+  /** Reads the settings and the study setup again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
-    const stored = await this.parts.session.settings();
+    const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
     if (stored === null) return;
     this.settings = stored;
+    this.study = study;
+    this.today = this.parts.session.today(stored.timeZone);
     this.applyLook();
     this.drawChrome();
     await this.route(false);
@@ -135,12 +155,24 @@ export class AppShell {
   // ── Routing ────────────────────────────────────────────────────────────────────────────────
 
   private async route(moved: boolean): Promise<void> {
-    const resolved = resolve(window.location.hash, this.preset);
+    // Someone already on a screen that the door now guards (they just moved to Simple) stays there.
+    const resolved = resolve(window.location.hash, this.preset, this.doorOpen || isBehindDoor(this.screen));
+    if (this.doorOpen && resolved.screen === 'today') this.closeDoor();
     if (resolved.replace) window.history.replaceState(window.history.state, '', hashOf(resolved.screen));
     this.screen = resolved.screen;
     this.markTab();
+    this.drawNotices();
     this.drawDoor();
     await this.drawScreen(moved);
+  }
+
+  /** The door closes on Today, and takes the undo line with it: what was changed behind it is not the patient's to undo. */
+  private closeDoor(): void {
+    this.doorOpen = false;
+    clearTimeout(this.undoTimer);
+    this.undoLabel = null;
+    this.problem = null;
+    this.drawFoot();
   }
 
   private async drawScreen(moved: boolean): Promise<void> {
@@ -161,7 +193,9 @@ export class AppShell {
       window.scrollTo(0, 0);
       focusHeading(this.main);
     } else if (keepFocus !== null) {
-      document.getElementById(keepFocus)?.focus();
+      const again = document.getElementById(keepFocus);
+      if (again === null) focusHeading(this.main);
+      else again.focus();
     }
   }
 
@@ -172,8 +206,17 @@ export class AppShell {
       preset: this.preset,
       settings: this.settings,
       profile: this.parts.profile,
+      study: this.study,
+      today: this.today,
       canWrite: this.parts.session.canWrite,
       href: hashOf,
+      go: (screen) => {
+        window.location.hash = hashOf(screen);
+      },
+      openDoor: () => {
+        this.doorOpen = true;
+        window.location.hash = hashOf('settings');
+      },
       act: (label, command, preview) =>
         this.act(label, command, preview).catch((error: unknown) => {
           this.parts.report(command.name, error);
@@ -247,7 +290,8 @@ export class AppShell {
       const key = START_NOTICES[notice];
       if (key !== null) showing.push(key);
     }
-    if (this.parts.session.persistence === 'refused') showing.push('notice.persistence');
+    // It says what whoever keeps the phone should know, not the person whose day it is: behind the door, where there is one.
+    if (this.parts.session.persistence === 'refused' && (!hasDoor(this.preset) || isBehindDoor(this.screen))) showing.push('notice.persistence');
     const update = this.updateClosed
       ? null
       : updateLine(words, this.parts.updates, this.parts.report, {
@@ -306,11 +350,12 @@ export class AppShell {
     }
   }
 
-  /** Where there is no tab bar, the For family door leads to settings (PLAN §5). */
+  /** Where there is no tab bar, the For family door at the foot of the day leads to settings (PLAN §5). */
   private drawDoor(): void {
-    const show = this.preset.places.length === 0 && this.screen !== 'settings';
+    const { door } = this.preset;
+    const show = hasDoor(this.preset) && door !== undefined && this.screen === 'today';
     this.door.hidden = !show;
-    this.door.replaceChildren(...(show ? [el('a', { href: hashOf('settings'), id: 'family-door' }, [this.words['simple.family']])] : []));
+    this.door.replaceChildren(...(show ? [el('a', { href: hashOf('family'), id: 'family-door' }, [this.words[door]])] : []));
   }
 
   private drawFoot(): void {

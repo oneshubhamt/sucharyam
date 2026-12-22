@@ -1,0 +1,30 @@
+/**
+ * Every measure the app can record, declared once (DATA §1; DECISIONS, 16 Dec 2026). Its id is what a
+ * measurement stores, so an id is never renamed or used again. Its name on screen is in the word list.
+ */
+
+import type { MeasureDeclaration } from '../source/domain/measurement.ts';
+
+export const MEASURES = {
+  'weekly-steps': {
+    unit: 'steps',
+    covers: 'week',
+    min: 0,
+    max: 350_000,
+    whole: true,
+    better: 'higher',
+    optionalLog: true,
+    source:
+      'An optional log of the study (owner, 16 Dec 2026; RESEARCH §2). The bound is our own check for a slipped digit: ' +
+      '50,000 steps a day for seven days, far beyond anyone waiting for a knee replacement.',
+  },
+} as const satisfies Readonly<Record<string, MeasureDeclaration>>;
+
+export type MeasureId = keyof typeof MEASURES;
+
+/** Every measure, in the order declared above. */
+export const MEASURE_IDS: readonly MeasureId[] = Object.keys(MEASURES).filter((id): id is MeasureId => Object.hasOwn(MEASURES, id));
+
+export function measureOf(id: MeasureId): MeasureDeclaration {
+  return MEASURES[id];
+}

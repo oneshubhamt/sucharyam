@@ -1,5 +1,5 @@
 /**
- * Every word the app shows, in English (BUILD §1, rule 7). `hi.ts` must have every key here.
+ * Every word the app shows, in English (BUILD §1, rule 7). `hi.ts` and `kn.ts` must have every key here.
  *
  * Keys starting with `simple.` are labels of the Simple presentation and are held to its word limit
  * (`RULES.simpleLabelMaxWords`). Plain words, a fact first; no exclamation marks (PLAN §4).
@@ -17,6 +17,7 @@ export const en = {
   // Each language is named in its own script, wherever it is offered.
   'language.hi': 'हिंदी',
   'language.en': 'English',
+  'language.kn': 'ಕನ್ನಡ',
 
   // First run (PLAN §5).
   'firstRun.who': 'Who is this for?',
@@ -62,10 +63,19 @@ export const en = {
   // The Simple presentation (PLAN §6): at most four words, no numbers.
   'simple.today': 'Today',
   'simple.day-strip': 'My day',
-  'simple.day-strip.line': 'Coming soon',
   'simple.day-cards': 'Now',
   'simple.day-cards.line': 'Coming soon',
+  // What happened to one thing in the day: never "missed" (PLAN §4).
+  'simple.done': 'Done',
+  'simple.partly': 'Did some',
+  'simple.not-today': 'Not today',
+  'simple.to-come': 'Still to come',
+  // The door at the foot of the day, and what stands behind it before the settings.
   'simple.family': 'For family',
+  'simple.study-door': 'For the physio',
+  'simple.door.line': 'This changes the app',
+  'simple.door.back': 'Back to my day',
+  'simple.door.open': 'Open settings',
 
   // Settings.
   'settings.title': 'Settings',
@@ -82,12 +92,33 @@ export const en = {
   'settings.who.line': 'This changes the screens, Today and the text size.',
   'settings.readOnly': "A newer version of SwasthOS saved this person's data. Update the app to change settings.",
 
+  // Set up for someone else (PLAN §5), with the study's own fields (RESEARCH §2).
+  'setup.title': 'Set up for someone else',
+  'setup.row.line': 'For a study: its code, the operation date and what to record.',
+  'setup.study': 'For a study',
+  'setup.code': 'Study code',
+  'setup.code.hint': 'Only the code the study uses. Never a name, a phone number or a hospital number.',
+  'setup.code.wrong': 'Write the code with letters and a number, such as TKR-012. It has at most six digits.',
+  'setup.operation': 'Operation date',
+  'setup.operation.hint': 'Only if the exercises are timed to it.',
+  'setup.operation.wrong': 'Choose a date within a year of today, or leave it empty.',
+  'setup.logs': 'What else to record',
+  'setup.save': 'Save',
+  'setup.change': 'Change',
+  'setup.remove': 'Not for a study',
+  'setup.handover': 'Hand over the phone',
+  'setup.none': 'None',
+  'setup.held': 'A newer version of SwasthOS saved this setup. Update the app to see it or change it.',
+  'log.weekly-steps': 'Steps each week',
+
   // The undo line at the foot of the screen (DATA §1).
   'undo.button': 'Undo',
   'undo.lang': 'Language changed.',
   'undo.theme': 'Light or dark changed.',
   'undo.scale': 'Text size changed.',
   'undo.presentation': 'Screens changed.',
+  'undo.setup': 'Study setup saved.',
+  'undo.setup-removed': 'Study setup removed.',
   'undo.failed': 'Not undone: it changed since.',
   'save.failed': 'Not saved. Try again.',
 

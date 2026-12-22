@@ -1,0 +1,14 @@
+/**
+ * The table of kinds itself (DATA §1): every kind of record and fact this version stores. The
+ * machinery that declares and reads them is in `kinds.ts`.
+ *
+ * Package S.1 adds the study's three. The gym's sets, workouts and body measurements join with packages
+ * 1.5–1.6; slots, plan items and what was kept of them with S.2 and phase 2.
+ */
+
+import { EXERCISE_SESSION } from './exercise-session.ts';
+import type { AnyKind } from './kinds.ts';
+import { MEASUREMENT } from './measurement.ts';
+import { STUDY_SETUP } from './study-setup.ts';
+
+export const KINDS: readonly AnyKind[] = [STUDY_SETUP, EXERCISE_SESSION, MEASUREMENT];

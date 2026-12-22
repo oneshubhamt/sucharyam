@@ -7,9 +7,12 @@
 import type { ProfileEntry } from '../domain/profile.ts';
 import { completeSettings, type SettingValues } from '../domain/settings.ts';
 import type { Command, MirrorRepair, PersistenceState, PersonStore, StoragePort, Written } from '../domain/store.ts';
-import { instantText } from '../domain/time.ts';
+import type { StudyReading } from '../domain/study-setup.ts';
+import { instantText, type IsoDay, type TimeZoneId } from '../domain/time.ts';
+import { dayOf } from '../core/day.ts';
 import type { ErrorLog } from './diagnostics.ts';
 import { mirrorFrom } from './mirror.ts';
+import { readStudy } from './study.ts';
 import { revertCommand, UndoKeeper } from './undo.ts';
 
 export interface SessionParts {
@@ -58,6 +61,16 @@ export class Session {
   async settings(): Promise<SettingValues | null> {
     const snapshot = await this.parts.person.read((tx) => tx.settings());
     return completeSettings(snapshot.entries);
+  }
+
+  /** The study setup as stored now, if there is one. */
+  async study(): Promise<StudyReading> {
+    return this.parts.person.read(readStudy);
+  }
+
+  /** The day it is now in `timeZone` (PLAN §9). */
+  today(timeZone: TimeZoneId): IsoDay {
+    return dayOf(this.parts.now(), timeZone);
   }
 
   /** Writes the mirror from the person's settings as stored; `null` if they cannot say what it holds. */

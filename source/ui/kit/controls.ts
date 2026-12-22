@@ -91,20 +91,34 @@ export interface FieldOptions {
   readonly label: string;
   readonly value: string;
   readonly hint?: string;
-  readonly type?: 'text' | 'search';
+  /** What is wrong with the value, said below the field and read with it. */
+  readonly problem?: string;
+  readonly type?: 'text' | 'search' | 'date';
+  /** The first and last dates a date field offers. */
+  readonly min?: string;
+  readonly max?: string;
+  /** Whether a phone's keyboard starts in capitals, without correcting what is typed: for a code. */
+  readonly capitals?: boolean;
   readonly inputMode?: 'text' | 'decimal' | 'numeric';
   readonly onInput: (value: string) => void;
 }
 
-/** A text field with its label above it and an optional hint below; a search field has its icon. */
+/** A text or date field with its label above it, an optional hint and what is wrong below; a search field has its icon. */
 export function field(options: FieldOptions): HTMLElement {
   const hintId = options.hint === undefined ? undefined : `${options.id}-hint`;
+  const problemId = options.problem === undefined ? undefined : `${options.id}-problem`;
+  const described = [problemId, hintId].filter((id) => id !== undefined).join(' ');
   const input = el('input', {
     id: options.id,
     type: options.type ?? 'text',
     value: options.value,
     inputmode: options.inputMode,
-    'aria-describedby': hintId,
+    'aria-describedby': described === '' ? undefined : described,
+    'aria-invalid': problemId === undefined ? undefined : 'true',
+    min: options.min,
+    max: options.max,
+    autocapitalize: options.capitals === true ? 'characters' : undefined,
+    spellcheck: options.capitals === true ? 'false' : undefined,
     autocomplete: 'off',
   });
   input.addEventListener('input', () => {
@@ -113,6 +127,7 @@ export function field(options: FieldOptions): HTMLElement {
   return el('div', { class: options.type === 'search' ? 'field search' : 'field' }, [
     el('label', { for: options.id }, [options.label]),
     el('div', { class: 'input-row' }, [...(options.type === 'search' ? [icon('search')] : []), input]),
+    ...(options.problem === undefined || problemId === undefined ? [] : [el('p', { class: 'wrong', id: problemId }, [icon('info'), el('span', {}, [options.problem])])]),
     ...(options.hint === undefined || hintId === undefined ? [] : [el('p', { class: 'hint', id: hintId }, [options.hint])]),
   ]);
 }

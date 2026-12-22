@@ -373,6 +373,20 @@ const MUTATIONS: readonly Mutation[] = [
     expect: 'TS2353',
   },
   {
+    name: 'a Kannada word missing',
+    file: 'source/ui/kit/words/kn.ts',
+    project: 'browser',
+    change: replaceOnce("  'firstRun.who': 'ಇದು ಯಾರಿಗಾಗಿ?',\n", ''),
+    expect: 'TS2741',
+  },
+  {
+    name: 'a Kannada word English does not have',
+    file: 'source/ui/kit/words/kn.ts',
+    project: 'browser',
+    change: replaceOnce('export const kn: WordList = {\n', "export const kn: WordList = {\n  'shell.unknown': 'x',\n"),
+    expect: 'TS2353',
+  },
+  {
     name: 'a rule without its note',
     file: 'source/core/rules.ts',
     project: 'pure',

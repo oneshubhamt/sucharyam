@@ -11,7 +11,11 @@ import { PRESENTATION_IDS } from '../../domain/choices.ts';
 import { CHEER_LEVELS, PLACE_IDS, SECTION_IDS } from '../../domain/presentation.ts';
 import { SIMPLE_PREFIX } from '../kit/words/words.ts';
 import { SECTIONS } from '../places/sections.ts';
-import { PRESET_ORDER, PRESETS } from './presets.ts';
+import { PRESET_ORDER, presetFor, PRESETS } from './presets.ts';
+import { NO_STUDY } from '../../app/study.ts';
+import { studySetup } from '../../../tests/fixtures/study.ts';
+
+const SET_UP = { setup: studySetup(), held: false } as const;
 
 const presets = Object.entries(PRESETS);
 
@@ -60,9 +64,23 @@ describe('the presets', () => {
       assert.deepEqual(preset.places, [], `${id}: no tab bar, so no place names`);
       for (const section of preset.today) {
         assert.ok(SECTIONS[section].title.startsWith(SIMPLE_PREFIX), `${id}: ${section}'s title`);
-        assert.ok(SECTIONS[section].line.startsWith(SIMPLE_PREFIX), `${id}: ${section}'s line`);
+        assert.ok(SECTIONS[section].line?.startsWith(SIMPLE_PREFIX) ?? true, `${id}: ${section}'s line`);
       }
     }
+  });
+
+  it('have a door to the settings exactly where there is no tab bar, called by a Simple word', () => {
+    for (const [id, preset] of presets) assert.equal(preset.door !== undefined, preset.places.length === 0, id);
+    for (const preset of [PRESETS.simple, presetFor('simple', SET_UP)]) assert.ok(preset.door?.startsWith(SIMPLE_PREFIX) === true);
+  });
+
+  it('change on a phone set up for the study only in Simple: doses shown, calm, and the door named for the physio (RESEARCH §2)', () => {
+    const { numbers, cheer, door, ...rest } = presetFor('simple', SET_UP);
+    assert.deepEqual([numbers, cheer, door], ['simple', 'gentle', 'simple.study-door']);
+    const { numbers: _numbers, cheer: _cheer, door: _door, ...preset } = PRESETS.simple;
+    assert.deepEqual(rest, preset, 'everything else is the presentation the owner’s mother has');
+    for (const id of PRESENTATION_IDS) assert.equal(presetFor(id, NO_STUDY), PRESETS[id], `${id} with no setup`);
+    for (const id of ['gym', 'everything'] as const) assert.equal(presetFor(id, SET_UP), PRESETS[id], id);
   });
 
   it('match PLAN §5–8: Gym as today, Everything with Food, Simple without a tab bar', () => {

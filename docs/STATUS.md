@@ -4,6 +4,32 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
+**Package S.1 Study setup and Kannada is built (22 Dec 2026),** on `working` (this entry's commit). Three things in its "done when" are people's to do: your sister trying it, the look on an Android phone and an iPhone, and the Kannada review.
+
+*Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1: 412 tests (410 and the 2 timed ones): 411 pass, 1 budget to-do (1.5). The shell and Today are 39 KB compressed of 150 (30 before: three word lists instead of two, and the study's kinds); the boot script is 2,884 bytes of 3,000.
+
+*What works* (`tests/browser/study.test.ts`, in Chromium, at a phone's size and by touch):
+
+- **A phone set up from empty to handed over, in English, Hindi and Kannada:** language, Simple, the door, "Set up for someone else", the study code, an operation date, weekly steps on, saved, read over, handed over. Every step passes the kit's audit and was looked at at 390, 820 and 1440 px in both themes. It also works with the network off (`offline.test.ts`).
+- **The phone holds only the study's code,** the date and the logs. A name or a phone number typed as the code is refused.
+- **The door:** a page with a big way back; it closes on Today, so back and old addresses do not lead into the settings (DECISIONS, 22 Dec; [PLAN §5](PLAN.md)).
+- **What is being typed** survives another tab's change, and a setup a newer version saved is held, never written over.
+- **The day of big cards** is in the kit and its gallery (`npm run gallery`): the strip, the one card due now, the compact list, a dose shown only where numbers are on. Today itself shows the date and "Coming soon" until S.2 brings the exercises.
+- **The kinds** (the setup, a session, a measurement; [DATA §1](DATA.md)): only the setup is written yet.
+
+*Each test fails for its bug:* eleven breaks made in scratch copies, each caught. One, a dose shown where numbers are off, was missed at first, so the gallery now tests it.
+
+*Not done here:* a plan to choose, one-tap recording and weekly-steps entry (S.2); reminders (phase 2).
+
+*For the owner:*
+
+- **The Kannada lines are ready for review: all 114 of them,** `source/ui/kit/words/kn.ts`, a draft by this session. Until a native reader has been through them, no patient is given the app in Kannada. The reader is also asked about the typeface.
+- **New Hindi lines to read:** the `simple.` ones from `simple.done` to `simple.door.open`, all of `setup.`, `log.weekly-steps`, `undo.setup` and `undo.setup-removed`, in `hi.ts`.
+- **From your sister:** the three points "To confirm, from package S.1" in [RESEARCH §4](RESEARCH.md).
+- **On phones, once deployed:** set one up for the study on Android and on an iPhone, the date field above all, which each phone draws its own way.
+
+**Next:** 1.4b-1, the figure's data and the simple drawing.
+
 **Package 1.7 Install and hosting is done (22 Dec 2026),** on `working` (this entry's commit). Nothing has been deployed.
 
 *Proof:* `npm run check` passes on Node 26.12.1 and npm 12.2.1: 365 tests (363 and the 2 timed ones): 364 pass, 1 budget to-do (1.5). The shell and Today are 30 KB compressed of 150.
@@ -25,9 +51,6 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 - **To deploy:** `npm run stage`, `npm run launch` to look, then the Firebase command it prints ([BUILD §2](BUILD.md)).
 - **On a phone, once live:** install it from the browser's menu (on an iPhone, Safari's Share, Add to Home Screen), open it, switch to flight mode, open it again.
 - **The icon,** and three new Hindi lines: नया वर्ज़न तैयार है। / अपडेट करें / अपडेट हो रहा है…, with the install description in `hi.ts`.
-
-**Next:** S.1.
-
 **The plan for the owner's sister's study, and the order of work (16 Dec 2026), documents only,** on `working` (this entry's commit). Decided by the owner, and for her study by the owner's sister, in a session attached to the claude.ai project "SHRISTI" (project Srishti is that claude.ai project, not a repository). Each decision is in DECISIONS (16 Dec):
 
 - **Her study:** the app delivers the exercises patients do before a knee replacement (prehabilitation, the same for every patient): demonstrations, adherence at home or supervised, optional logs (weekly steps first), an export file, on patients' own phones, in English, Hindi and Kannada. Graded motor imagery is given by her offline, not in the app; allocation and outcome measures stay outside it for now. Her ethics committee is to see the app in about mid-March 2027. The requirements are in [RESEARCH.md](RESEARCH.md); the packages are S.1 to S.3 (§2).
@@ -270,7 +293,7 @@ Next was phase 1, starting with package 1.1.
 
 The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind review (13 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
 
-Nothing blocks package S.1; the first deployment is ready for the owner to make. Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+Nothing blocks package 1.4b-1; the first deployment is ready for the owner to make. Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
 
 ## 1. Phases
 
@@ -311,7 +334,7 @@ Built in the order 1.7, S.1, 1.4b-1 (the figure's data and the simple drawing, w
 
 | Package | Builds | Read first | Done when |
 |---|---|---|---|
-| **S.1 Study setup and Kannada** | Kannada beside English and Hindi: `kn.ts` and its typeface. The Simple presentation (PLAN §6), shared by patients and the owner's mother, in any of the three languages: one day of big cards, one thing per screen, its numbers on where a programme needs doses. "Set up for someone else", behind the For family door (how it is guarded, decided here), with the study's own fields: the study code, the operation date if the programme is timed to it, and which optional logs are on. The kinds, written into DATA: the setup, a session (done, partly, not today; supervised or not) and a measurement in one shape (weekly steps first). | RESEARCH, PLAN §5, §6, DATA | The owner's sister sets up a test patient's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone; the first Kannada lines are ready for review |
+| **S.1 Study setup and Kannada** (built, 22 Dec; to be tried by your sister) | Kannada beside English and Hindi: `kn.ts` and its typeface. The Simple presentation (PLAN §6), shared by patients and the owner's mother, in any of the three languages: one day of big cards, one thing per screen, its numbers on where a programme needs doses. "Set up for someone else", behind the For family door (how it is guarded, decided here), with the study's own fields: the study code, the operation date if the programme is timed to it, and which optional logs are on. The kinds, written into DATA: the setup, a session (done, partly, not today; supervised or not) and a measurement in one shape (weekly steps first). | RESEARCH, PLAN §5, §6, DATA | The owner's sister sets up a test patient's phone in each language; journeys pass in Chromium; the screens are looked at on an Android phone and an iPhone; the first Kannada lines are ready for review |
 | **S.2 The programme** | Exercise plans written for someone else, generic for patients and the owner's mother (PLAN §9, §10): plan items with dose, schedule or quota, slot, dates and author; occurrences by item and day; one-tap done, partly or not today, the pain faces, at home or supervised, with calm Cheer. The study's prehab exercises as its first plan, each a checked physio exercise and the plan pinned to its versions: each with its animated demonstration as the simple drawing (the first exercises animated after 1.4b-1's own), any education, weekly steps when on. Needs the exercise list and education content (RESEARCH §4). | RESEARCH §2, PLAN §6, §9, §10, DATA | The programme runs offline on an Android phone and an iPhone, every animation plays smoothly on a modest phone, and its records are whole; the same plan works in the mother's Simple setup in Hindi; its Kannada lines are ready for review |
 | **S.3 Export and pilot** | The export file per patient (study code and each session's adherence), shared by the phone's share sheet. A pilot with the owner's sister and fixes from it. The app ready to show the ethics committee. | RESEARCH §2, §3 | The pilot is done and its fixes are in; the owner's sister has what she needs for the committee |
 

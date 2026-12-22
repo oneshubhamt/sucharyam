@@ -15,6 +15,7 @@ import { browserEnvironment } from '../../source/data/environment.ts';
 import { personDatabaseName } from '../../source/data/person-database.ts';
 import { createStorage } from '../../source/data/storage.ts';
 import type { Language, PresentationId, Theme } from '../../source/domain/choices.ts';
+import { KINDS } from '../../source/domain/kinds-table.ts';
 import { isProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
 import { StorageRefused, type Command, type DeviceStore, type PersonStore, type RefusalReason, type WriteTx, type Written } from '../../source/domain/store.ts';
 import { timeZoneOf } from '../../source/domain/time.ts';
@@ -99,7 +100,7 @@ declare global {
 }
 
 const environment = browserEnvironment();
-const storage = createStorage(environment, TEST_KINDS);
+const storage = createStorage(environment, [...TEST_KINDS, ...KINDS]);
 let device: DeviceStore | null = null;
 const sessions = new Map<ProfileId, { readonly person: PersonStore; readonly session: Session }>();
 

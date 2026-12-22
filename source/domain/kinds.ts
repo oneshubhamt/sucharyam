@@ -3,10 +3,9 @@
  * its codec (checked on every read and write), its format number from the format ledger, and the
  * shape the sync engine will need (DATA §2, "Ready for the sync engine").
  *
- * A kind joins the table with the package that first stores it: the gym's sets, workouts and body
- * measurements with packages 1.5–1.6, slots, plan items and what was kept of them with phase 2. Until
- * then the records and facts stores are laid out and empty. Settings and profiles, which package 1.2
- * stores, are declared in `settings.ts` and `profile.ts`.
+ * This module is how a kind is declared and read; the table itself is `kinds-table.ts`, and each kind has
+ * a module of its own. A kind joins with the package that brings it. Settings and profiles, which
+ * package 1.2 stores, are declared in `settings.ts` and `profile.ts`.
  *
  * Data in a format this version cannot read is held: kept out of reads, refused for writes, never
  * changed (data rule 4). Reading an entry says which, and why.
@@ -230,12 +229,6 @@ export function declareFact<const K extends string, const S extends Shape>(
     },
   };
 }
-
-/**
- * The kinds of records and facts this version stores. Empty in package 1.2: the stores, their indexes,
- * the codecs and the one write path are ready, and each kind arrives with the package that uses it.
- */
-export const KINDS: readonly AnyKind[] = [];
 
 /** Why an entry is held rather than read. */
 export type HeldWhy = 'newer-format' | 'unknown-kind' | 'unreadable';
