@@ -26,11 +26,11 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 2. **English, Hindi and Kannada** (owner, 16 Dec 2026). Kannada joined the word list with package S.1; every Kannada line goes through the three rounds of [LANGUAGE](LANGUAGE.md), and no patient is given the app in Kannada before a native reader has been through it. (The Hindi lines have been reviewed by AI reviewers, not yet by a native reader; an earlier version of this line said otherwise.)
 3. **A study setup on the patient's phone,** done by the owner's sister and kept out of the patient's way (behind the For family door, which reads "For the physio" once the study is set up; [PLAN §5](PLAN.md); built in S.1): the study code (no name or other identifying detail) and, if the programme is timed to it, the operation date.
 4. **The prehabilitation programme** (*hers to specify*), in the patient's own day. The patient sees the **Simple presentation** ([PLAN §6](PLAN.md)), the same one the owner's mother uses, in their language: one day of big cards, done or not today, the optional pain faces, with the doses shown (owner, 16 Dec 2026: patients and the mother share one design). The programme is a plan written for someone else ([PLAN §9, §10](PLAN.md)):
-   - the set of exercises, each with its dose (repetitions, sets, how often) and an **animated demonstration drawn from the app's own exercise data, shown as the simple drawing** (a clean, clothed figure; the 3D anatomy view comes later, as a choice), the same way the app shows every exercise (owner, 16 Dec 2026);
+   - the set of exercises, each with its dose (repetitions, sets, how often) and an **animated demonstration drawn from the app's own exercise data, shown as the app's figure in Simple** (an ordinary clothed person, older by default, who can be turned and brought closer; the Detailed view is a choice, not for patients), the same way the app shows every exercise (owner, 16 Dec 2026);
    - short education before surgery, if she wants it (her November design had it: what happens in surgery and on the ward; that pain is expected and moving is safe).
 5. **Adherence:** each session done, partly or not today. No guilt ([PLAN §4](PLAN.md)); celebration stays calm. **At home or supervised,** a session works the same; one she supervises can be marked so (owner, 16 Dec 2026). Each session also says **which version of the plan and of the exercise was shown, and how much was done** when the patient says so (owner, 22 Dec 2026). **A patient who did part of it is asked how many sets,** by tapping a number, with "did some" always beside them for when they can't recall (owner, 22 Dec 2026).
 6. **Optional logs** (owner, 16 Dec 2026): weekly steps first, on for a study when its setup says so. Each is a measurement in the app's one shape (DECISIONS, 16 Dec 2026), so another can be added later without changing any stored format.
-7. **An export file** per patient (study code, each session's adherence, amounts and versions, and any optional logs), which the owner's sister collects at a visit, by the phone's own share sheet. **A simple one comes with the programme, in S.2b** (owner, 22 Dec 2026), because until it is taken the records are only on the patient's phone; taken at every visit, it is also the study's safety copy. It is for reading, in a spreadsheet; it does not put records back on a phone (the app's own save file does; [PLAN §14](PLAN.md)). S.3 settles its final form with her in the pilot.
+7. **An export file** per patient (study code, each session's adherence, amounts and versions, and any optional logs), which the owner's sister collects at a visit, by the phone's own share sheet. **A simple one comes with the programme, in S.2b** (owner, 22 Dec 2026), because until it is taken the records are only on the patient's phone; taken at every visit, it is also the study's safety copy. It is for reading, in a spreadsheet; it does not put records back on a phone. **It is encrypted so that only she can open it** (owner, 22 Dec 2026; [SECURITY §4](SECURITY.md)); a second key kept by her guide opens it too, if the guide agrees. S.3 settles its final form with her in the pilot.
 8. **A pilot** with her before the ethics committee sees the app. **Before it, three to five people over 60 try the screens** (owner, 22 Dec 2026): what does this say, what would you press? They are not her patients; whether even this needs approval is hers to check. It can be the same sitting as the third round of [LANGUAGE](LANGUAGE.md).
 9. **A web address of its own** (owner, 22 Dec 2026): `swasthos.web.app`, apart from the family's, so a change made for the family never reaches a patient mid-study. It is deployed only when she and the owner mean to change what patients have. Once patients are using it, a repair starts from the version they have (its commit is in the staged `release.json`), not from the newest ([BUILD §2](BUILD.md)).
 
@@ -38,7 +38,7 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 11. **Reminders** in the phone's own calendar, set up with the phone (owner, 22 Dec 2026); [PLAN §11](PLAN.md).
 12. **Each exercise's steps can be heard,** recorded by a person in each language (owner, 22 Dec 2026); [PLAN §10](PLAN.md).
 
-**Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Used for the study:** the simple drawing, for the demonstrations (package 1.4b-1, then S.2a and S.2c). **Not used:** OpenSim and the Care workspace.
+**Outside the app, for now** (owner and the owner's sister, 16 Dec 2026; may move into the app later): graded motor imagery and its sham, given offline by her; allocation; the outcome measures, recorded on her case record forms or a spreadsheet; analysis. **Used for the study:** the figure in Simple, for the demonstrations (package 1.4b-2, then S.2a and S.2c). **Not used:** OpenSim and the Care workspace.
 
 ## 3. Ethics and data
 
@@ -48,7 +48,7 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 
 ## 4. What the app needs from the owner's sister
 
-**Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app; demonstrations are animations, shown as the simple drawing; weekly steps is an optional log; sessions at home or supervised; the owner arranges the Kannada review (each package says when its lines are ready).
+**Answered** (16 Dec 2026): phones only, Android or iPhone; English, Hindi and Kannada; the ethics committee sees the app in about three months; outcomes are recorded outside the app; GMI is given offline, not in the app; demonstrations are animations; weekly steps is an optional log; sessions at home or supervised; the owner arranges the Kannada review (each package says when its lines are ready).
 
 **To confirm, from package S.1:**
 
@@ -58,9 +58,10 @@ The repository is private since 16 Dec 2026 (owner), so the study's requirements
 
 **For package S.2c (the exercises), by about January 2027:**
 
-1. **The exercises** (still to be decided, 16 Dec 2026): each with its dose, how often, and for how long before surgery, and how each is done (starting position, movement, the range at each joint, what to avoid), with its source, so its animation is right. She checks each exercise as drawn; the study's plan then stays on the versions the ethics committee approves ([PLAN §10](PLAN.md), "One library").
+1. **The exercises** (still to be decided, 16 Dec 2026; **a draft of 26 waits for her corrections, [PREHAB_DRAFT.md](PREHAB_DRAFT.md)**, owner, 22 Dec 2026): each with its dose, how often, and for how long before surgery, and how each is done (starting position, movement, the range at each joint, what to avoid), with its source, so its animation is right. She checks each exercise as drawn; the study's plan then stays on the versions the ethics committee approves ([PLAN §10](PLAN.md), "One library").
 2. **The education content,** if any (to come).
 3. **What a patient should do when the pain is bad:** a sentence or two, with whom to call. Before the ethics committee sees the app.
 4. **Who records the steps** in English, Hindi and Kannada, once a native reader has passed the words.
 5. **When patients should be reminded:** the usual times of day.
-6. **To confirm:** after "partly", the app does not ask how many sets when the dose is a single set.
+6. **Who keeps the spare key** to the study's files (her guide, sealed, is suggested), and what the consent form says about the phone ([SECURITY §2, §8](SECURITY.md)).
+7. **To confirm:** after "partly", the app does not ask how many sets when the dose is a single set.

@@ -21,10 +21,12 @@
 | [NUTRITION.md](NUTRITION.md) | The nutrient model, the registry, sources and licences, targets, and the permission letter to NIN |
 | [CHECKS.md](CHECKS.md) | The plan checks, each with its source |
 | [BUILD.md](BUILD.md) | The shape of the code, its rules, build, hosting, release, how sessions run, budgets and tests |
+| [SECURITY.md](SECURITY.md) | How health data is encrypted, on the phone and in files, and what that cannot do |
 | [LANGUAGE.md](LANGUAGE.md) | How every Hindi and Kannada line is written, reviewed blind and changed |
 | [STATUS.md](STATUS.md) | Where the building stands now, the work packages, and what waits on the owner |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
+| [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
 
 ## In a new session

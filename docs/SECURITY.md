@@ -1,0 +1,121 @@
+# How health data is protected
+
+Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). Nothing here is built until [STATUS.md](STATUS.md) says so.
+
+## 1. In short
+
+| Where the data is | Protected by | Built in |
+|---|---|---|
+| **In a file that leaves the phone** (the saved file, the study's export) | Encrypted before it leaves the app. The saved file opens with a code; the study's file opens only with the researcher's key. | S.2b |
+| **On the phone** | The phone's own screen lock, above all. Beneath it, every record is encrypted in the app's storage. | **1.9**, before any real record is kept |
+| **Between the phone and the web address** | HTTPS. Only the app's own files travel, and only towards the phone. The app makes no request to any other address by itself. | Already so |
+| **Between a person's phones,** later | Encrypted on the phone before it leaves, with a key the storage provider never has. | With sync |
+
+**For these users, losing the data is likelier than having it stolen** (a cleared browser, a broken or changed phone). So nothing here may make losing it more likely, and the saved file matters as much as the encryption.
+
+## 2. What it protects against, and what it cannot
+
+| If someone | Then |
+|---|---|
+| gets hold of a saved file or a study file (a lost memory stick, the wrong chat, a cloud folder) | they cannot read it |
+| listens on the network | they learn that this phone opened the app, and nothing else. For the study's address, that by itself hints at taking part |
+| finds the phone locked | the phone's own encryption holds. **A phone with no screen lock has no such protection** |
+| copies the browser's storage from an open phone | **on Android they can read it:** the browser keeps the key in the same folder as the data. On an iPhone the key is itself locked away by the phone's Keychain |
+| picks up the phone open, or knows its code | they see what the person sees |
+| puts a harmful program on the phone | nothing in a web app can stop this |
+| changes what the web address serves (a stolen Firebase or GitHub login) | the next version could read everything. Both accounts need two-step sign-in; the study's address is deployed rarely and by hand |
+
+**The honest sentence, for a consent form too:** files that leave the phone are strongly encrypted; on the phone, the records are protected by its screen lock, and anyone who can open the phone can read them.
+
+**What encrypting on the phone is still worth:** no health record lies in readable form in the browser's files, in a phone maker's diagnostics or in a careless copy; an iPhone's storage is no use without its Keychain; and an app lock can be added later without converting anyone's data.
+
+## 3. On the phone (package 1.9)
+
+**What is encrypted.** The whole content of every record, fact and setting, its time included, and the person's name. Every content is padded to a multiple of 256 bytes first: without that, the length alone tells "done" from "done, with pain".
+
+**What stays readable,** because the database or the later sync needs it:
+
+| Readable | What it gives away |
+|---|---|
+| random ids, format numbers, and codes in place of the kind, the day and the occurrence (HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day, not which kind or day |
+| the version stamps, with this device's id | the order of changes, and the type of phone and browser |
+| the names of settings; how many people use the app here | harmless |
+| the startup mirror | the look: language, light or dark, size |
+
+**The profile id becomes random.** Today it holds the person's name and the moment it was made, and it is also the name of their database and is written in several more places. It can never change once used, so it changes now.
+
+**How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library. A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry or another day unnoticed. An entry that is not encrypted is refused. Putting back a whole older entry, or removing one, is **not** detected: whoever could do that could read everything already.
+
+**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as a key the browser will use but not hand to a script.
+
+- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, says so, and offers to restore a saved file. It never makes a new key for a database that exists. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
+
+**The write path changes** ([DATA §2](DATA.md)). A database's transaction ends once anything else is waited for, and Web Crypto has to be waited for. So a command:
+
+1. reads the change counter, then what it needs, and decrypts it;
+2. decides;
+3. encrypts what it will write, and works out the codes;
+4. opens one transaction, checks that the counter and the key are as in step 1, and makes every write at once.
+
+If the check fails it starts again once, then refuses. It is still whole or not at all, and never over newer work. A plain read fetches everything in one transaction and decrypts afterwards. The part that opens the write transaction is handed finished bytes and never the key, so the order cannot be got wrong.
+
+**Tested in Safari's engine above all:** Chromium forgives crypto inside a transaction, so its tests cannot show this mistake.
+
+**No lock of the app's own, for now.** A lock by fingerprint or face was in the first draft. It is left out: it would be off for everyone this is being built for; it does not stop whoever knows the phone's code; and a lost passkey would lose the records. The format leaves room for it. If it is built, turning it on makes a new key and encrypts everything again. A short number is never offered: it looks like protection, and is guessed in seconds.
+
+**Instead, the study's setup asks two things** of whoever hands the phone over: that the phone has a screen lock, and that the app was opened from its icon on the home screen. (Safari clears the storage of a site not opened for seven days of use; an installed app is not treated so.)
+
+**Why now:** no one's records exist yet, so nothing has to be converted.
+
+## 4. Files that leave the phone (package S.2b)
+
+**The saved file (family, not study patients,** whose export at each visit is their safety copy).
+
+- Always encrypted; there is no plain version.
+- **The app makes the code: 20 digits, in five groups of four,** the same on every keyboard and in every language. Codes people choose can be guessed; this one cannot in practice, stretched as below.
+- **One code per person, not per file,** shown to write down at the first save, and shown again whenever asked behind the For family door. Whoever can open that can read the records anyway.
+- **If the phone and the code are both lost, the file cannot be opened,** by anyone. The app says so at the first save.
+- *Format:* PBKDF2-SHA-256 at 600,000 rounds with a random salt for each file, then AES-256-GCM. The header holds the format and these settings, is bound to the content, and says nothing about the person; the file's name is only the app's name and the date.
+
+**The study's export.**
+
+- Encrypted to the researcher's **public key,** which is part of the study's app. The patient types nothing, and nobody who gets the file can open it, the patient included.
+- **Two keys can open it:** hers, and a spare kept sealed by her guide, if the guide agrees. If the only key were lost, the study's data would be too.
+- **She opens it on her computer,** with a copy of the reader kept there, not from the web address, so a stolen login cannot reach her key. The app makes the key's passphrase; the key is never stored by the browser, and never comes into this repository or any chat.
+- **The reader distrusts the file:** its contents pass the same checks as stored records, and no cell of the spreadsheet can start a formula.
+- **Mix-ups matter more than forgers.** Inside are the study code, the phone's id, the export's number, the number of sessions and the first and last day. The phone and the reader both show an **eight-digit check number,** which she writes on the case record form. The reader warns when a code comes from another phone, a number goes back, or earlier sessions have changed.
+- **Rehearsed before the first patient:** a file from a real phone, opened with each of the two keys.
+- **The spreadsheet itself is then hers to protect,** and is the likeliest leak of all. Her protocol says where it is kept.
+- *Format:* a random key for the file, wrapped for each reader by HPKE's base mode (RFC 9180: P-256, HKDF-SHA-256, AES-256-GCM), written down so that another program can read it.
+
+## 5. The app itself
+
+- Everything is served from its own address over HTTPS, with a policy that lets it load nothing else ([BUILD §2](BUILD.md)). A test fails if that is loosened. A policy does not stop a link: **a calendar reminder on Android passes its text to Google** ([PLAN §11](PLAN.md)), so a reminder names the app and nothing about health, exercise or the study.
+- No analytics, no error reports sent out, no accounts. The diagnostics page shows counts and formats, never content.
+- One dependency (Temporal's fallback), pinned.
+- A lost code or key is never answered with a back door.
+
+## 6. What it does not need
+
+The exercise library, figures, recordings, words, fonts and food tables are the same for everyone and are not encrypted (owner, 22 Dec 2026).
+
+## 7. How it is proved
+
+- Every byte in storage is searched for known content (a name, a study code, a day, a pain answer) in a browser test: none may be found.
+- Every answer a session can hold gives the same stored length.
+- A changed, swapped, moved or shortened entry is refused and held; an unencrypted one is refused.
+- A missing key stops the app and changes nothing.
+- A command that fails part-way, two tabs, and undo behave as they do today, in Chromium and in Safari's engine.
+- Both kinds of file are opened by a second program (Node's own cryptography), so the format is what this page says and not only what the app does.
+- A year of facts still loads within its budget on a slowed phone ([BUILD §3](BUILD.md)). *Unknown until measured.*
+
+## 8. Still to be decided
+
+| Question | Whose | Recommended |
+|---|---|---|
+| Who holds the spare study key? | The owner's sister and her guide | Her guide, sealed |
+| What the consent form says about the phone | The owner's sister and her ethics committee | §2's honest sentence |
+
+## 9. Sources
+
+Read by the reviewer on 22 Dec 2026: [WebKit on storage](https://webkit.org/tracking-prevention/), [Web Cryptography's note on stored keys](https://w3c.github.io/webcrypto/#security-developers), [IndexedDB's transaction rules](https://w3c.github.io/IndexedDB/#transaction-lifecycle), [OWASP on stretching](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html), [NIST SP 800-38D](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-38d.pdf), [RFC 9180](https://www.rfc-editor.org/rfc/rfc9180), [Apple on backups and keys](https://support.apple.com/guide/security/keybags-for-data-protection-sec6483d5760/web). That Chromium writes the key beside the data was seen in a test here, on a computer.

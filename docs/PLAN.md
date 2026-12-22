@@ -94,8 +94,8 @@ Collected from the conversation, in the owner's terms.
 ### Profiles
 
 - Each person's data lives in its own IndexedDB database from the start ([DATA §2](DATA.md)).
-- A device keeps a list of profiles. A profile id (`prof_<name>_<time>_<random>`) never changes with the name.
-- There are no accounts and no passwords; this is not a privacy lock.
+- A device keeps a list of profiles. A profile id is random and never changes (from package 1.9; until then it holds the name, and no real data uses it).
+- There are no accounts and no passwords; this is not a privacy lock. Every record is encrypted all the same, on the phone and in every file that leaves it (owner, 22 Dec 2026); what that does and does not protect is in [SECURITY.md](SECURITY.md).
 - For now each device has one profile. The "Who's using?" switcher comes only when a device is shared (§14).
 
 ### Presentations
@@ -132,7 +132,7 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
   2. "Who is this for?", with the presentations as picture cards.
 
   Nothing is stored until a presentation is chosen. The profile is then made with that language and presentation, the presentation's text size, the device's light or dark and time zone, and the name "Me" (मैं), which can be changed later. Nothing else is asked (§4).
-- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package S.2a, also how bodies are shown (the woman or the man, and from 1.4b-2 the simple drawing or 3D anatomy; §10). Each change shows at once, is saved behind it, and can be undone for a few seconds. With a keyboard, the arrow keys move between the presentations and Space or Enter chooses, so none is passed through on the way to another. Moving to another presentation also gives its text size.
+- **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package S.2a, also how bodies are shown (the woman or the man, older or younger, Simple or Detailed, and from 1.4b-2 the simple drawing or 3D anatomy; §10). Each change shows at once, is saved behind it, and can be undone for a few seconds. With a keyboard, the arrow keys move between the presentations and Space or Enter chooses, so none is passed through on the way to another. Moving to another presentation also gives its text size.
 - **"Set up for someone else"** (its first part built in package S.1): a screen behind the For family door. You pick Simple at first run or in settings, then fill it in and press "Hand over the phone", which returns to the day and closes the door. It holds the study's fields first (its code, the operation date, the optional logs; [RESEARCH](RESEARCH.md)); choosing a plan joins with S.2a, and reminders with S.2b, for patients and the mother alike (owner, 22 Dec 2026).
 - **The For family door:** in the Simple presentation, settings sit behind a small "For family" door at the very bottom. It is a quiet link. **How it is guarded (package S.1):** it opens a page of its own, with one line ("This changes the app"), a big "Back to my day" and a quiet "Open settings". The door closes again on Today, so neither the phone's back button nor an old address leads into the settings. It is two taps, not a lock (no passwords, above): nothing to remember, and it works by touch, keyboard and screen reader. On a phone set up for the study it reads "For the physio". Whether it also needs a long press is decided with your mother in phase 2.
 - Anyone can be moved to another presentation from settings. Giving someone one more screen, and changing Cheer or how many numbers appear, come with the screens and features they change (they are additions to the settings, not a change of format).
@@ -252,23 +252,33 @@ Simple should not depend on reading, so each exercise's steps can be played alou
 
 ### The figure (owner, 13 and 16 Dec 2026)
 
-**Two ways to show a body, from one set of exercise data (owner, 16 Dec 2026):** a **simple drawing**, an SVG figurine (clean, clothed, flat or line-drawn, the muscles at work shown as softly tinted regions), and the **3D anatomy figure** described below. Each person chooses in settings ("body pictures"); the simple drawing is the default in the Simple presentation and on any phone that cannot draw 3D, and anyone can switch. Both are drawn from the same data (the skeleton, each exercise's poses and timings, the muscles worked and how hard), so an exercise is made once and shows both ways. The simple drawing suits modest phones, older eyes, and anyone who would rather not see anatomy, and is designed to be agreeable across India: modest sportswear, female and male, no skin or anatomy detail. *Reverses* 13 Dec's "one 3D figure for all body art" and "no SVG fallback design".
+**One 3D body, shown in two ways (owner, 22 Dec 2026): "Simple" and "Detailed".** There is one figure, female and male, moved by one set of exercise data. *Reverses* 16 Dec's separate SVG figurine and 3D figure, after a trial showed one body doing both jobs, on both sexes, without a library.
+
+- **Simple** (the default everywhere at first, and always in the Simple presentation and the study): an ordinary, decent, clothed person with a natural face, drawn as calm illustration. The muscles at work show as a soft tint that follows the body under the clothes. No anatomy.
+- **Detailed:** the same body, in the same movement, showing its muscles, tendons, ligaments and bony landmarks. It is offered once the owner's sister has checked it.
+- **Older people by default,** since most who use it first are over 60; younger ones too.
+- **Turn and zoom, in both** (owner, 22 Dec 2026): by touch, mouse or keys, with a button to go back. A finger moving up or down still scrolls the page.
+- **Small movements come close:** tightening the thigh hardly shows from afar, so such an exercise has a close-up, an arrow, and a line where the movement began.
+- **Bodies rest on real things:** a bed, a chair, a rolled towel, a pillow, a counter, a step, without sinking in or floating.
+- **A phone that cannot draw it** (no WebGL2) shows still pictures of each exercise, drawn beforehand from the same figure.
+
+The SVG drawing of package 1.4b-1 stays until the new figure has run well on a real modest phone; then it goes.
 
 **What it is for (owner, 16 Dec 2026):** above all, planning training soundly. Choose the muscles to work; get exercises for them and tailor the day; see which muscles each exercise works and how hard (primary, secondary, tertiary); and over a week or longer, plan the whole body holistically, in a way that is sound in physiotherapy terms. The same holds for the owner's sister's exercises.
 
-**Both ways of showing a body:**
+**In both:**
 
 - **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
 - **A foot planted stays planted, and the body stays balanced:** the content tests play every exercise through on both bodies and refuse one that leaves its stated ranges, slides a planted foot, sinks into its chair or, off the seat, lets the body's weight pass outside the feet (package 1.4b-1).
-- **The muscle map is drawn both ways,** the figure or the simple drawing standing front and back, lit by what was trained. Stills for thumbnails and reduced motion come from the same data, as SVG.
+- **The muscle map** is the figure standing front and back, lit by what was trained. Stills for thumbnails and reduced motion come from the same data.
 - **Both hands are visible,** from any angle.
 
-**The 3D anatomy figure:**
+**The body and its anatomy:**
 
 - **Two bodies, one skeleton.** Female and male, each with an athletic, trained build (neither scrawny nor a bodybuilder), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The bodies come from MakeHuman (CC0, confirmed 16 Dec 2026): one mesh for both, shaped by its female and male settings, prepared in Blender.
 - **Muscles are named areas on the body,** shaped accurately for a trained build and checked by the owner and the owner's sister. There are no separate muscle models in the app.
-- **The anatomy comes from an atlas (owner, 16 Dec 2026):** BodyParts3D (DBCLS; CC BY 4.0 since its 2025 release, so it asks only for credit), one adult male body built from a reference MRI scan and refined by medical illustrators. Its muscles and other structures are fitted onto both bodies by matching landmarks (bony points, joint centres), so every point of the skin knows the structure beneath it. The app credits it on its About screen. Z-Anatomy (CC BY-SA 4.0, built on BodyParts3D, with standard names) is used only for a structure BodyParts3D lacks and the owner's sister needs; anything made from it then carries the same licence. *Found on 22 Dec 2026:* the atlas's lists name no cruciate or collateral ligaments of the knee, no menisci and no patellar tendon, which the owner's sister's work needs most. Their source is chosen with the owner before 1.4b-2 begins: Z-Anatomy, or Open Knee(s) (listed as CC BY 4.0); neither's files have been checked yet. Every structure has its Terminologia Anatomica name, so what the app shows maps onto research models such as OpenSim's, for the owner's sister's research too. Its level is a good teaching atlas: where each muscle lies and roughly where it attaches; it publishes no accuracy figures and covers no human variation.
-- **The female figure (owner, 16 Dec 2026):** no free female muscle atlas is known, so she is adapted from the same atlas, not taken from a female specimen. Her own anatomy is set by hand and checked by the owner's sister: the wider pelvis and its angle to the knee (the Q-angle), narrower shoulders, and how muscle mass is spread; the OpenSim model is scaled to her proportions too. A paid atlas with true female anatomy (Zygote's, for example) is the route if that ever matters enough to pay for.
+- **The anatomy comes from an atlas (owner, 16 Dec 2026):** BodyParts3D (DBCLS; CC BY 4.0 since its 2025 release, so it asks only for credit), one adult male body built from a reference MRI scan and refined by medical illustrators. Its muscles and other structures are fitted onto both bodies by matching landmarks (bony points, joint centres), so every point of the skin knows the structure beneath it. The app credits it on its About screen. Z-Anatomy (CC BY-SA 4.0, built on BodyParts3D, with standard names) is used only for a structure BodyParts3D lacks and the owner's sister needs; anything made from it then carries the same licence. *Found on 22 Dec 2026:* the atlas names no cruciate or collateral ligaments of the knee, no menisci and no patellar tendon. **They come from Open Knee(s)** (owner, 22 Dec 2026: "if Open Knee serves the function"): its third specimen, the left knee of a woman of 25, has all four ligaments, both menisci, the cartilages, and the patellar and quadriceps tendons, each a closed surface. Its model archive says CC BY 4.0, credit only; an older licence file on the same site says share-alike, so its authors are asked before it ships. Z-Anatomy's 2021 files were looked through and hold no knee ligaments. The atlas also lacks the straight abdominal muscle, latissimus dorsi and the thoracolumbar fascia; those are drawn by hand and marked as such. Every structure has its Terminologia Anatomica name, so what the app shows maps onto research models such as OpenSim's, for the owner's sister's research too. Its level is a good teaching atlas: where each muscle lies and roughly where it attaches; it publishes no accuracy figures and covers no human variation.
+- **The female figure (owner, 16 Dec 2026; asked again 22 Dec):** one body for both sexes is the right way here, because the two differ in shape and proportion far more than in which muscles there are or where they attach. No free female muscle atlas is known, so she is adapted from the same atlas, not taken from a female specimen. Her own anatomy is set by hand and checked by the owner's sister: the wider pelvis and its angle to the knee (the Q-angle), narrower shoulders, and how muscle mass is spread; the OpenSim model is scaled to her proportions too. A paid atlas with true female anatomy (Zygote's, for example) is the route if that ever matters enough to pay for.
 - **Everything a physiotherapist needs is there too (owner, 13 Dec 2026):** the tendons, ligaments, fasciae, joints and bony landmarks that physiotherapy plans and precautions talk about, each a named structure the figure can show. A starting list, confirmed with the owner's sister before it is drawn:
   - *tendons:* Achilles, patellar, quadriceps, the hamstring and gluteal tendons, the rotator cuff (supraspinatus, infraspinatus, teres minor, subscapularis), the long head of biceps, the common extensor and flexor origins at the elbow (tennis and golfer's elbow), the tibialis posterior and the peroneals;
   - *ligaments:* the knee's ACL, PCL, MCL and LCL, the ankle's ATFL, CFL and deltoid ligament, the shoulder's capsule, the sacroiliac ligaments;
@@ -293,19 +303,19 @@ Simple should not depend on reading, so each exercise's steps can be played alou
 - **Tasteful, calm and illustrated,** like the rest of the app and like vector art: flat colour in two or three tones (as in anime), clean outlines of even weight, no gloss and no texture. Never a game character, never a biology class: pleasant, intuitive and never overwhelming.
 - **Muscle shape comes from the silhouette and a few separation lines** (chest, shoulders, abdominals, the quads' teardrop), not from realistic shading.
 - **Colour:** the body is one calm neutral; only the muscles worked are tinted, in soft colours from the design kit, never red or anatomical pink. Effort shows as a gentle rise in the tint.
-- **The simple drawing** keeps the same calm palette and outlines, and carries on the feel of the gym tracker's SVG muscle map, which the owner likes.
+- **Simple** keeps the same calm palette and outlines; its clothes are cool colours, so the warm tint of a working muscle stands out.
 - **Motion explains:** reduced motion shows the key poses as stills; each figure has a one-sentence description for screen readers; small free choices are seeded, never random (from Ayana).
 
 ### How it is built
 
 - **The motion is our own pure code** in `core/`: blending poses, keeping planted feet planted, joint-range checks, the camera's path. It is tested in Node, with no graphics.
-- **Two renderers sit behind one interface** (set the pose, set the camera, set the highlights, draw a still): the simple drawing, our own SVG code with no dependency, and three.js (MIT) for 3D, loaded only when someone has chosen 3D, so the shell stays small and either renderer can change without touching any exercise.
+- **One small renderer of our own,** in WebGL2, behind the interface of package 1.4b-1 (set the pose, set the camera, set the highlights, draw a still). In the trial it needed no library, so **three.js is not added** (session, 22 Dec 2026). It is fetched only when a figure is first shown.
 
 ### When
 
-- **Package 1.4b-1, the figure's data and the simple drawing,** after S.1 and before S.2 (owner, 16 Dec 2026): the skeleton and its named joints, poses as data, the motion code, the simple drawing (female and male) with its muscle regions and muscle map. S.2a brings the setting, and S.2c animates the study's exercises with it.
-- **Package 1.4b-2, the 3D anatomy figure,** after the gym screens (1.5, 1.6 and 1.8; owner, 22 Dec 2026, in place of "after S.3"): both bodies (the female figure adapted and checked), the atlas's muscles and the physiotherapy structures fitted onto them, the style, the muscle map, one exercise (the Bulgarian split squat), and the continuous shot if it comes easily. Its glow comes from the exercise's list of muscles until phase 4 brings OpenSim. Its look is refined in rounds of screenshots with the owner until it is right, and its size and smoothness are checked on the owner's mother's phone. three.js is added then as the app's second runtime dependency (owner: yes).
-- **Package 1.6 uses the simple drawing's muscle map;** the 3D one joins as a choice with 1.4b-2 (owner, 22 Dec 2026).
+- **Package 1.4b-1** (built): the skeleton and its named joints, poses as data, the motion code, and the first, flat drawing.
+- **Package 1.4b-2, the one figure,** straight after 1.9 and before S.2a (session, 22 Dec 2026, since the study's exercises are shown with it; before, it came after the gym screens): the woman and the man, Simple, with bed, chair, towel, close-ups, turn and zoom. Detailed joins it as a choice once the owner's sister has checked it, and holds nothing else up. Size and smoothness are checked on a modest Android phone and an iPhone.
+- **Package 1.6** uses the same figure for its muscle map.
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
 - **OpenSim, the bulging and the clinical aids wait until the owner's friend and mother use the app daily** (owner, 22 Dec 2026). They are large, and nobody needs them before then.
@@ -316,7 +326,7 @@ A development-only pose bench for adjusting angles by eye.
 
 ### The owner's sister's study (packages S.1 to S.3; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations from the app's own exercise data, shown as the simple drawing, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations from the app's own exercise data, shown as the figure in Simple, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### Care (phase 5; owner, 16 Dec 2026)
 
@@ -343,6 +353,8 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 ## 11. Reminders
 
 **Built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
+
+**A reminder says nothing about health:** on Android its text goes to Google Calendar, and calendars show on the lock screen. It names the app only: no exercise, physiotherapy, knee or study ([SECURITY §5](SECURITY.md)).
 
 **Simple but effective.** A web app cannot ring while it is closed without a server, so reminders live in the phone's own calendar.
 
@@ -372,7 +384,7 @@ It works offline, matches the design and animates with CSS. Each chart's geometr
 
 ### Motion
 
-Our own: CSS transitions and the Web Animations API. The exercise figure is drawn as the simple SVG drawing or, by choice, in 3D by three.js; its motion is worked out by our own code (§10, 13 Dec 2026). No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
+Our own: CSS transitions and the Web Animations API. The exercise figure is drawn by our own small WebGL2 renderer (§10); its motion is worked out by our own code (§10, 13 Dec 2026). No animation library. One easing curve and a few named durations. Everything is off under reduced motion.
 
 ### Look
 
@@ -420,7 +432,7 @@ Until automatic backups exist, a lost phone or a cleared browser would lose ever
 - **Save** writes one file with everything the app holds about the person, and hands it to the phone's share sheet, to keep where the family chooses. The app sends it nowhere. In Simple it is behind the For family door.
 - **Restore** puts a file back, on the same phone or a new one. The whole file is checked before anything changes. It replaces what is there and never merges; where there are records already, it says so, asks, and keeps a copy to go back to ([DATA §2](DATA.md)).
 - **It is not the study's export,** which is a spreadsheet for reading and restores nothing.
-- **It is not encrypted,** and says so: whoever has the file can read it.
+- **It is always encrypted** (owner, 22 Dec 2026; before, it was not to be). The app makes one code of 20 digits for the person, to write down, and shows it again behind the For family door. How, and what happens if it is lost, is in [SECURITY §4](SECURITY.md). Patients in the study do not get this file: their export at each visit is their safety copy.
 
 ### The Hindu calendar and fasting days
 

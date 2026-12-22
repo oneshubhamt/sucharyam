@@ -98,6 +98,10 @@ The **device id** takes Study Director's form, `inst_<type>_<browser>_<first use
 - **Creation:** a fresh database creates its stores, its `meta` and its default settings in the same upgrade transaction. Afterwards, a missing `meta` is corruption: start-up stops plainly rather than inventing replacements (Revision Director).
 - **Layout version vs. format numbers:** the IndexedDB layout version and each kind's format number are separate. The release string is provenance, never a compatibility gate.
 
+### Encrypted at rest (package 1.9; owner, 22 Dec 2026)
+
+The shapes above are what a command sees. Stored, each entry's content is encrypted, and its kind, day and occurrence are replaced by keyed codes; a command reads and decrypts before its write transaction opens, and that transaction checks the change counter. The profile id becomes random. All of it, with what is and is not protected, is in [SECURITY §3](SECURITY.md). Until 1.9 is built, storage is as described above, and no real record is kept.
+
 ### Ready for the sync engine (Study Director's new design)
 
 Sync is later ([PLAN §14](PLAN.md)), but [Study Director's new engine](REFERENCES.md) expects some things in every app's stored data and write path. **Decided (owner, 7 Dec 2026): ready from day one.**
@@ -136,7 +140,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 | App code and styles | Built files on Firebase, kept by the service worker for offline use in Cache Storage (`sucharyam.app-<fingerprint>`, one cache per version), never data ([BUILD §2](BUILD.md)) |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
-| The figure's views: the SVG simple drawing, and three.js for 3D ([PLAN §10](PLAN.md)) | `source/ui/art/` |
+| The figure: today's SVG drawing, and from 1.4b-2 our own WebGL2 renderer ([PLAN §10](PLAN.md)) | `source/ui/art/` |
 | Poses and icons | `content/art/` |
 | Personal data | IndexedDB per person |
 | Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file kept privately (since 16 Dec 2026 it may live in this private repository, in a folder the build never reads); never bundled into the public app ([NUTRITION §2](NUTRITION.md)) |

@@ -4,6 +4,7 @@ Notable changes to Health Director are recorded here alongside current-state doc
 
 ## Unreleased
 
+- **Decided, not built (docs only; owner, 22 Dec 2026):** health data encrypted on the phone and in every file (`docs/SECURITY.md`, package 1.9); one 3D figure in two looks, Simple and Detailed (package 1.4b-2, now before S.2a); the knee's ligaments from Open Knee(s); and a draft of 26 exercises for the owner's sister to correct (`docs/PREHAB_DRAFT.md`).
 - **The browser tests also run in Safari's engine (owner, 22 Dec 2026):** `npm run test:safari`, and a job of its own on GitHub. Found and fixed by it: a second tap straight after the first could be lost; the page jumped after a save, and the text-size button could move from under the finger; the Kannada typeface was sometimes not kept for offline use after a first visit.
 - **The plan's order and gaps (docs only; owner, 22 Dec 2026):** The owner's mother starts right after the programme is built; the gym screens come before the 3D figure; the largest extras wait for daily use. Added to the plan: a message for bad pain, save and restore, reminders for patients, steps that can be heard, and a try-out by people over 60. S.2 is now S.2a to S.2c.
 - **A tap is not lost to the undo line (22 Dec 2026):** On a phone, the line that says a change was saved could slide over a button while a finger was on it, and the tap did nothing. It now waits for the finger to lift, as do the notices at the top. Found by GitHub's run of the browser tests.

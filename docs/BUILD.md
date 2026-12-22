@@ -30,8 +30,8 @@ source/
                  components.css, fonts/ (vendored), controls, surfaces, icons, charts/ (pure geometry and the
                  SVG renderers), routes, the word list (English, Hindi and Kannada),
                  and the development-only gallery
-  ui/art/        the figure's views behind one interface: the SVG simple drawing (package 1.4b-1) and
-                 three.js for 3D (1.4b-2; PLAN §10)
+  ui/art/        the figure's views behind one interface: the SVG drawing (package 1.4b-1), and
+                 from 1.4b-2 our own WebGL2 renderer (PLAN §10)
   ui/places/     screens (today, food, training, body, more, settings) and Today's sections, each registered once
   ui/presentations/  gym, everything, simple (data only)
   worker/        the service worker (§2, Offline)
