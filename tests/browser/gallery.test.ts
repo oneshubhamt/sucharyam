@@ -21,7 +21,7 @@ import { REM_PX } from '../../source/ui/kit/tokens.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
-import { launchBrowser } from './engine.ts';
+import { launchBrowser, openAddress } from './engine.ts';
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
@@ -66,7 +66,7 @@ async function open(look: Look, viewport = PHONE, reducedMotion: 'reduce' | 'no-
   page.on('console', (message) => {
     if (message.type() === 'error') errors.push(message.text());
   });
-  await page.goto(`${served.origin}/?theme=${look.theme}&lang=${look.lang}&scale=${String(look.scale)}`);
+  await openAddress(page, `${served.origin}/?theme=${look.theme}&lang=${look.lang}&scale=${String(look.scale)}`);
   await page.waitForSelector('main.gallery');
   return { page, errors };
 }

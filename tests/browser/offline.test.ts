@@ -21,7 +21,7 @@ import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
-import { ENGINE, chromiumOnly, goOffline } from './engine.ts';
+import { ENGINE, chromiumOnly, goOffline, openAddress } from './engine.ts';
 import { serveVersions } from './versions.ts';
 
 const versions = await serveVersions();
@@ -65,7 +65,7 @@ async function started(page: Page): Promise<void> {
 
 async function open(context: BrowserContext, hash = ''): Promise<Page> {
   const page = await context.newPage();
-  await page.goto(`${versions.origin}/${hash}`);
+  await openAddress(page, `${versions.origin}/${hash}`);
   await started(page);
   return page;
 }

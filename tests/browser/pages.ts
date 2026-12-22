@@ -10,6 +10,7 @@ import { after } from 'node:test';
 import type { BrowserContext, BrowserContextOptions, Page } from 'playwright';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { isProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
+import { openAddress } from './engine.ts';
 import { serveSite } from './site.ts';
 import type { NewPerson, Notes, Outcome, Step } from './harness.ts';
 
@@ -49,7 +50,7 @@ export async function journey(
 
 export async function openHarness(context: BrowserContext): Promise<Page> {
   const page = await context.newPage();
-  await page.goto(`${site.origin}/harness.html`);
+  await openAddress(page, `${site.origin}/harness.html`);
   await page.waitForFunction(() => 'harness' in window);
   return page;
 }
@@ -100,7 +101,7 @@ export async function openApp(context: BrowserContext, options: AppOptions = {})
     (error) => error.message,
     () => null,
   );
-  await page.goto(`${site.origin}/${options.hash ?? ''}`);
+  await openAddress(page, `${site.origin}/${options.hash ?? ''}`);
   const started = page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined).then(() => null);
   const problem = await Promise.race([started, threw]);
   if (problem !== null) assert.fail(`The page threw while starting: ${problem}`);

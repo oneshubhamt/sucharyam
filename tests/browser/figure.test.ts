@@ -13,7 +13,7 @@ import { judge } from '../../tools/budgets.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
-import { chromiumOnly, launchBrowser } from './engine.ts';
+import { chromiumOnly, launchBrowser, openAddress } from './engine.ts';
 
 let scratch = '';
 let served: Served;
@@ -37,7 +37,7 @@ const PLAYER = '.figure-player >> nth=0';
 
 async function open(reducedMotion: 'reduce' | 'no-preference' = 'no-preference'): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });
-  await page.goto(`${served.origin}/`);
+  await openAddress(page, `${served.origin}/`);
   await page.waitForSelector('#gallery-figure');
   await page.locator('.figure-stills').last().scrollIntoViewIfNeeded();
   if (reducedMotion === 'no-preference') await page.locator(PLAYER).scrollIntoViewIfNeeded();

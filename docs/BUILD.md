@@ -265,7 +265,7 @@ Each budget has a test. The harness is `tools/budgets.ts`, run by `tests/budgets
 | Pure logic (plan, nutrition, checks, training, search) | Node's test runner, with fixtures |
 | Storage, commands, undo, format numbers | Tests at the right layer, including failure part-way |
 | Each plan check | A fixture that triggers it and one that does not |
-| Journeys per presentation | Playwright with Chromium, in `npm run check`; and again in **Safari's engine** (WebKit), by `npm run test:safari` (owner, 22 Dec 2026). GitHub runs both on every push. What only Chromium can do (slowing the CPU, its own verdict on the manifest) is skipped there, and says so |
+| Journeys per presentation | Playwright with Chromium, in `npm run check`; and again in **Safari's engine** (WebKit), by `npm run test:safari` (owner, 22 Dec 2026). GitHub runs both on every push. What only Chromium can do (slowing the CPU, its own verdict on the manifest) is skipped there, and says so. This build of WebKit now and then loses the answer to a page's first request, before any of the app runs; `openAddress` (`tests/browser/engine.ts`) then asks once more, and the log says so |
 | Safari on iPhone and iPad | The owner, from a short list at each phase's end: the engine under test is Playwright's build on Linux, not Safari itself |
 
 Tests run with Node's runner (`npm test`), in the time zone `Asia/Kolkata`.
