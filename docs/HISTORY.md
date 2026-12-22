@@ -4,6 +4,23 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The audit's faults are fixed (22 Dec 2026).** The owner asked for the plans, documents and app to be audited, then for its faults and documents to be put right:
+
+- **Every tap on the text size counts,** however fast, and on a phone the button stays under the finger as the text grows.
+- **A new day is shown at 04:00** in an app left open, not only on coming back to it.
+- **The largest text fits the smallest phone** (200% at 320 px, in all three languages). Before, the tab bar ran off the screen, and More, the way to settings, could not be reached.
+- **The arrow keys** move between the presentations without choosing one; Space or Enter chooses.
+
+*Proof:* `npm run check` passes. Each new browser test was watched to fail without its fix.
+
+**The journeys also run in Safari's engine** (owner, 22 Dec 2026): `npm run test:safari`, and on GitHub at every push. The first run found faults, now fixed:
+
+- A second tap within a few milliseconds of the first could be lost (any browser).
+- The page jumped after each save, and the text-size button could leave the finger (Safari).
+- On a first visit in Kannada, its typeface was sometimes not kept for offline use (any browser).
+
+This is close to an iPhone, not one: the owner's own try on a phone still matters.
+
 **The one figure's trial (22 Dec 2026),** for package 1.4b-2, outside the app ([figure-trial/](figure-trial/README.md)). Ten exercises play on a woman and a man, older and younger, in Simple and Detailed, with turning, zoom, close-ups, a working-leg switch, a stiffer-knee version and a view inside the knee.
 
 *How it was made (several agents, BUILD §3):* one specialist each for the simple look, the anatomy and the movement; the last joined them. Two fresh critics judged it blind, one with an illustrator's eye and one with a physiotherapist's; then a round of corrections, then the session's own look.

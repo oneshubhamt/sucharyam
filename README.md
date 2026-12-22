@@ -78,8 +78,7 @@ Its data stays in the browser's `localStorage` under `platelog.v1`. It is descri
 
 ## Documentation
 
-- [Documentation map](docs/README.md)
-- [Master plan](docs/MASTER_PLAN.md) and [status](docs/STATUS.md)
+- [Master plan](docs/MASTER_PLAN.md), with the list of every document, and [status](docs/STATUS.md)
 - [Build: code shape, rules, toolchain](docs/BUILD.md)
 - [Changelog](CHANGELOG.md)
 

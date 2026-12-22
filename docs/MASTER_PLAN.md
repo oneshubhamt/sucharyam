@@ -1,6 +1,6 @@
 # Health Director: start here
 
-**The redesign of Health Director, planned on 1–7 Dec 2026. The app people see is named Sucharyam** (owner, 22 Dec 2026; before that, SwasthOS), at `sucharyam.web.app` (the study's at `swasthos.web.app`); "Health Director" remains the project's working name. It is being built in phases; [STATUS.md](STATUS.md) says where the building stands. Until package 1.8, today's code is the gym tracker described in [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+**The redesign of Health Director, planned on 1–7 Dec 2026. The app people see is named Sucharyam** (owner, 22 Dec 2026; before that, SwasthOS), at `sucharyam.web.app` (the study's at `swasthos.web.app`); "Health Director" remains the project's working name. It is being built in phases; [STATUS.md](STATUS.md) says where the building stands, and alone holds the order of work. Until package 1.8, today's code is the gym tracker described in [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
 
 **What it is:** a calm daily companion for food and movement, for each person in the family, organised around the slots of their day. Each person gets a presentation of their own:
 
@@ -11,7 +11,9 @@
 | **Simple · सरल** | The owner's mother: Hindi, very large, one tap per thing. Also the owner's sister's patients, for the exercises she prescribes, in English, Hindi or Kannada (first for her study; [RESEARCH.md](RESEARCH.md)) |
 | **Care** | Phase 5: the owner and the owner's sister, a physiotherapist, writing plans for others and assessing them; it feels like a separate app for clinicians |
 
-## Reading order
+## The documents
+
+**This is the one list of them.** Each fact has one home; every other page links to it. If code and a document disagree, a session says which is wrong; when behaviour changes on the owner's word, the document changes in the same commit.
 
 | Document | Read it for |
 |---|---|
@@ -28,6 +30,8 @@
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
+| [figure-trial/](figure-trial/README.md) | The source of the 3D figure's trial, until package 1.4b-2 has built the figure |
+| [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md) | Today's gym tracker in `legacy/`, until package 1.8 retires it and them |
 
 ## In a new session
 

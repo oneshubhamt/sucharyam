@@ -93,7 +93,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
   - for tests only (owner, 7 Dec 2026): `fake-indexeddb` 6.2.9 (Apache-2.0), an in-memory IndexedDB that follows the browser's rules, and `playwright` 1.63.0 (Apache-2.0), which drives Chromium;
   - an exact lockfile, with `engine-strict` and `save-exact` in `.npmrc`. npm 12 runs no install scripts; esbuild's is refused in `allowScripts` and is not needed.
 
-  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds the whole app but the fallback in the shell, so the shell budget measures the app itself. Three typefaces are vendored rather than installed: Inter (Latin) and Noto Sans Devanagari (package 1.4), and Noto Sans Kannada (package S.1), regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. A Kannada typeface joins them with package S.1 (PLAN §12). **three.js** (MIT; owner, 13 Dec 2026) becomes the second runtime dependency in package 1.4b-2, loaded only when someone has chosen the 3D figure; until then the line above holds. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and `npm run stage` runs it before staging a release.
+  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds the whole app but the fallback in the shell, so the shell budget measures the app itself. Three typefaces are vendored rather than installed: Inter (Latin) and Noto Sans Devanagari (package 1.4), and Noto Sans Kannada (package S.1), regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and `npm run stage` runs it before staging a release.
 - **Continuous checks:** GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), on Node from `.node-version`. GitHub's build of that Node brings npm 11.20.0, which `devEngines` refuses for every npm command in the project, so the job first installs the npm that `packageManager` names, from outside the project, and then runs `npm ci`; setup-node's npm cache is off for the same reason. It then installs the headless Chromium that the pinned `playwright` expects, with its system libraries, for the browser journeys. A second job runs the journeys in Safari's engine (`npm run test:safari`; owner, 22 Dec 2026), and a third runs `npm audit`. Each action is pinned to the full commit of a release; the job may only read the repository, and the checkout keeps no credentials.
 - **One compiler project per environment**, sharing `tsconfig.base.json` with every strict flag:
 
@@ -162,28 +162,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
 
 ### The documents
 
-Recorded thoroughly, as the owner asked:
-
-| Document | Holds |
-|---|---|
-| `docs/MASTER_PLAN.md` | Start here: what the redesign is, and the reading order |
-| `docs/PLAN.md` | What the app does, per person and presentation |
-| `docs/DATA.md` | The kinds of data, the envelope, storage, the write path |
-| `docs/NUTRITION.md` | The nutrient model, sources and licences, targets |
-| `docs/CHECKS.md` | Every plan check, with its source and thresholds |
-| `docs/BUILD.md` | Code shape, rules of the code, build, hosting, release, how sessions run |
-| `docs/DECISIONS.md` | The decision log, with reversals, history and references |
-| `docs/STATUS.md` | Where the building stands now, the work packages, what waits on the owner |
-| `docs/HISTORY.md` | How each package went: what was built, its proof, what was left out |
-| `docs/REFERENCES.md` | What each of the owner's other repositories is, what was read, what is taken or left |
-| `docs/RESEARCH.md` | What the owner's sister's study needs from the app (packages S.1 to S.3) |
-| `docs/PREHAB_DRAFT.md` | A draft of the study's exercises, for the owner's sister to correct |
-| `docs/SECURITY.md` | How health data is encrypted, and what that cannot do |
-| `docs/LANGUAGE.md` | How every Hindi and Kannada line is written, reviewed and changed |
-| `docs/figure-trial/` | The source of the figure's trial, kept until package 1.4b-2 has built it into the app |
-| `docs/ARCHITECTURE.md`, `docs/DATA_AND_STORAGE.md` | Today's code, until package 1.8 retires them |
-
-The documents are the authority. If code and a document disagree, a session says which is wrong. When behaviour changes on the owner's word, the document changes in the same commit.
+The list of documents, and the rule that each fact has one home, are in [MASTER_PLAN](MASTER_PLAN.md).
 
 ### A session's routine (Study Director's five steps)
 
@@ -194,6 +173,8 @@ The same five steps serve a whole package and each pass within it (owner, 22 Dec
 3. **Implement:** finish the agreed scope end to end. Fix evident bugs met on the way, and say so. Take out code the change leaves dead, and bring logic written twice into one place.
 4. **Verify the objectives:** trace each one through its entry point, source and callers. Use the least expensive check that would actually fail if the outcome were wrong; a check that cannot fail protects nothing.
 5. **Targeted QA:** run the checks for the surfaces changed, add regression protection where a contract changed, and repair failures. Never weaken a test, budget or gate to turn a result green.
+
+**One first piece, before many** (session, 22 Dec 2026, after the figure's muscles went wrong). Where something is made from a source (an atlas, a table, a guideline), or its look is the owner's to approve, the first piece is made alone, laid beside its source, and shown to the owner before anything is built on it. What the source lacks is told to the owner in plain words then, never filled in quietly. When faults keep turning up, the method is questioned before the faults are patched.
 
 **Full QA** comes after a few passes, when the changes have become substantial, and always before a package is closed. `npm run check` and `npm run test:safari` already run whole on every push, so full QA is what they cannot do:
 

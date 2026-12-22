@@ -130,10 +130,12 @@ Newest last. Reversals are marked.
 | 22 Dec 2026 | **In Detailed, people wear a plain top and mid-thigh shorts; in Simple, the muscle glow is marigold, not orange** (session, from the critics' findings and the owner's "appropriate and decent"). A see-through knee opens from the exercises that work it. |
 | 22 Dec 2026 | **Detailed offers Anatomical or Clothed, and opens on Anatomical** (owner), after seeing the trial. |
 | 22 Dec 2026 | **The figure goes into the app now, ahead of encryption;** what looks odd is put right along the way, from the owner's notes (owner). Encryption still comes before any real record. |
+| 22 Dec 2026 | **The figure is paused** (owner), after its anatomy was found wrong in Detailed on men and women. Its muscles were areas outlined by hand on the skin, not the atlas's own shapes. How it goes on is open. |
+| 22 Dec 2026 | **The documents have one list and one order of work** (owner asked for no sprawl): the list is in [MASTER_PLAN](MASTER_PLAN.md), the order in [STATUS §1](STATUS.md); other pages link to them. |
 
 ### Open
 
-Nothing is open. Items waiting on the owner, and the owner's answers, are in [STATUS.md](STATUS.md).
+How the 3D figure goes on after its pause of 22 Dec 2026 ([STATUS](STATUS.md), "Now"). Items waiting on the owner, and the owner's answers, are in [STATUS.md](STATUS.md).
 
 ## 2. What is taken from each repository, and what is left
 
