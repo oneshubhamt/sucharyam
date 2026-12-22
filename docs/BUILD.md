@@ -180,6 +180,7 @@ Recorded thoroughly, as the owner asked:
 | `docs/PREHAB_DRAFT.md` | A draft of the study's exercises, for the owner's sister to correct |
 | `docs/SECURITY.md` | How health data is encrypted, and what that cannot do |
 | `docs/LANGUAGE.md` | How every Hindi and Kannada line is written, reviewed and changed |
+| `docs/figure-trial/` | The source of the figure's trial, kept until package 1.4b-2 has built it into the app |
 | `docs/ARCHITECTURE.md`, `docs/DATA_AND_STORAGE.md` | Today's code, until package 1.8 retires them |
 
 The documents are the authority. If code and a document disagree, a session says which is wrong. When behaviour changes on the owner's word, the document changes in the same commit.

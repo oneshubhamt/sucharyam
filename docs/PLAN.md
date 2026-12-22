@@ -254,11 +254,12 @@ Simple should not depend on reading, so each exercise's steps can be played alou
 
 **One 3D body, shown in two ways (owner, 22 Dec 2026): "Simple" and "Detailed".** There is one figure, female and male, moved by one set of exercise data. *Reverses* 16 Dec's separate SVG figurine and 3D figure, after a trial showed one body doing both jobs, on both sexes, without a library.
 
-- **Simple** (the default everywhere at first, and always in the Simple presentation and the study): an ordinary, decent, clothed person with a natural face, drawn as calm illustration. The muscles at work show as a soft tint that follows the body under the clothes. No anatomy.
-- **Detailed:** the same body, in the same movement, showing its muscles, tendons, ligaments and bony landmarks. It is offered once the owner's sister has checked it.
+- **Simple** (the default everywhere at first, and always in the Simple presentation and the study): an ordinary, decent, clothed person with a natural face, drawn as calm illustration. The muscles at work show as a soft **marigold** glow in the cloth that follows the muscle beneath. Never orange or peach there: next to skin it looks like bare skin. No anatomy.
+- **Detailed:** the same body, in the same movement, showing its muscles, tendons, ligaments and bony landmarks. **Everyone wears a plain top and mid-thigh shorts,** and working muscles show softly through them; no view looks up between the legs. For exercises that work the knee, **"See inside the knee"** shows its ligaments, menisci, cartilage and tendons by name, as a healthy knee, up to 90 degrees of bend. Offered once the owner's sister has checked it.
 - **Older people by default,** since most who use it first are over 60; younger ones too.
 - **Turn and zoom, in both** (owner, 22 Dec 2026): by touch, mouse or keys, with a button to go back. A finger moving up or down still scrolls the page.
 - **Small movements come close:** tightening the thigh hardly shows from afar, so such an exercise has a close-up, an arrow, and a line where the movement began.
+- **What is shown is safe to copy:** holds are counted down on the picture, the working leg is named, words say "as straight as it goes", and there is a version for a stiffer knee.
 - **Bodies rest on real things:** a bed, a chair, a rolled towel, a pillow, a counter, a step, without sinking in or floating.
 - **A phone that cannot draw it** (no WebGL2) shows still pictures of each exercise, drawn beforehand from the same figure.
 

@@ -4,6 +4,18 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The one figure's trial (22 Dec 2026),** for package 1.4b-2, outside the app ([figure-trial/](figure-trial/README.md)). Ten exercises play on a woman and a man, older and younger, in Simple and Detailed, with turning, zoom, close-ups, a working-leg switch, a stiffer-knee version and a view inside the knee.
+
+*How it was made (several agents, BUILD §3):* one specialist each for the simple look, the anatomy and the movement; the last joined them. Two fresh critics judged it blind, one with an illustrator's eye and one with a physiotherapist's; then a round of corrections, then the session's own look.
+
+*What the critics found, now put right:* sit to stand from too low a seat with no hands; heel raises holding a loose chair; a thigh squeeze whose knee never met the bed; a leg lift with no rest; holds shorter than the draft; a tint that looked like a stain; Detailed looking undressed; the person too small on a phone; calf, kneecap tendon and hamstrings drawn slightly wrong. *What the session found last:* the new tint was close enough to skin to make the seat look bare, so it is marigold now.
+
+*Checked:* 16 tests of its movement; named contacts within 0.01 cm on all four people; dragging, pinching, scrolling, keys, reduced motion and both themes in Chromium; opening, the looks, the knee view and reduced motion in Safari's engine. **Not checked:** a real phone, or by any physiotherapist or anatomist.
+
+*Still wrong:* faces could be warmer; small dark ticks at the waist, armpit and behind a bent knee; the mattress does not dent; gluteus medius looks small; the knee is one person's, scaled, up to about 1.5 cm off the body's outline; inside the knee a slow phone may stutter (peaks of 66 ms a picture with the CPU slowed four times).
+
+*Your sister first:* sit to stand; the thigh squeeze; the bridge's neck and hips; the side-lying hip; the knee's ligaments, above all the lower part of the MCL, which is drawn by hand.
+
 **Package 1.4b-1, the figure's data and the simple drawing, is built (22 Dec 2026),** on `working` (this entry's commit). It is finished when the owner approves the look and it has played smoothly on the owner's mother's phone.
 
 *What works* (`npm run gallery`, "Muscle colours"; no screen of the app shows it until S.2):
