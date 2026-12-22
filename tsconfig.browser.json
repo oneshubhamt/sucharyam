@@ -3,6 +3,6 @@
   "compilerOptions": {
     "lib": ["ES2022", "ESNext.Temporal", "DOM", "DOM.Iterable"]
   },
-  "include": ["source/**/*.ts"],
+  "include": ["source/**/*.ts", "content/**/*.d.ts"],
   "exclude": ["source/worker/**", "**/*.test.ts"]
 }

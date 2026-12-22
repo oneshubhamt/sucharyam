@@ -50,7 +50,7 @@ export const KIT_BUNDLING = {
   charset: 'utf8',
   legalComments: 'none',
   assetNames: '[name]-[hash]',
-  loader: { '.woff2': 'file' },
+  loader: { '.woff2': 'file', '.bin': 'file', '.webp': 'file' },
   plugins: [tokensPlugin],
   metafile: true,
   write: true,

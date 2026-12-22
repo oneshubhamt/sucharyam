@@ -315,7 +315,7 @@ The SVG drawing of package 1.4b-1 stays until the new figure has run well on a r
 ### When
 
 - **Package 1.4b-1** (built): the skeleton and its named joints, poses as data, the motion code, and the first, flat drawing.
-- **Package 1.4b-2, the one figure,** straight after 1.9 and before S.2a (session, 22 Dec 2026, since the study's exercises are shown with it; before, it came after the gym screens): the woman and the man, Simple, with bed, chair, towel, close-ups, turn and zoom. Detailed joins it as a choice once the owner's sister has checked it, and holds nothing else up. Size and smoothness are checked on a modest Android phone and an iPhone.
+- **Package 1.4b-2, the one figure,** next, before S.2a (owner, 22 Dec 2026, since the study's exercises are shown with it; before, it came after the gym screens): the woman and the man, Simple, with bed, chair, towel, close-ups, turn and zoom. Detailed joins it as a choice once the owner's sister has checked it, and holds nothing else up. Size and smoothness are checked on a modest Android phone and an iPhone.
 - **Package 1.6** uses the same figure for its muscle map.
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).

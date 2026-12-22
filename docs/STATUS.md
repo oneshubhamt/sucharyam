@@ -25,9 +25,9 @@ This is close to an iPhone, not one: the owner's own try on a phone still matter
 
 **Ready for the study (owner, 22 Dec 2026):** the session record now holds the versions shown and how much was done, and the app can be staged for the study's own address. The third accepted change, a simple export, is part of S.2b.
 
-**The order of work** (owner, 22 Dec 2026; the first two added the same day, session): **1.9** (encryption), **1.4b-2** (the one figure), **S.2a, S.2b, S.2c**, then **2.1** (your mother starts), **S.3** (the pilot), **1.5, 1.6, 1.8** (the gym), then the rest of phases 2 to 5.
+**The order of work** (owner, 22 Dec 2026): **1.4b-2** (the one figure, into the app), **1.9** (encryption), **S.2a, S.2b, S.2c**, then **2.1** (your mother starts), **S.3** (the pilot), **1.5, 1.6, 1.8** (the gym), then the rest of phases 2 to 5.
 
-**Next: 1.9, encryption.** It waits on nobody, and has to come before anyone's real records. Then 1.4b-2, whose trial is done and waits for your look and your sister's check; its source is in [figure-trial/](figure-trial/README.md). Only S.2c needs your sister's exercise list. If S.2c has to wait, 1.5 can be built meanwhile.
+**Next: 1.4b-2, the figure,** from its trial ([figure-trial/](figure-trial/README.md)). The owner chose to bring it in now and put right what looks odd along the way. Seen by the owner in the trial: arms oddly thin or cut off, and bodies not resting properly on the bed or chair; so the package adds checks of every resting part and of limb thickness, on all four people. It keeps no health records, so it may come before **1.9, encryption,** which still comes before anyone's real records. Only S.2c needs your sister's exercise list.
 
 ## Waiting on the owner
 
@@ -80,7 +80,7 @@ Each package is one session's work. To start one, write: "Build package 1.N of d
 
 ### The owner's sister's study (owner, 16 Dec 2026)
 
-1.7, S.1 and 1.4b-1 are built. Next come 1.9 and 1.4b-2, then S.2a, S.2b, S.2c, 2.1 (the mother, who shares its design) and S.3, before the gym screens (owner, 16 and 22 Dec 2026), so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package S.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada. The study uses the figure in Simple for its demonstrations; it needs neither OpenSim nor the Care workspace. **Kannada review:** each package's new Kannada lines are listed in its entry in [HISTORY](HISTORY.md) when it is done, for the owner's reviewer.
+1.7, S.1 and 1.4b-1 are built. Next come 1.4b-2 and 1.9, then S.2a, S.2b, S.2c, 2.1 (the mother, who shares its design) and S.3, before the gym screens (owner, 16 and 22 Dec 2026), so the study's ethics committee can see the app in about mid-March 2027. To start one, write: "Build package S.N of docs/STATUS.md." Each reads [RESEARCH.md](RESEARCH.md) first. Phones only (Android and iPhone), in English, Hindi and Kannada. The study uses the figure in Simple for its demonstrations; it needs neither OpenSim nor the Care workspace. **Kannada review:** each package's new Kannada lines are listed in its entry in [HISTORY](HISTORY.md) when it is done, for the owner's reviewer.
 
 | Package | Builds | Read first | Done when |
 |---|---|---|---|
