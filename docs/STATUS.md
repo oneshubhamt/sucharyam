@@ -4,11 +4,13 @@ Kept by each session, at its end. Newest note first. The plan is in [PLAN.md](PL
 
 ## Now
 
-**The Hindi and Kannada words are reviewed blind, and always will be (owner, 22 Dec 2026),** on `working` (this entry's commit). The procedure is [LANGUAGE](LANGUAGE.md); `tests/word-review.test.ts` fails on any line whose wording, or whose English, has not been through it; `npm run words` says what is left. Its first full run changed 71 of 114 Hindi lines and 68 of 114 Kannada ones, looked at on the real screens at 390 px in the light theme. `npm run check` passes.
+**The Hindi and Kannada words are reviewed blind, and always will be (owner, 22 Dec 2026),** on `working` (this entry's commit). The procedure is [LANGUAGE](LANGUAGE.md); `tests/word-review.test.ts` fails on any line whose wording, or whose English, has not been through it; `npm run words` says what is left. Its first full run changed 71 of 114 Hindi lines and 68 of 114 Kannada ones, looked at on the real screens at 390 px in the light theme. A second round then settled the lines still in doubt (4 Hindi and 8 Kannada changed; planted faults caught: plain 8 of 8, subtle 19 of 20). `npm run check` passes.
+
+**These words are final for now (owner, 22 Dec):** building goes on without waiting for the native readers; their corrections come in as small edits.
 
 *For the owner:*
 
-- **The native readers' round is still to do, in both languages,** starting with the lines the reviewers could not agree on ([LANGUAGE](LANGUAGE.md), "The first full run"). Until it is done, no patient is given the app in Kannada.
+- **The native readers' round is under way, arranged by the owner, in both languages,** starting with the lines the reviewers could not agree on ([LANGUAGE](LANGUAGE.md), "The first full run"). Until it is done, no patient is given the app in Kannada.
 - **The Simple presentation's Hindi name stays सरल** (owner, 22 Dec), though every reviewer chose आसान.
 
 *Also:* a data test that waited a fixed 10 ms could fail on a busy computer; it now waits for turns of the event loop.

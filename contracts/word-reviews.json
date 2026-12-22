@@ -132,7 +132,7 @@
     },
     "section.workout.line": {
       "en": "Your workout will be here: log a set, repeat the last one, or type it.",
-      "text": "आपकी कसरत यहाँ दिखेगी: सेट जोड़ें, पिछला सेट दोहराएँ, या टाइप करें।",
+      "text": "आपकी कसरत यहाँ दिखेगी: सेट लिखें, पिछला सेट दोहराएँ, या टाइप करें।",
       "blind": "2026-12-22"
     },
     "section.muscle-map": {
@@ -192,7 +192,7 @@
     },
     "simple.partly": {
       "en": "Did some",
-      "text": "थोड़ा हुआ",
+      "text": "थोड़ा हो गया",
       "blind": "2026-12-22"
     },
     "simple.not-today": {
@@ -287,7 +287,7 @@
     },
     "settings.who.line": {
       "en": "This changes the screens, Today and the text size.",
-      "text": "इसे बदलने से ऐप की स्क्रीनें, ‘आज’ में दिखने वाली चीज़ें और अक्षरों का साइज़ बदल जाएगा।",
+      "text": "इसे बदलने से ऐप की स्क्रीनें, ‘आज’ में दिखने वाली चीज़ें और अक्षरों का साइज़ बदल जाएँगे।",
       "blind": "2026-12-22"
     },
     "settings.readOnly": {
@@ -417,7 +417,7 @@
     },
     "undo.failed": {
       "en": "Not undone: it changed since.",
-      "text": "पहले जैसा नहीं हो सका: इस बीच यह बदल गया था।",
+      "text": "पहले जैसा नहीं हो पाया: इसे बाद में फिर बदला गया है।",
       "blind": "2026-12-22"
     },
     "save.failed": {
@@ -664,7 +664,7 @@
     },
     "place.more": {
       "en": "More",
-      "text": "ಇತರ",
+      "text": "ಇತರೆ",
       "blind": "2026-12-22"
     },
     "place.food.line": {
@@ -694,7 +694,7 @@
     },
     "section.slots.line": {
       "en": "Your slots will be here, the one due now first.",
-      "text": "ದಿನದ ಯಾವ ಸಮಯಕ್ಕೆ ಏನು ಎಂಬುದು ಇಲ್ಲಿ ಬರಲಿದೆ. ಈಗಿನದು ಮೊದಲು ಕಾಣುತ್ತದೆ.",
+      "text": "ಯಾವ ಸಮಯಕ್ಕೆ ಏನು ತಿನ್ನಬೇಕು, ಏನು ಮಾಡಬೇಕು ಎಂಬುದು ಇಲ್ಲಿ ಬರಲಿದೆ. ಈಗಿನದು ಮೊದಲು ಕಾಣುತ್ತದೆ.",
       "blind": "2026-12-22"
     },
     "section.workout": {
@@ -724,7 +724,7 @@
     },
     "section.week-plan.line": {
       "en": "Your plan for the week, by muscle, will be here.",
-      "text": "ಯಾವ ಸ್ನಾಯುವಿಗೆ ಯಾವ ವ್ಯಾಯಾಮ ಎಂಬ ವಾರದ ಯೋಜನೆ ಇಲ್ಲಿ ಬರಲಿದೆ.",
+      "text": "ಯಾವ ಸ್ನಾಯುವಿಗೆ ಯಾವ ವ್ಯಾಯಾಮ ಎಂಬ ಈ ವಾರದ ಯೋಜನೆ ಇಲ್ಲಿ ಬರಲಿದೆ.",
       "blind": "2026-12-22"
     },
     "section.nutrients": {
@@ -939,7 +939,7 @@
     },
     "setup.none": {
       "en": "None",
-      "text": "ಇಲ್ಲ",
+      "text": "ಯಾವುದೂ ಇಲ್ಲ",
       "blind": "2026-12-22"
     },
     "setup.held": {
@@ -999,7 +999,7 @@
     },
     "start.choose": {
       "en": "Who is using Sucharyam?",
-      "text": "Sucharyam ಬಳಸುತ್ತಿರುವವರು ಯಾರು?",
+      "text": "ನಿಮ್ಮ ಹೆಸರು ಆರಿಸಿ",
       "blind": "2026-12-22"
     },
     "start.cleared": {
@@ -1024,12 +1024,12 @@
     },
     "start.stopped.damaged": {
       "en": "The saved data is damaged. Nothing was changed.",
-      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿ ಹಾಳಾಗಿದೆ. ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
+      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿ ಹಾಳಾಗಿದೆ. ಆ್ಯಪ್ ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
       "blind": "2026-12-22"
     },
     "start.stopped.old-layout": {
       "en": "The saved data is laid out in a way this version cannot read. Nothing was changed.",
-      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಈ ಆವೃತ್ತಿಗೆ ಓದಲು ಆಗುವುದಿಲ್ಲ. ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
+      "text": "ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿ ಬೇರೆ ರೀತಿಯಲ್ಲಿದೆ. ಆ್ಯಪ್‌ನ ಈ ಆವೃತ್ತಿಗೆ ಅದನ್ನು ಓದಲು ಆಗುವುದಿಲ್ಲ. ಆ್ಯಪ್ ಏನನ್ನೂ ಬದಲಿಸಿಲ್ಲ.",
       "blind": "2026-12-22"
     },
     "start.stopped.blocked": {
@@ -1064,7 +1064,7 @@
     },
     "start.incomplete": {
       "en": "Some of these settings are missing, so Sucharyam cannot show them.",
-      "text": "ಕೆಲವು ಸೆಟ್ಟಿಂಗ್ಸ್ ಸಿಗುತ್ತಿಲ್ಲ, ಹಾಗಾಗಿ Sucharyam ಆ್ಯಪ್‌ಗೆ ಯಾವ ಸೆಟ್ಟಿಂಗ್ಸ್ ಅನ್ನೂ ತೋರಿಸಲು ಆಗುತ್ತಿಲ್ಲ.",
+      "text": "ಈ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಕೆಲವು ಸಿಗುತ್ತಿಲ್ಲ, ಹಾಗಾಗಿ ಇವನ್ನು ತೋರಿಸಲು Sucharyam ಆ್ಯಪ್‌ಗೆ ಆಗುತ್ತಿಲ್ಲ.",
       "blind": "2026-12-22"
     },
     "notice.read-only": {

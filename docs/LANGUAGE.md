@@ -84,6 +84,8 @@ All 114 lines in each language. 71 Hindi and 68 Kannada lines changed. The Hindi
 
 What it found that one careful writer had not: अध्ययन की तैयारी and ಅಧ್ಯಯನದ ಸಿದ್ಧತೆ ("study setup") read as preparing for an exam; ತಿಳಿ ("light") reads as "know!"; "within a year" allowed only the year ahead, though the app accepts a past date too; "hospital number" was heard as the hospital's phone number, which defeats the privacy warning; लिफ़्ट is an elevator; and marks for "still to come" sounded overdue.
 
+**A second round the same day (owner: settle the words now, and let the readers' corrections come later)** took the lines the judges had split on or a last reader had doubted, 24 Hindi and 28 Kannada, past two fresh judges a language, at high effort, with seven planted faults each, five of them subtle. Plain faults caught: 8 of 8. Subtle: 19 of 20 (one Hindi judge passed over "steps taken" in place of steps walked). It changed 4 Hindi and 8 Kannada lines, read back blind without a fault. In all, 73 Hindi and 69 Kannada lines now differ from before the first run.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
@@ -94,7 +96,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `simple.study-door` | ಫಿಸಿಯೋ ಅವರಿಗೆ; फ़िज़ियो के लिए | ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಅವರಿಗೆ; फ़िज़ियोथेरेपिस्ट के लिए |
 | `simple.door.back` | वापस मेरा दिन दिखाएँ | वापस मेरे दिन पर |
 | `place.food` | ಆಹಾರ | ಊಟ |
-| `place.more` | ಇತರ | ಇನ್ನಷ್ಟು |
+| `place.more` | ಇತರೆ | ಇತರ |
+| `start.choose` | ನಿಮ್ಮ ಹೆಸರು ಆರಿಸಿ | Sucharyam ಬಳಸುತ್ತಿರುವವರು ಯಾರು? |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
 ## Exercises (from package S.2)
