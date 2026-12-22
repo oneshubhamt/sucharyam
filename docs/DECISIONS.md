@@ -128,6 +128,7 @@ Newest last. Reversals are marked.
 | 22 Dec 2026 | **Several agents work on a task where that makes it better** (owner), above all for design, for whatever could harm, and for content in quantity. The rules are in [BUILD §3](BUILD.md), and the packages it suits in [STATUS §2](STATUS.md). |
 | 22 Dec 2026 | **The owner's working rules, first used with another agent, adopted after judging them** (owner asked; session): CLEER; passes of audit, objectives, build, check and targeted QA, with full QA when changes are substantial; no dead or doubled code; a lean towards action; assumptions stated. The rule against handing over HTML files was for that other agent only (owner). *Fitted to this project:* every automatic check still runs before every push; clean-up stays within what a pass touches; acting on assumptions stops where AGENTS.md says to ask; "do not second-guess" means not reopening what is settled without evidence, never skipping a check. |
 | 22 Dec 2026 | **In Detailed, people wear a plain top and mid-thigh shorts; in Simple, the muscle glow is marigold, not orange** (session, from the critics' findings and the owner's "appropriate and decent"). A see-through knee opens from the exercises that work it. |
+| 22 Dec 2026 | **Detailed offers Clothed or Anatomical** (owner), after seeing the trial. Clothed stays the default (session). |
 
 ### Open
 
