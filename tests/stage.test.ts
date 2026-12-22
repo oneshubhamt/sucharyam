@@ -33,7 +33,7 @@ describe('the staged folder', () => {
   it('names the project, the release and the commit', () => {
     assert.deepEqual(JSON.parse(read('.firebaserc')), { projects: { default: 'sucharyam' }, targets: { sucharyam: { hosting: { family: ['sucharyam'] } } } });
     const record: unknown = JSON.parse(read('release.json'));
-    assert.deepEqual(record, { release: built.release, commit: COMMIT, project: RELEASE_CONFIG.firebaseProject, site: RELEASE_CONFIG.sites.family, files: built.files });
+    assert.deepEqual(record, { release: built.release, commit: COMMIT, project: RELEASE_CONFIG.projects.family, files: built.files });
     assert.ok(read('public/index.html').includes(`<meta name="release" content="${built.release}" />`));
     assert.match(built.release, /^\d+\.\d+\.\d+\+[a-f0-9]{16}$/u);
   });
@@ -45,15 +45,16 @@ describe('the staged folder', () => {
   });
 
   it("reaches one address only: the study's never carries the family's, nor the other way round", () => {
-    const { firebaseProject, sites } = RELEASE_CONFIG;
-    assert.equal(new Set(Object.values(sites)).size, HOSTING_TARGETS.length, 'each has a site of its own');
-    for (const site of Object.values(sites)) assert.match(site, /^[a-z0-9](?:[a-z0-9-]{0,28}[a-z0-9])?$/u, 'a site id Firebase takes');
+    const { projects } = RELEASE_CONFIG;
+    assert.deepEqual(projects, { family: 'sucharyam', study: 'swasthos' }, 'the addresses the owner chose');
+    assert.equal(new Set(Object.values(projects)).size, HOSTING_TARGETS.length, 'each has a project of its own');
     for (const target of HOSTING_TARGETS) {
       const config: unknown = JSON.parse(JSON.stringify(firebaseConfig(built, target)));
       assert.ok(typeof config === 'object' && config !== null && 'hosting' in config);
       assert.ok(typeof config.hosting === 'object' && config.hosting !== null && 'target' in config.hosting, 'one address, not a list');
       assert.equal(config.hosting.target, target);
-      assert.deepEqual(firebaseProjects(target), { projects: { default: firebaseProject }, targets: { [firebaseProject]: { hosting: { [target]: [sites[target]] } } } });
+      const project: string = projects[target];
+      assert.deepEqual(firebaseProjects(target), { projects: { default: project }, targets: { [project]: { hosting: { [target]: [project] } } } });
     }
   });
 

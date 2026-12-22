@@ -264,6 +264,36 @@ describe('the study setup', () => {
     }, PHONE);
   });
 
+  it('keeps a tap that is under way when the undo line comes up over it', async () => {
+    await journey(async (context) => {
+      const page = await firstRun(context, 'en');
+      await toSetup(page);
+      await page.fill('#study-code', 'TKR-012');
+      await page.evaluate(() => {
+        // The finger goes down on Change in the moment it appears, before the undo line does.
+        const seen = new MutationObserver(() => {
+          const change = document.querySelector('#setup-change');
+          if (change === null) return;
+          seen.disconnect();
+          change.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, isPrimary: true, button: 0 }));
+        });
+        seen.observe(document.body, { subtree: true, childList: true });
+      });
+      await page.tap('#setup-save');
+      await page.waitForSelector('#setup-change');
+      await page.waitForTimeout(500);
+      assert.equal(await page.locator('#undo').count(), 0, 'the line waits for the finger');
+      const top = await page.evaluate(() => {
+        const box = document.querySelector('#setup-change')?.getBoundingClientRect();
+        if (box === undefined) return null;
+        return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('button')?.id;
+      });
+      assert.equal(top, 'setup-change', 'nothing covers what is pressed');
+      await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerup', { isPrimary: true })));
+      await page.waitForSelector('#undo');
+    }, PHONE);
+  });
+
   it("shows a newer version's setup as held, and offers no way to write over it", async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');

@@ -83,10 +83,10 @@ export function firebaseConfig(built: Pick<BuildResult, 'bootHash'>, target: Hos
   return { hosting: { target, public: 'public', ignore: ['firebase.json', '**/.*', '**/node_modules/**'], headers: headerRules(built.bootHash) } };
 }
 
-/** `.firebaserc`: the project, and which of its sites the one address is. */
+/** `.firebaserc`: the address's own project, and its own site there, which has the project's name. */
 export function firebaseProjects(target: HostingTarget): object {
-  const { firebaseProject, sites } = RELEASE_CONFIG;
-  return { projects: { default: firebaseProject }, targets: { [firebaseProject]: { hosting: { [target]: [sites[target]] } } } };
+  const project = RELEASE_CONFIG.projects[target];
+  return { projects: { default: project }, targets: { [project]: { hosting: { [target]: [project] } } } };
 }
 
 function isRecord(value: unknown): value is Readonly<Record<string, unknown>> {

@@ -87,7 +87,7 @@ export class AppShell {
   /** How many changes are still being saved, and the undo label of the last of them that wrote anything. */
   private saving = 0;
   private wrote: TextKey | null = null;
-  /** Resolves once nothing on the screen is pressed: a control drawn anew under a finger would lose its tap. */
+  /** Resolves once nothing is pressed: a control drawn anew under a finger, or covered by the undo line, would lose its tap. */
   private released: Promise<void> = Promise.resolve();
 
   private readonly noticesArea = el('div', { class: 'notices' });
@@ -147,7 +147,7 @@ export class AppShell {
 
   private watchPresses(): void {
     let release: (() => void) | null = null;
-    this.main.addEventListener('pointerdown', (event) => {
+    this.parts.container.addEventListener('pointerdown', (event) => {
       if (!event.isPrimary || event.button !== 0 || release !== null) return;
       this.released = new Promise((done) => {
         release = done;
@@ -166,6 +166,7 @@ export class AppShell {
   /** Reads the settings and the study setup again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
     const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
+    await this.released;
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
     if (stored === null || this.saving > 0) return;
     this.settings = stored;
@@ -177,7 +178,8 @@ export class AppShell {
   }
 
   /** A new version is ready: says so in one line, even if the line for an earlier one was closed. */
-  offerUpdate(): void {
+  async offerUpdate(): Promise<void> {
+    await this.released;
     this.updateClosed = false;
     this.drawNotices();
   }
@@ -287,6 +289,7 @@ export class AppShell {
     }
     if (this.saving > 0) return;
     await this.follow();
+    await this.released;
     if (this.wrote === null) this.drawFoot();
     else this.offerUndo(this.wrote);
   }
@@ -316,9 +319,20 @@ export class AppShell {
     this.undoLabel = label;
     clearTimeout(this.undoTimer);
     this.undoTimer = setTimeout(() => {
-      this.undoLabel = null;
-      this.drawFoot();
+      this.endUndo(label).catch((error: unknown) => {
+        this.parts.report('undo', error);
+      });
     }, RULES.undoSeconds * 1000);
+    this.drawFoot();
+  }
+
+  /** Takes the undo line away when its time is up, but not from under a finger already on it. */
+  private async endUndo(label: TextKey): Promise<void> {
+    const timer = this.undoTimer;
+    await this.released;
+    // Pressed, or offered again for a later change, while it waited.
+    if (this.undoTimer !== timer || this.undoLabel !== label) return;
+    this.undoLabel = null;
     this.drawFoot();
   }
 

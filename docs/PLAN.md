@@ -241,7 +241,7 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 ### Facts
 
-Done, partly or not today, with the optional pain faces, the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)).
+Done, partly or not today, with the optional pain faces, the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)). **After "partly", the app asks how many sets,** as large numbers to tap, never typed, with "did some" always beside them for whoever can't recall (owner, 22 Dec 2026). A dose of one set has nothing to count, so there it is not asked (session, for the owner's sister to confirm).
 
 ### The figure (owner, 13 and 16 Dec 2026)
 

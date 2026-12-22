@@ -150,7 +150,9 @@ async function showPerson(app: App, started: Ready): Promise<void> {
 function offerUpdate(app: App): void {
   if (!app.updates.ready) return;
   if (app.open.shell !== null) {
-    app.open.shell.offerUpdate();
+    app.open.shell.offerUpdate().catch((error: unknown) => {
+      report(app, 'update', error);
+    });
     return;
   }
   if (app.page.dataset['start'] === 'first-run') return;

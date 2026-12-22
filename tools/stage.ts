@@ -40,10 +40,9 @@ export async function stageFirebase(folder: string, commit: string, target: Host
   fs.rmSync(stage, { recursive: true, force: true });
 
   const built = await buildApp({ outDir: path.join(stage, 'public') });
-  const { firebaseProject, sites } = RELEASE_CONFIG;
   fs.writeFileSync(path.join(stage, 'firebase.json'), json(firebaseConfig(built, target)), 'utf8');
   fs.writeFileSync(path.join(stage, '.firebaserc'), json(firebaseProjects(target)), 'utf8');
-  fs.writeFileSync(path.join(stage, 'release.json'), json({ release: built.release, commit, project: firebaseProject, site: sites[target], files: built.files }), 'utf8');
+  fs.writeFileSync(path.join(stage, 'release.json'), json({ release: built.release, commit, project: RELEASE_CONFIG.projects[target], files: built.files }), 'utf8');
 
   invariant(
     JSON.stringify(filesUnder(built.outDir)) === JSON.stringify(built.files.map((file) => file.path).sort()),
