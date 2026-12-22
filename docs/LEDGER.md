@@ -39,6 +39,7 @@
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
 | 28 | **Ask Z-Anatomy's makers** whether three of their muscles may be used in this app (Claude drafts the letter). Their licence asks that what is made from their shapes is shared on the same terms; a page of theirs, which only one of two readers could open, is said to ask the same of an app's code | You | Now, if the man is approved | Detailed is offered in the app |
+| 29 | **The bending knee:** is the movement right? Is the kneecap better 2 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? | You, then your sister | **Now:** the pictures were sent on 23 Dec | Sitting is built on it; her answers before Detailed is offered |
 
 ## Done
 
