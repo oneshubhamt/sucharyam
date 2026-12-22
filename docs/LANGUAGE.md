@@ -29,7 +29,7 @@ The owner's rule is the go-ahead to use separate agents for this. **Every line c
 3. **Read back blind.** One reader gets only the `bare` packet (our lines, numbered) and says in English what each plainly means, what pressing it would do, and any second reading. Every mismatch with what was meant is a fault.
 4. **Attack.** One critic gets the `full` packet and tries to prove each line wrong: meaning, bookish or stiff words, phrasing carried over from English or Hindi, grammar and spelling, an embarrassing or frightening second reading, coldness or blame, the wrong word for its place, one idea under two words. A needless change counts as a fault too.
 5. **Judge blind.** Where versions differ, two judges, one of them a different model, get them shuffled and unlabelled and choose. About one line in ten also carries a **planted fault** (a wrong meaning, a grammar slip, a stiff word). A judge who misses more than one planted fault in five is not trusted, and another is asked.
-6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list.
+6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list. The owner's word settles any line: सरल, the Simple presentation's name, is the owner's choice over the reviewers' आसान, so later reviews leave it.
 7. **Read the result back** (step 3 again, for the changed lines, by a new reader who also reads the whole list as one voice) and repair what is found.
 8. **Look** at the changed lines on the real screens at 390 px, in Simple at its text size: nothing cut, wrapped badly or misplaced.
 9. **Record:** `npm run words -- record hi blind 2026-12-22`, and in [STATUS](STATUS.md) what changed and what the reviewers could not agree on. Those lines go first to the native reader.
@@ -56,7 +56,7 @@ Three to five people over 60, one at a time, with the app on a phone. Point at a
 
 ## The first full run (22 Dec 2026)
 
-All 114 lines in each language. 72 Hindi and 68 Kannada lines changed. The Hindi had been through a lighter review on 13 Dec (one reviewer), and lines added since had not. All four judges caught all 12 planted faults, and the last readers, reading blind, understood every line as meant.
+All 114 lines in each language. 71 Hindi and 68 Kannada lines changed. The Hindi had been through a lighter review on 13 Dec (one reviewer), and lines added since had not. All four judges caught all 12 planted faults, and the last readers, reading blind, understood every line as meant.
 
 What it found that one careful writer had not: अध्ययन की तैयारी and ಅಧ್ಯಯನದ ಸಿದ್ಧತೆ ("study setup") read as preparing for an exam; ತಿಳಿ ("light") reads as "know!"; "within a year" allowed only the year ahead, though the app accepts a past date too; "hospital number" was heard as the hospital's phone number, which defeats the privacy warning; लिफ़्ट is an elevator; and marks for "still to come" sounded overdue.
 

@@ -1,5 +1,5 @@
 /**
- * Simple · आसान, for the owner's mother and the owner's sister's patients (PLAN §6): one scrolling day of
+ * Simple · सरल, for the owner's mother and the owner's sister's patients (PLAN §6): one scrolling day of
  * big cards, the strip of the day above them, very large text, no tab bar, no numbers, no settings in
  * sight. Settings sit behind the For family door at the very bottom. Every word it shows is a `simple.`
  * label, held to the word limit. Cheer is Lively; confetti only when the whole day is kept (DECISIONS,

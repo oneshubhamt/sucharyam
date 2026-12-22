@@ -8,7 +8,7 @@
  * for data (डेटा reads as an internet pack), वर्ज़न for version, सेटिंग, कसरत for exercise, मसल्स, वेट्स
  * for lifts (लिफ़्ट is an elevator), साइज़, लिस्ट, रिसर्च for the study (अध्ययन reads as schoolwork),
  * घरवाले for family, दबाना for tap, पहले जैसा करें for undo, प्लान for a plan. "This device" is यहाँ, or
- * फ़ोन या कंप्यूटर where यहाँ would point at nothing.
+ * फ़ोन या कंप्यूटर where यहाँ would point at nothing. The Simple presentation is सरल (owner).
  */
 
 import type { WordList } from './words.ts';
@@ -31,7 +31,7 @@ export const hi: WordList = {
   'presentation.gym.line': 'सेट जल्दी लिखें और अपनी तरक़्क़ी देखें।',
   'presentation.everything': 'सब कुछ',
   'presentation.everything.line': 'खाना, कसरत और पोषण, पूरी जानकारी के साथ।',
-  'presentation.simple': 'आसान',
+  'presentation.simple': 'सरल',
   'presentation.simple.line': 'बहुत बड़े अक्षर, और हर काम बस एक बार दबाने से।',
 
   'place.tabs': 'ऐप की स्क्रीनें',
