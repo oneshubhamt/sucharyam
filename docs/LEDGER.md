@@ -46,4 +46,4 @@
 | Date | What | Outcome |
 |---|---|---|
 | 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |
-| 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked seven muscles, found on 23 Dec; the corrected man is item 29* |
+| 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked eight muscles, found on 23 Dec; the corrected man is item 29* |
