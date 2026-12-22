@@ -53,7 +53,6 @@ Sessions may read, never write, any of the owner's repositories that a document 
 - **Lean towards action, and carry the task to its end.** Don't stop at describing what could be done, or at part of it, while there is a way forward.
 - **Make sensible assumptions that can be undone, say what they are, and go on.** Don't reopen what is settled without new evidence; do change course when evidence calls for it. This never overrides "Ask the owner first" above.
 - **Use several agents where they make the work better.** The owner has asked for this, so no session needs to ask again. When, how, and at what strength: [docs/BUILD.md](docs/BUILD.md) §3, "Several agents on one task".
-- **Never hand the owner an HTML file.** A page to look at is given as a private link; web files or code to keep, as a zip. Documents and pictures (Word, PDF, PNG) are sent as they are.
 
 ## How a session works
 
