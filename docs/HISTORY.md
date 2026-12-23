@@ -4,6 +4,53 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Package 1.9, encryption, is built (23 Dec 2026),** on `working` (this entry's commit). What waits on people: a try on a real iPhone, a restored backup above all ([LEDGER](LEDGER.md), item 30), and a native reader for five new lines.
+
+*What is there* ([SECURITY §3](SECURITY.md)):
+
+- **Every record, fact, setting and name is encrypted on the phone,** with a key of the person's own that the browser uses but hands to no script. Kinds, days and occurrences are stored as keyed codes, and every answer at one length.
+- **A missing, wrong or weak key stops the app and changes nothing.** No key is ever made for a database that exists.
+- **The device's list names nobody:** a person is a random id there, and their name is in their own database.
+- **The study's setup asks two things before the phone is handed over:** that it has a screen lock, and that the app was opened from its icon. Start-up names a browser that cannot encrypt.
+- **`localStorage` keeps one word,** light or dark, and the safety marker (owner, 23 Dec). The early script went from about 2,900 bytes to 257.
+
+*How it was made (several agents, BUILD §3):* one built the encryption, the session read all of it and made the rest; then two fresh ones, one of them a different model, set out to break it, each in its own copy.
+
+*What the attack on the encryption found.* Nothing was read without the key, and no changed entry was taken for true, in some 40,000 tries. Put right:
+
+- The page said nobody could tell which kind an entry is; it can be guessed, and SECURITY now says so.
+- The safety marker held the moment of the last save, which nothing used; it is gone.
+- A weaker key, or one that could be taken out, was accepted.
+- A name's bytes had no cap, so a very odd name showed its length.
+- The write transaction could have been handed readable entries by a later mistake; it now refuses them.
+- Several protections had no test that would notice their loss, the stored length above all; they have now.
+
+*What the attempt to lose data found.* No acknowledged save was lost or half made in 38 page closes, crashes and kills of the browser in mid-write, nor between two tabs. It proved six faults, all older than this package, now put right:
+
+- A first run left open in one tab made a second, empty person and hid the one set up in another.
+- A failed save looked saved if the database had also become unreadable.
+- Undoing the removal of a study setup hid a newer one.
+- While Firefox's question about keeping data stood unanswered, later saves could fail unseen.
+- Closing the app just after the first run could make it say that the browser had cleared the data.
+- An undo that failed could not be tried again, and gave the wrong reason.
+
+*Turned down, or left:* hiding which kind an entry is (it needs more room than the year has); a time limit on the browser's encryption, which no browser is known to hang; showing "the key is missing" and an offer to restore, which come with the saved file (S.2b): until then it says the records are damaged.
+
+*Proof:* `npm run check` passes on Node 26.12.1. The browser journeys pass in Chromium, and in Safari's engine on GitHub. Each new test was seen to fail without what it guards.
+
+| Budget | Now | Limit |
+|---|---|---|
+| A person's data after a year | 4.76 MB (3.85 before) | 5 MB |
+| Opening offline, slowed four times | 135 ms | 1,000 ms |
+| A tap answered, slowed four times | 57 ms | 100 ms |
+| The app's shell and Today, compressed | 43.5 KB | 150 KB |
+
+Reading a year of 6,000 facts takes about 0.75 second in Chromium slowed four times, a day's 7 to 49 ms (the builder's measure). *Not measured:* a real phone.
+
+*The tests, too:* two that failed by chance are mended. One closed the first visit before its fonts were kept (about one run in five, also before this package); one looked for a number that random bytes can spell.
+
+*Anyone who opened a test version before today* sees that its data is from an older version: clear the site's data in the browser.
+
 **The audit's faults are fixed (22 Dec 2026).** The owner asked for the plans, documents and app to be audited, then for its faults and documents to be put right:
 
 - **Every tap on the text size counts,** however fast, and on a phone the button stays under the finger as the text grows.

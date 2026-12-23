@@ -30,7 +30,7 @@
 | 17 | **Check each exercise as it moves:** position, range, what to avoid | Your sister, in person | In batches of about ten | A patient or your mother is given it |
 | 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |
 | 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter); not needed if we make the knee's ligaments ourselves ([ANATOMY §5](ANATOMY.md)) | You | Before the knee view goes in | The knee view ships |
-| 20 | **New words** in Hindi and Kannada, a package at a time | The native readers | At each package's end | As 6 and 7 |
+| 20 | **New words** in Hindi and Kannada, a package at a time. *Waiting now: the five lines the setup asks before the phone is handed over (`setup.before` to `setup.icon.why`)* | The native readers | At each package's end | As 6 and 7 |
 | 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
 | 22 | **When patients are reminded:** the usual times | Your sister | With reminders (step 4) | The pilot |
 | 23 | **Any teaching** for patients about the surgery | Your sister | By about January 2027 | The pilot |
@@ -38,6 +38,7 @@
 | 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
+| 30 | **Try the encrypted app on a real iPhone:** does it open quickly, and what happens after the phone is restored from a backup? The records may come back without their key; the app should then stop and say so | You, with an iPhone that can be restored | Once the app is online (item 12) | The pilot |
 | 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | You, then your sister | Now, with the next picture | Sitting is built on it; her answers before Detailed is offered |
 
 ## Done

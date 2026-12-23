@@ -55,7 +55,7 @@ What the setup changes on screen (doses shown, celebration calm, the door named 
 
 ### Undo
 
-The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`.
+The last command's inverse is held in memory for a few seconds (`RULES.undoSeconds`, eight, as in Practice Director; "Undo" at the foot of the screen). After that, the record itself can be edited. Undo checks that each entry is still as the command left it, so it never overwrites newer work, and it is a change like any other: the entries it restores get a new `rev`. A kind a person has only one of (`single`: the study setup, the name) is not brought back beside a newer one, which it would hide; S.2a needs the same rule for two sessions of one occurrence. An undo that could not be written, as on a full disk, can be tried again.
 
 ```ts
 type Text     = { en: string; hi?: string; kn?: string };   // kn: Kannada (owner, 16 Dec 2026)
@@ -92,10 +92,12 @@ The **device id** takes Study Director's form, `inst_<type>_<browser>_<first use
 
 - **One write path:** a command reads and decrypts, decides, encrypts, and then makes all its writes in one transaction, which first checks that nothing has changed since it read. Whole or not at all, with every value checked by its kind's codec. If something had changed it runs once more, so a command keeps nothing outside itself ([SECURITY §3](SECURITY.md)). Screens never touch the database.
 - **Tabs:** writes are serialised with Web Locks (`sucharyam` for the device's database, `sucharyam~<profile id>` for a person's), and other tabs are told of changes over `BroadcastChannel` (`sucharyam.changes`), so two tabs never interleave half a write. Where a browser has no Web Locks, each tab queues its own writes, and the check above catches another tab's. The lock is held until the write's storage-health marker and notice are out, so another tab's write cannot come between a commit and its marker.
-- **Persistent storage** is requested (`navigator.storage.persist()`) at the first real save. It is asked once per device, and the answer kept in the device's database. If refused, one plain line explains it.
+- **Persistent storage** is requested (`navigator.storage.persist()`) at the first real save. It is asked once per device, no save waits for the answer (Firefox asks the person), and it is kept in the device's database. If refused, one plain line explains it.
 - **Durable writes** of records, facts and settings ask for `durability: 'strict'` (as Revision Director does); high-frequency operational state uses the browser default.
 - **A change clock (epoch)** in `meta`, raised by one in every committed write. It is the basis for "this needs a backup" later (Study Director), and costs one integer now.
 - **Creation:** a fresh database creates its stores, its `meta` and its default settings in the same upgrade transaction. Afterwards, a missing `meta` is corruption: start-up stops plainly rather than inventing replacements (Revision Director).
+- **Nobody with data here is hidden or called cleared:** if the device's list is empty but a person the storage-health marker names has a database, a first run was cut off or the list alone was lost, and the next start puts them back on it. A first run left open in one tab opens the person made in another.
+- **A database closed under the app** (another tab upgraded it, or the browser ended the connection) can neither save nor read, so the page starts again by itself. A change that was not saved is never left on the screen.
 - **Layout version vs. format numbers:** the IndexedDB layout version and each kind's format number are separate. The release string is provenance, never a compatibility gate.
 
 ### Encrypted at rest (package 1.9; owner, 22 Dec 2026)
