@@ -25,10 +25,9 @@
 
 | | What | Who | When | Before |
 |---|---|---|---|---|
-| 15 | **The man standing still:** is any muscle in the wrong place or the wrong shape? He is whole now, and all from the free library or made by us | You, then your sister | **Now:** the pictures were sent on 23 Dec | Detailed is offered in the app |
 | 16 | **The figure's look and smoothness** on your phone: all ten exercises, on each of the four people | You | **Now:** the private page was made anew on 23 Dec | Drawing exercises in quantity |
 | 17 | **Check each exercise as it moves:** position, range, what to avoid; above all sitting down with the hands, and how far the hips bend there | Your sister, in person | **Now, the first ten,** on the same page | A patient or your mother is given it |
-| 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |
+| 18 | **Check the anatomy.** Now, the man standing: is any muscle or tendon in the wrong place or the wrong shape? Later the woman, and the inside of the knee | Your sister | **Now:** you have the pictures (23 Dec), and will show her | Detailed is offered in the app |
 | 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter); not needed if we make the knee's ligaments ourselves ([ANATOMY §5](ANATOMY.md)) | You | Before the knee view goes in | The knee view ships |
 | 20 | **New words** in Hindi and Kannada, a package at a time. *Waiting now: the five lines the setup asks before the phone is handed over (`setup.before` to `setup.icon.why`)* | The native readers | At each package's end | As 6 and 7 |
 | 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
@@ -39,12 +38,14 @@
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
 | 30 | **Try the encrypted app on a real iPhone:** does it open quickly, and what happens after the phone is restored from a backup? The records may come back without their key; the app should then stop and say so | You, with an iPhone that can be restored | Once the app is online (item 12) | The pilot |
-| 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | You, then your sister | Now, with the next picture | Sitting is built on it; her answers before Detailed is offered |
+| 29 | **Three questions about the knee:** does it bend rightly? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | Your sister | With 18; the bend only if the figure is to move (31) | Detailed is offered in the app |
+| 31 | **How far should the anatomical figure go?** Standing still, a man and a woman, turning, with the working muscles lit (recommended for now); or moving through every exercise, which is far more work ([ANATOMY §7](ANATOMY.md)) | You | Now; nothing waits for it | More work on Detailed |
 
 ## Done
 
 | Date | What | Outcome |
 |---|---|---|
+| 23 Dec 2026 | The corrected man standing still (was item 15) | You said he looks fine; any further corrections will come later. Your sister's check is item 18 |
 | 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |
-| 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked eight muscles, found on 23 Dec; the corrected man is item 29* |
+| 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked eight muscles, found on 23 Dec; the corrected man is the line above* |
 | 23 Dec 2026 | Asking Z-Anatomy's makers (was item 28) | Not needed: nothing of theirs goes into the app ([ANATOMY §3, §5](ANATOMY.md)) |

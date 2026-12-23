@@ -1,6 +1,6 @@
 # The figure's anatomy: what is there, what is missing, and where we depart from the library
 
-Audit of 23 Dec 2026, on paper: nothing on the figure was changed. The owner asked for the anatomy to be right in itself, not merely the same as the library, and for every departure to be written down. The list checked against was written from general anatomy, not from the library; the points marked with a number were checked in published sources (§6). **No physiotherapist has checked this page or the figure.**
+Audited on paper on 23 Dec 2026; the corrections it led to are in the standing man since the same day. The owner asked for the anatomy to be right in itself, not merely the same as the library, and for every departure to be written down. The list checked against was written from general anatomy, not from the library; the points marked with a number were checked in published sources (§6). **No physiotherapist has checked this page or the figure.**
 
 **Rule:** the library is a source, not the authority. Where good sources disagree with it, the figure follows them, and §4 says so in the same commit.
 
@@ -75,7 +75,7 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 
 - **Copying a Z-Anatomy shape, or redrawing it by tracing, still falls under its terms,** credited or not; leaving the credit out breaks them. So neither is done.
 - **Anatomy itself belongs to nobody.** Where a muscle starts, ends and runs can be taken from textbooks and papers, and a shape made from that on BodyParts3D's bones is ours. Whoever makes it works from those. **Z-Anatomy may be looked at, as any atlas may, to check the finished shape** (owner, 23 Dec 2026): if ours is plainly wrong, it is put right from a book or a paper. Its points, outlines and labels go into no file, and ours is never adjusted until it matches. (This is a working rule, not a lawyer's opinion.)
-- **To be made this way:** the nuchal ligament, to close a slit at the nape; the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones; later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
+- **To be made this way:** the nuchal ligament, which closes a slit at the nape, and the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones (both done, 23 Dec 2026); later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
 - **What stays owed:** one credit line for BodyParts3D on the app's About screen. No permission.
 
 ### How a shape of ours is shown to be right
@@ -101,11 +101,24 @@ Of 1 to 4 and 6, the abstracts were read, not the full papers. The knee's other 
 
 ## 7. What comes next, in this order
 
-The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's points put right (23 Dec 2026). He rests while *Simple* goes into the app (owner). Then:
+The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's points put right. **The owner approved him standing on 23 Dec 2026,** and may still send corrections; the owner's sister has not seen him yet ([LEDGER](LEDGER.md), item 18). He rests while *Simple* goes into the app (owner).
 
-1. The owner approves him standing.
-2. **The deep bend.** The knee is right to about 60 degrees only. At 90 and 120 the inner tendons drop past the joint and turn a corner round nothing, the biceps tendon crumples, the kneecap swings too far under, and vastus medialis no longer reaches it.
-3. The hip, for sitting; the arm raised; the woman.
-4. The deep trunk layer, with the first exercise that needs it. Ligaments in phase 5.
+**What each further step takes** (session's estimate, 23 Dec 2026, from the work so far):
+
+| Step | Effort | Why |
+|---|---|---|
+| The man standing in the app, turning, with an exercise's muscles lit | Small | He is made; the renderer that draws the clothed people needs a second kind of figure |
+| The woman standing | Moderate | No free female atlas exists, so she is shaped from him: pelvis, thigh angle, shoulders, chest, less bulk. Then a fresh reviewer, and the owner's sister |
+| Sitting: knee and hip bent to 90 degrees and more | Large | One knee has had three rounds and is right to about 60 degrees. The hip is harder: large muscles fold and stretch over it |
+| Raising the arm | Large | The shoulder blade glides and turns, and muscles slide under one another |
+| The back bending, then every exercise | Largest | Each joint must hold in every combination |
+
+**Recommended (session; the owner decides, LEDGER item 31):** make the first two, and stop there for now. The clothed person shows how an exercise is done; the still anatomical figure beside it shows which muscles do the work, and serves the gym's muscle map (package 1.6). Movement in Detailed then waits for phase 4 or 5.
+
+If he is to move, in this order:
+
+1. **The deep bend.** The knee is right to about 60 degrees only. At 90 and 120 the inner tendons drop past the joint and turn a corner round nothing, the biceps tendon crumples, the kneecap swings too far under, and vastus medialis no longer reaches it.
+2. The hip, for sitting; the arm raised.
+3. The deep trunk layer, with the first exercise that needs it. Ligaments in phase 5.
 
 **Small marks left standing:** soleus is only a narrow strip from straight behind; a pinhole under the jaw; small marks at trapezius' lowest tip; forearm and shin tendons begin along rather straight lines; pyramidalis is left out.

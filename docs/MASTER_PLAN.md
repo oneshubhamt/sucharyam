@@ -33,7 +33,7 @@
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
-| [figure-trial/](figure-trial/README.md) | The source of the 3D figure's trial, until package 1.4b-2 has built the figure |
+| [figure-trial/](figure-trial/README.md) | How the figure's bodies, clothes and glow are made, and the anatomical man; until those tools are part of the app's own |
 | [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md) | Today's gym tracker in `legacy/`, until package 1.8 retires it and them |
 
 ## In a new session

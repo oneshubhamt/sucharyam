@@ -299,7 +299,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **Harder:** Lower slowly to a count of five.
 - **Needs at home:** A firm chair or a high bed edge.
 - **In leaflets:** 4 of 31. Research: [15, 40, 41]
-- **For the picture:** Already drawn (package 1.4b-1); needs the raised seat and a version with hands.
+- **For the picture:** Made (package 1.4b-2), in two versions: from a raised seat with the hands, and without them.
 
 ### 15. Heel raises, holding on (in the suggested day)
 

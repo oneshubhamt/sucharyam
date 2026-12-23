@@ -153,8 +153,8 @@ If a copy of an unfinished save is ever kept here for emergencies, it is encrypt
 | App code and styles | Built files on Firebase, kept by the service worker for offline use in Cache Storage (`sucharyam.app-<fingerprint>`, one cache per version), never data ([BUILD §2](BUILD.md)) |
 | Fonts | `woff2` files in the repo with their licences, served by us |
 | Library content (nutrients, foods, dishes, exercises, plans, reference tables) | `content/` as typed TypeScript or JSON, validated by tests, built into files loaded per screen, cached offline |
-| The figure: today's SVG drawing, and from 1.4b-2 our own WebGL2 renderer ([PLAN §10](PLAN.md)) | `source/ui/art/` |
-| Poses and icons | `content/art/` |
+| The figure's renderer and player ([PLAN §10](PLAN.md)) | `source/ui/art/figure/` |
+| The figure's people and finished movements; the movements as written | `content/figure/`, `content/movements/` |
 | Personal data | IndexedDB per person |
 | Personal-use data packs (phase 3, optional) | IndexedDB `packs` store per person, imported from a file kept privately (since 16 Dec 2026 it may live in this private repository, in a folder the build never reads); never bundled into the public app ([NUTRITION §2](NUTRITION.md)) |
 | Light or dark for the first paint; storage health | `localStorage` |

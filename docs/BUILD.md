@@ -1,6 +1,6 @@
 # Build: the shape of the code, and how it is built and run
 
-Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; package 1.1 built the layout and the rules' checks (§1) and the toolchain, contracts, boot script and build (§2); package 1.2 added the composition root, the Temporal fallback, a fifth compiler project and the browser journeys; package 1.3 added the shell, the router, the screens' registries, the presets, first run, settings and the start-up capability check; package 1.4 added the design kit: tokens, fonts, components, charts, the gallery and the accessibility audit; package 1.7 added the manifest, icons, service worker, updates, hosting headers, staging and the launcher. Today's code, now in `legacy/`, is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; package 1.1 built the layout and the rules' checks (§1) and the toolchain, contracts, boot script and build (§2); package 1.2 added the composition root, the Temporal fallback, a fifth compiler project and the browser journeys; package 1.3 added the shell, the router, the screens' registries, the presets, first run, settings and the start-up capability check; package 1.4 added the design kit: tokens, fonts, components, charts, the gallery and the accessibility audit; package 1.7 added the manifest, icons, service worker, updates, hosting headers, staging and the launcher; package S.1 added Kannada and the study's setup; package 1.9 encrypted every record on the phone; and 1.4b-2, under way, has added the figure and the tools that work out its movements. Today's code, now in `legacy/`, is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
 
 ## 1. The shape of the code
 
@@ -30,8 +30,7 @@ source/
                  components.css, fonts/ (vendored), controls, surfaces, icons, charts/ (pure geometry and the
                  SVG renderers), routes, the word list (English, Hindi and Kannada),
                  and the development-only gallery
-  ui/art/        the figure's views behind one interface: the SVG drawing (package 1.4b-1), and
-                 from 1.4b-2 our own WebGL2 renderer (PLAN §10)
+  ui/art/        the figure, drawn by our own WebGL2 renderer: its player, camera and colours (PLAN §10)
   ui/places/     screens (today, food, training, body, more, settings) and Today's sections, each registered once
   ui/presentations/  gym, everything, simple (data only)
   worker/        the service worker (§2, Offline)
@@ -295,7 +294,7 @@ Health Director at commit `b0d5269` (branch `working`). It began as **Plate Log*
 - **Carried into `core/training` and `ui/art`:**
   - `agg`, `target`, `sug`, `streak`, `e1`, `stdAt`, `pct`, `pctG`, `dotsScore`, `formatPlates`, `parseQuickLog`, `matchQuickExercise`;
   - the strength tables, DOTS coefficients and pull-up thresholds;
-  - the procedural body SVG and region maps, as reference for the simple drawing, which is drawn from the new skeleton and pose data (DECISIONS, 16 Dec 2026);
+  - the procedural body SVG and region maps, as reference only: the figure of package 1.4b-2 is the new muscle map ([PLAN §10](PLAN.md));
   - the muscle groups (their colours are replaced by the approved calmer palette, PLAN §12);
   - about 90 library exercises;
   - the quotes.
