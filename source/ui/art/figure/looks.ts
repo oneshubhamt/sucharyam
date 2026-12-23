@@ -32,6 +32,8 @@ export const OUTER_LINE = 1.3;
 export const GREY = '#8d847c';
 /** Marigold: well away from every skin tone. Beside skin, orange or peach would look like bare skin. */
 export const WARM = '#fbbe2a';
+/** And where a muscle only helps, or is only starting: the same yellow, paler, so that it never fades into beige. */
+export const WARM_PALE = '#fbe08f';
 
 const SKIN = '#c8946e';
 

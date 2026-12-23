@@ -62,6 +62,8 @@ export interface Nearer {
   readonly view: View;
   /** Which upper corner it is in, where the right one would hide what moves; in a mirror, the other. */
   readonly corner?: 'left';
+  /** The muscle at work, not the movement: then where the leg began is not drawn. */
+  readonly shows?: 'muscle';
 }
 
 /** How far a picture may be turned and tilted, in degrees. Without `yaw` it turns all the way round. */

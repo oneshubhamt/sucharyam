@@ -35,16 +35,19 @@ export interface ChairSize {
 }
 /** How many degrees the end to be held slopes down, so that a hand that pushes on it need not fold back. */
 export const GRIP_SLOPES = 40;
+/** Where the front legs stand (z): at the seat's corners, or, where the arm rests are made to push up from, under the end of their level part. */
+export const frontLegAt = ({ front, restFront, grip }: Pick<ChairSize, 'front' | 'restFront' | 'grip'>): number => (grip === undefined ? Math.min(front - 3, restFront - 5) : restFront - 5);
 /** How far behind the seat the top of a chair's back leans. */
 export const BACK_LEANS = 5;
 
 /** A firm chair with a back and arm rests, facing forward. */
-export function chair({ front, seat, wide, deep, restOut, restHigh, restFront, grip }: ChairSize): readonly Piece[] {
+export function chair(size: ChairSize): readonly Piece[] {
+  const { front, seat, wide, deep, restOut, restHigh, restFront, grip } = size;
   const half = wide / 2;
   const behind = (by: number): number => front - by;
   const top = seat + 45;
   const leg = (x: number, foot: number, high: number, head = foot): Piece => ({ shape: rod([x, 0, behind(foot)], [x, high, behind(head)], 1.6, 1.9), ...WOOD });
-  const slat = (high: number, back: number, size: Vec, round: number): Piece => ({ shape: box([0, high, behind(deep + back)], size, round), ...WOOD });
+  const slat = (high: number, back: number, plank: Vec, round: number): Piece => ({ shape: box([0, high, behind(deep + back)], plank, round), ...WOOD });
   /** A length of arm rest, from here to there along its own slope from where it is highest. */
   const rest = (x: number, slope: number, from: number, to: number): Piece => {
     const middle = apply(aboutX(slope), [0, -ARM_REST.thick / 2, (from + to) / 2]);
@@ -54,10 +57,11 @@ export function chair({ front, seat, wide, deep, restOut, restHigh, restFront, g
   const restLong = restFront - behind(deep + 4);
   return [
     ...ENDS.flatMap((x) => [rest(x, 0, -restLong, 0), ...(grip === undefined ? [] : [rest(x, GRIP_SLOPES, -0.6, grip)])]),
-    ...ENDS.map((x) => leg(x * (half - 3), front - restFront + 5, restHigh - ARM_REST.thick + 0.8)),
+    ...ENDS.map((x) => leg(x * (half - 3), front - frontLegAt(size), restHigh - ARM_REST.thick + 0.8)),
     ...ENDS.map((x) => leg(x * (half - 3), deep - 1, top - 3, deep + BACK_LEANS)),
     { shape: box([0, seat - 5.5, behind(deep / 2)], [wide - 4, 5, deep - 5], 1.2), ...WOOD },
-    ...ENDS.map((x): Piece => ({ shape: rod([x * (half - 4), seat * 0.38, behind(5)], [x * (half - 4), seat * 0.38, behind(deep - 2)], 1.1), ...WOOD })),
+    // From the front legs to the back ones, one rail holding the seat and one below it.
+    ...ENDS.flatMap((x) => [[seat - 5.5, 1.7], [seat * 0.38, 1.1]].map(([high = 0, thick = 0]): Piece => ({ shape: rod([x * (half - 3), high, frontLegAt(size)], [x * (half - 3), high, behind(deep - 1 + (BACK_LEANS + 1) * (high / (top - 3)))], thick), ...WOOD }))),
     { shape: box([0, seat - 1.8, behind(deep / 2)], [wide, 4.4, deep], 2), ...SEAT },
     slat(top, BACK_LEANS, [wide + 1, 6.5, 3], 1.4),
     slat(seat + 26, 2.8, [wide - 7, 4.5, 2], 0.9),

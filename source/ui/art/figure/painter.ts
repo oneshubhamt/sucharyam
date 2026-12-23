@@ -12,7 +12,7 @@ import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
 import { MUSCLE_IDS } from '../../../domain/muscles.ts';
 import type { Shades } from '../../../domain/figure-showing.ts';
-import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, colourOf, type Look, type Working } from './looks.ts';
+import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, WARM_PALE, colourOf, type Look, type Working } from './looks.ts';
 import { LANE, LANES } from './lanes.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
@@ -301,6 +301,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       vector('lineColour', line);
       vector('skinColour', colourOf(look.skin));
       vector('workColour', colourOf(WARM));
+      vector('paleColour', colourOf(WARM_PALE));
       vector('shadowColour', SHADOW);
       vector('grey', [...colourOf(GREY), look.greying]);
       vector('parting', [features.parting, features.joints['left.eye'][2] - 11, 0, look.parted ? 1 : 0]);

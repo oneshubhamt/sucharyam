@@ -7,7 +7,7 @@ import { NONE, add, clamp, radians, type Vec } from '../../source/core/motion/sp
 import type { Shades } from '../../source/domain/figure-showing.ts';
 import type { Side } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints } from './body-points.ts';
-import { ARM_REST, BACK_LEANS, GRIP_SLOPES, bed, chair, cloth, counter, cushion, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
+import { ARM_REST, BACK_LEANS, GRIP_SLOPES, bed, chair, cloth, counter, cushion, frontLegAt, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
 import { placeFigure } from './pose.ts';
 import { holdsOf, settle, type Settled } from './settle.ts';
@@ -162,7 +162,7 @@ function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furni
   }
 
   const wide = (restOut + ARM_REST.half) * 2 - 3;
-  const legs = ([-1, 1] as const).flatMap((x) => [rests.size.restFront - 5, front - deep - 1].map((z) => {
+  const legs = ([-1, 1] as const).flatMap((x) => [frontLegAt({ front, ...rests.size }), front - deep - 1].map((z) => {
     const at = (y: number): Vec => [x * restOut, y, z];
     return [at(1), 1.7, at(9), 1.7] as const;
   }));

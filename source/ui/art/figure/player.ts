@@ -158,7 +158,7 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   const sharp = Math.min(SHARPEST, devicePixelRatio);
   const [across, down] = [Math.round(wide * sharp), Math.round(tall * sharp)];
   const [side, other] = showing.works;
-  const began = shot.nearer && side !== undefined && other === undefined ? { side, posed: posePerson(person, momentAt(track, showing.rate, person.body, 0).frame) } : undefined;
+  const began = shot.nearer && showing.nearer?.shows !== 'muscle' && side !== undefined && other === undefined ? { side, posed: posePerson(person, momentAt(track, showing.rate, person.body, 0).frame) } : undefined;
   drawOn(canvas, across, down, [
     {
       person,

@@ -30,7 +30,7 @@ export const SIDE_LEG_LIFT = movement({
   // The camera may not go so high that the nearer picture, already from above, goes over the top.
   turns: { yaw: [-40, 30], pitch: [18, 44] },
   // From above, where the muscle at the side of the hip is seen at work.
-  nearer: { at: 'left.hip', shift: [8, 0, 0], tall: 62, view: { yaw: 2, pitch: 70 }, corner: 'left' },
+  nearer: { at: 'left.hip', shift: [14, 0, 0], tall: 62, view: { yaw: 2, pitch: 70 }, corner: 'left', shows: 'muscle' },
   arrows: [
     { to: 'lifted', at: 'left.ankle', from: [13, 6, 0], way: [0, 14, 0] },
     { to: 'resting', at: 'left.ankle', from: [13, 20, 0], way: [0, -14, 0] },

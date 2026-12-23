@@ -18,7 +18,7 @@ export const BRIDGE = movement({
       hold: 3,
       effort: 1,
       backAsFirst: true,
-      pose: lying({ middle: { 'pelvis.tilt': -119, 'spine.flex': 24, 'neck.flex': 6 }, both: { ...KNEE_UP, 'hip.flex': 2, 'hip.abduct': 4, 'knee.flex': 74 } }),
+      pose: lying({ middle: { 'pelvis.tilt': -126, 'spine.flex': 24, 'neck.flex': 6 }, both: { ...KNEE_UP, 'hip.flex': -8, 'hip.abduct': 4, 'knee.flex': 77 } }),
     },
   ],
   contacts: [
@@ -35,8 +35,8 @@ export const BRIDGE = movement({
   view: { yaw: -82, pitch: 21 },
   turns: { yaw: [-295, -65], pitch: [8, 60] },
   arrows: [
-    { to: 'lifted', at: 'right.hip', from: [0, 21, 2], way: [0, 14, 0] },
-    { to: 'down', at: 'right.hip', from: [0, 35, 2], way: [0, -14, 0] },
+    { to: 'lifted', at: 'right.hip', from: [0, 24, 2], way: [0, 14, 0] },
+    { to: 'down', at: 'right.hip', from: [0, 40, 2], way: [0, -14, 0] },
   ],
   stills: ['down', 'lifted'],
 });

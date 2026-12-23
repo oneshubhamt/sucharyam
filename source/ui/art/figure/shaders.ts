@@ -62,7 +62,7 @@ in float vTrim, vFull, vLeft, vLeg;
 out vec4 colour;
 
 uniform vec4 flatColour;
-uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, shadowColour;
+uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, paleColour, shadowColour;
 uniform float lit, inside, mirrored, help;
 uniform vec2 only;
 uniform int ground, sticks;
@@ -107,12 +107,17 @@ float shadowAt(vec3 q) {
 
 float most(vec4 v) { return max(max(v.x, v.y), max(v.z, v.w)); }
 
-/** How warm a point is: as the muscle that lies there most, with a paler line where two that are lit meet, so that each keeps its own shape. */
-float warmthAt() {
+/**
+ * How much of the glow is on a point, and how strong a yellow it is there: those of the muscle that lies there
+ * most. A paler line is left where two that are lit meet, so that each keeps its own shape.
+ */
+vec2 glowAt() {
   vec4 all_ = max(vWorking, vHelping);
   float first = most(all_), second = most(all_ - step(first, all_) * 9.);
-  float warm = max(most(vWorking) * vHeat.x, most(vHelping) * vHeat.y * help);
-  return smoothstep(.03, .88, warm) * mix(.22, 1., smoothstep(.0, .55, first - max(second, 0.)));
+  float hardest = most(vWorking), helper = most(vHelping);
+  float warm = hardest * vHeat.x >= helper * vHeat.y * help ? vHeat.x : vHeat.y * help;
+  float there = smoothstep(.03, .75, first) * mix(.22, 1., smoothstep(.0, .55, first - max(second, 0.)));
+  return vec2(there * smoothstep(0., .45, warm), warm);
 }
 
 void drawCloth(float trim) {
@@ -123,8 +128,9 @@ void drawCloth(float trim) {
     both(band.rgb * .66, band.rgb * .6, (1. - smoothstep(.05, .05 + edge, x)) * step(1.3, y));
   }
   if (warmed > 0.) { // a working muscle warms the cloth over it, mixed as light mixes, so blue or green cloth does not turn it to mud
-    float a = warmthAt();
-    vec3 gold = workColour * workColour;
+    vec2 glow = glowAt();
+    float a = glow.x;
+    vec3 yellow = mix(paleColour, workColour, smoothstep(.45, .95, glow.y)), gold = yellow * yellow;
     light = sqrt(mix(light * light, gold, a * .80));
     dark = sqrt(mix(dark * dark, gold * .66, a * .78));
   }

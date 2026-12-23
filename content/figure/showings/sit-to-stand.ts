@@ -36,8 +36,8 @@ export const SHOWN: Showings = {
    },
    {
     at: 'head',
-    from: [0, 22, 28],
-    way: [0, -16, 0],
+    from: [0, 24, 30],
+    way: [0, -13, -9],
     during: [8.45, 9.95]
    },
    {
@@ -126,8 +126,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [-22.46, 14.61, 8.74],
-     to: [-22.46, 14.61, -25.26],
+     from: [-23.46, 32.94, 10.74],
+     to: [-23.46, 32.94, -28.72],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [-23.46, 14.61, 10.74],
+     to: [-23.46, 14.61, -27.35],
      radius: 1.1,
      end: 1.1
     },
@@ -137,8 +148,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [22.46, 14.61, 8.74],
-     to: [22.46, 14.61, -25.26],
+     from: [23.46, 32.94, 10.74],
+     to: [23.46, 32.94, -28.72],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [23.46, 14.61, 10.74],
+     to: [23.46, 14.61, -27.35],
      radius: 1.1,
      end: 1.1
     },
@@ -348,8 +370,8 @@ export const SHOWN: Showings = {
    },
    {
     at: 'head',
-    from: [0, 22, 28],
-    way: [0, -16, 0],
+    from: [0, 24, 30],
+    way: [0, -13, -9],
     during: [8.45, 9.95]
    },
    {
@@ -438,8 +460,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [-22.75, 15.58, 12.01],
-     to: [-22.75, 15.58, -21.99],
+     from: [-23.75, 35.5, 14.01],
+     to: [-23.75, 35.5, -25.55],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [-23.75, 15.58, 14.01],
+     to: [-23.75, 15.58, -24.11],
      radius: 1.1,
      end: 1.1
     },
@@ -449,8 +482,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [22.75, 15.58, 12.01],
-     to: [22.75, 15.58, -21.99],
+     from: [23.75, 35.5, 14.01],
+     to: [23.75, 35.5, -25.55],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [23.75, 15.58, 14.01],
+     to: [23.75, 15.58, -24.11],
      radius: 1.1,
      end: 1.1
     },
@@ -660,8 +704,8 @@ export const SHOWN: Showings = {
    },
    {
     at: 'head',
-    from: [0, 22, 28],
-    way: [0, -16, 0],
+    from: [0, 24, 30],
+    way: [0, -13, -9],
     during: [8.45, 9.95]
    },
    {
@@ -750,8 +794,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [-22.83, 14.21, 7.78],
-     to: [-22.83, 14.21, -26.22],
+     from: [-23.83, 31.89, 9.78],
+     to: [-23.83, 31.89, -29.63],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [-23.83, 14.21, 9.78],
+     to: [-23.83, 14.21, -28.3],
      radius: 1.1,
      end: 1.1
     },
@@ -761,8 +816,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [22.83, 14.21, 7.78],
-     to: [22.83, 14.21, -26.22],
+     from: [23.83, 31.89, 9.78],
+     to: [23.83, 31.89, -29.63],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [23.83, 14.21, 9.78],
+     to: [23.83, 14.21, -28.3],
      radius: 1.1,
      end: 1.1
     },
@@ -968,8 +1034,8 @@ export const SHOWN: Showings = {
    },
    {
     at: 'head',
-    from: [0, 22, 28],
-    way: [0, -16, 0],
+    from: [0, 24, 30],
+    way: [0, -13, -9],
     during: [8.45, 9.95]
    },
    {
@@ -1058,8 +1124,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [-22.68, 15.58, 9.97],
-     to: [-22.68, 15.58, -24.03],
+     from: [-23.68, 35.5, 11.97],
+     to: [-23.68, 35.5, -27.6],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [-23.68, 15.58, 11.97],
+     to: [-23.68, 15.58, -26.16],
      radius: 1.1,
      end: 1.1
     },
@@ -1069,8 +1146,19 @@ export const SHOWN: Showings = {
    {
     shape: {
      is: 'rod',
-     from: [22.68, 15.58, 9.97],
-     to: [22.68, 15.58, -24.03],
+     from: [23.68, 35.5, 11.97],
+     to: [23.68, 35.5, -27.6],
+     radius: 1.7,
+     end: 1.7
+    },
+    light: '#d9c9b1',
+    line: '#94867a'
+   },
+   {
+    shape: {
+     is: 'rod',
+     from: [23.68, 15.58, 11.97],
+     to: [23.68, 15.58, -26.16],
      radius: 1.1,
      end: 1.1
     },

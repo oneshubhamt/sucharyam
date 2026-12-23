@@ -55,7 +55,7 @@ function sitToStand(withHands: boolean) {
       { to: 'leaning', at: 'head', from: [0, 12, 21], way: [0, -5, 14] },
       { to: 'rising', at: 'head', from: [0, 6, 24], way: [0, 14, 6] },
       { to: 'nearly up', at: 'head', from: [0, 6, 24], way: [0, 16, 0] },
-      { to: 'lowering', at: 'head', from: [0, 22, 28], way: [0, -16, 0] },
+      { to: 'lowering', at: 'head', from: [0, 24, 30], way: [0, -13, -9] },
       { to: 'sitting', at: 'head', from: [0, 20, 32], way: [0, -14, -6] },
     ],
     stills: ['seated', 'leaning', 'standing'],

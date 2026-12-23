@@ -20,13 +20,14 @@ export const SHOWN: Showings = {
   },
   nearer: {
    at: 'left.hip',
-   shift: [8, 0, 0],
+   shift: [14, 0, 0],
    tall: 62,
    view: {
     yaw: 2,
     pitch: 70
    },
-   corner: 'left'
+   corner: 'left',
+   shows: 'muscle'
   },
   cues: [
    {
@@ -215,13 +216,14 @@ export const SHOWN: Showings = {
   },
   nearer: {
    at: 'left.hip',
-   shift: [8, 0, 0],
+   shift: [14, 0, 0],
    tall: 62,
    view: {
     yaw: 2,
     pitch: 70
    },
-   corner: 'left'
+   corner: 'left',
+   shows: 'muscle'
   },
   cues: [
    {
@@ -409,13 +411,14 @@ export const SHOWN: Showings = {
   },
   nearer: {
    at: 'left.hip',
-   shift: [8, 0, 0],
+   shift: [14, 0, 0],
    tall: 62,
    view: {
     yaw: 2,
     pitch: 70
    },
-   corner: 'left'
+   corner: 'left',
+   shows: 'muscle'
   },
   cues: [
    {
@@ -604,13 +607,14 @@ export const SHOWN: Showings = {
   },
   nearer: {
    at: 'left.hip',
-   shift: [8, 0, 0],
+   shift: [14, 0, 0],
    tall: 62,
    view: {
     yaw: 2,
     pitch: 70
    },
-   corner: 'left'
+   corner: 'left',
+   shows: 'muscle'
   },
   cues: [
    {
