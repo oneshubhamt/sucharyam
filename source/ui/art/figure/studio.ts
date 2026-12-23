@@ -4,9 +4,6 @@
  * also on the graphics chip only once. If the browser takes the canvas away, the next picture makes a new one.
  */
 
-import type { MapPart, FigureLook, PersonId } from '../../../domain/figure-person.ts';
-import { lookOf, type Look, type LookPictures, type Working } from './looks.ts';
-import { paintMap } from './map.ts';
 import { painterFor, type Painter, type Scene } from './painter.ts';
 
 let canvas: HTMLCanvasElement | undefined;
@@ -43,28 +40,4 @@ export function drawOn(target: HTMLCanvasElement, width: number, height: number,
     target.height = height;
   } else paper.clearRect(0, 0, width, height);
   paper.drawImage(at.canvas, 0, at.canvas.height - height, width, height, 0, 0, width, height);
-}
-
-async function pictureAt(address: string): Promise<HTMLImageElement> {
-  const picture = new Image();
-  picture.src = address;
-  await picture.decode();
-  return picture;
-}
-
-export interface PictureFiles {
-  readonly face: string;
-  readonly detail: { readonly parts: string; readonly relief: string };
-}
-
-/** Fetches what a look is painted with, and paints its muscle map for the muscles at work. */
-export async function lookFor(id: PersonId, look: FigureLook, files: PictureFiles, parts: readonly MapPart[], working: Working, clothed: boolean): Promise<Look> {
-  const [face, map] = await Promise.all([
-    pictureAt(files.face),
-    look === 'simple'
-      ? undefined
-      : Promise.all([pictureAt(files.detail.parts), pictureAt(files.detail.relief)]).then(([drawn, relief]) => ({ ...paintMap(drawn, parts, working), relief })),
-  ]);
-  const pictures: LookPictures = map === undefined ? { face } : { face, map };
-  return lookOf(id, look, pictures, working, clothed);
 }

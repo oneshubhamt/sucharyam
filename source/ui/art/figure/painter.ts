@@ -10,8 +10,7 @@ import { outward } from '../../../core/motion/skeleton.ts';
 import { add, apply, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
-import type { Look, Picture } from './looks.ts';
-import { colourOf } from './map.ts';
+import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, colourOf, type Look, type Working } from './looks.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
 /** Something that stands or lies about the person. */
@@ -41,6 +40,7 @@ export interface Scene {
   readonly person: Person;
   readonly posed: PosedPerson;
   readonly look: Look;
+  readonly working: Working;
   readonly heat: Heat;
   readonly view: View;
   /** What is in the middle of the picture, and how many centimetres tall the picture is. */
@@ -76,7 +76,6 @@ const LAYERS: Readonly<Record<PartId, Layer>> = {
   shirt: { back: 0, fore: 1.4, cloth: true, face: null, warms: true },
   trousers: { back: 1.3, fore: 0.8, cloth: true, face: null, warms: true },
   hair: { back: 0.9, fore: 0.3, cloth: true, face: 'with', warms: false },
-  body: { back: 0, fore: -0.25, cloth: false, face: 'head', warms: true },
 };
 
 /** How deep the picture is, in centimetres either way. */
@@ -129,7 +128,7 @@ interface Sent {
   readonly corners: number;
   readonly glow: WebGLBuffer | null;
   /** The muscles its glow was last worked out for. */
-  glowing: Look['working'] | null;
+  glowing: Working | null;
 }
 
 interface How {
@@ -141,7 +140,6 @@ interface How {
   readonly cloth?: boolean;
   readonly face?: Layer['face'];
   readonly warms?: boolean;
-  readonly map?: boolean;
   readonly part?: PartId;
   readonly shadowed?: boolean;
   /** One flat colour, with nothing drawn on it. */
@@ -192,7 +190,6 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
   const boned = (rows: Float32Array): void => {
     gl.uniform4fv(place('bones'), rows);
   };
-  for (const [unitNumber, name] of ['mapColours', 'mapRelief', 'face', 'mapWork'].entries()) gl.uniform1i(place(name), unitNumber);
 
   const sent = new WeakMap<object, Sent>();
   /** A shape on the graphics chip, sent there the first time it is drawn. */
@@ -216,11 +213,10 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     column('position', mesh.positions, 3, []);
     column('normal', mesh.normals, 3, []);
     column('shading', mesh.shading ?? mesh.normals, 3, []);
-    column('map', mesh.map, 2, [0, 0]);
     column('boneIds', mesh.boneIds, 4, [0, 0, 0, 0]);
     column('boneWeights', mesh.boneWeights, 4, [1, 0, 0, 0], mesh.boneWeights !== undefined);
     column('trim', mesh.trim, 1, [99]);
-    column('worn', mesh.worn, 1, [-9]);
+    column('full', mesh.full, 1, [-9]);
     const glow = column('glow', new Uint8Array(points * 2), 2, [], true);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.triangles, gl.STATIC_DRAW);
@@ -229,13 +225,13 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     return made;
   };
   /** Marks each point of the cloth with how much of the working muscles lies beneath it. */
-  const warm = (part: BodyPart, on: Sent, working: Look['working']): void => {
+  const warm = (part: BodyPart, on: Sent, working: Working): void => {
     if (on.glowing === working || part.beneath === undefined) return;
     on.glowing = working;
     const amounts = new Uint8Array(on.points * 2);
     for (const [muscle, level] of Object.entries(working.muscles)) {
       const lies = part.beneath[muscle];
-      if (lies === undefined || level === undefined) continue;
+      if (lies === undefined) continue;
       for (let point = 0; point < on.points; point += 1) {
         const at = point * 2 + level - 1;
         amounts[at] = Math.min(255, (amounts[at] ?? 0) + (lies[point] ?? 0));
@@ -245,9 +241,8 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     gl.bufferData(gl.ARRAY_BUFFER, amounts, gl.STATIC_DRAW);
   };
 
-  const pictures = new WeakMap<Picture, WebGLTexture>();
-  const show = (slot: number, picture: Picture, smoothEdges: boolean): void => {
-    gl.activeTexture(gl.TEXTURE0 + slot);
+  const pictures = new WeakMap<HTMLImageElement, WebGLTexture>();
+  const show = (picture: HTMLImageElement): void => {
     const known = pictures.get(picture);
     if (known !== undefined) {
       gl.bindTexture(gl.TEXTURE_2D, known);
@@ -257,7 +252,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     pictures.set(picture, texture);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, smoothEdges);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, picture);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
@@ -265,7 +260,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
 
   return {
     draw(scene) {
-      const { person, posed, look, night } = scene;
+      const { person, posed, look, working, night } = scene;
       const { shape: features } = person;
       const [left, bottom, width, height] = scene.port ?? [0, 0, canvas.width, canvas.height];
       gl.viewport(left, bottom, width, height);
@@ -290,33 +285,25 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       vector('sun', unit(add(add(scale(right, -0.45 * mirror), [0, 0.7, 0]), scale(toward, 0.75))));
       const [away, near] = scene.mirrored ? [gl.BACK, gl.FRONT] : [gl.FRONT, gl.BACK];
 
-      const line = colourOf(look.line);
+      const line = colourOf(LINE);
       const unitWidth = Math.max(1.15, height / 420);
       number('mirrored', scene.mirrored ? 1 : 0);
       number('hips', person.rest.get('left.thigh')?.at[1] ?? 0);
-      number('waist', features.waist);
-      number('clothed', look.clothed ? 1 : 0);
-      number('help', look.working.help);
+      number('help', working.help);
       number('brow', features.joints['left.eye'][1]);
       number('faceDepth', features.face[4]);
       vector('heat', [...scene.heat.left, ...scene.heat.right]);
       vector('only', [0, 0]);
       vector('lineColour', line);
       vector('skinColour', colourOf(look.skin));
-      vector('workColour', colourOf(look.hardest));
-      vector('helpColour', colourOf(look.helping));
+      vector('workColour', colourOf(WARM));
       vector('shadowColour', SHADOW);
-      vector('grey', look.grey === undefined ? [0, 0, 0, 0] : [...colourOf(look.grey[0]), look.grey[1]]);
+      vector('grey', [...colourOf(GREY), look.greying]);
       vector('parting', [features.parting, features.joints['left.eye'][2] - 11, 0, look.parted ? 1 : 0]);
       vector('faceBox', features.face.slice(0, 4));
       vector('ear', features.ear.slice(0, 4));
       vector('earLean', features.ear.slice(4));
-      show(2, look.face, true);
-      if (look.map !== undefined) {
-        show(0, look.map.colours, false);
-        show(1, look.map.relief, false);
-        show(3, look.map.work, false);
-      }
+      show(look.face);
 
       /** One pass over a shape: the outline's when it is grown, the colour's when it is not. */
       const pass = (on: Sent, light: readonly number[], how: How, grown: number, back: number): void => {
@@ -329,14 +316,13 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         number('back', back / DEPTH);
         number('lined', plain && how.face === 'head' ? 1 + ease(Math.min(1, Math.max(0, (height / scene.tall - 7) / 9))) : 0);
         number('lit', plain ? 0 : 1);
-        number('mapped', !plain && how.map === true ? 1 : 0);
-        number('warmed', !plain && how.warms === true && how.map !== true ? 1 : 0);
+        number('warmed', !plain && how.warms === true ? 1 : 0);
         number('strands', !plain && how.part === 'hair' ? height / 900 : 0);
         number('faced', plain || how.face === undefined || how.face === null ? 0 : how.face === 'head' ? 1 : 2);
         number('inside', how.cloth === true ? 1 : 0);
         number('hem', shirt ? (scene.hem ?? 0) : 0);
-        vector('band', !plain && shirt && look.band !== undefined ? [...colourOf(look.band), 1.1] : [0, 0, 0, 0]);
-        vector('placket', !plain && shirt && look.opens === true ? [features.joints.neck[1] - NECK_OPENS, 0, 0, 1] : [0, 0, 0, 0]);
+        vector('band', !plain && shirt ? [...colourOf(look.band), 1.1] : [0, 0, 0, 0]);
+        vector('placket', !plain && shirt && look.opens ? [features.joints.neck[1] - NECK_OPENS, 0, 0, 1] : [0, 0, 0, 0]);
         gl.uniform1i(place('ground'), how.shadowed === true ? 2 : 0);
         gl.drawElements(gl.TRIANGLES, on.corners, gl.UNSIGNED_INT, 0);
       };
@@ -390,19 +376,16 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       gl.stencilFunc(gl.ALWAYS, 1, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
       boned(posed.rows());
-      const drawn = look.show.flatMap(([id, light, dark]) => {
-        const part = person.parts[id];
-        return part === undefined ? [] : [{ id, part, light, dark, layer: LAYERS[id] }];
-      });
+      const drawn = look.show.map(([id, light, dark]) => ({ id, part: person.parts[id], light, dark, layer: LAYERS[id] }));
       for (const { id, part, light, dark, layer } of drawn) {
-        if (layer.warms) warm(part, send(part), look.working);
-        solid(part, colourOf(light), { ...layer, part: id, map: id === 'body', dark: colourOf(dark), line, outline: id === 'eyes' ? 0 : look.inner * unitWidth });
+        if (layer.warms) warm(part, send(part), working);
+        solid(part, colourOf(light), { ...layer, part: id, dark: colourOf(dark), line, outline: id === 'eyes' ? 0 : INNER_LINE * unitWidth });
       }
       const around = (id: PartId): How => ({ part: id, line, outline: 0, plain: true });
       gl.stencilFunc(gl.EQUAL, 0, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
       const rim = night ? colourOf(NIGHT_RIM) : line;
-      for (const { id, part } of drawn) if (id !== 'eyes') pass(send(part), rim, around(id), look.outer * unitWidth * (night ? 1.15 : 1), 0.6);
+      for (const { id, part } of drawn) if (id !== 'eyes') pass(send(part), rim, around(id), OUTER_LINE * unitWidth * (night ? 1.15 : 1), 0.6);
 
       const { began } = scene;
       if (began !== undefined) {

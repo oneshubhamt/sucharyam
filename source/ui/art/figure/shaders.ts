@@ -1,7 +1,7 @@
 /**
  * The figure's two small programs for the graphics chip (WebGL2). The first moves each point of the body
  * with its bones; the second colours it in two flat tones, as in a calm illustration, and draws on it what
- * is only drawn: the face, a hem, strands of hair, the glow of a working muscle, the muscle map.
+ * is only drawn: the face, a hem, strands of hair, the glow of a working muscle.
  */
 
 /** The most bones a body may have, and the most rounded sticks the contact shadow is worked out from. */
@@ -11,18 +11,17 @@ export const MAX_STICKS = 26;
 export const VERTEX = `#version 300 es
 precision highp float;
 in vec3 position, normal, shading;
-in vec2 map;
 in vec4 boneIds, boneWeights;
 in vec2 glow;
-in float trim, worn;
+in float trim, full;
 uniform vec4 bones[${String(MAX_BONES * 3)}];
 uniform mat4 camera;
 uniform vec4 heat;
 uniform vec2 pixel;
 uniform float hips, grow, lined, back;
 out vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
-out vec2 vMap, vGlow, vHeat, vScreen;
-out float vTrim, vWorn, vLeft, vLeg;
+out vec2 vGlow, vHeat, vScreen;
+out float vTrim, vFull, vLeft, vLeg;
 void main() {
   ivec4 b = ivec4(boneIds) * 3;
   vec4 w = boneWeights;
@@ -43,10 +42,9 @@ void main() {
   }
   vModel = position;
   vModelNormal = normal;
-  vMap = map;
   vGlow = glow;
   vTrim = trim;
-  vWorn = worn;
+  vFull = full;
   vLeft = smoothstep(-1., 1., position.x);
   vHeat = mix(heat.zw, heat.xy, vLeft);
   vLeg = position.y < hips ? 1. : 0.;
@@ -56,12 +54,12 @@ void main() {
 export const FRAGMENT = `#version 300 es
 precision highp float;
 in vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
-in vec2 vMap, vGlow, vHeat, vScreen;
-in float vTrim, vWorn, vLeft, vLeg;
+in vec2 vGlow, vHeat, vScreen;
+in float vTrim, vFull, vLeft, vLeg;
 out vec4 colour;
 
 uniform vec4 flatColour;
-uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, helpColour, shadowColour;
+uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, shadowColour;
 uniform float lit, inside, mirrored, help;
 uniform vec2 only;
 uniform int ground, sticks;
@@ -76,8 +74,7 @@ uniform vec4 grey, parting;
 uniform float faced, faceDepth;
 uniform vec4 faceBox, ear;
 uniform vec2 earLean;
-uniform sampler2D face, mapColours, mapWork, mapRelief;
-uniform float mapped, clothed, waist;
+uniform sampler2D face;
 
 vec3 light, dark; // the two tones of this point
 
@@ -105,38 +102,6 @@ float shadowAt(vec3 q) {
   return 1. - open;
 }
 
-/** The detailed look: the drawn muscles in three flat tones with their relief and fibres, under the plain top and shorts when worn. */
-void drawMap() {
-  float edge = max(fwidth(vWorn), .05);
-  float cloth = smoothstep(-edge, edge, vWorn) * clothed;
-  float calm = max(cloth, smoothstep(0., 2., vModel.y - faceBox.y));
-  vec3 relief = texture(mapRelief, vMap).xyz;
-  vec2 slope = (relief.xy * 255. - 128.) * (1024. / 1100.) * .85 * (1. - calm);
-  vec3 px = dFdx(vPlace), py = dFdy(vPlace), base = normalize(mix(vNormal, vShading, calm));
-  vec3 r1 = cross(py, base), r2 = cross(base, px);
-  float d = dot(px, r1);
-  vec3 n = normalize(max(abs(d), 1e-9) * base - (dot(slope, dFdx(vMap)) * r1 + dot(slope, dFdy(vMap)) * r2) * sign(d));
-
-  vec4 drawn = texture(mapColours, vMap);
-  vec2 work = texture(mapWork, vMap).rg * vHeat;
-  vec3 warm = help > .95 ? workColour : mix(helpColour, workColour, clamp(work.x * 1.5, 0., 1.));
-  float working = max(work.x, work.y);
-  vec3 c = mix(drawn.rgb, warm, working * .94);
-  float close = 1. - smoothstep(.07, .13, length(vec2(length(dFdx(vPlace)), length(dFdy(vPlace)))) * .7);
-  c *= 1. - relief.z * .17 * close * (1. - cloth);
-  c = mix(c, mix(vec3(.70, .655, .605), warm, working * .60), cloth * (vModel.y > waist && vModelNormal.z > -.2 ? .93 : .80));
-  float seam = (1. - smoothstep(.10, .10 + edge * 1.6, abs(vWorn - .14))) * clothed;
-  float high = max(fwidth(vModel.y), .05);
-  seam = max(seam, cloth * (1. - smoothstep(.09, .09 + high * 1.4, abs(vModel.y - waist))));
-  c = mix(c, vec3(.42, .36, .32), seam * .62);
-
-  float s = dot(n, sun) * .5 + .5, even = smoothstep(.97, .91, drawn.a);
-  c *= mix(vec3(.865, .825, .81), vec3(1.), max(smoothstep(.565, .635, s), even));
-  c *= mix(vec3(.87, .84, .85), vec3(1.), max(smoothstep(.325, .395, s), even * .7));
-  c += (1. - c) * .14 * smoothstep(.88, .92, s) * (1. - cloth);
-  light = dark = c;
-}
-
 void drawCloth(float trim) {
   if (band.w > 0.) both(band.rgb, band.rgb * .84, 1. - smoothstep(band.w - .10, band.w + .10, trim));
   if (placket.w > 0. && vModelNormal.z > .2) { // the short opening at the neck
@@ -162,8 +127,8 @@ void drawHair() {
   both(grey.rgb, grey.rgb * .72, grey.w * (1. - smoothstep(1., 6.5, vModel.y - brow)) * .55);
   light = mix(light, mix(light + (1. - light) * .20, grey.rgb, grey.w), strand * (1. - .45 * grey.w));
   dark = mix(dark, dark + (1. - dark) * .12, strand);
-  float full = smoothstep(-.1, .75 + .45 * sin(vTrim * 6.3) + .25 * sin(vTrim * 15.1), vWorn);
-  both(mix(skinColour, light, .42), mix(skinColour * .86, dark, .42), 1. - full);
+  float thick = smoothstep(-.1, .75 + .45 * sin(vTrim * 6.3) + .25 * sin(vTrim * 15.1), vFull);
+  both(mix(skinColour, light, .42), mix(skinColour * .86, dark, .42), 1. - thick);
   if (parting.w > 0.) {
     float line = 1. - smoothstep(.07, .07 + max(fwidth(vModel.x), .05), abs(vModel.x - parting.x));
     both(skinColour, skinColour * .86, line * smoothstep(parting.y, parting.y + 3., vModel.z) * step(brow + 4., vModel.y) * .75);
@@ -202,14 +167,13 @@ void main() {
   }
   light = flatColour.rgb;
   dark = shadeColour;
-  if (mapped > 0.) drawMap();
   drawCloth(trim);
   if (strands > 0.) drawHair();
   if (faced > 0.) drawFace();
   if (lit > 0.) {
     float s = dot(normalize(vShading), sun) * .5 + .5, edge = max(fwidth(s) * 1.2, .028);
     if (inside > 0. && gl_FrontFacing == (mirrored > 0.)) light = dark * .86;
-    else if (mapped < .5) light = mix(dark, light, smoothstep(.43 - edge, .43 + edge, s));
+    else light = mix(dark, light, smoothstep(.43 - edge, .43 + edge, s));
     if (ground == 2) light = mix(light, shadowColour, shadowAt(vPlace) * .42 * smoothstep(.55, .95, vNormal.y));
   }
   colour = vec4(light * flatColour.a, flatColour.a);
