@@ -9,9 +9,8 @@ import { KINDS } from '../domain/kinds-table.ts';
 import { StorageRefused } from '../domain/store.ts';
 import { STUDY_SETUP, type StudySetup } from '../domain/study-setup.ts';
 import { checkStudyDraft } from '../core/study.ts';
-import { PROFILE_FORMAT } from '../domain/profile.ts';
-import { dayText, instantText } from '../domain/time.ts';
-import { rawPut, withPerson, type Opened } from '../../tests/browser/setup.ts';
+import { dayText } from '../domain/time.ts';
+import { plant, withPerson, type Opened } from '../../tests/browser/setup.ts';
 import { ErrorLog } from './diagnostics.ts';
 import { Session } from './session.ts';
 import { OPTIONAL_LOGS, removeStudySetup, saveStudySetup } from './study.ts';
@@ -26,9 +25,8 @@ function setup(code: string, operationDay = '', logs: readonly string[] = []): S
 
 async function open(): Promise<{ readonly opened: Opened; readonly session: Session }> {
   const opened = await withPerson(KINDS);
-  const at = instantText(opened.browser.clock.now);
-  const profile = { id: opened.profile, kind: 'profile', v: PROFILE_FORMAT.current, at, name: 'Me' } as const;
-  return { opened, session: new Session({ storage: opened.storage, person: opened.person, profile, now: () => opened.browser.clock.now, errors: new ErrorLog() }) };
+  const profile = { id: opened.profile, name: 'Me' };
+  return { opened, session: new Session({ storage: opened.storage, device: opened.device, person: opened.person, profile, now: () => opened.browser.clock.now, errors: new ErrorLog() }) };
 }
 
 describe('the study setup', () => {
@@ -63,11 +61,30 @@ describe('the study setup', () => {
     assert.equal((await session.study()).setup?.code, 'TKR-012');
   });
 
+  it('is not brought back beside a newer one: that would hide it', async () => {
+    const { opened, session } = await open();
+    await session.run('Saved', saveStudySetup(setup('TKR-001')));
+    await session.run('Removed', removeStudySetup());
+    await opened.person.write(saveStudySetup(setup('TKR-002')));
+    await assert.rejects(session.undoLast(), (error) => error instanceof StorageRefused && error.reason === 'stale');
+    assert.equal((await session.study()).setup?.code, 'TKR-002');
+    assert.equal((await opened.person.read((tx) => tx.list(STUDY_SETUP))).entries.length, 1);
+  });
+
+  it('comes back whole when two devices had each made one and both were removed', async () => {
+    const { opened, session } = await open();
+    await opened.person.write({ name: 'two', run: async (tx) => Promise.resolve(['TKR-001', 'TKR-002'].map((code) => tx.create(STUDY_SETUP, setup(code)))) });
+    await session.run('Removed', removeStudySetup());
+    assert.equal(await session.undoLast(), true);
+    assert.equal((await opened.person.read((tx) => tx.list(STUDY_SETUP))).entries.length, 2);
+  });
+
   it('is held, not replaced or removed, when a newer version saved it', async () => {
     const { opened, session } = await open();
     await session.run('Saved', saveStudySetup(setup('TKR-012')));
     const { setup: stored } = await session.study();
-    await rawPut(opened.browser, opened.profile, 'records', [{ ...stored, v: 2, later: true }]);
+    assert.ok(stored !== null);
+    await plant(opened.browser, opened.profile, 'records', [{ ...stored, v: 2 }]);
     assert.deepEqual(await session.study(), { setup: null, held: true });
     for (const command of [saveStudySetup(setup('TKR-099')), removeStudySetup()]) {
       await assert.rejects(session.run('x', command), (error) => error instanceof StorageRefused && error.reason === 'held');

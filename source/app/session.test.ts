@@ -1,6 +1,6 @@
 /**
  * Running commands for a person (DATA §1–2): undo restores, within its few seconds and never over newer
- * work; the mirror follows a changed setting; persistent storage is asked for at the first real save;
+ * work; the word for light or dark follows the setting; persistent storage is asked for at the first real save;
  * errors are noted for diagnostics without content.
  */
 
@@ -8,26 +8,18 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { RULES } from '../core/rules.ts';
-import { decodeStartupMirror } from '../domain/startup-mirror.ts';
-import { PROFILE_FORMAT, type ProfileEntry } from '../domain/profile.ts';
 import { StorageRefused, type Command } from '../domain/store.ts';
-import { instantText } from '../domain/time.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser, FakePersistence } from '../../tests/browser/fake-browser.ts';
 import { snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
+import { IdbPersonStore } from '../data/person-store.ts';
 import { choosePresentation, changeScale, setSetting } from './commands.ts';
 import { ErrorLog } from './diagnostics.ts';
 import { Session } from './session.ts';
 
 function sessionFor(opened: Opened, errors = new ErrorLog()): Session {
-  const profile: ProfileEntry = {
-    id: opened.profile,
-    kind: 'profile',
-    v: PROFILE_FORMAT.current,
-    at: instantText(opened.browser.clock.now),
-    name: 'Maa',
-  };
-  return new Session({ storage: opened.storage, person: opened.person, profile, now: () => opened.browser.clock.now, errors });
+  const profile = { id: opened.profile, name: 'Maa' };
+  return new Session({ storage: opened.storage, device: opened.device, person: opened.person, profile, now: () => opened.browser.clock.now, errors });
 }
 
 const addNote = (text: string): Command<string> => ({
@@ -35,9 +27,8 @@ const addNote = (text: string): Command<string> => ({
   run: async (tx) => Promise.resolve(tx.create(NOTE, { text }).id),
 });
 
-function mirrorTheme(browser: FakeBrowser): string | null {
-  const reading = decodeStartupMirror(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.startupMirror));
-  return reading.status === 'read' ? reading.mirror.theme : null;
+function startupTheme(browser: FakeBrowser): string | null {
+  return browser.localStorage.getItem(LOCAL_STORAGE_KEYS.theme);
 }
 
 describe('undo', () => {
@@ -52,14 +43,14 @@ describe('undo', () => {
     assert.deepEqual(after, before);
   });
 
-  it('restores a setting, and the mirror follows it both ways', async () => {
+  it('restores a setting, and the next page opens as it says each time', async () => {
     const opened = await withPerson();
     const session = sessionFor(opened);
     await session.run('Dark', setSetting('theme', 'dark'));
-    assert.equal(mirrorTheme(opened.browser), 'dark');
+    assert.equal(startupTheme(opened.browser), 'dark');
     await session.undoLast();
     assert.equal((await opened.person.read((tx) => tx.setting('theme')))?.value, 'auto');
-    assert.equal(mirrorTheme(opened.browser), 'auto');
+    assert.equal(startupTheme(opened.browser), null, 'as the device');
   });
 
   it(`is offered for ${String(RULES.undoSeconds)} seconds, then the record itself is corrected instead`, async () => {
@@ -86,6 +77,26 @@ describe('undo', () => {
     assert.equal(await snapshot(opened.browser, opened.profile), before);
   });
 
+  it('can be tried again when it could not be written, but not once something newer can be undone', async () => {
+    const opened = await withPerson();
+    assert.ok(opened.person instanceof IdbPersonStore);
+    const session = sessionFor(opened);
+    await session.run('Dark', setSetting('theme', 'dark'));
+    const mend = opened.person.observe(() => {
+      throw new DOMException('The disk is full.', 'QuotaExceededError');
+    });
+    opened.browser.clock.advance({ seconds: RULES.undoSeconds - 1 });
+    await assert.rejects(session.undoLast(), /full/u);
+    mend();
+    opened.browser.clock.advance({ seconds: RULES.undoSeconds - 1 });
+    assert.equal(session.undo.offer(opened.browser.clock.now)?.label, 'Dark', 'for as long again');
+    const taken = session.undo.take(opened.browser.clock.now);
+    assert.ok(taken !== null);
+    await session.run('Note', addNote('newer'));
+    session.undo.giveBack(taken, opened.browser.clock.now);
+    assert.equal(session.undo.offer(opened.browser.clock.now)?.label, 'Note');
+  });
+
   it('keeps the earlier offer when a command changed nothing', async () => {
     const opened = await withPerson();
     const session = sessionFor(opened);
@@ -105,8 +116,33 @@ describe('a session', () => {
     assert.equal(persistence.asked, 0, 'a command that changed nothing is not a save');
     await session.run('Note', addNote('one'));
     await session.run('Note', addNote('two'));
+    await session.answered;
     assert.equal(persistence.asked, 1);
     assert.equal(session.persistence, 'granted');
+  });
+
+  it('saves on, and settles, while the browser waits for the person to answer whether it keeps the data', async () => {
+    const persistence = new FakePersistence(true);
+    persistence.persist = async () => new Promise<boolean>(() => undefined);
+    const opened = await withPerson(undefined, new FakeBrowser({ persistence }));
+    const session = sessionFor(opened);
+    await session.run('Note', addNote('one'));
+    await session.run('Note', addNote('two'));
+    await session.settled();
+    assert.equal((await opened.person.read((tx) => tx.list(NOTE))).entries.length, 2);
+    assert.equal(session.persistence, 'not-asked');
+  });
+
+  it('has saved what it saved, though what follows a save fails: the word for the theme, the answer about keeping the data', async () => {
+    const opened = await withPerson();
+    const session = sessionFor(opened);
+    opened.browser.localStorage.blocked = true;
+    opened.device.close();
+    const written = await session.run('Dark', setSetting('theme', 'dark'));
+    assert.equal(written.changes.length, 1);
+    assert.equal((await opened.person.read((tx) => tx.setting('theme')))?.value, 'dark');
+    await session.answered;
+    assert.equal(session.persistence, 'granted', 'the browser was asked, though its answer could not be kept');
   });
 
   it('is settled only once every write under way has ended, one that failed and one begun meanwhile included', async () => {

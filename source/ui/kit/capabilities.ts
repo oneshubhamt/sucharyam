@@ -12,12 +12,13 @@ export type FeatureProbe = { readonly [K in BrowserFeatureId]: boolean };
 /** Whether this browser has each feature the app needs, but IndexedDB. */
 export function browserFeatures(): Omit<FeatureProbe, 'indexedDB'> {
   const cryptoObject: unknown = Reflect.get(globalThis, 'crypto');
-  const has = (name: string): boolean =>
-    typeof cryptoObject === 'object' && cryptoObject !== null && typeof Reflect.get(cryptoObject, name) === 'function';
+  const has = (name: string, kind: 'function' | 'object' = 'function'): boolean =>
+    typeof cryptoObject === 'object' && cryptoObject !== null && typeof Reflect.get(cryptoObject, name) === kind;
   return {
     temporal: typeof Reflect.get(globalThis, 'Temporal') === 'object',
     randomUUID: has('randomUUID'),
     randomValues: has('getRandomValues'),
+    subtle: has('subtle', 'object'),
     segmenter: typeof Reflect.get(Intl, 'Segmenter') === 'function',
   };
 }

@@ -3,27 +3,25 @@
  * `data/`, and `data/` may not import `app/`; both may import `domain/`, so the interfaces live here.
  * The composition root (`source/root.ts`) hands the data layer's implementations to the app.
  *
- * Writing has one path (DATA §2): a command reads, decides and writes in one transaction, whole or not
- * at all, every value checked by its kind's codec. A screen never writes; it asks the app to run a
- * command.
+ * Writing has one path (DATA §2): a command reads and decides, and what it writes is made in one
+ * transaction, whole or not at all, every value checked by its kind's codec, and only if nothing changed
+ * since it read. A screen never writes; it asks the app to run a command.
  */
 
 import type { ChangeNotice } from './change-notice.ts';
+import type { Theme } from './choices.ts';
 import type { DeviceId } from './device-id.ts';
-import type { DeviceOnly } from './device-only.ts';
 import type { Envelope } from './envelope.ts';
 import type { Held, KindDeclaration } from './kinds.ts';
 import type { LocalReading } from './local-marker.ts';
-import type { ProfileEntry } from './profile.ts';
 import type { ProfileId } from './profile-id.ts';
 import type { SettingEntry, SettingKey, SettingValues } from './settings.ts';
-import type { StartupMirror } from './startup-mirror.ts';
 import type { StorageHealthMarker } from './storage-health.ts';
 import type { IsoDay, IsoInstant } from './time.ts';
 
 /** Why the data layer refused to do something. Each says where, never what anyone wrote. */
 export type RefusalReason =
-  /** The entry changed since it was read: newer work is never overwritten (data rule 2). */
+  /** Something changed since it was read: newer work is never overwritten (data rule 2). */
   | 'stale'
   /** The entry is in a format this version cannot read, so it is held, not changed (data rule 4). */
   | 'held'
@@ -57,7 +55,7 @@ export interface SettingsSnapshot {
   readonly held: readonly SettingKey[];
 }
 
-/** Reading a person's data, inside one transaction. */
+/** Reading a person's data as it stood at one moment. */
 export interface ReadTx {
   /** The entry with this id, or `null` if there is none. A held entry refuses (`held`), rather than read as absent. */
   get<E extends Envelope>(kind: KindDeclaration<E>, id: string): Promise<E | null>;
@@ -77,9 +75,9 @@ export interface Change {
 }
 
 /**
- * Reading and writing, inside one transaction. Writes are gathered and applied together when the
- * command finishes, so a command that fails part-way, or waits on anything but its own transaction,
- * leaves nothing written. Every write checks that the entry is still as the command saw it.
+ * Reading and writing. Writes are gathered, then encrypted and made together, in one transaction, when the
+ * command finishes, so a command that fails part-way leaves nothing written. Every write checks that the
+ * entry is still as the command saw it.
  */
 export interface WriteTx extends ReadTx {
   /** The moment this command runs: every record it changes is stamped with it. */
@@ -99,7 +97,13 @@ export interface WriteTx extends ReadTx {
   revert(changes: readonly Change[]): Promise<void>;
 }
 
-/** One way to change a person's data: it reads, decides and writes in one transaction. */
+/**
+ * One way to change a person's data: it reads, decides and writes, whole or not at all.
+ *
+ * It may be run twice: if the data changed under it (another tab, in a browser without Web Locks), what it
+ * read no longer holds, and it is run once more from the start. So it changes nothing outside its `tx`; what
+ * it has to tell goes in its result.
+ */
 export interface Command<R> {
   /** A name for diagnostics. */
   readonly name: string;
@@ -126,34 +130,50 @@ export interface PersonStore {
   readonly device: DeviceId;
   /** `read-only` when the database was laid out by a newer version: it is read, never written. */
   readonly access: 'read-write' | 'read-only';
+  /** Reads at one moment. If the data changed between two of its reads, `reader` is run once more from the start. */
   read<R>(reader: (tx: ReadTx) => Promise<R>): Promise<R>;
-  /** Runs a command under the person's write lock, in one strict-durability transaction. */
+  /** Runs a command under the person's write lock; its writes are made in one strict-durability transaction. */
   write<R>(command: Command<R>): Promise<Written<R>>;
   census(): Promise<Census>;
   /** This device's change counter in the database. */
   counter(): Promise<number>;
+  /** Resolves if the database is closed by the browser or for another tab's upgrade: it has then to be opened again. */
+  readonly lost: Promise<void>;
   close(): void;
 }
 
-/** The device's own database: its id, the profile list and the active profile. */
+/** The device's own database: its id, which people are on it, and the active profile. */
 export interface DeviceState {
   readonly device: DeviceId;
-  readonly profiles: readonly ProfileEntry[];
+  readonly profiles: readonly ProfileId[];
   readonly active: ProfileId | null;
   /** Whether the database was created by this start, so it held nothing before. */
   readonly fresh: boolean;
-  /** Profile entries this version cannot read. */
+  /** Lines of the list this version cannot read. */
   readonly held: number;
 }
+
+/** Whether the browser keeps this site's data until the person clears it (`navigator.storage.persist()`). */
+export type PersistenceState = 'granted' | 'refused' | 'unsupported' | 'not-asked';
 
 export interface DeviceStore {
   readonly device: DeviceId;
   readonly access: 'read-write' | 'read-only';
   state(): Promise<DeviceState>;
   /** Adds a profile to the list and, if asked, makes it the active one, in one transaction. */
-  addProfile(entry: ProfileEntry, makeActive: boolean): Promise<void>;
+  addProfile(profile: ProfileId, makeActive: boolean): Promise<void>;
   setActive(profile: ProfileId): Promise<void>;
+  /** Asks the browser once to keep this site's data, and remembers its answer. It never fails: nothing of a person's hangs on it. */
+  ensurePersistence(): Promise<PersistenceState>;
   close(): void;
+}
+
+/** What a new person's database is made with. */
+export interface FirstEntries {
+  readonly name: string;
+  readonly settings: SettingValues;
+  /** The one moment all of it is stamped with. */
+  readonly at: IsoInstant;
 }
 
 /** What opening a database found. Only `open` and `read-only` carry a store. */
@@ -171,24 +191,15 @@ export type Opening<S> =
   /** IndexedDB itself cannot be used here (a private window, a blocked site, an error). */
   | { readonly status: 'unavailable'; readonly why: string };
 
-/** What repairing the startup mirror did. */
-export type MirrorRepair = 'written' | 'kept' | 'held-newer' | 'unavailable';
-
-/** Whether the browser keeps this site's data until the person clears it (`navigator.storage.persist()`). */
-export type PersistenceState = 'granted' | 'refused' | 'unsupported' | 'not-asked';
-
 /** Everything the app needs from storage, implemented by `data/` and handed over by the composition root. */
 export interface StoragePort {
   openDevice(): Promise<Opening<DeviceStore>>;
   openPerson(profile: ProfileId, device: DeviceId): Promise<Opening<PersonStore>>;
-  /** Creates a person's database with its settings, in its one upgrade transaction; refuses one that exists. */
-  createPerson(profile: ProfileId, device: DeviceId, settings: SettingValues): Promise<PersonStore>;
+  /** Creates a person's database whole, with their key, name and settings, in its one upgrade transaction; refuses one that exists. */
+  createPerson(profile: ProfileId, device: DeviceId, first: FirstEntries): Promise<PersonStore>;
   readHealth(): LocalReading<StorageHealthMarker>;
-  /** Writes the mirror from the truth when it differs; a newer version's mirror is left untouched. */
-  repairMirror(mirror: StartupMirror): MirrorRepair;
-  readDeviceOnly(): LocalReading<DeviceOnly>;
-  /** Asks for persistent storage once per device, and remembers the answer. */
-  ensurePersistence(now: IsoInstant): Promise<PersistenceState>;
+  /** Keeps light or dark, if one was chosen, for the next page to open in. */
+  keepStartupTheme(theme: Theme): void;
   /** Listens for other tabs' changes; returns a function that stops listening. */
   onNotice(listener: (notice: ChangeNotice) => void): () => void;
 }

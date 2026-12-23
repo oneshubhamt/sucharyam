@@ -1,7 +1,6 @@
 /**
- * Reading the small JSON values kept in localStorage beside the startup mirror: the storage-health
- * marker and the device-only choices (DATA §2). Like the mirror, each is used whole or not at all; one
- * written by a newer version is held, not changed.
+ * Reading a small JSON value kept in localStorage, as the storage-health marker is (DATA §2). It is used
+ * whole or not at all; one written by a newer version is held, not changed.
  */
 
 import type { FormatEntry } from '../../contracts/format-ledger.ts';

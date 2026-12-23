@@ -2,13 +2,12 @@
  * Copy diagnostics (BUILD §2; Study Director, Practice Director): plain text for whoever is helping,
  * copied by one button in More (package 1.6). It holds the app's release, the storage's health, whether
  * the browser keeps the data, the change counter, counts per kind and the last errors, and never any
- * content: no names, foods, notes or profile ids (a profile id carries part of a name).
+ * content: no names, foods, notes or profile ids.
  */
 
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
-import type { Census, MirrorRepair, PersistenceState } from '../domain/store.ts';
+import type { Census, PersistenceState } from '../domain/store.ts';
 import { StorageRefused } from '../domain/store.ts';
-import type { MirrorStatus } from '../domain/startup-mirror.ts';
 import { instantText, type IsoInstant } from '../domain/time.ts';
 
 /** One error, as diagnostics keeps it: where and what kind of error, never its message. */
@@ -46,8 +45,6 @@ export interface DiagnosticsInput {
   readonly at: Temporal.Instant;
   /** What start-up found (`ready`, `first-run`, `cleared` …). */
   readonly start: string;
-  readonly mirror: MirrorStatus;
-  readonly mirrorRepair: MirrorRepair | null;
   /** The device's type and browser, as its id says (`iphone`, `safari`), never the id itself. */
   readonly device: { readonly type: string; readonly browser: string } | null;
   readonly access: 'read-write' | 'read-only' | null;
@@ -65,7 +62,6 @@ export function diagnosticsText(input: DiagnosticsInput): string {
     `Written: ${instantText(input.at)}`,
     `Device: ${input.device === null ? 'unknown' : `${input.device.type} · ${input.device.browser}`}`,
     `Start: ${input.start}`,
-    `Startup mirror: ${input.mirror}${input.mirrorRepair === null ? '' : `, ${input.mirrorRepair}`}`,
     `Database: ${input.access ?? 'not open'}`,
     `Persistent storage: ${input.persistence}`,
     `Change counter: ${input.counter === null ? 'unknown' : String(input.counter)}`,

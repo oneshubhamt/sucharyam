@@ -1,15 +1,10 @@
 /**
- * What the first paint looks like, worked out from the startup mirror (BUILD §2, DATA §2).
- *
- * The early boot script applies this before any storage is opened, so the page appears in the
- * person's language, theme and size at once. Without a usable mirror (first run, cleared storage,
- * a newer version's mirror) the page starts from the first-run defaults.
+ * How the page looks: before anyone is known, and once their settings are read (BUILD §2, DATA §2).
  */
 
-import type { Language, PresentationId, Theme } from '../domain/choices.ts';
+import { LANGUAGES, type Language, type PresentationId, type Theme } from '../domain/choices.ts';
 import type { SettingValues } from '../domain/settings.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
-import type { MirrorReading, MirrorStatus } from '../domain/startup-mirror.ts';
 import { RULES } from './rules.ts';
 
 export interface FirstPaint {
@@ -18,26 +13,17 @@ export interface FirstPaint {
   readonly scale: number;
   /** `null` until someone has chosen a presentation (first run). */
   readonly presentation: PresentationId | null;
-  /**
-   * The active profile's storage scope, a hint until IndexedDB confirms it. `null` whenever the mirror
-   * gives none (absent, unreadable, newer or unavailable): no profile is guessed, and the device's
-   * database decides (package 1.2).
-   */
+  /** Whose data is open, once the device's database has said so. */
   readonly profileScope: ProfileId | null;
-  /** What reading the mirror found, kept for diagnostics. */
-  readonly mirror: MirrorStatus;
 }
 
-/** Before first run there are no choices: English, the device's theme, the base size. */
-export function firstRunPaint(mirror: MirrorStatus): FirstPaint {
-  return {
-    lang: 'en',
-    theme: 'auto',
-    scale: RULES.textScaleMin,
-    presentation: null,
-    profileScope: null,
-    mirror,
-  };
+/**
+ * Before anyone is known: the first of the device's languages (`preferred`, as `navigator.languages` gives them)
+ * that the app speaks, or English; the device's theme; the base size.
+ */
+export function firstRunPaint(preferred: readonly string[]): FirstPaint {
+  const spoken = preferred.map((tag) => LANGUAGES.find((lang) => tag.toLowerCase().split('-')[0] === lang)).find((lang) => lang !== undefined);
+  return { lang: spoken ?? 'en', theme: 'auto', scale: RULES.textScaleMin, presentation: null, profileScope: null };
 }
 
 /** Keeps a scale within the rules' bounds; anything that is not a finite number becomes the base size. */
@@ -46,31 +32,14 @@ export function clampScale(scale: number): number {
   return Math.min(RULES.textScaleMax, Math.max(RULES.textScaleMin, scale));
 }
 
-export function planFirstPaint(reading: MirrorReading): FirstPaint {
-  if (reading.status !== 'read') return firstRunPaint(reading.status);
-  const { mirror } = reading;
-  return {
-    lang: mirror.lang,
-    theme: mirror.theme,
-    scale: clampScale(mirror.scale),
-    presentation: mirror.presentation,
-    profileScope: mirror.profile,
-    mirror: 'read',
-  };
-}
-
-/**
- * The page as the truth says it should look: the person's settings, read from their database, and the
- * active profile. Start-up applies it over the first paint, which came from the mirror.
- */
-export function paintFromSettings(settings: SettingValues, profile: ProfileId, mirror: MirrorStatus): FirstPaint {
+/** The page as the person's settings say it should look, and whose it is. */
+export function paintFromSettings(settings: SettingValues, profile: ProfileId): FirstPaint {
   return {
     lang: settings.lang,
     theme: settings.theme,
     scale: clampScale(settings.scale),
     presentation: settings.presentation,
     profileScope: profile,
-    mirror,
   };
 }
 

@@ -1,22 +1,22 @@
 /**
  * The running app's link to one person's data: it runs commands through the one write path, keeps
- * the last one for undo, repairs the startup mirror when a setting changes, and asks for persistent
- * storage at the first real save (DATA §2). Every error is noted for diagnostics, then passed on.
+ * the last one for undo, keeps light or dark for the next page to open in, and asks for persistent
+ * storage at the first real save (DATA §2), which no save waits for. Every error is noted for diagnostics, then passed on.
  */
 
 import type { ProfileEntry } from '../domain/profile.ts';
 import { completeSettings, type SettingValues } from '../domain/settings.ts';
-import type { Command, MirrorRepair, PersistenceState, PersonStore, StoragePort, Written } from '../domain/store.ts';
+import { StorageRefused, type Change, type Command, type DeviceStore, type PersistenceState, type PersonStore, type StoragePort, type Written } from '../domain/store.ts';
 import type { StudyReading } from '../domain/study-setup.ts';
-import { instantText, type IsoDay, type TimeZoneId } from '../domain/time.ts';
+import type { IsoDay, TimeZoneId } from '../domain/time.ts';
 import { dayOf, nextDayStart } from '../core/day.ts';
 import type { ErrorLog } from './diagnostics.ts';
-import { mirrorFrom } from './mirror.ts';
 import { readStudy } from './study.ts';
 import { revertCommand, UndoKeeper } from './undo.ts';
 
 export interface SessionParts {
   readonly storage: StoragePort;
+  readonly device: DeviceStore;
   readonly person: PersonStore;
   readonly profile: ProfileEntry;
   readonly now: () => Temporal.Instant;
@@ -27,10 +27,17 @@ export class Session {
   readonly undo = new UndoKeeper();
   private readonly parts: SessionParts;
   private persistenceState: PersistenceState = 'not-asked';
+  private asked = false;
+  /** Resolves once the browser has answered whether it keeps the data. Firefox asks the person, who may never answer. */
+  readonly answered: Promise<void>;
+  private tellAnswered: () => void = () => undefined;
   private readonly writing = new Set<Promise<unknown>>();
 
   constructor(parts: SessionParts) {
     this.parts = parts;
+    this.answered = new Promise((resolve) => {
+      this.tellAnswered = resolve;
+    });
   }
 
   get persistence(): PersistenceState {
@@ -44,11 +51,19 @@ export class Session {
     return written;
   }
 
-  /** Undoes the last command, if its offer still stands. Says whether anything was undone. */
+  /**
+   * Undoes the last command, if its offer still stands. Says whether anything was undone. If it could not be written
+   * (a full disk), the offer stands again; if it was refused, as when the entry has changed since, it is over.
+   */
   async undoLast(): Promise<boolean> {
-    const changes = this.undo.take(this.parts.now());
-    if (changes === null) return false;
-    await this.write(revertCommand(changes));
+    const taken = this.undo.take(this.parts.now());
+    if (taken === null) return false;
+    try {
+      await this.write(revertCommand(taken.changes));
+    } catch (error) {
+      if (!(error instanceof StorageRefused)) this.undo.giveBack(taken, this.parts.now());
+      throw error;
+    }
     return true;
   }
 
@@ -79,12 +94,6 @@ export class Session {
     return nextDayStart(now, timeZone).epochMilliseconds - now.epochMilliseconds;
   }
 
-  /** Writes the mirror from the person's settings as stored; `null` if they cannot say what it holds. */
-  async repairMirror(): Promise<MirrorRepair | null> {
-    const settings = await this.settings();
-    return settings === null ? null : this.parts.storage.repairMirror(mirrorFrom(settings, this.parts.profile.id));
-  }
-
   /** Resolves once no write is under way, those begun while it waits included. A failed write counts as ended. */
   async settled(): Promise<void> {
     while (this.writing.size > 0) await Promise.allSettled(this.writing);
@@ -108,11 +117,32 @@ export class Session {
       this.parts.errors.record(command.name, error, this.parts.now());
       throw error;
     }
-    if (written.changes.length === 0) return written;
-    if (written.changes.some((change) => change.store === 'settings')) await this.repairMirror();
-    if (this.persistenceState === 'not-asked') {
-      this.persistenceState = await this.parts.storage.ensurePersistence(instantText(this.parts.now()));
+    if (written.changes.length > 0) {
+      try {
+        await this.afterSaving(written.changes);
+      } catch (error) {
+        // What the command wrote is safe, so it did not fail.
+        this.parts.errors.record('after saving', error, this.parts.now());
+      }
     }
     return written;
+  }
+
+  private async afterSaving(changes: readonly Change[]): Promise<void> {
+    if (changes.some((change) => change.store === 'settings')) {
+      const theme = await this.parts.person.read((tx) => tx.setting('theme'));
+      if (theme !== null) this.parts.storage.keepStartupTheme(theme.value);
+    }
+    // The word above is quick; this may wait on the person, so the save does not wait for it.
+    if (this.asked) return;
+    this.asked = true;
+    this.askToKeep().catch((error: unknown) => {
+      this.parts.errors.record('ask to keep the data', error, this.parts.now());
+    });
+  }
+
+  private async askToKeep(): Promise<void> {
+    this.persistenceState = await this.parts.device.ensurePersistence();
+    this.tellAnswered();
   }
 }

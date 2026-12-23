@@ -4,22 +4,26 @@
  * the app and served from the same origin, so it shares the app's storage. Every call takes and returns
  * plain data; the journeys, in Node, decide what is right.
  *
- * A command is given as a list of steps, since a function cannot cross into the page.
+ * A command is given as a list of steps, since a function cannot cross into the page. What is stored is encrypted
+ * with a key that stays in the browser, so what the journeys want to read of it is opened here, by the data layer.
  */
 
 import { DATABASES, STORES } from '../../contracts/canonical-identities.ts';
 import { ErrorLog } from '../../source/app/diagnostics.ts';
-import { createProfile } from '../../source/app/profiles.ts';
+import { createProfile, readName } from '../../source/app/profiles.ts';
 import { Session } from '../../source/app/session.ts';
 import { browserEnvironment } from '../../source/data/environment.ts';
 import { personDatabaseName } from '../../source/data/person-database.ts';
 import { createStorage } from '../../source/data/storage.ts';
+import { isPlainObject } from '../../source/domain/codec.ts';
 import type { Language, PresentationId, Theme } from '../../source/domain/choices.ts';
 import { KINDS } from '../../source/domain/kinds-table.ts';
+import type { AnyKind } from '../../source/domain/kinds.ts';
 import { isProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
 import { StorageRefused, type Command, type DeviceStore, type PersonStore, type RefusalReason, type WriteTx, type Written } from '../../source/domain/store.ts';
 import { timeZoneOf } from '../../source/domain/time.ts';
-import { NOTE, TEST_KINDS } from '../fixtures/kinds.ts';
+import { NOTE, TALLY } from '../fixtures/kinds.ts';
+import { asText } from './as-text.ts';
 
 /** One step of a command. */
 export type Step =
@@ -29,9 +33,11 @@ export type Step =
   | { readonly op: 'replace'; readonly seen: unknown; readonly text: string }
   /** Reads a note by its id. */
   | { readonly op: 'get'; readonly id: string }
+  /** Adds an entry of any kind. */
+  | { readonly op: 'create'; readonly kind: string; readonly content: unknown }
   /** Sets the theme. */
   | { readonly op: 'theme'; readonly theme: Theme }
-  /** Waits on a timer: on anything but the command's own transaction. */
+  /** Waits on a timer, as on anything outside the database. */
   | { readonly op: 'wait' }
   /** Fails part-way. */
   | { readonly op: 'throw' };
@@ -62,7 +68,7 @@ export interface Notes {
 }
 
 export interface Harness {
-  /** Makes a person as the app does: their database, their line in the device's list (active), the mirror. */
+  /** Makes a person as the app does: their database, their line in the device's list (active). */
   makePerson(person: NewPerson): Promise<string>;
   /** Runs one command through the person's session, which keeps it for undo. */
   run(profile: string, steps: readonly Step[]): Promise<Outcome>;
@@ -78,10 +84,16 @@ export interface Harness {
   counter(profile: string): Promise<number>;
   /** The person's settings as stored, by key. */
   settings(profile: string): Promise<Readonly<Record<string, unknown>>>;
-  /** Every value in the given stores of the person's database, as text. */
+  /** Every entry of a kind in the person's database, opened. */
+  opened(profile: string, kind: string): Promise<readonly unknown[]>;
+  /** How many entries of each kind the person's database holds. */
+  counts(profile: string): Promise<Readonly<Record<string, number>>>;
+  /** Every value in the given stores of the person's database, as stored, as text. */
   snapshot(profile: string, stores: readonly string[]): Promise<string>;
-  /** Puts values straight into a store, as a newer version of the app would. */
-  putRaw(profile: string, store: string, values: readonly unknown[]): Promise<void>;
+  /** Everything stored for this site, as text, by where it is: `<database> <store>`, and `localStorage <key>`. */
+  everything(): Promise<Readonly<Record<string, string>>>;
+  /** Makes a stored entry one of a newer format, as a newer version of the app would leave it. */
+  makeNewer(profile: string, store: string, id: string): Promise<void>;
   /** Lays the person's database out again at a newer version, as a newer app would. */
   raiseLayout(profile: string): Promise<number>;
   /** Closes every connection this page holds. */
@@ -100,7 +112,8 @@ declare global {
 }
 
 const environment = browserEnvironment();
-const storage = createStorage(environment, [...TEST_KINDS, ...KINDS]);
+const kinds: readonly AnyKind[] = [...KINDS, NOTE, TALLY];
+const storage = createStorage(environment, kinds);
 let device: DeviceStore | null = null;
 const sessions = new Map<ProfileId, { readonly person: PersonStore; readonly session: Session }>();
 
@@ -122,16 +135,23 @@ async function sessionFor(text: string): Promise<{ readonly person: PersonStore;
   const known = sessions.get(profile);
   if (known !== undefined) return known;
   const store = await deviceStore();
-  const entry = (await store.state()).profiles.find((listed) => listed.id === profile);
-  if (entry === undefined) throw new Error('That person is not on this device.');
+  if (!(await store.state()).profiles.includes(profile)) throw new Error('That person is not on this device.');
   const opening = await storage.openPerson(profile, store.device);
   if (opening.status !== 'open') throw new Error(`The person's database is ${opening.status}.`);
+  const { name } = await opening.store.read(readName);
+  if (name === null) throw new Error('The person has no name that can be read.');
   const opened = {
     person: opening.store,
-    session: new Session({ storage, person: opening.store, profile: entry, now: () => environment.now(), errors: new ErrorLog() }),
+    session: new Session({ storage, device: store, person: opening.store, profile: { id: profile, name }, now: () => environment.now(), errors: new ErrorLog() }),
   };
   sessions.set(profile, opened);
   return opened;
+}
+
+function kindNamed(name: string): AnyKind {
+  const kind = kinds.find((declared) => declared.kind === name);
+  if (kind === undefined) throw new Error(`There is no kind ${name}.`);
+  return kind;
 }
 
 async function perform(tx: WriteTx, step: Step): Promise<void> {
@@ -148,6 +168,10 @@ async function perform(tx: WriteTx, step: Step): Promise<void> {
     }
     case 'get': {
       await tx.get(NOTE, step.id);
+      return;
+    }
+    case 'create': {
+      tx.create(kindNamed(step.kind), step.content);
       return;
     }
     case 'theme': {
@@ -212,14 +236,15 @@ function rawOpen(name: string, version?: number, upgrade?: (database: IDBDatabas
   });
 }
 
-async function rawAll(profile: string, store: string): Promise<unknown> {
-  const database = await rawOpen(personDatabaseName(profileOf(profile)));
+/** Every value in some of a database's stores, or in all of them, as stored, as text, by store. */
+async function rawText(name: string, only?: readonly string[]): Promise<readonly (readonly [store: string, text: string])[]> {
+  const database = await rawOpen(name);
   try {
-    const transaction = database.transaction(store, 'readonly');
-    const request = transaction.objectStore(store).getAll();
+    const stores = only ?? [...database.objectStoreNames];
+    const transaction = database.transaction(stores, 'readonly');
+    const requests = stores.map((store) => [store, transaction.objectStore(store).getAll()] as const);
     await done(transaction);
-    const values: unknown = request.result;
-    return values;
+    return await Promise.all(requests.map(async ([store, { result }]) => [store, await asText(result)] as const));
   } finally {
     database.close();
   }
@@ -290,16 +315,36 @@ const harness: Harness = {
     return Object.fromEntries(snapshot.entries.map((entry) => [entry.id, entry.value]));
   },
 
-  async snapshot(profile, stores) {
-    const contents = await Promise.all(stores.map(async (store) => [store, await rawAll(profile, store)] as const));
-    return JSON.stringify(contents);
+  async opened(profile, name) {
+    const { person } = await sessionFor(profile);
+    return (await person.read(async (tx) => tx.list(kindNamed(name)))).entries;
   },
 
-  async putRaw(profile, store, values) {
+  async counts(profile) {
+    const { person } = await sessionFor(profile);
+    return (await person.census()).counts;
+  },
+
+  async snapshot(profile, stores) {
+    return JSON.stringify(await rawText(personDatabaseName(profileOf(profile)), stores));
+  },
+
+  async everything() {
+    const names = (await indexedDB.databases()).map((database) => database.name ?? '');
+    const databases = await Promise.all(names.map(async (name) => (await rawText(name)).map(([store, text]) => [`${name} ${store}`, text] as const)));
+    return Object.fromEntries([...databases.flat(), ...Object.entries(localStorage).map(([key, value]) => [`localStorage ${key}`, String(value)] as const)]);
+  },
+
+  async makeNewer(profile, store, id) {
     const database = await rawOpen(personDatabaseName(profileOf(profile)));
     try {
       const transaction = database.transaction(store, 'readwrite');
-      for (const value of values) transaction.objectStore(store).put(value);
+      const request = transaction.objectStore(store).get(id);
+      request.addEventListener('success', () => {
+        const stored: unknown = request.result;
+        if (!isPlainObject(stored)) throw new Error('There is no such entry.');
+        transaction.objectStore(store).put({ ...stored, v: Number(stored['v']) + 1 });
+      });
       await done(transaction);
     } finally {
       database.close();

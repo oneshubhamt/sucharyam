@@ -27,8 +27,8 @@ export function readOne(source: IDBObjectStore | IDBIndex, key: IDBValidKey): Pr
   return requestResult<unknown>(source.get(key));
 }
 
-/** Every value in a store or index, or under a key or range; unchecked until a codec reads them. */
-export function readAll(source: IDBObjectStore | IDBIndex, query?: IDBValidKey | IDBKeyRange): Promise<readonly unknown[]> {
+/** Every value in a store or index, or under a key; unchecked until a codec reads them. */
+export function readAll(source: IDBObjectStore | IDBIndex, query?: IDBValidKey): Promise<readonly unknown[]> {
   return requestResult<unknown[]>(query === undefined ? source.getAll() : source.getAll(query));
 }
 
@@ -63,16 +63,9 @@ export function createStores(database: IDBDatabase, stores: readonly StoreName[]
   for (const name of stores) {
     const layout = STORE_LAYOUTS[name];
     const store = database.createObjectStore(name, { keyPath: layout.keyPath });
-    const indexes: Readonly<Record<string, string | readonly string[]>> = layout.indexes;
-    for (const [index, keyPath] of Object.entries(indexes)) {
-      store.createIndex(index, typeof keyPath === 'string' ? keyPath : [...keyPath]);
-    }
+    const indexes: Readonly<Record<string, string>> = layout.indexes;
+    for (const [index, keyPath] of Object.entries(indexes)) store.createIndex(index, keyPath);
   }
-}
-
-function sameKeyPath(found: string | string[], expected: string | readonly string[]): boolean {
-  if (typeof expected === 'string') return found === expected;
-  return Array.isArray(found) && found.length === expected.length && expected.every((part, at) => found[at] === part);
 }
 
 /** Whether the database has every store and index `STORE_LAYOUTS` gives it, each keyed as it says. */
@@ -84,10 +77,8 @@ export function hasLayout(database: IDBDatabase, stores: readonly StoreName[]): 
       const layout = STORE_LAYOUTS[name];
       const store = transaction.objectStore(name);
       if (store.keyPath !== layout.keyPath) return false;
-      const indexes: Readonly<Record<string, string | readonly string[]>> = layout.indexes;
-      return Object.entries(indexes).every(
-        ([index, keyPath]) => store.indexNames.contains(index) && sameKeyPath(store.index(index).keyPath, keyPath),
-      );
+      const indexes: Readonly<Record<string, string>> = layout.indexes;
+      return Object.entries(indexes).every(([index, keyPath]) => store.indexNames.contains(index) && store.index(index).keyPath === keyPath);
     });
   } finally {
     abortQuietly(transaction);
@@ -197,13 +188,4 @@ export async function openDatabase(
     if (outcome.status !== 'timeout') return outcome;
   }
   return outcome;
-}
-
-/**
- * Runs `work` under the Web Lock `name`, so writes from two tabs never interleave (DATA §2). Where the
- * browser has no Web Locks, IndexedDB's own transactions still keep each write whole.
- */
-export async function withLock<T>(environment: StorageEnvironment, name: string, work: () => Promise<T>): Promise<T> {
-  if (environment.locks === null) return work();
-  return environment.locks.request(name, { mode: 'exclusive' }, work);
 }

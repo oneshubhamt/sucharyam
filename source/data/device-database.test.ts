@@ -8,17 +8,16 @@ import { describe, it } from 'node:test';
 import { DATABASES } from '../../contracts/canonical-identities.ts';
 import { isDeviceId } from '../domain/device-id.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
-import type { ProfileEntry } from '../domain/profile.ts';
 import { StorageRefused } from '../domain/store.ts';
-import { instantText } from '../domain/time.ts';
 import type { ChangeNotice } from '../domain/change-notice.ts';
-import { FakeBrowser, settle } from '../../tests/browser/fake-browser.ts';
-import { rawOpen } from '../../tests/browser/setup.ts';
+import { FakeBrowser, FakePersistence, settle } from '../../tests/browser/fake-browser.ts';
+import { openDevice, rawOpen } from '../../tests/browser/setup.ts';
+import { readAll } from './idb.ts';
 import { createStorage } from './storage.ts';
 
-function entry(browser: FakeBrowser, name: string, random: string): ProfileEntry {
-  return { id: makeProfileId(name, browser.clock.now, random), kind: 'profile', v: 1, at: instantText(browser.clock.now), name };
-}
+const MAA = makeProfileId('3f9c2b1e7a604d1c8e5b2f90a1c3d4e6');
+const PAPA = makeProfileId('0a1b2c3d4e5f60718293a4b5c6d7e8f9');
+const AT = '2026-12-07T05:30:00.000Z';
 
 async function rawDevicePut(browser: FakeBrowser, store: string, value: unknown): Promise<void> {
   const database = await rawOpen(browser, DATABASES.device.name);
@@ -59,16 +58,14 @@ describe('the device database', () => {
     other.onNotice((notice) => heard.push(notice));
     const opening = await storage.openDevice();
     assert.ok(opening.status === 'open');
-    const maa = entry(browser, 'Maa', '3f9c2b1e');
-    const papa = entry(browser, 'Papa', '0a1b2c3d');
-    await opening.store.addProfile(maa, true);
-    await opening.store.addProfile(papa, false);
+    await opening.store.addProfile(MAA, true);
+    await opening.store.addProfile(PAPA, false);
     const state = await opening.store.state();
-    assert.deepEqual(state.profiles.map((profile) => profile.name).sort(), ['Maa', 'Papa']);
-    assert.equal(state.active, maa.id);
-    await opening.store.setActive(papa.id);
-    assert.equal((await opening.store.state()).active, papa.id);
-    await assert.rejects(opening.store.addProfile(maa, false), 'a profile is never added twice');
+    assert.deepEqual([...state.profiles].sort(), [PAPA, MAA]);
+    assert.equal(state.active, MAA);
+    await opening.store.setActive(PAPA);
+    assert.equal((await opening.store.state()).active, PAPA);
+    await assert.rejects(opening.store.addProfile(MAA, false), 'a profile is never added twice');
     await settle();
     assert.deepEqual(heard, [
       { v: 1, database: 'device' },
@@ -82,24 +79,25 @@ describe('the device database', () => {
     const storage = createStorage(browser.tab());
     const opening = await storage.openDevice();
     assert.ok(opening.status === 'open');
-    const maa = entry(browser, 'Maa', '3f9c2b1e');
-    await opening.store.addProfile(maa, true);
-    await rawDevicePut(browser, 'device', { key: 'active', v: 1, profile: 'prof_ghost_miw2k7c0_00000000', at: maa.at });
-    await rawDevicePut(browser, 'profiles', { ...maa, id: 'prof_newer_miw2k7c0_11111111', v: 2 });
+    await opening.store.addProfile(MAA, true);
+    await rawDevicePut(browser, 'device', { key: 'active', v: 1, profile: PAPA, at: AT });
+    await rawDevicePut(browser, 'profiles', { id: 'a newer spelling', v: 2 });
     const state = await opening.store.state();
     assert.equal(state.active, null, 'the marker names a profile that is not on the list');
     assert.equal(state.held, 1);
-    await rawDevicePut(browser, 'device', { key: 'active', v: 1, profile: 7, at: maa.at });
+    await rawDevicePut(browser, 'device', { key: 'active', v: 1, profile: 7, at: AT });
     assert.equal((await opening.store.state()).active, null);
   });
 
-  it("refuses a profile entry its codec refuses, and changes nothing", async () => {
+  it('names nobody: a person on its list is a random id, and nothing else', async () => {
     const browser = new FakeBrowser();
     const opening = await createStorage(browser.tab()).openDevice();
     assert.ok(opening.status === 'open');
-    const bad = { ...entry(browser, 'Maa', '3f9c2b1e'), name: ' Maa ' };
-    await assert.rejects(opening.store.addProfile(bad, true), (error: unknown) => error instanceof StorageRefused && error.reason === 'invalid');
-    assert.deepEqual((await opening.store.state()).profiles, []);
+    await opening.store.addProfile(MAA, true);
+    const database = await rawOpen(browser, DATABASES.device.name);
+    const stored = await readAll(database.transaction('profiles', 'readonly').objectStore('profiles'));
+    database.close();
+    assert.deepEqual(stored, [{ id: MAA, v: 1 }]);
   });
 
   it("stops plainly when this device's id is gone", async () => {
@@ -130,8 +128,45 @@ describe('the device database', () => {
     assert.ok(again.status === 'read-only');
     assert.equal(again.store.device, first.store.device);
     await assert.rejects(
-      again.store.addProfile(entry(browser, 'Maa', '3f9c2b1e'), true),
+      again.store.addProfile(MAA, true),
       (error: unknown) => error instanceof StorageRefused && error.reason === 'read-only',
     );
+  });
+});
+
+/** The answer about keeping the data, as stored. */
+async function answers(browser: FakeBrowser): Promise<unknown[]> {
+  const database = await rawOpen(browser, DATABASES.device.name);
+  const entries = await readAll(database.transaction('device', 'readonly').objectStore('device'));
+  database.close();
+  return entries.filter((entry) => JSON.stringify(entry).includes('"persistence"'));
+}
+
+describe('persistent storage', () => {
+  it('is asked for once per device, and the answer is remembered', async () => {
+    const persistence = new FakePersistence(false);
+    const browser = new FakeBrowser({ persistence });
+    assert.equal(await (await openDevice(createStorage(browser.tab()))).ensurePersistence(), 'refused');
+    assert.equal(await (await openDevice(createStorage(browser.tab()))).ensurePersistence(), 'refused');
+    assert.equal(persistence.asked, 1);
+    assert.deepEqual(await answers(browser), [{ key: 'persistence', v: 1, granted: false, at: AT }]);
+  });
+
+  it('is not asked for when the browser already keeps the data, and says when it cannot be asked at all', async () => {
+    const persistence = new FakePersistence(true);
+    persistence.alreadyPersisted = true;
+    assert.equal(await (await openDevice(createStorage(new FakeBrowser({ persistence }).tab()))).ensurePersistence(), 'granted');
+    assert.equal(persistence.asked, 0);
+    const without = await openDevice(createStorage(new FakeBrowser({ persistence: null }).tab()));
+    assert.equal(await without.ensurePersistence(), 'unsupported');
+  });
+
+  it("gives the browser's answer, but leaves one that a newer version wrote as it is", async () => {
+    const browser = new FakeBrowser({ persistence: new FakePersistence(true) });
+    const device = await openDevice(createStorage(browser.tab()));
+    const newer = { key: 'persistence', v: 4, answer: 'x' };
+    await rawDevicePut(browser, 'device', newer);
+    assert.equal(await device.ensurePersistence(), 'granted');
+    assert.deepEqual(await answers(browser), [newer]);
   });
 });

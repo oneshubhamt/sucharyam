@@ -52,7 +52,7 @@ export const REV_CODEC: Codec<Rev> = {
     for (const device of devices.sort()) {
       if (!isDeviceId(device)) return fail(within(path, '?'), 'is keyed by something that is not a device id');
       const counter = value[device];
-      if (!isCounterValue(counter)) return fail(within(path, device), 'is not a whole number from 1');
+      if (!isCounterValue(counter)) return fail(within(path, '?'), 'is not a whole number from 1');
       out[device] = counter;
     }
     return succeed(out);
@@ -73,6 +73,12 @@ export function stampRev(rev: Rev | null, device: DeviceId, counter: number): Re
 export function sameRev(a: Rev, b: Rev): boolean {
   const keys = Object.keys(a);
   return keys.length === Object.keys(b).length && keys.every((key) => Object.hasOwn(b, key) && a[key] === b[key]);
+}
+
+/** The one of these that changed last, or `null` if there are none: of a kind meant to have one record, the one that holds. */
+export function latestOf<E extends Envelope>(entries: readonly E[]): E | null {
+  const [latest] = [...entries].sort((a, b) => (a.at === b.at ? (a.id < b.id ? 1 : -1) : a.at < b.at ? 1 : -1));
+  return latest ?? null;
 }
 
 /** The fields every record and fact has. */

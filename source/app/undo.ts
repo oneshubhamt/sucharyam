@@ -15,10 +15,8 @@ export interface UndoOffer {
   readonly until: Temporal.Instant;
 }
 
-interface Held {
-  readonly label: string;
+interface Held extends UndoOffer {
   readonly changes: readonly Change[];
-  readonly until: Temporal.Instant;
 }
 
 export class UndoKeeper {
@@ -42,10 +40,15 @@ export class UndoKeeper {
   }
 
   /** Takes the changes to undo, if the offer still stands; the offer ends either way. */
-  take(now: Temporal.Instant): readonly Change[] | null {
+  take(now: Temporal.Instant): Held | null {
     const held = this.current(now);
     this.held = null;
-    return held?.changes ?? null;
+    return held;
+  }
+
+  /** Offers again what was taken but could not be undone, unless something newer can be. */
+  giveBack(taken: Held, now: Temporal.Instant): void {
+    if (this.held === null) this.remember(taken.label, taken.changes, now);
   }
 
   forget(): void {

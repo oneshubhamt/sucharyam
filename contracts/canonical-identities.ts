@@ -28,7 +28,6 @@ export const STORES = {
 export const INDEXES = {
   kind: 'kind',
   day: 'day',
-  kindDay: 'kind-day',
   occurrence: 'occ',
 } as const satisfies Readonly<Record<string, string>>;
 
@@ -47,18 +46,20 @@ export const DATABASES = {
 } as const satisfies Readonly<Record<string, DatabaseIdentity>>;
 
 /**
- * How each store is laid out: the field that keys its entries, and its indexes (DATA §2). Changing any
- * of this is a new layout version in the format ledger.
+ * How each store is laid out: the field that keys its entries, and its indexes (DATA §2). A person's
+ * records and facts are indexed by keyed codes, not by the kind, day or occurrence they stand for
+ * (`source/domain/sealed.ts`); a day's code is its own for each kind, so a kind on a day is one lookup.
+ * Changing any of this is a new layout version in the format ledger.
  */
 export const STORE_LAYOUTS = {
   profiles: { keyPath: 'id', indexes: {} },
   device: { keyPath: 'key', indexes: {} },
   records: { keyPath: 'id', indexes: { kind: 'kind' } },
-  facts: { keyPath: 'id', indexes: { day: 'day', 'kind-day': ['kind', 'day'], occ: 'occ' } },
+  facts: { keyPath: 'id', indexes: { kind: 'kind', day: 'day', occ: 'occ' } },
   settings: { keyPath: 'id', indexes: {} },
   meta: { keyPath: 'key', indexes: {} },
 } as const satisfies Readonly<
-  Record<string, { readonly keyPath: string; readonly indexes: Readonly<Record<string, string | readonly string[]>> }>
+  Record<string, { readonly keyPath: string; readonly indexes: Readonly<Record<string, string>> }>
 >;
 
 /** The `BroadcastChannel` that tells the app's other tabs what changed (DATA §2). */
@@ -84,22 +85,18 @@ export const CACHES = {
 } as const satisfies Readonly<Record<string, string>>;
 
 export const LOCAL_STORAGE_KEYS = {
-  /** Theme, language, scale, presentation and active profile, for a first paint with no flash. */
-  startupMirror: 'sucharyam.startup-mirror',
-  /** Choices that belong to this device only: hints seen, permissions asked. */
-  deviceOnly: 'sucharyam.device-only',
-  /** When data was last saved here: the engine's recovery marker (DATA §2). */
+  /** `light` or `dark`, if the person chose one: a page can read nothing else before its first paint. */
+  theme: 'sucharyam.theme',
+  /** That data was saved here, and how many times: the engine's recovery marker (DATA §2). */
   storageHealth: 'sucharyam.storage-health',
 } as const satisfies Readonly<Record<string, string>>;
 
 /**
- * The spelling of a profile id (PLAN §5: `prof_<name>_<time>_<random>`), Study Director's: the name
- * as 1–24 lowercase letters or digits, the time in base 36 (6–12 characters), and eight hex digits of
- * chance. A profile id is also the person's storage scope, part of their database name, so only this
- * exact, short, plain form is accepted anywhere: at most 51 characters, nothing a name could break on.
- * Package 1.2 makes ids that match it.
+ * The spelling of a profile id: `prof_` and 32 hex digits of chance, which say nothing about the person
+ * (SECURITY §3). It is also their storage scope: part of their database's name, which anyone who can look
+ * at the browser's storage can read. So only this exact form is accepted anywhere.
  */
-export const PROFILE_ID_PATTERN = /^prof_[a-z0-9]{1,24}_[a-z0-9]{6,12}_[a-f0-9]{8}$/u;
+export const PROFILE_ID_PATTERN = /^prof_[0-9a-f]{32}$/u;
 
 /**
  * The spelling of a device id, Study Director's: `inst_<type>_<browser>_<first use>_<random>`, where

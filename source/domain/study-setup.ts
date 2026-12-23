@@ -34,6 +34,14 @@ export const STUDY_SETUP = declareRecord({
     /** The optional logs that are on, by measure. */
     logs: list(MEASURE_ID_CODEC, PRODUCTION_LIMITS.studyLogsMax),
   },
+  // One record for each person, so room for the longest costs nothing that matters: whether there is an operation date, and
+  // which logs are on, does not show.
+  longest: {
+    code: `${'A'.repeat(PRODUCTION_LIMITS.studyCodeMaxChars - 1)}1`,
+    operationDay: '2000-01-01',
+    logs: Array.from({ length: PRODUCTION_LIMITS.studyLogsMax }, () => 'x'.repeat(PRODUCTION_LIMITS.libraryIdMaxChars)),
+  },
+  single: true,
   sync: { key: 'id', fingerprint: 'fields', shard: 'single', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });
 

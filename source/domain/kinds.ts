@@ -4,8 +4,10 @@
  * shape the sync engine will need (DATA §2, "Ready for the sync engine").
  *
  * This module is how a kind is declared and read; the table itself is `kinds-table.ts`, and each kind has
- * a module of its own. A kind joins with the package that brings it. Settings and profiles, which
- * package 1.2 stores, are declared in `settings.ts` and `profile.ts`.
+ * a module of its own. A kind joins with the package that brings it. Settings, which have a store of their
+ * own, are declared in `settings.ts`.
+ *
+ * These are the shapes a command sees. How they are stored, encrypted, is `sealed.ts` (SECURITY §3).
  *
  * Data in a format this version cannot read is held: kept out of reads, refused for writes, never
  * changed (data rule 4). Reading an entry says which, and why.
@@ -75,7 +77,11 @@ export interface KindDeclaration<E extends Envelope = Envelope, C = unknown> {
   readonly sync: SyncShape;
   /** The kind's own field names, besides the envelope. */
   readonly fields: readonly string[];
-  /** Checks a whole stored entry. */
+  /** The longest values its answers can take, so that the length stored never tells which was given (`paddedLength`). */
+  readonly longest: Readonly<Record<string, unknown>>;
+  /** Whether a person has only one of it, so that undoing its removal never puts an older one beside a newer. */
+  readonly single: boolean;
+  /** Checks a whole entry. */
   readonly entry: Codec<E>;
   /** Checks what a command gives to create or replace one (for a fact, also when it happened and its day). */
   readonly content: Codec<C>;
@@ -155,6 +161,10 @@ interface KindSpec<K extends string, S extends Shape> {
   readonly kind: K;
   readonly format: FormatEntry;
   readonly fields: S;
+  /** For a kind that holds an answer: the longest value of every field that is part of it. */
+  readonly longest?: { readonly [F in keyof S]?: unknown };
+  /** For a kind a person has only one of. */
+  readonly single?: true;
   readonly sync: SyncShape;
 }
 
@@ -170,6 +180,8 @@ export function declareRecord<const K extends string, const S extends Shape>(
     format: spec.format,
     sync: spec.sync,
     fields,
+    longest: spec.longest ?? {},
+    single: spec.single ?? false,
     entry: {
       decode: (raw, path) => {
         if (!isPlainObject(raw)) return fail(path, 'is not an object');
@@ -199,6 +211,8 @@ export function declareFact<const K extends string, const S extends Shape>(
     format: spec.format,
     sync: spec.sync,
     fields,
+    longest: spec.longest ?? {},
+    single: spec.single ?? false,
     entry: {
       decode: (raw, path) => {
         if (!isPlainObject(raw)) return fail(path, 'is not an object');
@@ -265,17 +279,21 @@ export function heldAs(raw: unknown, why: HeldWhy, problem: Problem | null): Hel
   };
 }
 
+/** Whether an entry says that a newer version of the app wrote it. */
+export function isNewer(format: FormatEntry, raw: unknown): boolean {
+  const v = isPlainObject(raw) ? wholeOrNull(raw['v']) : null;
+  return v !== null && v > format.current;
+}
+
 /**
  * Reads a stored entry of a known kind and format. An entry in a newer format, or in an older one this
  * version has no reader for, is held, as is one its codec refuses.
  */
 export function readEntry<E>(format: FormatEntry, entry: Codec<E>, raw: unknown, path: string): Reading<E> {
-  const v = isPlainObject(raw) ? raw['v'] : undefined;
-  if (typeof v === 'number' && Number.isSafeInteger(v)) {
-    if (v > format.current) return { status: 'held', held: heldAs(raw, 'newer-format', null) };
-    if (!format.readable.includes(v)) {
-      return { status: 'held', held: heldAs(raw, 'unreadable', { path: `${path}.v`, says: 'is a format with no reader' }) };
-    }
+  if (isNewer(format, raw)) return { status: 'held', held: heldAs(raw, 'newer-format', null) };
+  const v = isPlainObject(raw) ? wholeOrNull(raw['v']) : null;
+  if (v !== null && !format.readable.includes(v)) {
+    return { status: 'held', held: heldAs(raw, 'unreadable', { path: `${path}.v`, says: 'is a format with no reader' }) };
   }
   const decoded = entry.decode(raw, path);
   if (!decoded.ok) return { status: 'held', held: heldAs(raw, 'unreadable', decoded.problem) };
@@ -288,14 +306,6 @@ export function readKind<E extends Envelope>(declaration: KindDeclaration<E>, ra
     return { status: 'held', held: heldAs(raw, 'unknown-kind', null) };
   }
   return readEntry(declaration.format, declaration.entry, raw, declaration.kind);
-}
-
-/** Reads any stored record or fact, finding its kind in `table`; a kind not in the table is held. */
-export function readAnyEntry(table: readonly AnyKind[], store: EntryStore, raw: unknown): Reading<Envelope> {
-  const kind = isPlainObject(raw) ? raw['kind'] : undefined;
-  const declaration = table.find((candidate) => candidate.kind === kind && candidate.store === store);
-  if (declaration === undefined) return { status: 'held', held: heldAs(raw, 'unknown-kind', null) };
-  return readKind(declaration, raw);
 }
 
 /**

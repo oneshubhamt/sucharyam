@@ -26,9 +26,9 @@ function has(from: string, to: string): boolean {
 
 describe('the direction of dependencies', () => {
   it('reads a real graph: the boot script reaches storage only through the data layer', () => {
-    assert.ok(has('source/boot.ts', 'source/data/startup-mirror.ts'));
-    assert.ok(has('source/data/startup-mirror.ts', 'source/domain/startup-mirror.ts'));
-    assert.ok(has('source/domain/startup-mirror.ts', 'contracts/format-ledger.ts'));
+    assert.ok(has('source/boot.ts', 'source/data/startup-theme.ts'));
+    assert.ok(has('source/data/startup-theme.ts', 'source/domain/choices.ts'));
+    assert.ok(has('source/domain/markers.ts', 'contracts/format-ledger.ts'));
     // A type-only import is an arrow too.
     assert.ok(has('contracts/data-architecture.ts', 'contracts/canonical-identities.ts'));
   });

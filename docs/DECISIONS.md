@@ -30,7 +30,7 @@ Newest last. Reversals are marked.
 | 7 Dec 2026 | Every record carries a format number. Data written by a newer version is left untouched (Study Director). |
 | 7 Dec 2026 | **Undo is simple** (Practice Director): undo the last action for a few seconds, from memory, and edit any record afterwards. |
 | 7 Dec 2026 | Each person's data is kept separate from the start. The person switcher is deferred. |
-| 7 Dec 2026 | Keep the `localStorage` startup copy (no flash at startup) and the cleared-database marker. |
+| 7 Dec 2026 | Keep the `localStorage` startup copy (no flash at startup) and the cleared-database marker. *The copy: reversed on 23 Dec 2026.* |
 | 7 Dec 2026 | Safety-net snapshots are deferred. |
 | 7 Dec 2026 | **The Calendar library is not copied in now.** Reverses the 1 Dec decision to copy it. Reasons in [PLAN §11](PLAN.md). Repeat rules keep the shape of the calendar standard, so Calendar's views can be added later if the Care presentation needs them. |
 | 7 Dec 2026 | **No built-in `Temporal` dates.** Reverses the 1 Dec decision. Every date here is a local day or time in India, so `Intl` and small helpers suffice. |
@@ -140,6 +140,8 @@ Newest last. Reversals are marked.
 | 23 Dec 2026 | **The figure goes on after all, in its own session, until it is in the app; encryption is built in another** (owner, later the same day). This replaces the rest above. |
 | 23 Dec 2026 | **Right anatomy comes before the library** (owner): where good sources disagree with it, the figure follows them, and every departure is written in [ANATOMY §4](ANATOMY.md). |
 | 23 Dec 2026 | **Nothing of Z-Anatomy's in the app** (owner asked for a way without permissions; session): BodyParts3D 3.0 has the muscles 4.0 lacks, for credit alone; the rest is made from published anatomy, never traced. This replaces its use set on 16 Dec. |
+| 23 Dec 2026 | **`localStorage` is only for emergencies; data belongs in IndexedDB** (owner). The startup copy of the look is gone, and whether the browser agreed to keep the data moves to the device's database. One word stays, `light` or `dark`, so that the page opens without a flash (owner); so does the marker that says data was saved here, which must sit outside IndexedDB to be of use (session). This reverses "keep the `localStorage` startup copy" of 7 Dec. |
+| 23 Dec 2026 | **How the encryption was built** (session; [SECURITY §3](SECURITY.md)): the version stamp and the time are encrypted too; the person's name moves into their own database; the codes are 12 bytes, not 32, and there is no index of kind and day together, so that a year stays within its 5 MB; a kind says its longest answer, since padding alone still gave some answers away. |
 
 ### Open
 

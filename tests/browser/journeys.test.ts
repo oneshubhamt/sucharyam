@@ -4,8 +4,9 @@
  *
  * - A write is whole or not at all.
  * - Newer-format data is left untouched.
- * - The mirror is never read as the truth.
+ * - The page opens light or dark as chosen, before the app has loaded, and that word is never the truth.
  * - Undo restores.
+ * - Nothing looks saved that is not, and nobody is hidden.
  * - Two tabs share one person's data without losing a save.
  * - Where Temporal is missing, the fallback is fetched, and only there.
  *
@@ -15,24 +16,27 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page } from 'playwright';
-import { makeProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
-import { decodeStartupMirror, encodeStartupMirror, STARTUP_MIRROR_FORMAT } from '../../source/domain/startup-mirror.ts';
+import { DATABASES } from '../../contracts/canonical-identities.ts';
+import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
+import type { ProfileId } from '../../source/domain/profile-id.ts';
 import { decodeStorageHealth } from '../../source/domain/storage-health.ts';
+import { DARK, LIGHT } from '../../source/ui/kit/tokens.ts';
 import type { NewPerson, Notes, Outcome, Step } from './harness.ts';
 import {
   counter,
   journey,
+  makeNewer,
   makePerson as makePersonAs,
   notes,
   openApp,
   openHarness,
   readHealth,
-  readMirror,
+  readStartupTheme,
   rootOf,
   run,
   site,
   snapshot,
-  writeMirror,
+  writeStartupTheme,
 } from './pages.ts';
 
 const MAA: NewPerson = { name: 'Maa', lang: 'hi', presentation: 'simple', theme: 'dark', scale: 1.375 };
@@ -45,10 +49,12 @@ function texts(listed: Notes): string[] {
   return listed.entries.map((entry) => entry.text).sort((a, b) => a.localeCompare(b));
 }
 
-/** A profile id no database holds, for a mirror to lie with. */
-const STRANGER = makeProfileId('Stranger', Temporal.Instant.from('2026-12-07T05:30:00Z'), 'deadbeef');
-
-const LYING_MIRROR = encodeStartupMirror({ v: STARTUP_MIRROR_FORMAT, theme: 'light', lang: 'en', scale: 2, presentation: 'gym', profile: STRANGER });
+/** One entry's own text in a snapshot, from its id to the end of what is sealed. */
+function entryText(whole: string, id: string): string {
+  const from = whole.indexOf(`{\\"id\\":\\"${id}\\"`);
+  assert.notEqual(from, -1, id);
+  return whole.slice(from, whole.indexOf('}', from));
+}
 
 // ── A write is whole or not at all ────────────────────────────────────────────────────────────
 
@@ -79,9 +85,7 @@ describe('a write in the browser', () => {
       const failures: readonly (readonly [readonly Step[], Outcome])[] = [
         [[{ op: 'add', text: 'one' }, { op: 'theme', theme: 'light' }, { op: 'throw' }], { status: 'failed', name: 'Error' }],
         [[{ op: 'add', text: 'one' }, { op: 'add', text: '' }], { status: 'refused', reason: 'invalid' }],
-        // The browser commits a transaction left idle, so by the end of the wait it has finished (with
-        // nothing in it), and the gathered writes cannot join it: IndexedDB refuses the finished transaction.
-        [[{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'add', text: 'two' }], { status: 'failed', name: 'InvalidStateError' }],
+        [[{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'theme', theme: 'light' }, { op: 'throw' }], { status: 'failed', name: 'Error' }],
       ];
       for (const [steps, expected] of failures) {
         assert.deepEqual(await run(page, profile, steps), expected);
@@ -89,6 +93,17 @@ describe('a write in the browser', () => {
         assert.equal(await readHealth(page), health, 'no good write is noted');
       }
       assert.deepEqual(texts(await notes(page, profile)), ['already there']);
+    });
+  });
+
+  it('waits for a command that waits on something else, and writes it whole', async () => {
+    await journey(async (context) => {
+      const page = await openHarness(context);
+      const profile = await makePerson(page);
+      const first = await counter(page, profile);
+      const outcome = await run(page, profile, [{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'add', text: 'two' }]);
+      assert.deepEqual(outcome, { status: 'written', changes: 2, counter: first + 1 });
+      assert.deepEqual(texts(await notes(page, profile)), ['one', 'two']);
     });
   });
 
@@ -142,7 +157,7 @@ describe('two tabs', () => {
     });
   });
 
-  it("follow each other: the app shows a setting changed in another tab, and the mirror follows", async () => {
+  it("follow each other: the app shows a setting changed in another tab, and so will the next page to open", async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness, { ...MAA, theme: 'light' });
@@ -150,9 +165,7 @@ describe('two tabs', () => {
       assert.equal((await rootOf(app)).theme, 'light');
       assert.equal((await run(harness, profile, [{ op: 'theme', theme: 'dark' }])).status, 'written');
       await app.waitForFunction(() => document.documentElement.dataset['theme'] === 'dark');
-      const mirror = decodeStartupMirror(await readMirror(app));
-      assert.ok(mirror.status === 'read');
-      assert.equal(mirror.mirror.theme, 'dark');
+      assert.equal(await readStartupTheme(app), 'dark');
     });
   });
 });
@@ -164,15 +177,16 @@ describe('newer-format data', () => {
     await journey(async (context) => {
       const page = await openHarness(context);
       const profile = await makePerson(page);
-      const id = '6f1d7a52-3c84-4b9e-a0d2-8e5f4c3b2a19';
-      const newer = { id, kind: 'test-note', v: 2, at: '2027-03-01T05:30:00.000Z', rev: {}, text: 'from a newer version', colour: 'teal' };
-      await page.evaluate(async (input) => window.harness.putRaw(input.profile, 'records', [input.newer]), { profile, newer });
+      await run(page, profile, [{ op: 'add', text: 'from a newer version' }]);
+      const id = (await notes(page, profile)).entries[0]?.id;
+      assert.ok(id !== undefined);
+      await makeNewer(page, profile, 'records', id);
+      const held = entryText(await snapshot(page, profile, ['records']), id);
 
       assert.deepEqual(await notes(page, profile), { entries: [], held: 1 });
       assert.deepEqual(await run(page, profile, [{ op: 'get', id }]), { status: 'refused', reason: 'held' });
       assert.equal((await run(page, profile, [{ op: 'add', text: 'beside it' }])).status, 'written');
-      const records: unknown = JSON.parse(await snapshot(page, profile, ['records']));
-      assert.ok(JSON.stringify(records).includes(JSON.stringify(newer)), 'the held note is stored exactly as it was');
+      assert.equal(entryText(await snapshot(page, profile, ['records']), id), held, 'the held note is stored exactly as it was');
     });
   });
 
@@ -181,7 +195,7 @@ describe('newer-format data', () => {
       const page = await openHarness(context);
       const profile = await makePerson(page);
       const layout = await page.evaluate(async (id) => window.harness.raiseLayout(id), profile);
-      assert.equal(layout, 2);
+      assert.equal(layout, FORMAT_LEDGER.layouts.person.current + 1);
       const before = await snapshot(page, profile);
       const tried = await page.evaluate(async (input) => window.harness.runFresh(input.profile, input.steps), {
         profile,
@@ -192,81 +206,109 @@ describe('newer-format data', () => {
     });
   });
 
-  it('the app starts on settings in a newer format without guessing, and leaves them and the mirror alone', async () => {
+  it('the app starts on settings in a newer format without guessing, and leaves them alone', async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness);
-      const newer = { id: 'theme', kind: 'setting', v: 2, at: '2027-03-01T05:30:00.000Z', rev: {}, value: { colour: 'sepia' } };
-      await harness.evaluate(async (input) => window.harness.putRaw(input.profile, 'settings', [input.newer]), { profile, newer });
+      await makeNewer(harness, profile, 'settings', 'theme');
       const settings = await snapshot(harness, profile, ['settings']);
-      const mirror = await readMirror(harness);
 
       const app = await openApp(context);
       const root = await rootOf(app);
       assert.equal(root.start, 'ready');
       assert.equal(root.profile, profile, "the device's database names the person");
       assert.equal(await snapshot(harness, profile, ['settings']), settings);
-      assert.equal(await readMirror(app), mirror, 'no mirror is written from a guess');
-    });
-  });
-
-  it("a newer version's mirror is left as it is, while the page shows the truth", async () => {
-    await journey(async (context) => {
-      const harness = await openHarness(context);
-      const profile = await makePerson(harness);
-      const newer = '{"v":2,"theme":"light","lang":"en","scale":2,"presentation":"gym","layout":"columns"}';
-      await writeMirror(harness, newer);
-      const app = await openApp(context);
-      const root = await rootOf(app);
-      assert.deepEqual([root.start, root.mirror, root.theme, root.lang, root.profile], ['ready', 'newer', 'dark', 'hi', profile]);
-      assert.equal(await readMirror(app), newer);
     });
   });
 });
 
-// ── The mirror is never read as the truth ─────────────────────────────────────────────────────
+// ── Light or dark, before the app has loaded ──────────────────────────────────────────────────
 
-describe('the startup mirror', () => {
-  it('is overruled when it lies about the look and the person: the page shows the databases, and the mirror is rewritten', async () => {
+describe('the word for light or dark', () => {
+  it('colours the page before the app has loaded, against what the device says', async () => {
+    for (const [colorScheme, theme, background] of [['light', 'dark', DARK.canvas], ['dark', 'light', LIGHT.canvas]] as const) {
+      await journey(
+        async (context) => {
+          await makePerson(await openHarness(context), { ...MAA, theme });
+          await context.route(/\.js$/u, (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+          const page = await context.newPage();
+          await page.goto(`${site.origin}/`);
+          const painted = await page.evaluate(() => ({
+            start: document.documentElement.dataset['start'] ?? null,
+            background: getComputedStyle(document.body).backgroundColor,
+          }));
+          const [red, green, blue] = [1, 3, 5].map((at) => String(Number.parseInt(background.slice(at, at + 2), 16)));
+          assert.deepEqual(painted, { start: null, background: `rgb(${red ?? ''}, ${green ?? ''}, ${blue ?? ''})` });
+        },
+        { colorScheme },
+      );
+    }
+  });
+
+  it('is overruled when it lies: the page shows what the databases say, and the word is put right', async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness);
-      await writeMirror(harness, LYING_MIRROR);
+      await writeStartupTheme(harness, 'light');
       const app = await openApp(context);
-      assert.deepEqual(await rootOf(app), {
-        start: 'ready',
-        mirror: 'read',
-        lang: 'hi',
-        theme: 'dark',
-        presentation: 'simple',
-        profile,
-        scale: '1.375',
-      });
-      const mirror = decodeStartupMirror(await readMirror(app));
-      assert.ok(mirror.status === 'read');
-      assert.deepEqual(mirror.mirror, { v: STARTUP_MIRROR_FORMAT, theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', profile });
+      assert.deepEqual(await rootOf(app), { start: 'ready', lang: 'hi', theme: 'dark', presentation: 'simple', profile, scale: '1.375' });
+      assert.equal(await readStartupTheme(app), 'dark');
     });
   });
+});
 
-  it('is not a first run when unreadable: the person is found in the databases, and the mirror repaired', async () => {
+// ── Nothing looks saved that is not, and nobody is hidden ─────────────────────────────────────
+
+describe('when something goes wrong', () => {
+  it('a change that could not be saved, nor the data read again, leaves the screen and is said not to be saved', async () => {
+    await journey(
+      async (context) => {
+        await makePerson(await openHarness(context), { ...MAA, lang: 'en', presentation: 'everything', scale: 1 });
+        const page = await openApp(context, { hash: '#/settings' });
+        await page.evaluate(() => {
+          IDBDatabase.prototype.transaction = () => {
+            throw new DOMException('The database is gone.', 'InvalidStateError');
+          };
+        });
+        await page.click('#scale-more');
+        await page.waitForSelector('.foot .problem');
+        assert.equal((await rootOf(page)).scale, '1');
+        assert.equal(await page.locator('#undo').count(), 0);
+        await page.reload();
+        await page.waitForFunction(() => document.documentElement.dataset['start'] === 'ready');
+        assert.equal((await rootOf(page)).scale, '1');
+      },
+      {},
+      [/The database is gone/u, /InvalidStateError/u],
+    );
+  });
+
+  it('the app starts again by itself once its database was closed under it, and saves again or says why it cannot', async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
-      const profile = await makePerson(harness);
-      await writeMirror(harness, '{"v":1,"theme":');
-      const app = await openApp(context);
-      const root = await rootOf(app);
-      assert.deepEqual([root.start, root.mirror, root.theme, root.profile], ['ready', 'unreadable', 'dark', profile]);
-      assert.equal(decodeStartupMirror(await readMirror(app)).status, 'read');
+      const profile = await makePerson(harness, { ...MAA, lang: 'en', presentation: 'everything', scale: 1 });
+      const page = await openApp(context, { hash: '#/settings' });
+      const again = page.waitForEvent('load');
+      await harness.evaluate(async (id) => window.harness.raiseLayout(id), profile);
+      await again;
+      await page.waitForSelector('[data-notice="notice.read-only"]');
+      assert.equal((await rootOf(page)).start, 'ready');
     });
   });
 
-  it('is not a person: with no databases the app starts the first run, and names nobody', async () => {
+  it('a first run left open in one tab opens the person made in another, and makes no second one', async () => {
     await journey(async (context) => {
-      const app = await openApp(context, { mirror: LYING_MIRROR });
-      const root = await rootOf(app);
-      assert.equal(root.start, 'first-run');
-      assert.equal(root.mirror, 'read', 'the boot script read it, for the first paint only');
-      assert.equal(root.profile, null, 'no profile is taken from the mirror');
+      const [left, used] = [await openApp(context), await openApp(context)];
+      for (const page of [used, left]) {
+        await page.click('#first-run-en');
+        await page.click('#first-run-everything');
+        await page.waitForFunction(() => document.documentElement.dataset['start'] === 'ready');
+      }
+      const [first, second] = [await rootOf(used), await rootOf(left)];
+      assert.ok(first.profile !== null);
+      assert.equal(second.profile, first.profile);
+      const people = await left.evaluate(async (prefix) => (await indexedDB.databases()).filter(({ name }) => name?.startsWith(prefix) === true).length, DATABASES.person.name);
+      assert.equal(people, 1);
     });
   });
 });
@@ -290,9 +332,7 @@ describe('undo', () => {
       assert.equal((await page.evaluate(async (id) => window.harness.undo(id), profile)).status, 'written');
       assert.deepEqual(await notes(page, profile), notesBefore);
       assert.deepEqual(await page.evaluate(async (id) => window.harness.settings(id), profile), settingsBefore);
-      const mirror = decodeStartupMirror(await readMirror(page));
-      assert.ok(mirror.status === 'read');
-      assert.equal(mirror.mirror.theme, 'dark', 'the mirror follows the undo');
+      assert.equal(await readStartupTheme(page), 'dark', 'and so will the next page to open');
     });
   });
 });

@@ -7,14 +7,15 @@ import { describe, it } from 'node:test';
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { StorageRefused } from '../domain/store.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
-import { rawPut, withPerson } from '../../tests/browser/setup.ts';
+import { plant, withPerson } from '../../tests/browser/setup.ts';
 import { diagnosticsText, ErrorLog } from './diagnostics.ts';
 
 describe('copy diagnostics', () => {
   it('says how storage stands, counts per kind and the errors, and holds no names, notes or profile ids', async () => {
     const { browser, person, profile } = await withPerson();
     const { result: note } = await person.write({ name: 'add', run: async (tx) => Promise.resolve(tx.create(NOTE, { text: 'Secret note about Maa' })) });
-    await rawPut(browser, profile, 'records', [{ ...note, id: '00000000-0000-4000-8000-0000000000aa', v: 3, text: 'Newer secret' }]);
+    const newer = { ...note, id: '00000000-0000-4000-8000-0000000000aa', v: 3, text: 'Newer secret' };
+    await plant(browser, profile, 'records', [newer]);
     const errors = new ErrorLog();
     errors.record('add note', new StorageRefused('stale', `The note ${note.id} changed`), browser.clock.now);
     errors.record('start-up', new TypeError('Maa failed'), browser.clock.now);
@@ -23,8 +24,6 @@ describe('copy diagnostics', () => {
       release: 'unreleased',
       at: browser.clock.now,
       start: 'ready',
-      mirror: 'read',
-      mirrorRepair: 'kept',
       device: { type: 'iphone', browser: 'safari' },
       access: person.access,
       persistence: 'granted',
@@ -36,7 +35,7 @@ describe('copy diagnostics', () => {
     assert.match(text, /^Sucharyam diagnostics\n/u);
     assert.match(text, /Device: iphone · safari/u);
     assert.match(text, /Change counter: 2/u);
-    assert.match(text, /Counts: setting 5, test-note 1/u);
+    assert.match(text, /Counts: profile 1, setting 5, test-note 1/u);
     assert.match(text, /Held \(newer or unreadable\): 1\n {2}test-note · format 3 · newer-format/u);
     assert.match(text, /add note · StorageRefused · stale/u);
     assert.match(text, /start-up · TypeError/u);

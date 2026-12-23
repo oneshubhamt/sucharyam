@@ -17,29 +17,25 @@ export interface FormatEntry {
 }
 
 export interface FormatLedger {
-  /** IndexedDB layout versions, per database: its stores and indexes (`STORE_LAYOUTS`). */
+  /**
+   * IndexedDB layout versions, per database: its stores and indexes (`STORE_LAYOUTS`), and the form its entries
+   * are stored in (`source/domain/sealed.ts`). Layout 1 was not encrypted; no real record was kept in it.
+   */
   readonly layouts: Readonly<Record<string, FormatEntry>>;
-  /** Format numbers per kind of record, fact, setting and profile (DATA §1, the table of kinds). */
+  /** Format numbers per kind of record and fact, and of a setting (DATA §1, the table of kinds). */
   readonly kinds: Readonly<Record<string, FormatEntry>>;
   /** Format numbers of the operational markers in the device and meta stores. */
   readonly markers: Readonly<Record<string, FormatEntry>>;
-  /** The localStorage startup mirror read by the early boot script. */
-  readonly startupMirror: FormatEntry;
   /** The localStorage storage-health marker: the recovery marker (DATA §2). */
   readonly storageHealth: FormatEntry;
-  /** The localStorage choices that belong to this device only. */
-  readonly deviceOnly: FormatEntry;
   /** The message other tabs receive over `BroadcastChannel` when something changed. */
   readonly changeNotice: FormatEntry;
 }
 
-/** The startup mirror's format, a constant of its own so the early boot script carries only this one. */
-export const STARTUP_MIRROR_FORMAT_ENTRY = { current: 1, readable: [1] } as const satisfies FormatEntry;
-
 export const FORMAT_LEDGER = {
   layouts: {
-    device: { current: 1, readable: [1] },
-    person: { current: 1, readable: [1] },
+    device: { current: 2, readable: [2] },
+    person: { current: 2, readable: [2] },
   },
   kinds: {
     profile: { current: 1, readable: [1] },
@@ -51,11 +47,12 @@ export const FORMAT_LEDGER = {
   markers: {
     device: { current: 1, readable: [1] },
     active: { current: 1, readable: [1] },
+    persistence: { current: 1, readable: [1] },
     library: { current: 1, readable: [1] },
     counter: { current: 1, readable: [1] },
+    key: { current: 1, readable: [1] },
+    listed: { current: 1, readable: [1] },
   },
-  startupMirror: STARTUP_MIRROR_FORMAT_ENTRY,
   storageHealth: { current: 1, readable: [1] },
-  deviceOnly: { current: 1, readable: [1] },
   changeNotice: { current: 1, readable: [1] },
 } as const satisfies FormatLedger;

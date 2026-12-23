@@ -4,6 +4,7 @@
  * Safari, not Safari itself, so an iPhone is still tried by hand.
  */
 
+import assert from 'node:assert/strict';
 import { chromium, errors, webkit, type Browser, type BrowserContext, type Page, type Response } from 'playwright';
 import type { Served } from '../../tools/serve.ts';
 
@@ -47,4 +48,26 @@ export async function openAddress(page: Page, address: string): Promise<void> {
 
 export function launchBrowser(): Promise<Browser> {
   return ENGINES[ENGINE].launch();
+}
+
+/** Waits until every address is in the app's caches. (`waitForFunction` does not wait for a promise's answer.) */
+export async function untilKept(page: Page, addresses: () => Promise<readonly string[]>): Promise<void> {
+  for (let tries = 0; tries < 100; tries += 1) {
+    const wanted = await addresses();
+    const all = await page.evaluate(async (urls) => (await Promise.all(urls.map(async (url) => caches.match(url)))).every((held) => held !== undefined), wanted);
+    if (all && wanted.length > 0) return;
+    await page.waitForTimeout(50);
+  }
+  assert.fail(`Not kept in five seconds: ${(await addresses()).join(', ')}`);
+}
+
+/** Waits until the worker is in charge and has kept what the page fetched before that: a moment after the app shows. */
+export async function keptForOffline(page: Page): Promise<void> {
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  await untilKept(page, async () =>
+    page.evaluate(async () => {
+      await document.fonts.ready;
+      return performance.getEntriesByType('resource').flatMap((entry) => (entry.name.includes('/assets/') ? [entry.name] : []));
+    }),
+  );
 }

@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { after } from 'node:test';
 import type { BrowserContext, BrowserContextOptions, Page } from 'playwright';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
+import { isPlainObject } from '../../source/domain/codec.ts';
 import { isProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
 import { openAddress } from './engine.ts';
 import { serveSite } from './site.ts';
@@ -56,8 +57,6 @@ export async function openHarness(context: BrowserContext): Promise<Page> {
 }
 
 export interface AppOptions {
-  /** Text put in the startup mirror before the page's own scripts run. */
-  readonly mirror?: string;
   /** Globals taken away before the page's own scripts run, as on a browser that lacks them: `Temporal`, `Intl.Segmenter`. */
   readonly without?: readonly string[];
   /** The address to open, such as `#/settings`. */
@@ -72,11 +71,6 @@ export interface AppOptions {
 /** Opens the app and waits until start-up has said what it found; fails at once if the page throws first. */
 export async function openApp(context: BrowserContext, options: AppOptions = {}): Promise<Page> {
   const page = await context.newPage();
-  if (options.mirror !== undefined) {
-    await page.addInitScript(([key, value]) => {
-      localStorage.setItem(key, value);
-    }, [LOCAL_STORAGE_KEYS.startupMirror, options.mirror] as const);
-  }
   if (options.from !== undefined) await page.clock.install({ time: new Date(options.from) });
   const without = [...(options.without ?? []), ...(options.from === undefined ? [] : ['Temporal'])];
   if (without.length > 0) {
@@ -110,7 +104,6 @@ export async function openApp(context: BrowserContext, options: AppOptions = {})
 
 export interface Root {
   readonly start: string | null;
-  readonly mirror: string | null;
   readonly lang: string;
   readonly theme: string | null;
   readonly presentation: string | null;
@@ -124,7 +117,6 @@ export async function rootOf(page: Page): Promise<Root> {
     const root = document.documentElement;
     return {
       start: root.dataset['start'] ?? null,
-      mirror: root.dataset['mirror'] ?? null,
       lang: root.lang,
       theme: root.dataset['theme'] ?? null,
       presentation: root.dataset['presentation'] ?? null,
@@ -134,14 +126,15 @@ export async function rootOf(page: Page): Promise<Root> {
   });
 }
 
-export async function readMirror(page: Page): Promise<string | null> {
-  return page.evaluate((key) => localStorage.getItem(key), LOCAL_STORAGE_KEYS.startupMirror);
+/** The word kept for the next page to open in: `light`, `dark` or none. */
+export async function readStartupTheme(page: Page): Promise<string | null> {
+  return page.evaluate((key) => localStorage.getItem(key), LOCAL_STORAGE_KEYS.theme);
 }
 
-export async function writeMirror(page: Page, text: string): Promise<void> {
+export async function writeStartupTheme(page: Page, word: string): Promise<void> {
   await page.evaluate(([key, value]) => {
     localStorage.setItem(key, value);
-  }, [LOCAL_STORAGE_KEYS.startupMirror, text] as const);
+  }, [LOCAL_STORAGE_KEYS.theme, word] as const);
 }
 
 export async function readHealth(page: Page): Promise<string | null> {
@@ -165,6 +158,17 @@ export async function notes(page: Page, profile: string): Promise<Notes> {
 
 export async function counter(page: Page, profile: string): Promise<number> {
   return page.evaluate(async (id) => window.harness.counter(id), profile);
+}
+
+/** Every entry of a kind in the person's database, opened. */
+export async function openedEntries(page: Page, profile: string, kind: string): Promise<readonly Readonly<Record<string, unknown>>[]> {
+  const entries = await page.evaluate(async (input) => window.harness.opened(input.profile, input.kind), { profile, kind });
+  return entries.filter(isPlainObject);
+}
+
+/** Makes a stored entry one of a newer format, as a newer version of the app would leave it. */
+export async function makeNewer(page: Page, profile: string, store: string, id: string): Promise<void> {
+  await page.evaluate(async (input) => window.harness.makeNewer(input.profile, input.store, input.id), { profile, store, id });
 }
 
 export const EVERY_STORE = ['records', 'facts', 'settings', 'meta'] as const;

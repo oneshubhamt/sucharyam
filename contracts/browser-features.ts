@@ -4,9 +4,9 @@
  *
  * This file is the authority. Start-up probes each one before it opens any storage, and names any that
  * is missing on screen, by the name here, with a request to update the browser. Features the app can do
- * without are not listed: Web Locks and `BroadcastChannel` (writes are then serialised by IndexedDB
- * alone, and other tabs are not told), `localStorage` (the startup mirror and markers are disposable)
- * and persistent storage (asked for, never required).
+ * without are not listed: Web Locks (each tab then queues its own writes, and a write that another tab
+ * overtook is run again), `BroadcastChannel` (other tabs are then not told), `localStorage` (what it holds
+ * is disposable) and persistent storage (asked for, never required).
  *
  * As in `production-limits.ts`, the names and their reasons are separate, so only the names ship; the
  * reasons' type has every key, so a feature without its reason is a compile error.
@@ -18,13 +18,14 @@ export const BROWSER_FEATURES = {
   temporal: 'Temporal',
   randomUUID: 'Web Crypto (randomUUID)',
   randomValues: 'Web Crypto (getRandomValues)',
+  subtle: 'Web Crypto (subtle)',
   segmenter: 'Intl.Segmenter',
 } as const;
 
 export type BrowserFeatureId = keyof typeof BROWSER_FEATURES;
 
 /** The order in which missing features are named. */
-export const BROWSER_FEATURE_IDS = ['indexedDB', 'temporal', 'randomUUID', 'randomValues', 'segmenter'] as const satisfies readonly BrowserFeatureId[];
+export const BROWSER_FEATURE_IDS = ['indexedDB', 'temporal', 'randomUUID', 'randomValues', 'subtle', 'segmenter'] as const satisfies readonly BrowserFeatureId[];
 
 export const BROWSER_FEATURE_NOTES: { readonly [K in BrowserFeatureId]: string } = {
   indexedDB: "Each person's data, and the device's list of people, are kept in it (DATA §2).",
@@ -32,6 +33,7 @@ export const BROWSER_FEATURE_NOTES: { readonly [K in BrowserFeatureId]: string }
     'Every date and time is worked out with it (owner, 7 Dec 2026). Where the browser lacks it, the fallback is ' +
     'fetched first, so it is missing only if that fetch failed.',
   randomUUID: 'Every record and fact gets its id from it (DATA §1).',
-  randomValues: 'Profile and device ids end in random digits from it (DATA §2).',
+  randomValues: 'Profile and device ids, and the number used once for each sealed entry, come from it (DATA §2; SECURITY §3).',
+  subtle: "Every entry is encrypted with it (SECURITY §3). A browser gives it only to a page that came over HTTPS, or from the computer itself.",
   segmenter: 'Names are measured in the characters a person sees, which Devanagari needs (`domain/codec.ts`).',
 };

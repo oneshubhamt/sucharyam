@@ -15,7 +15,6 @@ import {
   recordGoodWrite,
   type StorageHealthMarker,
 } from '../domain/storage-health.ts';
-import type { IsoInstant } from '../domain/time.ts';
 import type { StorageEnvironment } from './environment.ts';
 
 export function readStorageHealth(environment: StorageEnvironment): LocalReading<StorageHealthMarker> {
@@ -33,11 +32,10 @@ export function noteGoodWrite(
   device: DeviceId,
   profile: ProfileId,
   counter: number,
-  at: IsoInstant,
 ): boolean {
   const reading = readStorageHealth(environment);
   if (reading.status === 'newer' || reading.status === 'unavailable' || environment.localStorage === null) return false;
-  const marker = recordGoodWrite(reading.status === 'read' ? reading.value : null, device, profile, counter, at);
+  const marker = recordGoodWrite(reading.status === 'read' ? reading.value : null, device, profile, counter);
   try {
     environment.localStorage.setItem(LOCAL_STORAGE_KEYS.storageHealth, encodeStorageHealth(marker));
     return true;

@@ -4,7 +4,9 @@
  * timed to it, and which optional logs are on. The language and the text size are in settings, one step
  * back; the plan and the reminders join with the packages that bring them (S.2a and S.2b).
  *
- * Once saved it is shown to be read over, with one big way on: hand over the phone, which closes the door.
+ * Once saved it is shown to be read over, with one big way on: hand over the phone, which closes the door. Before
+ * that it asks two things encryption cannot give (SECURITY §3): that the phone has a screen lock, and that the app
+ * was opened from its icon. Neither is stored: they are for whoever is holding the phone now.
  *
  * What is being typed is kept here, not stored, until it is saved: drawing the screen again (another tab,
  * a failed save) never loses it. It goes when the setup it began from has changed, or on Back.
@@ -16,6 +18,7 @@ import type { StudySetupEntry } from '../../domain/study-setup.ts';
 import type { IsoDay } from '../../domain/time.ts';
 import { action, field, toggle } from '../kit/controls.ts';
 import { button, el, focusHeading, heading } from '../kit/dom.ts';
+import { icon } from '../kit/icons.ts';
 import { fullDate } from '../kit/locale.ts';
 import { card, line, list, row } from '../kit/surfaces.ts';
 import type { TextKey } from '../kit/words/words.ts';
@@ -32,6 +35,25 @@ interface Editing {
 }
 
 let editing: Editing | null = null;
+
+/** What must be so before the phone is handed over, each asked with a switch. */
+const HANDOVER_CHECKS = ['lock', 'icon'] as const;
+type HandoverCheck = (typeof HANDOVER_CHECKS)[number];
+
+interface Handover {
+  /** The setup it is about; another one is asked about afresh. */
+  readonly from: string;
+  readonly on: readonly HandoverCheck[];
+  /** Whether handing over was tried with something still off: what is off is then marked. */
+  readonly tried: boolean;
+}
+
+let handover: Handover | null = null;
+
+/** Whether the app runs from its icon, as far as the browser says (`standalone` is Safari's own word for it). */
+function openedFromIcon(): boolean {
+  return window.matchMedia('(display-mode: standalone)').matches || Reflect.get(navigator, 'standalone') === true;
+}
 
 function versionOf(view: ScreenView): string {
   const { setup } = view.study;
@@ -106,7 +128,50 @@ function form(view: ScreenView, now: Editing, redraw: () => void): HTMLElement {
   ]);
 }
 
-function saved(view: ScreenView, setup: StudySetupEntry, edit: () => void): readonly HTMLElement[] {
+/** The two questions, and the big way on, which opens the patient's day once both are answered yes. */
+function handingOver(view: ScreenView, redraw: () => void): readonly HTMLElement[] {
+  const { words } = view;
+  const from = versionOf(view);
+  if (handover?.from !== from) handover = { from, on: openedFromIcon() ? ['icon'] : [], tried: false };
+  const { on, tried } = handover;
+  const off = HANDOVER_CHECKS.filter((check) => !on.includes(check));
+  const go = el('a', { class: 'button primary big', id: 'setup-handover', href: view.href('today') }, [words['setup.handover']]);
+  go.addEventListener('click', (event) => {
+    const [first] = off;
+    if (first === undefined) {
+      handover = null;
+      return;
+    }
+    event.preventDefault();
+    handover = { from, on, tried: true };
+    redraw();
+    document.getElementById(`handover-${first}`)?.focus();
+  });
+  return [
+    card('handover', words['setup.before'], HANDOVER_CHECKS.map((check) => {
+      const isOn = on.includes(check);
+      const why = `handover-${check}-why`;
+      const control = toggle({
+        id: `handover-${check}`,
+        label: words[`setup.${check}`],
+        on: isOn,
+        onChange: (next) => {
+          handover = { from, on: next ? [...on, check] : on.filter((one) => one !== check), tried };
+          redraw();
+        },
+      });
+      control.setAttribute('aria-describedby', why);
+      const reason = words[`setup.${check}.why`];
+      return el('div', { class: 'field' }, [
+        control,
+        tried && !isOn ? el('p', { class: 'wrong', id: why }, [icon('info'), el('span', {}, [reason])]) : el('p', { class: 'hint', id: why }, [reason]),
+      ]);
+    })),
+    go,
+  ];
+}
+
+function saved(view: ScreenView, setup: StudySetupEntry, edit: () => void, redraw: () => void): readonly HTMLElement[] {
   const { words } = view;
   const day: IsoDay | undefined = setup.operationDay;
   const logs = OPTIONAL_LOGS.filter((log) => setup.logs.includes(log)).map((log) => words[LOG_NAMES[log]]);
@@ -122,7 +187,7 @@ function saved(view: ScreenView, setup: StudySetupEntry, edit: () => void): read
     rows,
     ...(view.canWrite
       ? [
-          el('a', { class: 'button primary big', id: 'setup-handover', href: view.href('today') }, [words['setup.handover']]),
+          ...handingOver(view, redraw),
           el('div', { class: 'row-of-actions' }, [
             action('secondary', [words['setup.change']], edit, { id: 'setup-change' }),
             action('quiet', [words['setup.remove']], () => {
@@ -144,6 +209,7 @@ export const setup: Screen = {
         // Back from changing a saved setup returns to it; otherwise to settings.
         const wasEditing = editing !== null && stored !== null;
         editing = null;
+        handover = null;
         if (wasEditing) {
           draw();
           focusHeading(target);
@@ -162,7 +228,7 @@ export const setup: Screen = {
               editing = begin(view);
               draw();
               document.getElementById('study-code')?.focus();
-            }),
+            }, redraw),
           );
         } else if (view.canWrite) {
           editing ??= begin(view);

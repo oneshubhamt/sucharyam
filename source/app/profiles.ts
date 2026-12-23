@@ -1,18 +1,20 @@
 /**
- * Making a profile (PLAN §5): its id (`prof_<name>_<time>_<random>`), its own database created whole
- * with its settings, then its line in the device's profile list, made active, and the mirror written
- * from the truth. The database comes first: if adding the line fails, an unlisted database is left,
- * which the device list does not show and nothing reads; never a listed person with no database.
+ * Making a profile (PLAN §5): its random id, its own database created whole with its key, name and
+ * settings, then its line in the device's list, made active. The
+ * database comes first, so there is never a listed person with no database: if it is cut off before the line is
+ * added, the next start finds the database and adds it (`start-up.ts`).
+ *
+ * The name is kept only in the person's own database (SECURITY §3), so it is read from there.
  */
 
 import { clampScale } from '../core/first-paint.ts';
 import type { Language, PresentationId, Theme } from '../domain/choices.ts';
-import { PROFILE_FORMAT, PROFILE_NAME_CODEC, type ProfileEntry } from '../domain/profile.ts';
+import { latestOf } from '../domain/envelope.ts';
+import { PROFILE, type ProfileEntry } from '../domain/profile.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
 import type { SettingValues } from '../domain/settings.ts';
-import { StorageRefused, type DeviceStore, type MirrorRepair, type PersonStore, type StoragePort } from '../domain/store.ts';
+import type { DeviceStore, PersonStore, ReadTx, StoragePort } from '../domain/store.ts';
 import { instantText, type TimeZoneId } from '../domain/time.ts';
-import { mirrorFrom } from './mirror.ts';
 
 export interface NewProfile {
   readonly name: string;
@@ -27,7 +29,12 @@ export interface NewProfile {
 export interface MadeProfile {
   readonly profile: ProfileEntry;
   readonly person: PersonStore;
-  readonly mirror: MirrorRepair;
+}
+
+/** The person's name as stored: `null` if there is none that can be read, and `held` if there is one that cannot. */
+export async function readName(tx: ReadTx): Promise<{ readonly name: string | null; readonly held: boolean }> {
+  const { entries, held } = await tx.list(PROFILE);
+  return { name: latestOf(entries)?.name ?? null, held: held > 0 };
 }
 
 export async function createProfile(
@@ -37,9 +44,7 @@ export async function createProfile(
   made: Temporal.Instant,
   random: (bytes: number) => string,
 ): Promise<MadeProfile> {
-  const name = PROFILE_NAME_CODEC.decode(input.name, 'name');
-  if (!name.ok) throw new StorageRefused('invalid', `${name.problem.path} ${name.problem.says}`);
-  const id = makeProfileId(name.value, made, random(4));
+  const id = makeProfileId(random(16));
   const settings: SettingValues = {
     theme: input.theme ?? 'auto',
     lang: input.lang,
@@ -47,8 +52,8 @@ export async function createProfile(
     presentation: input.presentation,
     timeZone: input.timeZone,
   };
-  const person = await storage.createPerson(id, device.device, settings);
-  const profile: ProfileEntry = { id, kind: 'profile', v: PROFILE_FORMAT.current, at: instantText(made), name: name.value };
-  await device.addProfile(profile, true);
-  return { profile, person, mirror: storage.repairMirror(mirrorFrom(settings, id)) };
+  const person = await storage.createPerson(id, device.device, { name: input.name, settings, at: instantText(made) });
+  await device.addProfile(id, true);
+  storage.keepStartupTheme(settings.theme);
+  return { profile: { id, name: input.name }, person };
 }

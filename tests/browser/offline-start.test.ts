@@ -9,7 +9,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { PERFORMANCE_BUDGETS } from '../../contracts/performance-budgets.ts';
 import { judge } from '../../tools/budgets.ts';
-import { chromiumOnly, goOffline } from './engine.ts';
+import { chromiumOnly, goOffline, keptForOffline } from './engine.ts';
 import { journey, makePerson, openApp, openHarness, site } from './pages.ts';
 
 const PHONE_SLOWDOWN = 4;
@@ -23,7 +23,7 @@ describe('the offline-start budget', () => {
       await makePerson(harness, { name: 'Owner', lang: 'en', presentation: 'everything', theme: 'auto', scale: 1 });
       await harness.close();
       const visit = await openApp(context);
-      await visit.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+      await keptForOffline(visit);
       await visit.close();
       await goOffline(context, site);
 

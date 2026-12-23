@@ -9,10 +9,10 @@
  */
 
 export const PRODUCTION_LIMITS = {
-  startupMirrorMaxChars: 1024,
-  bootScriptMaxBytes: 3000,
+  bootScriptMaxBytes: 1000,
   diagnosticsErrors: 200,
   profileNameMaxChars: 40,
+  profileNameMaxBytes: 480,
   versionVectorMaxDevices: 32,
   occurrenceKeyMaxChars: 120,
   libraryIdMaxChars: 64,
@@ -24,6 +24,11 @@ export const PRODUCTION_LIMITS = {
   studyLogsMax: 20,
   localMarkerMaxChars: 8192,
   storageHealthMaxProfiles: 32,
+  sealedStepBytes: 256,
+  sealedNonceBytes: 12,
+  sealedTagBytes: 16,
+  codeBytes: 12,
+  keyBits: 256,
   databaseOpenTimeoutMs: 2500,
   databaseOpenAttempts: 2,
   workerKeepMaxPaths: 500,
@@ -33,22 +38,16 @@ export const PRODUCTION_LIMITS = {
 export type LimitId = keyof typeof PRODUCTION_LIMITS;
 
 export interface LimitNote {
-  readonly unit: 'chars' | 'digits' | 'bytes' | 'entries' | 'count' | 'milliseconds' | 'attempts';
+  readonly unit: 'chars' | 'digits' | 'bits' | 'bytes' | 'entries' | 'count' | 'milliseconds' | 'attempts';
   readonly reason: string;
 }
 
 export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
-  startupMirrorMaxChars: {
-    unit: 'chars',
-    reason:
-      'The startup mirror holds five short fields. A longer value was not written by this app, so the ' +
-      'boot script ignores it rather than spend first-paint time parsing it.',
-  },
   bootScriptMaxBytes: {
     unit: 'bytes',
     reason:
       'The early boot script is inlined in the page and runs before the first paint on every start. ' +
-      'It reads the mirror and sets a few attributes; anything larger means it has pulled in code it should not.',
+      'It reads one word and sets one attribute; anything larger means it has pulled in code it should not.',
   },
   diagnosticsErrors: {
     unit: 'entries',
@@ -58,7 +57,13 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
     unit: 'chars',
     reason:
       'A profile name is a first name or a word like "Maa", shown in a list. Forty characters fit any real name ' +
-      'and keep a mistaken paste out of the device database.',
+      'and keep a mistaken paste out of their database.',
+  },
+  profileNameMaxBytes: {
+    unit: 'bytes',
+    reason:
+      'Accents can be piled on one letter without end, so counting characters alone caps nothing. Forty full Devanagari ' +
+      'syllables of twelve bytes fit, and every name is stored at the length of the longest (SECURITY §3).',
   },
   versionVectorMaxDevices: {
     unit: 'entries',
@@ -109,12 +114,39 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   localMarkerMaxChars: {
     unit: 'chars',
     reason:
-      'The storage-health marker and the device-only choices are small JSON in localStorage. A longer value was not ' +
-      'written by this app, so it is held unread rather than parsed.',
+      'The storage-health marker is small JSON in localStorage. A longer value was not written by this app, so it is ' +
+      'held unread rather than parsed.',
   },
   storageHealthMaxProfiles: {
     unit: 'entries',
     reason: 'The storage-health marker keeps one line per profile on the device; a family has a handful.',
+  },
+  sealedStepBytes: {
+    unit: 'bytes',
+    reason:
+      'An encrypted content is padded to a multiple of this, so its length does not tell what is in it (SECURITY §3). A ' +
+      'measurement and a session fit in two steps; a larger step would take a heavy year past the budget for a person\'s data.',
+  },
+  sealedNonceBytes: {
+    unit: 'bytes',
+    reason:
+      'The length of nonce AES-GCM is made for (NIST SP 800-38D, §8.2.2). It is random and new for every write; at that ' +
+      'length one key is good for four thousand million writes, more than any person makes.',
+  },
+  sealedTagBytes: {
+    unit: 'bytes',
+    reason: "AES-GCM's full tag, 128 bits: what shows that a content, or anything bound to it, was changed.",
+  },
+  codeBytes: {
+    unit: 'bytes',
+    reason:
+      'A keyed code stands in for a kind, a day or an occurrence: HMAC-SHA-256 cut to 96 bits. The chance that any two of a ' +
+      'million codes are the same is under one in 10^17. Each is stored twice, in the entry and in its index, so a byte more ' +
+      "costs a heavy year 66 KB of the budget for a person's data.",
+  },
+  keyBits: {
+    unit: 'bits',
+    reason: 'AES-256 (owner, 22 Dec 2026: strong encryption at rest).',
   },
   databaseOpenTimeoutMs: {
     unit: 'milliseconds',

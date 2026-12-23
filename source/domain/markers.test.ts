@@ -1,16 +1,14 @@
 /**
- * The small values kept beside the data: the databases' markers, the profile list's entries, the
- * storage-health marker, the device-only choices and the notice to other tabs. Each round-trips, is used
+ * The small values kept beside the data: the databases' markers, the lines of the device's list of people, the
+ * storage-health marker, the browser's answer about keeping the data and the notice to other tabs. Each round-trips, is used
  * whole or not at all, and one from a newer version is held.
  */
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { readChangeNotice } from './change-notice.ts';
-import { decodeDeviceOnly, encodeDeviceOnly } from './device-only.ts';
 import { makeDeviceId } from './device-id.ts';
-import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker } from './markers.ts';
-import { readProfile } from './profile.ts';
+import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker, readListedProfile, readPersistenceMarker } from './markers.ts';
 import { makeProfileId } from './profile-id.ts';
 import { decodeStorageHealth, encodeStorageHealth, recordGoodWrite } from './storage-health.ts';
 import { instantText } from './time.ts';
@@ -18,17 +16,17 @@ import { instantText } from './time.ts';
 const AT = Temporal.Instant.from('2026-12-07T05:30:00Z');
 const MOMENT = instantText(AT);
 const DEVICE = makeDeviceId({ type: 'iphone', browser: 'safari' }, AT, '3f9c2b1e');
-const MAA = makeProfileId('Maa', AT, '3f9c2b1e');
-const PAPA = makeProfileId('Papa', AT, '0a1b2c3d');
+const MAA = makeProfileId('3f9c2b1e7a604d1c8e5b2f90a1c3d4e6');
+const PAPA = makeProfileId('0a1b2c3d4e5f60718293a4b5c6d7e8f9');
 
-describe('markers and profile entries', () => {
+describe('markers and the list of people', () => {
   it('round-trip, and refuse a wrong field', () => {
     const cases = [
       [readDeviceMarker, { key: 'device', v: 1, id: DEVICE, at: MOMENT }],
       [readActiveMarker, { key: 'active', v: 1, profile: MAA, at: MOMENT }],
       [readLibraryMarker, { key: 'library', v: 1, library: MAA, at: MOMENT }],
       [readCounterMarker, { key: 'counter', v: 1, device: DEVICE, value: 0 }],
-      [readProfile, { id: MAA, kind: 'profile', v: 1, at: MOMENT, name: 'माँ' }],
+      [readListedProfile, { id: MAA, v: 1 }],
     ] as const;
     for (const [read, raw] of cases) {
       const reading = read(raw);
@@ -38,37 +36,41 @@ describe('markers and profile entries', () => {
       assert.equal(read({ ...raw, extra: 1 }).status, 'held');
     }
     assert.equal(readCounterMarker({ key: 'counter', v: 1, device: DEVICE, value: -1 }).status, 'held');
-    assert.equal(readProfile({ id: MAA, kind: 'profile', v: 1, at: MOMENT, name: '' }).status, 'held');
+    assert.equal(readListedProfile({ id: MAA, v: 1, name: 'माँ' }).status, 'held', 'a line that names anyone is not one');
   });
 });
 
 describe('the storage-health marker', () => {
   it('round-trips, and records each good write against its profile', () => {
-    const first = recordGoodWrite(null, DEVICE, MAA, 3, MOMENT);
-    const both = recordGoodWrite(first, DEVICE, PAPA, 1, MOMENT);
-    const again = recordGoodWrite(both, DEVICE, MAA, 4, MOMENT);
+    const first = recordGoodWrite(null, DEVICE, MAA, 3);
+    const both = recordGoodWrite(first, DEVICE, PAPA, 1);
+    const again = recordGoodWrite(both, DEVICE, MAA, 4);
     const reading = decodeStorageHealth(encodeStorageHealth(again));
     assert.ok(reading.status === 'read');
-    assert.deepEqual(reading.value, { v: 1, device: DEVICE, profiles: { [MAA]: { counter: 4, at: MOMENT }, [PAPA]: { counter: 1, at: MOMENT } } });
+    assert.deepEqual(reading.value, { v: 1, device: DEVICE, profiles: { [MAA]: { counter: 4 }, [PAPA]: { counter: 1 } } });
   });
 
   it('is held when newer, and unreadable when damaged or too long', () => {
     assert.deepEqual(decodeStorageHealth(null), { status: 'absent' });
     assert.deepEqual(decodeStorageHealth('{"v":2}'), { status: 'newer', v: 2 });
     assert.equal(decodeStorageHealth('{"v":1,').status, 'unreadable');
-    assert.equal(decodeStorageHealth(JSON.stringify({ v: 1, device: DEVICE, profiles: { someone: { counter: 1, at: MOMENT } } })).status, 'unreadable');
+    assert.equal(decodeStorageHealth(JSON.stringify({ v: 1, device: DEVICE, profiles: { someone: { counter: 1 } } })).status, 'unreadable');
     assert.equal(decodeStorageHealth(`{"v":1,"pad":"${'x'.repeat(9000)}"}`).status, 'unreadable');
   });
 });
 
-describe('the device-only choices', () => {
-  it('round-trip, with and without the persistence answer', () => {
-    for (const value of [{ v: 1 }, { v: 1, persistence: { asked: MOMENT, granted: false } }] as const) {
-      const reading = decodeDeviceOnly(encodeDeviceOnly(value));
-      assert.ok(reading.status === 'read');
-      assert.deepEqual(reading.value, value);
-    }
-    assert.deepEqual(decodeDeviceOnly('{"v":3}'), { status: 'newer', v: 3 });
+/** Why an answer is held, or `null` if it is read. */
+function whyHeld(raw: unknown): string | null {
+  const reading = readPersistenceMarker(raw);
+  return reading.status === 'held' ? reading.held.why : null;
+}
+
+describe("the browser's answer about keeping the data", () => {
+  it('is read as written, held if newer, and unreadable if it is no answer', () => {
+    const marker = { key: 'persistence', v: 1, granted: false, at: MOMENT };
+    assert.deepEqual(readPersistenceMarker(marker), { status: 'read', entry: marker });
+    assert.equal(whyHeld({ ...marker, v: 2 }), 'newer-format');
+    assert.equal(whyHeld({ ...marker, granted: 'yes' }), 'unreadable');
   });
 });
 

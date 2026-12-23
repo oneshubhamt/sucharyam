@@ -1,16 +1,27 @@
 /**
- * The device's own database, `sucharyam` (DATA §2): the profile list, the active profile and the device
- * id. It is created at the first start, with its stores and this installation's device id in the same
- * upgrade transaction; afterwards a missing device id means the database is damaged.
+ * The device's own database, `sucharyam` (DATA §2): which people are on this device, the active one, the
+ * device id, and whether the browser agreed to keep the data. It is not encrypted, so it names nobody: a
+ * person is their random id here (SECURITY §3). It is created at the first start, with its stores and this
+ * installation's device id in the same upgrade transaction; afterwards a missing device id means the database
+ * is damaged.
  */
 
 import { DATABASES, LOCKS, STORES } from '../../contracts/canonical-identities.ts';
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { describeDevice, makeDeviceId, type DeviceId } from '../domain/device-id.ts';
-import { readActiveMarker, readDeviceMarker, type ActiveMarker, type DeviceMarker } from '../domain/markers.ts';
-import { PROFILE_CODEC, readProfile, type ProfileEntry } from '../domain/profile.ts';
+import {
+  readActiveMarker,
+  readDeviceMarker,
+  readListedProfile,
+  readPersistenceMarker,
+  type ActiveMarker,
+  type DeviceMarker,
+  type ListedProfile,
+  type PersistenceMarker,
+} from '../domain/markers.ts';
+import type { Reading } from '../domain/kinds.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
-import { StorageRefused, type DeviceState, type DeviceStore, type Opening } from '../domain/store.ts';
+import { StorageRefused, type DeviceState, type DeviceStore, type Opening, type PersistenceState } from '../domain/store.ts';
 import { instantText } from '../domain/time.ts';
 import type { StorageEnvironment } from './environment.ts';
 import {
@@ -21,7 +32,6 @@ import {
   readAll,
   readOne,
   transactionDone,
-  withLock,
   type StoreName,
 } from './idb.ts';
 import type { Notices } from './notices.ts';
@@ -65,28 +75,24 @@ class IdbDeviceStore implements DeviceStore {
       readAll(transaction.objectStore(STORES.profiles)),
       readOne(transaction.objectStore(STORES.device), 'active'),
     ]);
-    const profiles: ProfileEntry[] = [];
+    const profiles: ProfileId[] = [];
     let held = 0;
     for (const raw of rawProfiles) {
-      const reading = readProfile(raw);
-      if (reading.status === 'read') profiles.push(reading.entry);
+      const reading = readListedProfile(raw);
+      if (reading.status === 'read') profiles.push(reading.entry.id);
       else held += 1;
     }
     // An active marker that cannot be read names no profile: nothing is guessed from it.
     const active = rawActive === undefined ? null : readActiveMarker(rawActive);
-    const activeProfile =
-      active?.status === 'read' && profiles.some((profile) => profile.id === active.entry.profile)
-        ? active.entry.profile
-        : null;
+    const activeProfile = active?.status === 'read' && profiles.includes(active.entry.profile) ? active.entry.profile : null;
     return { device: this.device, profiles, active: activeProfile, fresh: this.fresh, held };
   }
 
-  async addProfile(entry: ProfileEntry, makeActive: boolean): Promise<void> {
-    const checked = PROFILE_CODEC.decode(entry, 'profile');
-    if (!checked.ok) throw new StorageRefused('invalid', `${checked.problem.path} ${checked.problem.says}`);
+  async addProfile(profile: ProfileId, makeActive: boolean): Promise<void> {
+    const line: ListedProfile = { id: profile, v: FORMAT_LEDGER.markers.listed.current };
     await this.write((transaction) => {
-      transaction.objectStore(STORES.profiles).add(checked.value);
-      if (makeActive) transaction.objectStore(STORES.device).put(this.activeMarker(entry.id));
+      transaction.objectStore(STORES.profiles).add(line);
+      if (makeActive) transaction.objectStore(STORES.device).put(this.activeMarker(profile));
     });
   }
 
@@ -104,10 +110,40 @@ class IdbDeviceStore implements DeviceStore {
     });
   }
 
+  async ensurePersistence(): Promise<PersistenceState> {
+    const remembered = await this.persistenceAnswer().catch(() => null);
+    if (remembered?.status === 'read') return remembered.entry.granted ? 'granted' : 'refused';
+    const manager = this.environment.persistence;
+    if (manager === null) return 'unsupported';
+    let granted: boolean;
+    try {
+      granted = (await manager.persisted()) || (await manager.persist());
+    } catch {
+      return 'unsupported';
+    }
+    // An answer written by a newer version is left as it is.
+    if (remembered?.status !== 'held' || remembered.held.why !== 'newer-format') {
+      const at = instantText(this.environment.now());
+      const marker: PersistenceMarker = { key: 'persistence', v: FORMAT_LEDGER.markers.persistence.current, granted, at };
+      await this.write((transaction) => {
+        transaction.objectStore(STORES.device).put(marker);
+      }).catch(() => {
+        // Not remembered: it is asked again next time, which is harmless.
+      });
+    }
+    return granted ? 'granted' : 'refused';
+  }
+
   close(): void {
     if (this.closed) return;
     this.closed = true;
     this.database.close();
+  }
+
+  private async persistenceAnswer(): Promise<Reading<PersistenceMarker>> {
+    this.assertOpen();
+    const transaction = this.database.transaction(STORES.device, 'readonly');
+    return readPersistenceMarker(await readOne(transaction.objectStore(STORES.device), 'persistence'));
   }
 
   private activeMarker(profile: ProfileId): ActiveMarker {
@@ -123,7 +159,7 @@ class IdbDeviceStore implements DeviceStore {
       throw new StorageRefused('read-only', 'The device database was written by a newer version of the app.');
     }
     this.assertOpen();
-    await withLock(this.environment, LOCKS.device, async () => {
+    await this.environment.locks.request(LOCKS.device, async () => {
       const transaction = this.database.transaction([STORES.profiles, STORES.device], 'readwrite', { durability: 'strict' });
       const done = transactionDone(transaction);
       void done.catch(() => undefined);

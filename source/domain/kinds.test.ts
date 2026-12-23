@@ -9,7 +9,7 @@ import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { text } from './codec.ts';
 import { makeDeviceId } from './device-id.ts';
 import { stampRev } from './envelope.ts';
-import { contentFingerprint, declareRecord, readAnyEntry, readKind, type AnyKind } from './kinds.ts';
+import { contentFingerprint, declareRecord, readKind, type AnyKind } from './kinds.ts';
 import { KINDS } from './kinds-table.ts';
 import { dayText, instantText } from './time.ts';
 import { NOTE, TALLY, TEST_KINDS } from '../../tests/fixtures/kinds.ts';
@@ -62,9 +62,9 @@ function roundTrip(kind: AnyKind, raw: Record<string, unknown>): void {
 }
 
 describe('the table of kinds', () => {
-  it('holds every kind the ledger numbers, but profiles and settings, which have stores of their own', () => {
+  it('holds every kind the ledger numbers, but settings, which have a store of their own', () => {
     const named = KINDS.map((kind) => kind.kind);
-    assert.deepEqual([...named].sort(), Object.keys(FORMAT_LEDGER.kinds).filter((kind) => kind !== 'profile' && kind !== 'setting').sort());
+    assert.deepEqual([...named].sort(), Object.keys(FORMAT_LEDGER.kinds).filter((kind) => kind !== 'setting').sort());
     assert.equal(new Set(named).size, named.length, 'each once');
     for (const kind of KINDS) assert.equal(kind.format, Reflect.get(FORMAT_LEDGER.kinds, kind.kind), kind.kind);
   });
@@ -104,10 +104,8 @@ describe('the table of kinds', () => {
     const random = new Seeded(11);
     const newer = readKind(NOTE, { ...randomNote(random), v: 2, shape: 'new' });
     assert.ok(newer.status === 'held' && newer.held.why === 'newer-format' && newer.held.v === 2);
-    const unknown = readAnyEntry(TEST_KINDS, 'records', { ...randomNote(random), kind: 'test-future' });
+    const unknown = readKind(NOTE, { ...randomNote(random), kind: 'test-future' });
     assert.ok(unknown.status === 'held' && unknown.held.why === 'unknown-kind' && unknown.held.kind === 'test-future');
-    const wrongStore = readAnyEntry(TEST_KINDS, 'facts', randomNote(random));
-    assert.ok(wrongStore.status === 'held' && wrongStore.held.why === 'unknown-kind');
     const older = readKind(NOTE, { ...randomNote(random), v: 0 });
     assert.ok(older.status === 'held' && older.held.why === 'unreadable');
   });

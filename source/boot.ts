@@ -1,12 +1,11 @@
 /**
  * The early boot script (BUILD §2). The build inlines it in the page's head, so it runs before the
- * first paint and before anything opens storage. It reads the startup mirror, puts the person's
- * language, theme, size, presentation and profile scope onto the page's root element, and stops.
+ * first paint and before anything opens storage. If the person chose light or dark, it puts that onto the
+ * page's root element, and stops: everything else about the page comes from their database.
  * It must stay small (`PRODUCTION_LIMITS.bootScriptMaxBytes`).
  */
 
-import { readStartupMirror } from './data/startup-mirror.ts';
-import { planFirstPaint } from './core/first-paint.ts';
-import { applyFirstPaint } from './ui/kit/first-paint.ts';
+import { readStartupTheme } from './data/startup-theme.ts';
 
-applyFirstPaint(document.documentElement, planFirstPaint(readStartupMirror()));
+const theme = readStartupTheme();
+if (theme !== null) document.documentElement.dataset['theme'] = theme;

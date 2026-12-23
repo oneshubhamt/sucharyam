@@ -5,7 +5,7 @@
  *
  * If IndexedDB is later found empty, or behind, while this says data existed, the browser cleared or
  * rolled it back, and the app says so plainly rather than treating the device as new. It holds no
- * content: ids, counters and moments only.
+ * content, nor when anything was saved: ids and counters only.
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
@@ -14,14 +14,12 @@ import { fail, isPlainObject, literal, object, succeed, wholeNumber, within, typ
 import { DEVICE_ID_CODEC, type DeviceId } from './device-id.ts';
 import { decodeLocalMarker, type LocalReading } from './local-marker.ts';
 import { isProfileId, type ProfileId } from './profile-id.ts';
-import { ISO_INSTANT_CODEC, type IsoInstant } from './time.ts';
 
 export const STORAGE_HEALTH_FORMAT = FORMAT_LEDGER.storageHealth;
 
-/** One profile's line: the counter and the moment of the last good write to its database. */
+/** One profile's line: the counter at the last good write to its database. */
 export interface SavedLine {
   readonly counter: number;
-  readonly at: IsoInstant;
 }
 
 export interface StorageHealthMarker {
@@ -30,7 +28,7 @@ export interface StorageHealthMarker {
   readonly profiles: Readonly<Record<ProfileId, SavedLine>>;
 }
 
-const LINE_CODEC = object({ counter: wholeNumber(1, Number.MAX_SAFE_INTEGER), at: ISO_INSTANT_CODEC });
+const LINE_CODEC = object({ counter: wholeNumber(1, Number.MAX_SAFE_INTEGER) });
 
 const PROFILES_CODEC: Codec<Readonly<Record<ProfileId, SavedLine>>> = {
   decode: (value, path) => {
@@ -62,22 +60,21 @@ export function encodeStorageHealth(marker: StorageHealthMarker): string {
   const profiles: Record<string, SavedLine> = {};
   for (const id of Object.keys(marker.profiles).sort()) {
     const line = isProfileId(id) ? marker.profiles[id] : undefined;
-    if (line !== undefined) profiles[id] = { counter: line.counter, at: line.at };
+    if (line !== undefined) profiles[id] = { counter: line.counter };
   }
   return JSON.stringify({ v: marker.v, device: marker.device, profiles });
 }
 
-/** The marker after a good write of `counter` to `profile`'s database, at `at`. */
+/** The marker after a good write of `counter` to `profile`'s database. */
 export function recordGoodWrite(
   marker: StorageHealthMarker | null,
   device: DeviceId,
   profile: ProfileId,
   counter: number,
-  at: IsoInstant,
 ): StorageHealthMarker {
   return {
     v: STORAGE_HEALTH_FORMAT.current,
     device,
-    profiles: { ...marker?.profiles, [profile]: { counter, at } },
+    profiles: { ...marker?.profiles, [profile]: { counter } },
   };
 }

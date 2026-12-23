@@ -360,6 +360,31 @@
       "text": "रिसर्च की सेटिंग हटाएँ",
       "blind": "2026-12-22"
     },
+    "setup.before": {
+      "en": "Before you hand it over",
+      "text": "फ़ोन देने से पहले",
+      "blind": "2026-12-23"
+    },
+    "setup.lock": {
+      "en": "The phone has a screen lock",
+      "text": "फ़ोन में स्क्रीन लॉक लगा है",
+      "blind": "2026-12-23"
+    },
+    "setup.lock.why": {
+      "en": "Without one, anyone who picks up the phone can read what is saved here.",
+      "text": "स्क्रीन लॉक न हो, तो फ़ोन जिसके भी हाथ में आए, उसे यहाँ सेव की हुई जानकारी दिख सकती है।",
+      "blind": "2026-12-23"
+    },
+    "setup.icon": {
+      "en": "Opened from its icon on the home screen",
+      "text": "ऐप होम स्क्रीन के आइकन से खुला है",
+      "blind": "2026-12-23"
+    },
+    "setup.icon.why": {
+      "en": "When the app is used in a browser, the browser may later delete what is saved.",
+      "text": "ऐप को ब्राउज़र में इस्तेमाल करने पर, ब्राउज़र सेव की हुई जानकारी बाद में हटा सकता है।",
+      "blind": "2026-12-23"
+    },
     "setup.handover": {
       "en": "Hand over the phone",
       "text": "फ़ोन मरीज़ को दें",
@@ -931,6 +956,31 @@
       "en": "Not for a study",
       "text": "ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆಯಿರಿ",
       "blind": "2026-12-22"
+    },
+    "setup.before": {
+      "en": "Before you hand it over",
+      "text": "ಫೋನ್ ಕೊಡುವ ಮೊದಲು",
+      "blind": "2026-12-23"
+    },
+    "setup.lock": {
+      "en": "The phone has a screen lock",
+      "text": "ಫೋನ್‌ಗೆ ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಇದೆ",
+      "blind": "2026-12-23"
+    },
+    "setup.lock.why": {
+      "en": "Without one, anyone who picks up the phone can read what is saved here.",
+      "text": "ಸ್ಕ್ರೀನ್ ಲಾಕ್ ಇಲ್ಲದಿದ್ದರೆ, ಫೋನ್ ಯಾರ ಕೈಗೆ ಸಿಕ್ಕಿದರೂ ಅವರು ಇಲ್ಲಿ ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಓದಬಹುದು.",
+      "blind": "2026-12-23"
+    },
+    "setup.icon": {
+      "en": "Opened from its icon on the home screen",
+      "text": "ಆ್ಯಪ್ ಹೋಮ್ ಸ್ಕ್ರೀನ್ ಐಕಾನ್‌ನಿಂದ ತೆರೆದಿದೆ",
+      "blind": "2026-12-23"
+    },
+    "setup.icon.why": {
+      "en": "When the app is used in a browser, the browser may later delete what is saved.",
+      "text": "ಆ್ಯಪ್ ಅನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಬಳಸಿದರೆ, ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಮುಂದೆ ಬ್ರೌಸರ್ ಅಳಿಸಬಹುದು.",
+      "blind": "2026-12-23"
     },
     "setup.handover": {
       "en": "Hand over the phone",

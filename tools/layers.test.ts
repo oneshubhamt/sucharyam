@@ -9,10 +9,10 @@ type AppLayer = (typeof APP_LAYERS)[number];
 /** A file in each app layer. */
 const FILES: Readonly<Record<AppLayer, string>> = {
   contracts: 'contracts/format-ledger.ts',
-  domain: 'source/domain/startup-mirror.ts',
+  domain: 'source/domain/markers.ts',
   content: 'content/foods.ts',
   core: 'source/core/rules.ts',
-  data: 'source/data/startup-mirror.ts',
+  data: 'source/data/startup-theme.ts',
   app: 'source/app/today.ts',
   ui: 'source/ui/shell.ts',
   worker: 'source/worker/service-worker.ts',

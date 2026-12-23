@@ -1,29 +1,35 @@
 /**
- * One person's database, `sucharyam~<profile id>`, and the one write path (DATA §2).
+ * One person's database, `sucharyam~<profile id>`, and the one write path (DATA §2, SECURITY §3).
  *
- * A command runs under the person's Web Lock, in one read-write transaction over every store, asking
- * for strict durability. Its reads go to the database as they happen; its writes are gathered, checked
- * by their kinds' codecs and against the entry as the command saw it, and applied together, in the same
- * moment, when the command finishes, with the observers' writes and the raised change counter. So:
+ * What is stored is encrypted, and Web Crypto cannot be waited for inside a transaction that writes. So a command,
+ * under the person's Web Lock:
+ *
+ * 1. learns the change counter, and that the database's key is still the one held here;
+ * 2. runs. Each of its reads is a transaction of its own that must find the counter and the key as they were, and
+ *    decrypts after that; its writes are gathered, checked by their kinds' codecs and against the entry as the
+ *    command saw it;
+ * 3. when it finishes, has everything it wrote encrypted;
+ * 4. has it all written in one transaction (`commit.ts`), with the observers' writes and the raised counter, if
+ *    the counter and the key are still as they were.
+ *
+ * If the database moved on meanwhile, the command runs once more from the start, then is refused. So:
  *
  * - a command that throws, or a codec that refuses, leaves nothing written;
- * - a command that waits on anything but its own transaction finds the transaction finished, and its
- *   writes are refused before any is made;
- * - an entry that changed since it was read is not overwritten (data rule 2);
- * - an entry this version cannot read is never written (data rule 4).
+ * - an entry that changed since it was read is not overwritten (data rule 2), with Web Locks or without;
+ * - an entry this version cannot read, or that does not open, is never written (data rule 4).
  *
  * Only after the transaction commits are the storage-health marker written and the other tabs told.
  */
 
-import { DATABASES, INDEXES, LOCKS, STORES } from '../../contracts/canonical-identities.ts';
-import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
-import type { PersonStoreName } from '../domain/change-notice.ts';
+import { INDEXES, LOCKS, STORES } from '../../contracts/canonical-identities.ts';
+import { FORMAT_LEDGER, type FormatEntry } from '../../contracts/format-ledger.ts';
+import { PERSON_STORES, type PersonStoreName } from '../domain/change-notice.ts';
 import { isPlainObject } from '../domain/codec.ts';
 import type { DeviceId } from '../domain/device-id.ts';
 import { sameRev, stampRev, type Envelope, type Rev } from '../domain/envelope.ts';
-import { readAnyEntry, readKind, type AnyKind, type Held, type KindDeclaration, type Reading } from '../domain/kinds.ts';
-import { readCounterMarker, type CounterMarker } from '../domain/markers.ts';
+import { heldAs, isNewer, readKind, type AnyKind, type Held, type KindDeclaration, type Reading } from '../domain/kinds.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
+import { codeText, hex } from '../domain/sealed.ts';
 import {
   isSettingKey,
   readSetting,
@@ -48,24 +54,32 @@ import {
   type WriteTx,
 } from '../domain/store.ts';
 import { instantText, type IsoDay, type IsoInstant } from '../domain/time.ts';
+import { commit, counterIn, type SealedChange, type WriteObserver } from './commit.ts';
 import type { StorageEnvironment } from './environment.ts';
-import { abortQuietly, readAll, readOne, transactionDone, withLock } from './idb.ts';
+import { readAll, readOne } from './idb.ts';
 import type { Notices } from './notices.ts';
+import type { Sealer } from './sealing.ts';
 import { noteGoodWrite } from './storage-health.ts';
 
-const ALL_STORES = DATABASES.person.stores;
-type EntryStoreName = 'records' | 'facts' | 'settings';
+/** How the entries of one kind are read: where they are kept, the formats they may be in, and the codec that judges them once open. */
+interface Reads<E extends Envelope = Envelope> {
+  readonly store: PersonStoreName;
+  readonly kind: string;
+  readonly format: FormatEntry;
+  readonly judge: (plain: unknown) => Reading<E>;
+}
 
-/**
- * Something that joins the write path's transaction: the sync engine's `changes.record(tx, kind, key)`
- * (DATA §2). It is called for each change, after the command's writes are made and before the
- * transaction can commit; anything it writes commits with them, and if it throws nothing commits.
- */
-export type WriteObserver = (transaction: IDBTransaction, change: Change) => void;
+function ofKind<E extends Envelope>(kind: KindDeclaration<E>): Reads<E> {
+  return { store: kind.store, kind: kind.kind, format: kind.format, judge: (plain) => readKind(kind, plain) };
+}
 
-/** A write waiting to be applied: the entry as stored before the command, and as it will be. */
+function ofSetting<K extends SettingKey>(key: K): Reads<SettingEntry<K>> {
+  return { store: STORES.settings, kind: 'setting', format: SETTING_FORMAT, judge: (plain) => readSetting(key, plain) };
+}
+
+/** A write waiting to be made: the entry as stored before the command, and as it will be. */
 interface Pending {
-  readonly store: EntryStoreName;
+  readonly store: PersonStoreName;
   readonly kind: string;
   readonly id: string;
   /** As stored when the command began (`null`: there was none). */
@@ -73,7 +87,7 @@ interface Pending {
   after: Envelope | null;
 }
 
-function pendingKey(store: EntryStoreName, id: string): string {
+function pendingKey(store: PersonStoreName, id: string): string {
   return `${store}\u0000${id}`;
 }
 
@@ -88,120 +102,81 @@ function refusedAsHeld(held: Held): StorageRefused {
   return new StorageRefused('held', `The ${what} ${HELD_WHY[held.why]}, so it is held, not changed.`);
 }
 
+/** The data changed, or its key did, between one read and the next, or between them and the write. */
+function movedOn(): StorageRefused {
+  return new StorageRefused('stale', "This person's data changed while it was being read.");
+}
+
 function sameVersion(current: Envelope, seen: Envelope): boolean {
   return current.kind === seen.kind && current.v === seen.v && sameRev(current.rev, seen.rev);
 }
 
-/** What one command does to the database: its reads, and its gathered writes. */
+/** The writes one command gathers. */
 class Batch {
   readonly pending = new Map<string, Pending>();
-  readonly order: string[] = [];
-  readonly transaction: IDBTransaction;
   /** The counter this batch will commit as; every entry it writes carries it in its version vector. */
   readonly counter: number;
   readonly now: IsoInstant;
 
-  constructor(transaction: IDBTransaction, counter: number, now: IsoInstant) {
-    this.transaction = transaction;
+  constructor(counter: number, now: IsoInstant) {
     this.counter = counter;
     this.now = now;
   }
 
-  /** The entry as the command now sees it: its own pending write, or the stored one. */
-  async current(store: EntryStoreName, id: string): Promise<{ readonly raw: unknown; readonly pending: boolean }> {
-    const waiting = this.pending.get(pendingKey(store, id));
-    if (waiting !== undefined) return { raw: waiting.after ?? undefined, pending: true };
-    return { raw: await readOne(this.transaction.objectStore(store), id), pending: false };
-  }
-
-  record(store: EntryStoreName, kind: string, id: string, before: Envelope | null, after: Envelope | null): void {
+  record(store: PersonStoreName, kind: string, id: string, before: Envelope | null, after: Envelope | null): void {
     const key = pendingKey(store, id);
     const waiting = this.pending.get(key);
-    if (waiting === undefined) {
-      this.pending.set(key, { store, kind, id, before, after });
-      this.order.push(key);
-    } else {
-      waiting.after = after;
-    }
+    if (waiting === undefined) this.pending.set(key, { store, kind, id, before, after });
+    else waiting.after = after;
   }
 
-  /** The changes, in order, leaving out any entry that ends as it began. */
+  /** The changes, in order, leaving out any entry that was both made and removed. */
   changes(): Change[] {
-    const changes: Change[] = [];
-    for (const key of this.order) {
-      const waiting = this.pending.get(key);
-      if (waiting === undefined || (waiting.before === null && waiting.after === null)) continue;
-      changes.push({ store: waiting.store, kind: waiting.kind, id: waiting.id, before: waiting.before, after: waiting.after });
-    }
-    return changes;
-  }
-
-  /**
-   * Makes every gathered write, the observers' writes and the raised counter, all in this one moment.
-   * If the transaction has already finished (the command waited on something else), the first request
-   * throws and nothing is written.
-   */
-  apply(changes: readonly Change[], observers: readonly WriteObserver[], marker: CounterMarker): void {
-    for (const change of changes) {
-      const store = this.transaction.objectStore(change.store);
-      if (change.after === null) store.delete(change.id);
-      else if (change.before === null) store.add(change.after);
-      else store.put(change.after);
-    }
-    for (const change of changes) {
-      for (const observer of observers) observer(this.transaction, change);
-    }
-    this.transaction.objectStore(STORES.meta).put(marker);
+    return [...this.pending.values()]
+      .filter(({ before, after }) => before !== null || after !== null)
+      .map(({ store, kind, id, before, after }) => ({ store, kind, id, before, after }));
   }
 }
 
-/** Reading through a transaction, seeing a command's own gathered writes when there is a batch. */
+/** Reading at one moment, seeing a command's own gathered writes. */
 class Reader implements ReadTx {
+  /** Whether a read found that the data had changed since the first. What was read then holds no more, whatever was made of it. */
+  moved = false;
   protected readonly owner: IdbPersonStore;
-  protected readonly transaction: IDBTransaction;
-  protected readonly batch: Batch | null;
+  private readonly pending: ReadonlyMap<string, Pending>;
+  /** The change counter every read must find; `null` until the first has found one. */
+  private counter: number | null;
 
-  constructor(owner: IdbPersonStore, transaction: IDBTransaction, batch: Batch | null) {
+  constructor(owner: IdbPersonStore, counter: number | null, pending: ReadonlyMap<string, Pending>) {
     this.owner = owner;
-    this.transaction = transaction;
-    this.batch = batch;
+    this.counter = counter;
+    this.pending = pending;
   }
 
   async get<E extends Envelope>(kind: KindDeclaration<E>, id: string): Promise<E | null> {
     this.owner.assertKind(kind);
-    const { raw } = this.batch === null
-      ? { raw: await readOne(this.transaction.objectStore(kind.store), id) }
-      : await this.batch.current(kind.store, id);
-    if (raw === undefined) return null;
-    const reading = readKind(kind, raw);
-    if (reading.status === 'held') throw refusedAsHeld(reading.held);
-    return reading.entry;
+    return this.one(ofKind(kind), id);
   }
 
   async list<E extends Envelope>(kind: KindDeclaration<E>, options?: { readonly day?: IsoDay }): Promise<Listing<E>> {
     this.owner.assertKind(kind);
-    const store = this.transaction.objectStore(kind.store);
-    const day = options?.day;
-    let raws: readonly unknown[];
-    if (kind.store === 'records') {
-      raws = await readAll(store.index(INDEXES.kind), kind.kind);
-    } else if (day === undefined) {
-      raws = await readAll(store.index(INDEXES.kindDay), this.owner.keyRanges.bound([kind.kind], [kind.kind, []]));
-    } else {
-      raws = await readAll(store.index(INDEXES.kindDay), [kind.kind, day]);
-    }
+    const day = kind.store === STORES.facts ? options?.day : undefined;
+    const [index, text] = day === undefined ? [INDEXES.kind, codeText('kind', kind.kind)] : [INDEXES.day, codeText('day', kind.kind, day)];
+    const code = await this.owner.sealer.code(text);
+    const raws = await this.fetch(kind.store, async (store) => readAll(store.index(index), code));
+    const reads = ofKind(kind);
+    const readings = await Promise.all(raws.map(async (raw) => [raw, await this.owner.open(reads, raw)] as const));
     const entries: E[] = [];
     let held = 0;
-    for (const raw of raws) {
+    for (const [raw, reading] of readings) {
       const id: unknown = isPlainObject(raw) ? raw['id'] : undefined;
-      if (typeof id === 'string' && this.batch?.pending.has(pendingKey(kind.store, id)) === true) continue;
-      const reading = readKind(kind, raw);
+      if (typeof id === 'string' && this.pending.has(pendingKey(kind.store, id))) continue;
       if (reading.status === 'read') entries.push(reading.entry);
       else held += 1;
     }
-    for (const waiting of this.batch?.pending.values() ?? []) {
+    for (const waiting of this.pending.values()) {
       if (waiting.store !== kind.store || waiting.after === null || waiting.after.kind !== kind.kind) continue;
-      const reading = readKind(kind, waiting.after);
+      const reading = reads.judge(waiting.after);
       if (reading.status !== 'read') continue;
       if (day !== undefined && Reflect.get(reading.entry, 'day') !== day) continue;
       entries.push(reading.entry);
@@ -210,42 +185,72 @@ class Reader implements ReadTx {
   }
 
   async setting<K extends SettingKey>(key: K): Promise<SettingEntry<K> | null> {
-    const { raw } = this.batch === null
-      ? { raw: await readOne(this.transaction.objectStore(STORES.settings), key) }
-      : await this.batch.current('settings', key);
-    if (raw === undefined) return null;
-    const reading = readSetting(key, raw);
-    if (reading.status === 'held') throw refusedAsHeld(reading.held);
-    return reading.entry;
+    return this.one(ofSetting(key), key);
   }
 
   async settings(): Promise<SettingsSnapshot> {
+    const raws = await this.fetch(STORES.settings, async (store) => readAll(store));
+    const stored = new Map(raws.filter(isPlainObject).map((raw) => [raw['id'], raw]));
+    const readings = await Promise.all(
+      SETTING_KEYS.map(async (key) => [key, await this.see<SettingEntry>(ofSetting(key), key, async () => Promise.resolve(stored.get(key)))] as const),
+    );
     const entries: SettingEntry[] = [];
     const held: SettingKey[] = [];
-    await Promise.all(
-      SETTING_KEYS.map(async (key) => {
-        try {
-          const entry = await this.setting(key);
-          if (entry !== null) entries.push(entry);
-        } catch (error) {
-          if (error instanceof StorageRefused && error.reason === 'held') held.push(key);
-          else throw error;
-        }
-      }),
+    for (const [key, reading] of readings) {
+      if (reading?.status === 'read') entries.push(reading.entry);
+      else if (reading?.status === 'held') held.push(key);
+    }
+    return { entries, held };
+  }
+
+  /** The entry with this id, or `null`; a held one refuses. */
+  protected async one<E extends Envelope>(reads: Reads<E>, id: string): Promise<E | null> {
+    const reading = await this.see(reads, id, async () => this.fetch(reads.store, async (store) => readOne(store, id)));
+    if (reading?.status === 'held') throw refusedAsHeld(reading.held);
+    return reading?.entry ?? null;
+  }
+
+  /** An entry as the command now sees it: its own pending write, or the stored one; `null` if there is none. */
+  private async see<E extends Envelope>(reads: Reads<E>, id: string, stored: () => Promise<unknown>): Promise<Reading<E> | null> {
+    const waiting = this.pending.get(pendingKey(reads.store, id));
+    if (waiting !== undefined) return waiting.after === null ? null : reads.judge(waiting.after);
+    const raw = await stored();
+    return raw === undefined ? null : this.owner.open(reads, raw);
+  }
+
+  /** Asks a store for something, in one transaction that also says whether the database stands where the first read found it. */
+  private async fetch<T>(name: PersonStoreName, ask: (store: IDBObjectStore) => Promise<T>): Promise<T> {
+    const [counter, found] = await this.owner.look([name, STORES.meta], async (transaction) =>
+      Promise.all([counterIn(transaction, this.owner.sealer.id), ask(transaction.objectStore(name))]),
     );
-    entries.sort((a, b) => (a.id < b.id ? -1 : 1));
-    return { entries, held: held.sort() };
+    this.counter ??= counter;
+    if (counter === null || counter !== this.counter) {
+      this.moved = true;
+      throw movedOn();
+    }
+    return found;
+  }
+}
+
+/** Runs `work` on `tx`; `null` if the data changed under it, whether it said so, failed or kept it to itself. */
+async function unlessMoved<T extends Reader, R>(tx: T, work: (tx: T) => Promise<R>): Promise<{ readonly result: R } | null> {
+  try {
+    const result = await work(tx);
+    return tx.moved ? null : { result };
+  } catch (error) {
+    if (tx.moved) return null;
+    throw error;
   }
 }
 
 /** Reading and writing, for one command. */
 class Writer extends Reader implements WriteTx {
   readonly now: IsoInstant;
-  private readonly writes: Batch;
+  private readonly batch: Batch;
 
   constructor(owner: IdbPersonStore, batch: Batch) {
-    super(owner, batch.transaction, batch);
-    this.writes = batch;
+    super(owner, batch.counter - 1, batch.pending);
+    this.batch = batch;
     this.now = batch.now;
   }
 
@@ -256,13 +261,13 @@ class Writer extends Reader implements WriteTx {
     const own: unknown = checked.value;
     if (!isPlainObject(own)) throw new StorageRefused('invalid', `${kind.kind} is not an object`);
     const entry = this.stamp(kind, own, this.owner.newId(), null);
-    this.writes.record(kind.store, kind.kind, entry.id, null, entry);
+    this.batch.record(kind.store, kind.kind, entry.id, null, entry);
     return entry;
   }
 
   async replace<E extends Envelope, C>(kind: KindDeclaration<E, C>, seen: E, content: C): Promise<E> {
     this.owner.assertKind(kind);
-    const current = await this.expect(kind.store, kind, seen);
+    const current = await this.expect(kind, seen);
     const checked = kind.content.decode(content, kind.kind);
     if (!checked.ok) throw new StorageRefused('invalid', `${checked.problem.path} ${checked.problem.says}`);
     const own: unknown = checked.value;
@@ -274,7 +279,7 @@ class Writer extends Reader implements WriteTx {
 
   async remove<E extends Envelope>(kind: KindDeclaration<E>, seen: E): Promise<void> {
     this.owner.assertKind(kind);
-    const current = await this.expect(kind.store, kind, seen);
+    const current = await this.expect(kind, seen);
     this.record(kind.store, kind.kind, current, null);
   }
 
@@ -291,7 +296,7 @@ class Writer extends Reader implements WriteTx {
       kind: 'setting',
       v: SETTING_FORMAT.current,
       at: this.now,
-      rev: stampRev(current?.rev ?? null, this.owner.device, this.writes.counter),
+      rev: stampRev(current?.rev ?? null, this.owner.device, this.batch.counter),
       value: checked.value,
     });
     this.record('settings', 'setting', current, entry);
@@ -299,11 +304,13 @@ class Writer extends Reader implements WriteTx {
   }
 
   async revert(changes: readonly Change[]): Promise<void> {
+    const reverted = new Set(changes.map((change) => change.id));
     for (let at = changes.length - 1; at >= 0; at -= 1) {
       const change = changes[at];
       if (change === undefined) continue;
-      const { raw } = await this.writes.current(change.store, change.id);
-      const current = this.readStored(change.store, change.id, raw);
+      const reads = this.owner.readsOf(change.store, change.kind, change.id);
+      if (reads === null) throw new StorageRefused('unknown-kind', `${change.kind} is not in this store's table of kinds.`);
+      const current = await this.one(reads, change.id);
       if (change.after === null ? current !== null : current === null || !sameVersion(current, change.after)) {
         throw new StorageRefused('stale', `The ${change.kind} ${change.id} changed since, so it was not undone.`);
       }
@@ -311,26 +318,32 @@ class Writer extends Reader implements WriteTx {
         this.record(change.store, change.kind, current, null);
         continue;
       }
-      const restored = this.restamp(change.store, change.before, current?.rev ?? change.before.rev);
+      const kind = current === null ? this.owner.declared(change.store, change.kind) : undefined;
+      if (kind?.single === true) {
+        const { entries, held } = await this.list(kind);
+        if (held > 0 || entries.some((entry) => !reverted.has(entry.id))) {
+          throw new StorageRefused('stale', `There is another ${change.kind} since, so the one removed was not brought back.`);
+        }
+      }
+      const restored = this.restamp(reads, change.before, current?.rev ?? change.before.rev);
       this.record(change.store, change.kind, current, restored);
     }
   }
 
   /** The entry `seen` stands for, as stored now; refused if it is gone, held or changed. */
-  private async expect<E extends Envelope>(store: EntryStoreName, kind: KindDeclaration<E>, seen: E): Promise<E> {
+  private async expect<E extends Envelope>(kind: KindDeclaration<E>, seen: E): Promise<E> {
     const current = await this.get(kind, seen.id);
-    if (current === null || current.kind !== kind.kind || !sameVersion(current, seen)) {
+    if (current === null || !sameVersion(current, seen)) {
       throw new StorageRefused('stale', `The ${kind.kind} ${seen.id} changed since it was read.`);
     }
-    if (store !== kind.store) throw new StorageRefused('unknown-kind', `${kind.kind} is not kept in ${store}.`);
     return current;
   }
 
   /** Gathers a write; `current` is the entry as the command now sees it (on first touch, as stored). */
-  private record(store: EntryStoreName, kind: string, current: Envelope | null, after: Envelope | null): void {
+  private record(store: PersonStoreName, kind: string, current: Envelope | null, after: Envelope | null): void {
     const id = current?.id ?? after?.id;
     if (id === undefined) return;
-    this.writes.record(store, kind, id, current, after);
+    this.batch.record(store, kind, id, current, after);
   }
 
   /** A whole entry from content: the envelope stamped with this batch's counter and, for a record, now. */
@@ -339,7 +352,7 @@ class Writer extends Reader implements WriteTx {
       id,
       kind: kind.kind,
       v: kind.format.current,
-      rev: stampRev(rev, this.owner.device, this.writes.counter),
+      rev: stampRev(rev, this.owner.device, this.batch.counter),
     };
     const raw = kind.store === 'records' ? { ...own, ...envelope, at: this.now } : { ...own, ...envelope };
     const checked = kind.entry.decode(raw, kind.kind);
@@ -348,18 +361,11 @@ class Writer extends Reader implements WriteTx {
   }
 
   /** An earlier entry brought back, stamped as changed now by this device. */
-  private restamp(store: EntryStoreName, before: Envelope, rev: Rev): Envelope {
-    const raw: Record<string, unknown> = { ...before, rev: stampRev(rev, this.owner.device, this.writes.counter) };
-    if (store !== 'facts') raw['at'] = this.now;
-    const reading = this.owner.readStored(store, raw);
+  private restamp(reads: Reads, before: Envelope, rev: Rev): Envelope {
+    const raw: Record<string, unknown> = { ...before, rev: stampRev(rev, this.owner.device, this.batch.counter) };
+    if (reads.store !== 'facts') raw['at'] = this.now;
+    const reading = reads.judge(raw);
     if (reading.status === 'held') throw refusedAsHeld(reading.held);
-    return reading.entry;
-  }
-
-  private readStored(store: EntryStoreName, id: string, raw: unknown): Envelope | null {
-    if (raw === undefined) return null;
-    const reading = this.owner.readStored(store, raw);
-    if (reading.status === 'held') throw refusedAsHeld({ ...reading.held, id });
     return reading.entry;
   }
 
@@ -374,6 +380,8 @@ export class IdbPersonStore implements PersonStore {
   readonly profile: ProfileId;
   readonly device: DeviceId;
   readonly access: 'read-write' | 'read-only';
+  readonly lost: Promise<void>;
+  readonly sealer: Sealer;
   private readonly database: IDBDatabase;
   private readonly environment: StorageEnvironment;
   private readonly notices: Notices;
@@ -386,6 +394,7 @@ export class IdbPersonStore implements PersonStore {
     readonly profile: ProfileId;
     readonly device: DeviceId;
     readonly access: 'read-write' | 'read-only';
+    readonly sealer: Sealer;
     readonly environment: StorageEnvironment;
     readonly notices: Notices;
     readonly kinds: readonly AnyKind[];
@@ -394,17 +403,19 @@ export class IdbPersonStore implements PersonStore {
     this.profile = options.profile;
     this.device = options.device;
     this.access = options.access;
+    this.sealer = options.sealer;
     this.environment = options.environment;
     this.notices = options.notices;
     this.kinds = options.kinds;
-    // Another tab is upgrading the database: let it, and stop using this connection.
-    this.database.addEventListener('versionchange', () => {
-      this.close();
+    this.lost = new Promise((resolve) => {
+      // `versionchange`: another tab is upgrading the database, so let it. `close`: the browser ended the connection.
+      for (const ending of ['versionchange', 'close']) {
+        this.database.addEventListener(ending, () => {
+          this.close();
+          resolve();
+        });
+      }
     });
-  }
-
-  get keyRanges(): StorageEnvironment['keyRanges'] {
-    return this.environment.keyRanges;
   }
 
   newId(): string {
@@ -424,18 +435,37 @@ export class IdbPersonStore implements PersonStore {
     if (!this.kinds.includes(kind)) throw new StorageRefused('unknown-kind', `${kind.kind} is not in this store's table of kinds.`);
   }
 
-  /** Reads a stored record, fact or setting, whatever its kind. */
-  readStored(store: EntryStoreName, raw: unknown): Reading<Envelope> {
-    if (store !== 'settings') return readAnyEntry(this.kinds, store, raw);
-    const id: unknown = isPlainObject(raw) ? raw['id'] : undefined;
-    if (!isSettingKey(id)) return readAnyEntry([], 'records', raw);
-    return readSetting(id, raw);
+  /** How the entries of the kind named `kind` in a store are read, or `null` if this version does not know it. */
+  readsOf(store: PersonStoreName, kind: string, id: string): Reads | null {
+    if (store === STORES.settings) return isSettingKey(id) ? ofSetting(id) : null;
+    const declaration = this.declared(store, kind);
+    return declaration === undefined ? null : ofKind(declaration);
+  }
+
+  declared(store: PersonStoreName, kind: string): AnyKind | undefined {
+    return this.kinds.find((candidate) => candidate.kind === kind && candidate.store === store);
+  }
+
+  /** Reads a stored entry: a newer format is held unopened, and one that does not open is held as unreadable. */
+  async open<E extends Envelope>({ store, kind, format, judge }: Reads<E>, raw: unknown): Promise<Reading<E>> {
+    if (isNewer(format, raw)) return { status: 'held', held: { ...heldAs(raw, 'newer-format', null), kind } };
+    const plain = await this.sealer.openEntry(store, raw);
+    if (plain === null) return { status: 'held', held: { ...heldAs(raw, 'unreadable', { path: kind, says: 'does not open' }), kind } };
+    return judge(plain);
+  }
+
+  /** Asks for something in one read transaction. All of it must be asked for at once: nothing else is waited for in between. */
+  async look<T>(stores: readonly string[], ask: (transaction: IDBTransaction) => Promise<T>): Promise<T> {
+    this.assertOpen();
+    return ask(this.database.transaction([...stores], 'readonly'));
   }
 
   async read<R>(reader: (tx: ReadTx) => Promise<R>): Promise<R> {
-    this.assertOpen();
-    const transaction = this.database.transaction([...ALL_STORES], 'readonly');
-    return reader(new Reader(this, transaction, null));
+    const attempt = async (): Promise<{ readonly result: R } | null> => unlessMoved(new Reader(this, null, new Map()), reader);
+    // Behind the lock, no other tab's write comes in between.
+    const read = (await attempt()) ?? (await this.locked(attempt));
+    if (read === null) throw movedOn();
+    return read.result;
   }
 
   async write<R>(command: Command<R>): Promise<Written<R>> {
@@ -443,63 +473,39 @@ export class IdbPersonStore implements PersonStore {
       throw new StorageRefused('read-only', "This person's database was written by a newer version of the app.");
     }
     this.assertOpen();
-    const written = await withLock(this.environment, `${LOCKS.person}${this.profile}`, async () => {
-      const transaction = this.database.transaction([...ALL_STORES], 'readwrite', { durability: 'strict' });
-      const done = transactionDone(transaction);
-      // Handled at once, so an abort while the command runs is reported by the command, not as unhandled.
-      void done.catch(() => undefined);
-      let changes: Change[] = [];
-      let result: R;
-      let counter: number;
-      try {
-        const marker = await this.counterIn(transaction);
-        counter = marker.value + 1;
-        const batch = new Batch(transaction, counter, instantText(this.environment.now()));
-        result = await command.run(new Writer(this, batch));
-        changes = batch.changes();
-        if (changes.length > 0) {
-          batch.apply(changes, this.observers, {
-            key: 'counter',
-            v: FORMAT_LEDGER.markers.counter.current,
-            device: this.device,
-            value: counter,
-          });
-        }
-      } catch (error) {
-        abortQuietly(transaction);
-        await done.catch(() => undefined);
-        throw error;
-      }
-      await done;
-      // Still under the lock, so no other tab's write comes between this commit and its marker and notice.
-      if (changes.length > 0) this.afterCommit(counter, changes);
-      return { result, changes, counter: changes.length > 0 ? counter : null };
+    return this.locked(async () => {
+      const written = (await this.attempt(command)) ?? (await this.attempt(command));
+      if (written === null) throw movedOn();
+      return written;
     });
-    return written;
   }
 
   async census(): Promise<Census> {
-    this.assertOpen();
-    const transaction = this.database.transaction([...ALL_STORES], 'readonly');
+    const raws = await this.look(PERSON_STORES, async (transaction) =>
+      Promise.all(PERSON_STORES.map(async (store) => (await readAll(transaction.objectStore(store))).map((raw) => ({ store, raw })))),
+    );
+    const names = new Map(await Promise.all(this.kinds.map(async ({ kind }) => [hex(await this.sealer.code(codeText('kind', kind))), kind] as const)));
+    const readings = await Promise.all(
+      raws.flat().map(async ({ store, raw }) => {
+        const { id, kind: code }: Readonly<Record<string, unknown>> = isPlainObject(raw) ? raw : {};
+        const kind = code instanceof Uint8Array ? names.get(hex(code)) : undefined;
+        const reads = this.readsOf(store, kind ?? '', String(id));
+        return reads === null ? { status: 'held' as const, held: { ...heldAs(raw, 'unknown-kind', null), kind: null } } : this.open(reads, raw);
+      }),
+    );
     const counts: Record<string, number> = {};
     const held: Held[] = [];
-    for (const store of [STORES.records, STORES.facts, STORES.settings] as const) {
-      for (const raw of await readAll(transaction.objectStore(store))) {
-        const reading = this.readStored(store, raw);
-        if (reading.status === 'held') {
-          held.push(reading.held);
-          continue;
-        }
-        counts[reading.entry.kind] = (counts[reading.entry.kind] ?? 0) + 1;
-      }
+    for (const reading of readings) {
+      if (reading.status === 'held') held.push(reading.held);
+      else counts[reading.entry.kind] = (counts[reading.entry.kind] ?? 0) + 1;
     }
     return { counts, held };
   }
 
   async counter(): Promise<number> {
-    this.assertOpen();
-    const transaction = this.database.transaction(STORES.meta, 'readonly');
-    return (await this.counterIn(transaction)).value;
+    const counter = await this.standing();
+    if (counter === null) throw movedOn();
+    return counter;
   }
 
   close(): void {
@@ -509,18 +515,45 @@ export class IdbPersonStore implements PersonStore {
   }
 
   private assertOpen(): void {
-    if (this.closed) throw new Error("This person's database was closed, because another tab is upgrading it. Reload the page.");
+    if (this.closed) throw new Error("This person's database was closed, by the browser or because another tab is upgrading it. Reload the page.");
   }
 
-  private async counterIn(transaction: IDBTransaction): Promise<CounterMarker> {
-    const reading = readCounterMarker(await readOne(transaction.objectStore(STORES.meta), 'counter'));
-    if (reading.status !== 'read') throw new Error("This person's database has lost its change counter.");
-    return reading.entry;
+  private async locked<T>(work: () => Promise<T>): Promise<T> {
+    const name = `${LOCKS.person}${this.profile}`;
+    return this.environment.locks.request(name, work);
+  }
+
+  /** The change counter now, or `null` if the database's key is no longer the one held here. */
+  private async standing(): Promise<number | null> {
+    return this.look([STORES.meta], async (transaction) => counterIn(transaction, this.sealer.id));
+  }
+
+  /** Runs a command once; `null`, with nothing written, if the data changed under it. */
+  private async attempt<R>(command: Command<R>): Promise<Written<R> | null> {
+    const from = await this.standing();
+    if (from === null) return null;
+    const batch = new Batch(from + 1, instantText(this.environment.now()));
+    const run = await unlessMoved(new Writer(this, batch), async (tx) => command.run(tx));
+    if (run === null) return null;
+    const changes = batch.changes();
+    if (changes.length === 0) return { result: run.result, changes, counter: null };
+    const writes = await Promise.all(changes.map(async (change) => this.seal(change)));
+    const marker = { key: 'counter', v: FORMAT_LEDGER.markers.counter.current, device: this.device, value: batch.counter } as const;
+    if (!(await commit(this.database, this.sealer.id, writes, marker, this.observers))) return null;
+    // Still under the lock, so no other tab's write comes between this commit and its marker and notice.
+    this.afterCommit(batch.counter, changes);
+    return { result: run.result, changes, counter: batch.counter };
+  }
+
+  private async seal({ store, kind, id, before, after }: Change): Promise<SealedChange> {
+    const longest = this.declared(store, kind)?.longest ?? {};
+    const sealed = after === null ? null : await this.sealer.sealEntry(store, after, longest);
+    return { changed: { store, kind, id }, isNew: before === null, sealed };
   }
 
   private afterCommit(counter: number, changes: readonly Change[]): void {
-    noteGoodWrite(this.environment, this.device, this.profile, counter, instantText(this.environment.now()));
-    const stores = [...new Set(changes.map((change): PersonStoreName => change.store))].sort();
+    noteGoodWrite(this.environment, this.device, this.profile, counter);
+    const stores = [...new Set(changes.map((change) => change.store))].sort();
     this.notices.post({ v: FORMAT_LEDGER.changeNotice.current, database: 'person', profile: this.profile, counter, stores });
   }
 }

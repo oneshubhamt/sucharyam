@@ -7,9 +7,8 @@
  *
  * 1. The start-up capability check names any feature the browser lacks, before anything opens storage.
  * 2. The device's database says who is using the app, and their database says how it looks. The page's
- *    root element, set from the startup mirror by the early boot script, is set again from that truth,
- *    and `data-start` says what start-up found. The page names no profile the device's database has not
- *    confirmed.
+ *    root element is set from that, and `data-start` says what start-up found. Until then only light or
+ *    dark is known, from the early boot script, and nothing is drawn.
  * 3. What start-up found is shown: the person's app (`ui/shell.ts`), the first run, a choice of person,
  *    or a plain line saying what went wrong. After a first run or a choice, start-up runs again, so the
  *    app always starts the one way.
@@ -18,7 +17,6 @@
  *    is ready, is offered in one line (`app/updates.ts`).
  */
 
-import type { ProfileId } from './domain/profile-id.ts';
 import type { DeviceStore } from './domain/store.ts';
 import { timeZoneOf } from './domain/time.ts';
 import { paintFromSettings, type FirstPaint } from './core/first-paint.ts';
@@ -52,11 +50,6 @@ interface App {
 
 type Ready = Extract<StartUp, { readonly status: 'ready' }>;
 
-/** Keeps the first paint's look, but names only the profile start-up confirmed (or none). */
-function confirmOnly(page: HTMLElement, firstPaint: FirstPaint, profile: ProfileId | null): void {
-  applyFirstPaint(page, { ...firstPaint, profileScope: profile });
-}
-
 function report(app: App, where: string, error: unknown): void {
   app.errors.record(where, error, app.environment.now());
 }
@@ -74,13 +67,19 @@ function again(app: App, device: DeviceStore): void {
 }
 
 function firstRun(app: App, device: DeviceStore): void {
-  confirmOnly(app.page, app.firstPaint, null);
+  applyFirstPaint(app.page, app.firstPaint);
   showFirstRun({
     page: app.page,
     container: app.container,
     firstPaint: app.firstPaint,
     create: async (lang, preset, name) => {
       try {
+        // Another tab may have been set up since this one opened: its person is opened here too, not a second made.
+        const { profiles, held } = await device.state();
+        if (profiles.length + held > 0) {
+          again(app, device);
+          return;
+        }
         const timeZone = timeZoneOf(Temporal.Now.timeZoneId());
         const made = await createProfile(
           app.storage,
@@ -103,13 +102,14 @@ async function showPerson(app: App, started: Ready): Promise<void> {
   const { page, container, firstPaint } = app;
   const words = wordsFor(started.settings?.lang ?? firstPaint.lang);
   if (started.settings === null) {
-    confirmOnly(page, firstPaint, started.profile.id);
+    applyFirstPaint(page, { ...firstPaint, profileScope: started.profile.id });
     showSettingsProblem(container, words, started.held.length > 0);
     return;
   }
-  applyFirstPaint(page, paintFromSettings(started.settings, started.profile.id, firstPaint.mirror));
+  applyFirstPaint(page, paintFromSettings(started.settings, started.profile.id));
   const session = new Session({
     storage: app.storage,
+    device: started.device,
     person: started.person,
     profile: started.profile,
     now: () => app.environment.now(),
@@ -121,7 +121,6 @@ async function showPerson(app: App, started: Ready): Promise<void> {
       container,
       session,
       profile: started.profile,
-      mirror: firstPaint.mirror,
       notices: started.notices,
       updates: app.updates,
       report: (where, error) => {
@@ -132,6 +131,12 @@ async function showPerson(app: App, started: Ready): Promise<void> {
   );
   app.open.session = session;
   app.open.shell = shell;
+  // Nothing more can be saved or read until the database is opened again, so the page starts again.
+  started.person.lost
+    .then(async () => session.settled())
+    .then(retry, (error: unknown) => {
+      report(app, 'open again', error);
+    });
   app.storage.onNotice((notice) => {
     if (notice.database !== 'person' || notice.profile !== started.profile.id) return;
     if (!notice.stores.includes('settings') && !shell.needsAny(notice.stores)) return;
@@ -187,7 +192,7 @@ async function show(app: App, started: StartUp): Promise<void> {
       firstRun(app, started.device);
       return;
     case 'choose':
-      confirmOnly(app.page, app.firstPaint, null);
+      applyFirstPaint(app.page, app.firstPaint);
       showChoose(app.container, words, started.profiles, (id) => {
         started.device.setActive(id).then(
           () => {
@@ -200,13 +205,13 @@ async function show(app: App, started: StartUp): Promise<void> {
       });
       return;
     case 'cleared':
-      confirmOnly(app.page, app.firstPaint, null);
+      applyFirstPaint(app.page, app.firstPaint);
       showCleared(app.container, words, () => {
         firstRun(app, started.device);
       });
       return;
     case 'stopped':
-      confirmOnly(app.page, app.firstPaint, null);
+      applyFirstPaint(app.page, app.firstPaint);
       showStopped(app.container, words, started.reason, retry);
       return;
   }
@@ -220,7 +225,7 @@ async function begin(app: App): Promise<void> {
     app.page.dataset['start'] = started.status;
   } catch (error) {
     report(app, 'start-up', error);
-    confirmOnly(app.page, app.firstPaint, null);
+    applyFirstPaint(app.page, app.firstPaint);
     showError(app.container, wordsFor(app.firstPaint.lang), retry);
     app.page.dataset['start'] = 'error';
   }
@@ -234,7 +239,7 @@ export async function start(): Promise<void> {
 
   const missing = missingFeatures({ ...storageFeatures(), ...browserFeatures() });
   if (missing.length > 0) {
-    confirmOnly(page, firstPaint, null);
+    applyFirstPaint(page, firstPaint);
     showUnsupported(container, wordsFor(firstPaint.lang), missing);
     page.dataset['start'] = 'unsupported';
     return;

@@ -232,8 +232,11 @@ describe('the data architecture and the canonical identities', () => {
     const placed = Object.values(DATABASES).flatMap((database) => [...database.stores]);
     assert.deepEqual([...placed].sort(), Object.values(STORES).sort(), 'each store is in exactly one database');
     assert.deepEqual(Object.keys(STORE_LAYOUTS).sort(), Object.values(STORES).sort());
-    const indexed = Object.values(STORE_LAYOUTS).flatMap((layout) => Object.keys(layout.indexes));
-    assert.deepEqual(indexed.sort(), Object.values(INDEXES).sort(), 'each index is laid out once');
+    for (const [store, layout] of Object.entries(STORE_LAYOUTS)) {
+      for (const [index, field] of Object.entries(layout.indexes)) assert.equal(index, field, `${store}: an index is named for its field`);
+    }
+    const indexed = new Set(Object.values(STORE_LAYOUTS).flatMap((layout) => Object.keys(layout.indexes)));
+    assert.deepEqual([...indexed].sort(), Object.values(INDEXES).sort(), 'every index listed is laid out, and no other');
     assert.equal(LOCKS.device, DATABASES.device.name);
     assert.equal(LOCKS.person, DATABASES.person.name);
   });
@@ -242,9 +245,7 @@ describe('the data architecture and the canonical identities', () => {
 describe('the format ledger', () => {
   const ledger: FormatLedger = FORMAT_LEDGER;
   const entries: readonly (readonly [string, FormatEntry])[] = [
-    ['startupMirror', ledger.startupMirror],
     ['storageHealth', ledger.storageHealth],
-    ['deviceOnly', ledger.deviceOnly],
     ['changeNotice', ledger.changeNotice],
     ...Object.entries(ledger.layouts),
     ...Object.entries(ledger.kinds),
