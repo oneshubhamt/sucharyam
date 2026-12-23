@@ -1,7 +1,7 @@
 /**
  * The figure's vocabulary (PLAN §10, "The figure"): the joints every body shares, the angles a pose sets
- * at them, a body's proportions, the camera and the props. A pose is a set of joint angles, so one
- * exercise plays on every body, as the simple drawing and as the 3D anatomy figure.
+ * at them, a body's proportions and the camera. A pose is a set of joint angles, so one movement can be
+ * worked out for every body.
  *
  * Space: x to the figure's own left, y up, z forward. Lengths are centimetres, angles degrees. With every
  * angle at 0 the figure stands upright, arms by its sides, palms in.
@@ -84,20 +84,11 @@ export interface View {
   readonly pitch: number;
 }
 
-/** A chair without arms, fitted to the body: its seat meets the thighs in the key pose it is sat on. */
-export interface ChairProp {
-  readonly kind: 'chair';
-  readonly satOnAt: number;
-}
-export type Prop = ChairProp;
-
+/** A movement as it is written, before the figure's tools settle each body on what holds it. */
 export interface Motion {
-  /** 2 to 5 key poses; after the last the movement returns to the first. */
+  /** The key poses; after the last the movement returns to the first. */
   readonly keys: readonly KeyPose[];
-  /** The feet that stay where they are throughout. */
-  readonly planted: readonly Side[];
   readonly view: View;
-  readonly props: readonly Prop[];
   /** The key poses that explain the movement as still pictures, in order (reduced motion, thumbnails). */
   readonly stills: readonly number[];
 }

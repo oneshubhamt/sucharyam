@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Body, Motion } from '../../domain/figure.ts';
 import { BEHIND, FRONT, eyeAt, viewBetween } from './camera.ts';
-import { frameAt, legAngles, momentOf, placeFigure, planMotion } from './skeleton.ts';
+import { legAngles, placeFigure } from './skeleton.ts';
 import { LEVEL, about, aboutX, aboutY, apply, back, between, carry, compose, degrees, dot, length, subtract, unit, type Turn, type Vec } from './space.ts';
 import { ANGLE_IDS, fullPose, poseAt, timelineOf } from './timeline.ts';
 
@@ -34,9 +34,7 @@ const SQUAT: Motion = {
     { name: 'half', travel: 1, hold: 0, pose: { both: { 'hip.flex': 30, 'knee.flex': 50, 'ankle.flex': 15, 'hip.abduct': 6 } } },
     { name: 'down', travel: 1, hold: 0.5, pose: { ...BEND, middle: { 'pelvis.tilt': 0 } } },
   ],
-  planted: ['left', 'right'],
   view: FRONT,
-  props: [],
   stills: [0, 2],
 };
 
@@ -115,31 +113,6 @@ describe('the skeleton', () => {
     same(subtract(legs.left.at.ankle, legs.left.at.knee), [0, -40, 0]);
     assert.ok(legs.right.at.ankle[0] < -9 - 30, 'the right leg goes out to the right');
     assert.ok(arms.left.at.elbow[2] > trunk.at.neck[2] + 10 && arms.right.at.wrist[2] > arms.right.at.elbow[2] + 10, 'the arm and forearm come forward');
-  });
-
-  it('keeps planted feet exactly where they stood, flat, with every bone its own length', () => {
-    const plan = planMotion(SQUAT, BODY);
-    const start = frameAt(plan, 0);
-    close(start.legs.left.at.ankle[1], BODY.ankleHeight);
-    for (let at = 0; at < plan.timeline.seconds; at += 0.05) {
-      const frame = frameAt(plan, at);
-      for (const side of ['left', 'right'] as const) {
-        const { at: joints, turn } = frame.legs[side];
-        same(joints.ankle, start.legs[side].at.ankle, 0.01);
-        same(apply(turn.foot, [0, 1, 0]), [0, 1, 0]);
-        close(length(subtract(joints.knee, joints.hip)), Math.hypot(40, 3));
-        close(length(subtract(joints.ankle, joints.knee)), 40);
-      }
-    }
-    assert.ok(frameAt(plan, momentOf(plan, 2)).trunk.at.pelvis[1] < start.trunk.at.pelvis[1] - 15, 'the hips go down');
-  });
-
-  it('closes a leg onto its foot when the pose alone would not reach it', () => {
-    const uneven: Motion = { ...SQUAT, keys: [SQUAT.keys[0] ?? { name: '', travel: 1, hold: 1, pose: {} }, { name: 'one knee', travel: 1, hold: 0, pose: { left: { 'hip.flex': 40, 'knee.flex': 70 }, right: { 'hip.flex': 50, 'knee.flex': 60 } } }] };
-    const plan = planMotion(uneven, BODY);
-    const [start, bent] = [frameAt(plan, 0), frameAt(plan, 2)];
-    for (const side of ['left', 'right'] as const) same(bent.legs[side].at.ankle, start.legs[side].at.ankle);
-    assert.ok(legAngles(bent, 'left')['knee.flex'] > 40);
   });
 
   it('reads back the angles a pose gave', () => {

@@ -36,9 +36,9 @@ export function personFor(id: PersonId): Promise<Person> {
   return read;
 }
 
-/** An exercise as this person does it. */
-export async function showingOf(exercise: string, person: PersonId): Promise<Showing> {
-  const read = new Map(Object.entries(SHOWINGS)).get(exercise);
-  if (read === undefined) throw new Error(`Nobody has been drawn doing ${exercise}.`);
+/** A movement as this person does it. */
+export async function showingOf(movement: string, person: PersonId): Promise<Showing> {
+  const read = new Map(Object.entries(SHOWINGS)).get(movement);
+  if (read === undefined) throw new Error(`Nobody has been drawn doing ${movement}.`);
   return (await read())[person];
 }

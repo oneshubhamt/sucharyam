@@ -25,7 +25,7 @@
 
 | | What | Who | When | Before |
 |---|---|---|---|---|
-| 15 | **The man standing still:** is any muscle in the wrong place or the wrong shape? (You said yes on 22 Dec) | Your sister | **Now:** the picture was sent on 22 Dec | Detailed is offered in the app |
+| 15 | **The man standing still:** is any muscle in the wrong place or the wrong shape? He is whole now, and all from the free library or made by us | You, then your sister | **Now:** the pictures were sent on 23 Dec | Detailed is offered in the app |
 | 16 | **The figure's look and smoothness** on your phone | You | When the new bodies are on the page | Drawing exercises in quantity |
 | 17 | **Check each exercise as it moves:** position, range, what to avoid | Your sister, in person | In batches of about ten | A patient or your mother is given it |
 | 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |

@@ -285,7 +285,7 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
       case 'thumb': {
         const closing = Math.max(0, grip);
         const across = about(unit(apply(restOf(`${side}.hand`).turn, DOWN)), radians(-42 * closing * outward(side)));
-        return goesWith(id, `${side}.hand`, compose(about(person.knuckleLine[side], radians(30 * closing)), across));
+        return goesWith(id, `${side}.hand`, compose(bend(30, 36), across));
       }
       default:
         throw new Error(`${id} is not a segment of the body.`);

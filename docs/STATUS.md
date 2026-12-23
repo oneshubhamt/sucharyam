@@ -4,16 +4,15 @@ What is true now and what comes next. **This page alone holds the order of work;
 
 ## Now
 
-- **Built, on `working`:** the ground, the data store, the shell, the design kit, installing and offline, the study's setup with Kannada, and the first flat drawing of the figure. `npm run check` and the journeys in Safari's engine run on every push.
-- **Not yet:** the app is not deployed, and nobody uses it. Gym, Everything and Simple still show what is to come.
-- **Under way side by side** (owner, 23 Dec 2026): **1.4b-2, the 3D figure**, in one session until it is in the app, and **1.9, encryption**, in another. The app does not wait for the figure:
-  - *Detailed* started again from the atlas's own muscles, one approved step at a time, after the owner found the outlined ones wrong (22 Dec 2026). Made so far, in [figure-trial/](figure-trial/README.md): the man standing, and bending one knee. The owner has not yet approved him with his missing muscles added. What is missing, changed or to be corrected, and in what order: [ANATOMY.md](ANATOMY.md). Then sitting and raising an arm; the woman and a phone; only then exercises.
-  - *Simple* has faults of its own, seen by the owner: arms thin or cut off, bodies not resting properly, older people heavy, clothes loose. Half-finished corrections are kept with the trial. Its glow uses the same outlined muscles, so where it glows is checked too.
-  - Meanwhile the flat drawing of 1.4b-1 stands in, so the screens can be built. No patient, and not the owner's mother, gets an exercise shown by a figure nobody has checked.
-- **After 1.9:** the exercise day, S.2a, with the flat drawing if the figure is not in yet.
+- **Built, on `working`:** the ground, the data store, the shell, the design kit, installing and offline, the study's setup with Kannada, and the figure in *Simple*: ten exercises (sit to stand also without the hands) played by a woman and a man, older and younger. `npm run check` and the journeys in Safari's engine run on every push.
+- **Not yet:** the app is not deployed, and nobody uses it. Gym, Everything and Simple still show what is to come. The figure is seen only in the kit gallery (`npm run gallery`) until the exercise day (S.2a) gives it a screen.
+- **Under way side by side** (owner, 23 Dec 2026): **1.4b-2, the 3D figure**, in one session until it is in the app, and **1.9, encryption**, in another. In the figure's order (owner, 23 Dec 2026):
+  1. *Simple:* the glow made again from the atlas's own muscles; a fresh reviewer; your look; the exercises' words in Hindi and Kannada; a real phone.
+  2. *Detailed:* the man stands, all of him from BodyParts3D or made by us, and waits for the owner's yes. Then his deep knee bend (right to about 60 degrees only), sitting, raising an arm, and the woman ([ANATOMY.md](ANATOMY.md)).
+- **How the figure plays:** its tools work each movement out beforehand, with every hand, foot and back on what holds it, and write it to `content/figure/showings/`; the app only plays it (`source/ui/art/figure/player.ts`). The tools are still the trial's, kept in [figure-trial/](figure-trial/README.md); they become tested code in `tools/` before the library grows beyond these ten.
+- **No patient, and not the owner's mother,** gets an exercise nobody has checked: `mayBePrescribed` says so of all ten, and S.2a's plans are held to it.
+- **After 1.9:** the exercise day, S.2a.
 - **Two sessions on one branch:** each stages only its own files, and before pushing fetches and merges `origin/working`, never rebases or forces. The figure's session keeps to `source/core/motion`, `source/ui/art/figure`, `content/figure` and `docs/figure-trial`; encryption's to `source/domain`, `source/data` and `source/app`.
-- **Order now** (owner, 23 Dec 2026): *Simple* first (bodies, clothes, arms, resting, the glow), into the app with sit to stand and then the other nine; then *Detailed* again, its deep knee bend first (good to about 60 degrees only).
-- **In the repository for it:** the bones, the drawing code for the clothed people, the camera's rules, and touch and zoom, not yet used by any screen; the hand-outlined muscle map is gone; the trial, in [figure-trial/](figure-trial/README.md).
 - **To watch:** the tap-speed test. On GitHub it takes 62 to 80 of 100 ms, much as on 7 and 13 Dec; on this session's machine it took 71 to 129 ms on 22 Dec 2026 and failed the check several times, the same for the last saved version as for the new one. The app has not slowed, but the margin is thin on a slow machine. Choosing a language at first run was the slowest and is quicker now (about 88 to 62 ms here), since its letters are fetched beforehand. Opening a tab (about 75 ms here) and changing a setting come next, before the exercise day (S.2a) adds real screens; the limit is not loosened.
 
 **What waits on people** is in the [LEDGER](LEDGER.md); building does not wait for it.
@@ -34,7 +33,7 @@ Each step leaves something usable or proved. Decided by the owner on 16 and 22 D
 | ✓ | **First figure** (1.4b-1) | Movements as data, and a flat drawing | The movement had to be right before the look | — |
 | 1 | **The figure** (1.4b-2) — *now* | A real-looking person who shows each exercise | Every exercise is shown with it | The owner's yes at each step; the sister's check |
 | 2 | **Encryption** (1.9) — *now, in its own session* | Health records locked on the phone | Before the first real record; far harder after | — |
-| 3 | **The exercise day** (S.2a) | The day's cards: do it, tap done, say how it felt | It is the app, for patients and the owner's mother | The flat drawing to build with; the figure in Simple before anyone uses it |
+| 3 | **The exercise day** (S.2a) | The day's cards: do it, tap done, say how it felt | It is the app, for patients and the owner's mother | The figure in Simple (built); encryption before anyone uses it |
 | 4 | **Files and reminders** (S.2b) | Export for the study, save and restore, calendar reminders | A lost phone must not lose records | — |
 | 5 | **The exercises** (S.2c) | The study's exercises, drawn and spoken | The screens are ready for them by then | The sister's corrected list, her message for bad pain, a voice in each language |
 | 6 | **The owner's mother starts** (2.1) | Her few exercises and a walk, in Hindi | She comes first, and the parts she needs exist | Her times, her phone, a few exercises |

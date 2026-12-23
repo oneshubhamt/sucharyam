@@ -1,4 +1,4 @@
-/** Which exercises the figure can do (PLAN §10). Each is a file of its own, read when it is first shown. */
+/** The movements the figure can do (PLAN §10), by the name exercises give them. Each is a file of its own, read when it is first shown. */
 
 import type { PersonId } from '../../source/domain/figure-person.ts';
 import type { Showing } from '../../source/domain/figure-showing.ts';

@@ -76,7 +76,7 @@ async function ready({ exercise, person: id, mirrored = false }: FigureOptions):
   if (!canDrawFigure()) throw new Error('This browser cannot draw the figure.');
   const face = new Image();
   face.src = faceOf(id);
-  const [person, showing] = await Promise.all([personFor(id), showingOf(exercise.id, id), face.decode()]);
+  const [person, showing] = await Promise.all([personFor(id), showingOf(exercise.movement, id), face.decode()]);
   return {
     person,
     showing,

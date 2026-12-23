@@ -41,7 +41,7 @@ How many muscles a body has depends on how they are split; 185 counts, for examp
 
 The first standing man took rectus abdominis, latissimus dorsi and the back fascia from Z-Anatomy, whose terms are share-alike. BodyParts3D **3.0** has the first two itself, and internal oblique, transversus abdominis, quadratus lumborum, multifidus, pyramidalis, the chewing and face muscles and extensor digitorum brevis. Its page gives CC BY 4.0: credit, and nothing else [5].
 
-It is the same man. Ten trunk, shoulder and hip shapes that both releases have sit 1.1 to 1.8 cm apart (he was re-posed a little; the legs differ more), and once moved they typically match within 0.3 cm (95 of 100 points within 0.8). Z-Anatomy's trunk sat 5 to 8 cm away. **Brought over and looked at against the bones (23 Dec):** rectus abdominis runs from the pubis to the ribs' cartilage with its cross bands, internal oblique fans up from the pelvis's rim, latissimus dorsi runs from the spine to the upper arm. Because latissimus comes with its flat tendon, the lower back needs no drawn sheet. Fitting them into the figure is under way.
+It is the same man. Ten trunk, shoulder and hip shapes that both releases have sit 1.1 to 1.8 cm apart (he was re-posed a little; the legs differ more), and once moved they typically match within 0.3 cm (95 of 100 points within 0.8). Z-Anatomy's trunk sat 5 to 8 cm away. **Brought over and looked at against the bones (23 Dec):** rectus abdominis runs from the pubis to the ribs' cartilage with its cross bands, internal oblique fans up from the pelvis's rim, latissimus dorsi runs from the spine to the upper arm. Because latissimus comes with its flat tendon, the lower back needs no drawn sheet. They are in the figure since 23 Dec 2026.
 
 ## 4. Where the figure departs from the library
 
@@ -50,17 +50,23 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 | **Kneecap height** | Tendon below it 2.7 cm; kneecap 4.2 cm long; ratio **0.64** | 4.45 cm; ratio **1.06**; kneecap 1.7 cm higher | Healthy adults average about 1.02 [1]. 0.64 is at the low end of healthy (lowest twentieth: 0.59 [2]): possible, not typical | Yes |
 | **Sartorius, gracilis** at the knee | In front of the hinge when standing (2.8 and 1.4 cm), so they would straighten the knee | Behind the hinge at every angle | Both bend the knee | Yes |
 | **Semitendinosus, semimembranosus** at the knee | — | Up to 1.6 cm further back | Lever arms nearer published ones | Fairly |
+| **Semimembranosus' end** on the shin | 1.3 to 5.4 cm below the joint, middle 3.6 | 0.8 to 1.8 cm, middle 1.1 (23 Dec) | Dissection puts its main tendon there [3] | Height yes; the shape is the library's, squeezed |
 | **Vastus lateralis:** where flesh ends | — | About 2.5 cm higher | It looked like flesh reaching the kneecap; **no source found** | Sister to check |
 | **Joint capsule of the knee** | None | A plain cover, ours | Closes the gap where the kneecap's side bands belong | A stand-in |
-| **Rectus abdominis, latissimus dorsi, back fascia** | Not in 4.0 | Z-Anatomy's, for now | Being replaced by 3.0's two muscles; latissimus's own flat tendon takes the fascia's place | Position good to 1 or 2 cm |
+| **Rectus abdominis, latissimus dorsi, internal oblique** | Not in 4.0 | Release 3.0's, moved 0.1 to 0.3 cm typically (latissimus 1.4 at most) to lie on their neighbours | See §3 | Position good to about 1 cm |
+| **Back fascia** | Not there | Latissimus' own flat tendon, and over the sacrum erector spinae's broad one | What the pale lower back mostly is | Fairly |
+| **Kneecap's tendon** | Moulded round the kneecap where it used to sit | One flat band from its lower tip to the shin's bump, ours | It forked once the kneecap was raised | Yes, a plain shape |
+| **Linea alba** | Loose pieces | One smooth strip, 1.6 cm wide above the navel, a thread below; rectus drawn in to it | The usual anatomy | Widths fairly |
+| **Heel tendon's** broad top | Hides soleus on the inner side | Trimmed by up to 1 cm | Flesh usually shows on both sides | Fairly |
+| **Nuchal ligament** | None | A thin plate from the back of the skull to C7, ours | Closes the neck's back | A stand-in |
+| **Space inside the neck** | Empty | A plain dark core, ours; the windpipe from 4.0 | The background showed through | A stand-in |
 | **Front of the belly** | Rectus lies under its sheath | Sheath opened along the muscle | The usual way to teach it | Yes, a convention |
-| **Flesh and tendon told apart** | Not told apart | By Z-Anatomy's labels, for now | To be redone from general anatomy | Sister to check |
+| **Flesh and tendon told apart** | Not told apart | Ours, from general anatomy: each muscle's lines are in the archive's `TENDONS.md` | Its pale ends are how a muscle is read | Sister to check |
 | **Head, hands, feet** | Bones and muscles | Our own, with skin | Calm to look at | Yes |
 | **Right half** | Its own shapes | The left, mirrored | Half the size | Yes |
 
 **Where the library looks wrong and the figure still follows it:**
 
-- **Semimembranosus' end on the shin.** The library spreads it from 0.7 to 5.4 cm below the joint, middle 3.6. Dissection puts its main tendon about 1.1 cm below [3]. The session's reviewer thought it low too. To be raised.
 - **The kneecap tips too far** as the knee bends: 77 degrees at 90, where the study followed has 62.
 
 **Looked at and left:** the feet turn out 22 degrees. That is ordinary for people standing at ease; one small study averaged 26 [6]. Exercises set their own foot position.
@@ -95,7 +101,11 @@ Of 1 to 4 and 6, the abstracts were read, not the full papers. The knee's other 
 
 ## 7. What comes next, in this order
 
-1. Bring over rectus abdominis, latissimus dorsi and internal oblique from 3.0; drop Z-Anatomy; make the flesh and tendon areas and the nuchal ligament.
-2. Raise semimembranosus' end.
-3. The owner approves the man; then the hip, for sitting.
-4. Deep trunk layer, with the first exercise that needs it. Ligaments in phase 5.
+The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's points put right (23 Dec 2026). He rests while *Simple* goes into the app (owner). Then:
+
+1. The owner approves him standing.
+2. **The deep bend.** The knee is right to about 60 degrees only. At 90 and 120 the inner tendons drop past the joint and turn a corner round nothing, the biceps tendon crumples, the kneecap swings too far under, and vastus medialis no longer reaches it.
+3. The hip, for sitting; the arm raised; the woman.
+4. The deep trunk layer, with the first exercise that needs it. Ligaments in phase 5.
+
+**Small marks left standing:** soleus is only a narrow strip from straight behind; a pinhole under the jaw; small marks at trapezius' lowest tip; forearm and shin tendons begin along rather straight lines; pyramidalis is left out.

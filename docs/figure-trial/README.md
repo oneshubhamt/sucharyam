@@ -10,9 +10,15 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **A tr
 | `anatomy/` | The muscle map and the knee, with their own `NOTES.md`. |
 | `ship/` | The finished files the page loads, for all four people. |
 
-`corrections-unfinished.tar.gz` holds the source files three agents were changing when the work was paused (owner, 22 Dec 2026), whole files, not finished, not reviewed and not to be run unread: `one/` (arms, and resting on the bed and chair), `bodies/` (slimmer, healthier bodies and closer clothes; furthest along) and `torso/` (the redrawn muscle outline, likely to be dropped).
+`clothed.tar.gz` holds the tools behind what the app now shows (23 Dec 2026), newer than the same files in `figure-trial.tar.gz`:
 
-`standing-man.tar.gz` holds the first step of the new start (22 Dec 2026): the man standing, made from BodyParts3D's own 3D shapes, not moved, with three shapes borrowed from Z-Anatomy (rectus abdominis, latissimus dorsi, thoracolumbar fascia). The scripts, a picture beside the atlas, and `REAL.md`: what was done, what is still wrong, and what bending will need.
+| Folder | What |
+|---|---|
+| `bodies/` | The four people's bodies, faces and clothes: healthy proportions, closer sleeves, straight trousers. `NOTES.md` says what changed and what is still a little wrong |
+| `one/` | The ten movements, written as key poses, and what settles each body on what holds it, with its checks: gaps, sinking, joint speed, and weight over the feet. Read `NOTES.md` first |
+| `bake/` | `pack-app.mts` writes the people, and `bake.mts` the movements, into `content/figure/`. **Both must come from the same `ship/`:** `tests/exercises.test.ts` fails when they do not |
+
+`man.tar.gz` holds the man standing as he is now (23 Dec 2026), all of him from BodyParts3D 4.0 and 3.0 or made by us; `check.py` fails on anything from elsewhere. Read `OWN.md` first: what was changed and why, and the first job for next time. It replaces the first standing man, which borrowed three shapes from Z-Anatomy.
 
 `bent-knee.tar.gz` holds the second step (22 and 23 Dec 2026): the same man bending his left knee from 0 to 120 degrees, after three rounds. The scripts, pictures, a clip, and `KNEE.md` with its measurements and sources: every muscle that bends the knee is measured to pass behind the hinge, and the quadriceps in front of it. **It changes the standing man:**
 

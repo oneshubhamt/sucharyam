@@ -172,7 +172,7 @@ void main() {
   if (faced > 0.) drawFace();
   if (lit > 0.) {
     float s = dot(normalize(vShading), sun) * .5 + .5, edge = max(fwidth(s) * 1.2, .028);
-    if (inside > 0. && gl_FrontFacing == (mirrored > 0.)) light = dark * .86;
+    if (inside > 0. && gl_FrontFacing == (mirrored > 0.)) light = mix(dark, light, .45);
     else light = mix(dark, light, smoothstep(.43 - edge, .43 + edge, s));
     if (ground == 2) light = mix(light, shadowColour, shadowAt(vPlace) * .42 * smoothstep(.55, .95, vNormal.y));
   }

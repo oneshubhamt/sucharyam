@@ -1,6 +1,6 @@
 # The exercises the app comes with
 
-**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. Built so far: sit to stand.
+**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. Built so far, none checked yet: ten of set A (ankle pumps, thigh squeeze, heel slide, straight leg raise, knee straightening over a roll, bridge, side-lying leg lift, sitting knee straightening, sit to stand from a high seat with the hands, heel raises holding on), and sit to stand without the hands.
 
 | Set | For | How many | Built |
 |---|---|---|---|

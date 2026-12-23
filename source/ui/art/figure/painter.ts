@@ -5,7 +5,7 @@
  */
 
 import { ease, eyeAt } from '../../../core/motion/camera.ts';
-import { type BodyPart, type Mesh, type Person, type PosedPerson } from '../../../core/motion/person.ts';
+import { shoulderShift, type BodyPart, type Mesh, type Person, type PosedPerson } from '../../../core/motion/person.ts';
 import { outward } from '../../../core/motion/skeleton.ts';
 import { add, apply, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
@@ -93,7 +93,7 @@ const dimmed = (hex: string): Vec => {
 const shadeOf = (light: Vec): Vec => [light[0] * 0.8, light[1] * 0.78, light[2] * 0.8];
 
 /** The person's own limbs and trunk as rounded sticks, which the soft shadow is worked out from. */
-function sticksOf({ frame }: PosedPerson): (readonly [Vec, number, Vec, number])[] {
+function sticksOf(person: Person, { frame }: PosedPerson): (readonly [Vec, number, Vec, number])[] {
   const { body, trunk, legs, arms } = frame;
   const hips = mixVec(legs.left.at.hip, legs.right.at.hip, 0.5);
   return [
@@ -102,14 +102,18 @@ function sticksOf({ frame }: PosedPerson): (readonly [Vec, number, Vec, number])
     [trunk.at.skull, 8, add(trunk.at.skull, apply(trunk.turn.head, [0, 9, 2])), 9],
     ...SIDES.flatMap((side) => {
       const { at: leg, turn } = legs[side];
-      const { at: arm } = arms[side];
+      const { at: arm, turn: armTurn } = arms[side];
+      // The arm as it is drawn: the shoulder rises with it.
+      const shift = shoulderShift(person, frame, side);
+      const [shoulder, elbow, wrist] = [add(arm.shoulder, shift), add(arm.elbow, shift), add(arm.wrist, shift)];
       const ofFoot = (x: number, up: number, z: number): Vec => add(leg.ankle, apply(turn.foot, [x * outward(side), up - body.ankleHeight, z]));
       return [
         [leg.hip, 9, leg.knee, 7],
         [leg.knee, 7, leg.ankle, 4.5],
         [ofFoot(0, 2.6, -4), 3.4, ofFoot(1.5, 1.6, 14), 2.4],
-        [arm.shoulder, 5, arm.elbow, 4],
-        [arm.elbow, 4, arm.wrist, 3],
+        [shoulder, 5, elbow, 4],
+        [elbow, 4, wrist, 2.6],
+        [wrist, 2.6, add(wrist, apply(armTurn.hand, [0, -13, 0])), 1.6],
       ] as const;
     }),
   ];
@@ -331,7 +335,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         gl.disable(gl.CULL_FACE);
       };
 
-      const own = sticksOf(posed);
+      const own = sticksOf(person, posed);
       const sticks = [...own, ...scene.shades.sticks].slice(0, MAX_STICKS);
       vector('stick', sticks.flatMap(([from, wide, to, narrow]) => [...from, wide, ...to, narrow]));
       const { pad } = scene.shades;

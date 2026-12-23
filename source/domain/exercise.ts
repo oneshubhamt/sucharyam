@@ -1,10 +1,10 @@
 /**
  * The shape of an exercise in the library (PLAN §10, "One library"): made once, for the gym,
- * physiotherapy and yoga alike, and shown as the simple drawing or the 3D figure from the same data.
+ * physiotherapy and yoga alike, and shown by the figure's people (`content/figure/showings.ts`).
  * Entries live in `content/exercises/`; `tests/exercises.test.ts` holds each to what it says of itself.
  */
 
-import type { JointAngle, Motion } from './figure.ts';
+import type { JointAngle } from './figure.ts';
 import type { MuscleId } from './muscles.ts';
 
 /** Where browsing can start; never a wall (owner, 16 Dec 2026). The list can grow. */
@@ -14,10 +14,10 @@ export type Collection = (typeof COLLECTIONS)[number];
 export const EXERCISE_KINDS = ['strength', 'cardio', 'yoga', 'mobility', 'balance', 'stretch', 'breathing'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 
-export const POSITIONS = ['chair', 'floor', 'standing'] as const;
+export const POSITIONS = ['chair', 'floor', 'lying', 'standing'] as const;
 export type Position = (typeof POSITIONS)[number];
 
-export const EQUIPMENT = ['chair', 'mat', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
+export const EQUIPMENT = ['chair', 'bed', 'counter', 'towel', 'cloth', 'blanket', 'mat', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
 /** How an amount of it is given. */
@@ -82,9 +82,13 @@ export interface Exercise {
     readonly avoid: readonly Words[];
   };
   readonly sources: readonly Source[];
-  /** Who checked it and when, or null while nobody has. The physio collection needs the owner's sister's check. */
+  /** Who checked it and when, or null while nobody has: then it says so, and no plan for a patient or the owner's mother may hold it (`mayBePrescribed`). */
   readonly checked: { readonly by: string; readonly on: string } | null;
   /** The exercise this one varies; it inherits nothing from it. */
   readonly variantOf?: string;
-  readonly motion: Motion;
+  /** The movement the figure shows, by its name in `content/figure/showings.ts`: versions that change only words share one. */
+  readonly movement: string;
 }
+
+/** Whether a plan written for someone else may hold it (owner, 22 Dec 2026). */
+export const mayBePrescribed = ({ checked }: Exercise): boolean => checked !== null;

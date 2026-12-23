@@ -1,13 +1,11 @@
 /**
- * Where every joint is, from a pose and a body (PLAN §10), and the feet kept where they are planted. A
- * figure is worked out from the pelvis outward; with feet planted, the pelvis is then placed so the feet
- * meet the ground where they stood in the first key pose, and each leg is closed onto its foot exactly
- * (hip, knee and ankle change by what that needs, usually nothing).
+ * Where every joint is (PLAN §10): from how each segment is turned, or from a pose, worked out from the
+ * pelvis outward. The phone plays turns worked out beforehand (`showing.ts`); poses are what movements are
+ * written in, by the figure's own tools.
  */
 
-import { SIDES, type AngleId, type Body, type JointId, type LimbAngle, type Motion, type Pose, type Side } from '../../domain/figure.ts';
-import { NONE, aboutX, aboutY, aboutZ, add, apply, axis, back, carry, clamp, degrees, dot, scale, subtract, compose, type Turn, type Vec } from './space.ts';
-import { poseAt, timelineOf, type Timeline } from './timeline.ts';
+import type { AngleId, Body, JointId, LimbAngle, Pose, Side } from '../../domain/figure.ts';
+import { NONE, aboutX, aboutY, aboutZ, add, apply, back, clamp, compose, degrees, type Turn, type Vec } from './space.ts';
 
 export interface Limb<Joint extends string, Segment extends string> {
   readonly at: Readonly<Record<Joint, Vec>>;
@@ -105,77 +103,7 @@ export function jointAt({ trunk, legs, arms }: Frame, id: JointId): Vec {
 /** The figure in a pose, its hip joints' middle at `root`. */
 export const placeFigure = (body: Body, pose: Pose, root: Vec = NONE): Frame => frameFrom(body, turnsOf(pose), root);
 
-/** Where a planted foot stays: its ankle, and how the foot is turned. */
-interface Foothold {
-  readonly ankle: Vec;
-  readonly foot: Turn;
-}
-
-/** A planted foot is flat on the ground, turned the way the pose turns it. */
-function footholdOf(frame: Frame, side: Side): Foothold {
-  const leg = frame.legs[side];
-  const forward = axis(leg.turn.foot, 2);
-  return {
-    ankle: [leg.at.ankle[0], frame.body.ankleHeight, leg.at.ankle[2]],
-    foot: aboutY(degrees(Math.atan2(forward[0], forward[2]))),
-  };
-}
-
-/** The leg from its hip to its foothold: the knee bends as far as the distance needs, in the plane the pose bent it. */
-function closeLeg(body: Body, leg: Leg, side: Side, hold: Foothold): Leg {
-  const reach = subtract(hold.ankle, leg.at.hip);
-  const thigh = thighOf(body, side);
-  const straightest = body.shank * body.shank + dot(thigh, thigh);
-  const cosine = (dot(reach, reach) - straightest) / (2 * body.thigh * body.shank);
-  const bend = degrees(Math.acos(clamp(cosine, -1, 1)));
-  const whole = add(thigh, apply(aboutX(bend), up(-body.shank)));
-  const turned = compose(carry(apply(leg.turn.thigh, whole), reach), leg.turn.thigh);
-  const knee = add(leg.at.hip, apply(turned, thigh));
-  const shank = compose(turned, aboutX(bend));
-  return {
-    at: { hip: leg.at.hip, knee, ankle: add(knee, apply(shank, up(-body.shank))) },
-    turn: { thigh: turned, shank, foot: hold.foot },
-  };
-}
-
-export interface Plan {
-  readonly motion: Motion;
-  readonly body: Body;
-  readonly timeline: Timeline;
-  readonly holds: Readonly<Partial<Record<Side, Foothold>>>;
-}
-
-/** What a movement needs worked out once for a body, before it is played. */
-export function planMotion(motion: Motion, body: Body): Plan {
-  const timeline = timelineOf(motion);
-  const first = placeFigure(body, poseAt(timeline, 0));
-  const holds: Partial<Record<Side, Foothold>> = {};
-  for (const side of motion.planted) holds[side] = footholdOf(first, side);
-  return { motion, body, timeline, holds };
-}
-
-/** The figure at a moment of the movement. */
-export function frameAt(plan: Plan, seconds: number): Frame {
-  const pose = poseAt(plan.timeline, seconds);
-  const loose = placeFigure(plan.body, pose);
-  const gaps = SIDES.flatMap((side) => {
-    const hold = plan.holds[side];
-    return hold === undefined ? [] : [subtract(hold.ankle, loose.legs[side].at.ankle)];
-  });
-  if (gaps.length === 0) return loose;
-  const root = scale(gaps.reduce(add, NONE), 1 / gaps.length);
-  const placed = placeFigure(plan.body, pose, root);
-  const close = (side: Side): Leg => {
-    const hold = plan.holds[side];
-    return hold === undefined ? placed.legs[side] : closeLeg(plan.body, placed.legs[side], side, hold);
-  };
-  return { ...placed, legs: both(close) };
-}
-
-/** When each key pose is reached. */
-export const momentOf = (plan: Plan, key: number): number => plan.timeline.stops[key]?.from ?? 0;
-
-/** The angles of a leg as it really is, once its foot is planted. */
+/** The angles of a leg as it is, as a physiotherapist measures them. */
 export function legAngles(frame: Frame, side: Side): Readonly<Record<'hip.flex' | 'hip.abduct' | 'hip.rotate' | 'knee.flex' | 'ankle.flex', number>> {
   const { turn } = frame.legs[side];
   const hip = compose(back(frame.trunk.turn.pelvis), turn.thigh);
