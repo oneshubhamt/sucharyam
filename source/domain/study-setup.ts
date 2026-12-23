@@ -41,6 +41,7 @@ export const STUDY_SETUP = declareRecord({
     operationDay: '2000-01-01',
     logs: Array.from({ length: PRODUCTION_LIMITS.studyLogsMax }, () => 'x'.repeat(PRODUCTION_LIMITS.libraryIdMaxChars)),
   },
+  single: true,
   sync: { key: 'id', fingerprint: 'fields', shard: 'single', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });
 

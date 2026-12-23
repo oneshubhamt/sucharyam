@@ -61,6 +61,24 @@ describe('the study setup', () => {
     assert.equal((await session.study()).setup?.code, 'TKR-012');
   });
 
+  it('is not brought back beside a newer one: that would hide it', async () => {
+    const { opened, session } = await open();
+    await session.run('Saved', saveStudySetup(setup('TKR-001')));
+    await session.run('Removed', removeStudySetup());
+    await opened.person.write(saveStudySetup(setup('TKR-002')));
+    await assert.rejects(session.undoLast(), (error) => error instanceof StorageRefused && error.reason === 'stale');
+    assert.equal((await session.study()).setup?.code, 'TKR-002');
+    assert.equal((await opened.person.read((tx) => tx.list(STUDY_SETUP))).entries.length, 1);
+  });
+
+  it('comes back whole when two devices had each made one and both were removed', async () => {
+    const { opened, session } = await open();
+    await opened.person.write({ name: 'two', run: async (tx) => Promise.resolve(['TKR-001', 'TKR-002'].map((code) => tx.create(STUDY_SETUP, setup(code)))) });
+    await session.run('Removed', removeStudySetup());
+    assert.equal(await session.undoLast(), true);
+    assert.equal((await opened.person.read((tx) => tx.list(STUDY_SETUP))).entries.length, 2);
+  });
+
   it('is held, not replaced or removed, when a newer version saved it', async () => {
     const { opened, session } = await open();
     await session.run('Saved', saveStudySetup(setup('TKR-012')));

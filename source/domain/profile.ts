@@ -28,6 +28,7 @@ export const PROFILE = declareRecord({
   fields: { name: PROFILE_NAME_CODEC },
   // As many syllables and as many bytes as a name may have: each a letter with a dot, a vowel sign and a moon-dot.
   longest: { name: 'म़ाँ'.repeat(PRODUCTION_LIMITS.profileNameMaxChars) },
+  single: true,
   sync: { key: 'id', fingerprint: 'fields', shard: 'single', conflict: 'laterWins', tombstones: false, send: 'settle' },
 });
 

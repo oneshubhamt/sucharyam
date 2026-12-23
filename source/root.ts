@@ -74,6 +74,12 @@ function firstRun(app: App, device: DeviceStore): void {
     firstPaint: app.firstPaint,
     create: async (lang, preset, name) => {
       try {
+        // Another tab may have been set up since this one opened: its person is opened here too, not a second made.
+        const { profiles, held } = await device.state();
+        if (profiles.length + held > 0) {
+          again(app, device);
+          return;
+        }
         const timeZone = timeZoneOf(Temporal.Now.timeZoneId());
         const made = await createProfile(
           app.storage,
@@ -125,6 +131,12 @@ async function showPerson(app: App, started: Ready): Promise<void> {
   );
   app.open.session = session;
   app.open.shell = shell;
+  // Nothing more can be saved or read until the database is opened again, so the page starts again.
+  started.person.lost
+    .then(async () => session.settled())
+    .then(retry, (error: unknown) => {
+      report(app, 'open again', error);
+    });
   app.storage.onNotice((notice) => {
     if (notice.database !== 'person' || notice.profile !== started.profile.id) return;
     if (!notice.stores.includes('settings') && !shell.needsAny(notice.stores)) return;

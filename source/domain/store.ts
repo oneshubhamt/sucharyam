@@ -137,6 +137,8 @@ export interface PersonStore {
   census(): Promise<Census>;
   /** This device's change counter in the database. */
   counter(): Promise<number>;
+  /** Resolves if the database is closed by the browser or for another tab's upgrade: it has then to be opened again. */
+  readonly lost: Promise<void>;
   close(): void;
 }
 

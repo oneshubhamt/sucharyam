@@ -12,6 +12,7 @@ import { StorageRefused, type Command } from '../domain/store.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser, FakePersistence } from '../../tests/browser/fake-browser.ts';
 import { snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
+import { IdbPersonStore } from '../data/person-store.ts';
 import { choosePresentation, changeScale, setSetting } from './commands.ts';
 import { ErrorLog } from './diagnostics.ts';
 import { Session } from './session.ts';
@@ -76,6 +77,26 @@ describe('undo', () => {
     assert.equal(await snapshot(opened.browser, opened.profile), before);
   });
 
+  it('can be tried again when it could not be written, but not once something newer can be undone', async () => {
+    const opened = await withPerson();
+    assert.ok(opened.person instanceof IdbPersonStore);
+    const session = sessionFor(opened);
+    await session.run('Dark', setSetting('theme', 'dark'));
+    const mend = opened.person.observe(() => {
+      throw new DOMException('The disk is full.', 'QuotaExceededError');
+    });
+    opened.browser.clock.advance({ seconds: RULES.undoSeconds - 1 });
+    await assert.rejects(session.undoLast(), /full/u);
+    mend();
+    opened.browser.clock.advance({ seconds: RULES.undoSeconds - 1 });
+    assert.equal(session.undo.offer(opened.browser.clock.now)?.label, 'Dark', 'for as long again');
+    const taken = session.undo.take(opened.browser.clock.now);
+    assert.ok(taken !== null);
+    await session.run('Note', addNote('newer'));
+    session.undo.giveBack(taken, opened.browser.clock.now);
+    assert.equal(session.undo.offer(opened.browser.clock.now)?.label, 'Note');
+  });
+
   it('keeps the earlier offer when a command changed nothing', async () => {
     const opened = await withPerson();
     const session = sessionFor(opened);
@@ -95,8 +116,21 @@ describe('a session', () => {
     assert.equal(persistence.asked, 0, 'a command that changed nothing is not a save');
     await session.run('Note', addNote('one'));
     await session.run('Note', addNote('two'));
+    await session.answered;
     assert.equal(persistence.asked, 1);
     assert.equal(session.persistence, 'granted');
+  });
+
+  it('saves on, and settles, while the browser waits for the person to answer whether it keeps the data', async () => {
+    const persistence = new FakePersistence(true);
+    persistence.persist = async () => new Promise<boolean>(() => undefined);
+    const opened = await withPerson(undefined, new FakeBrowser({ persistence }));
+    const session = sessionFor(opened);
+    await session.run('Note', addNote('one'));
+    await session.run('Note', addNote('two'));
+    await session.settled();
+    assert.equal((await opened.person.read((tx) => tx.list(NOTE))).entries.length, 2);
+    assert.equal(session.persistence, 'not-asked');
   });
 
   it('has saved what it saved, though what follows a save fails: the word for the theme, the answer about keeping the data', async () => {
@@ -107,6 +141,7 @@ describe('a session', () => {
     const written = await session.run('Dark', setSetting('theme', 'dark'));
     assert.equal(written.changes.length, 1);
     assert.equal((await opened.person.read((tx) => tx.setting('theme')))?.value, 'dark');
+    await session.answered;
     assert.equal(session.persistence, 'granted', 'the browser was asked, though its answer could not be kept');
   });
 

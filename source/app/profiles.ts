@@ -1,8 +1,8 @@
 /**
  * Making a profile (PLAN §5): its random id, its own database created whole with its key, name and
  * settings, then its line in the device's list, made active. The
- * database comes first: if adding the line fails, an unlisted database is left, which the device list does
- * not show and nothing reads; never a listed person with no database.
+ * database comes first, so there is never a listed person with no database: if it is cut off before the line is
+ * added, the next start finds the database and adds it (`start-up.ts`).
  *
  * The name is kept only in the person's own database (SECURITY §3), so it is read from there.
  */

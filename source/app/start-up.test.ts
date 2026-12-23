@@ -6,13 +6,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { isPlainObject } from '../domain/codec.ts';
+import { KINDS } from '../domain/kinds-table.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
 import { instantText, timeZoneOf } from '../domain/time.ts';
 import { transactionDone } from '../data/idb.ts';
 import { createStorage } from '../data/storage.ts';
 import { personDatabaseName } from '../data/person-database.ts';
 import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
-import { plant, rawAll, rawDelete, rawOpen, rawPut, snapshotAll, watchedSubtle } from '../../tests/browser/setup.ts';
+import { plant, rawAll, rawDelete, rawOpen, rawPut, snapshotAll, watchedSubtle, withPerson } from '../../tests/browser/setup.ts';
 import { createProfile } from './profiles.ts';
 import { startUp } from './start-up.ts';
 
@@ -113,6 +114,31 @@ describe('start-up', () => {
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'cleared', started.status);
     assert.deepEqual(started.lost, [profile]);
+  });
+
+  it('finishes a first run that was cut off once the database was made, and says nothing was cleared', async () => {
+    const { browser, profile } = await withPerson(KINDS);
+    const started = await startUp(createStorage(browser.tab()));
+    assert.ok(started.status === 'ready', started.status);
+    assert.deepEqual([started.profile, started.notices], [{ id: profile, name: 'Maa' }, []]);
+    assert.deepEqual((await started.device.state()).profiles, [profile], 'and they are on the list again');
+  });
+
+  it('finds everyone when only the list was lost, and asks who it is', async () => {
+    const { browser, profile } = await deviceWithMaa();
+    const papa = await addPapa(browser);
+    await deleteDatabase(browser, 'sucharyam');
+    const started = await startUp(createStorage(browser.tab()));
+    assert.ok(started.status === 'choose', started.status);
+    assert.deepEqual(started.profiles.map(({ id }) => id).sort(), [profile, papa].sort());
+  });
+
+  it('never says cleared of a database that is there but damaged, whether or not it is on the list', async () => {
+    const { browser, profile } = await withPerson(KINDS);
+    await rawDelete(browser, profile, 'meta', 'key');
+    const started = await startUp(createStorage(browser.tab()));
+    assert.ok(started.status === 'stopped', started.status);
+    assert.deepEqual([started.where, started.reason], ['person', 'damaged']);
   });
 
   it('notices a database that holds fewer saves than this device last made', async () => {

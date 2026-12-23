@@ -24,7 +24,7 @@ import type { StartNotice } from '../app/start-up.ts';
 import type { Updates } from '../app/updates.ts';
 import type { ProfileEntry } from '../domain/profile.ts';
 import type { SettingValues } from '../domain/settings.ts';
-import type { Command } from '../domain/store.ts';
+import { StorageRefused, type Command } from '../domain/store.ts';
 import type { StudyReading } from '../domain/study-setup.ts';
 import type { IsoDay } from '../domain/time.ts';
 import { button, el, focusHeading } from './kit/dom.ts';
@@ -67,6 +67,10 @@ const START_NOTICES: { readonly [K in StartNotice]: NoticeKey | null } = {
 export class AppShell {
   private readonly parts: ShellParts;
   private settings: SettingValues;
+  /** The settings as last read from the database; `settings` may be ahead of them while a change is being saved. */
+  private stored: SettingValues;
+  /** Raised by every reading of what is stored; an older one that ends late is not drawn. */
+  private reading = 0;
   private study: StudyReading = NO_STUDY;
   /** The day last drawn: once a later one starts, the screen is drawn again. */
   private today: IsoDay;
@@ -98,6 +102,7 @@ export class AppShell {
   constructor(parts: ShellParts, settings: SettingValues) {
     this.parts = parts;
     this.settings = settings;
+    this.stored = settings;
     this.today = parts.session.today(settings.timeZone);
   }
 
@@ -126,6 +131,16 @@ export class AppShell {
     });
     this.watchDay();
     this.watchPresses();
+    this.parts.session.answered
+      .then(async () => this.untilReleased())
+      .then(
+        () => {
+          this.drawNotices();
+        },
+        (error: unknown) => {
+          this.parts.report('notices', error);
+        },
+      );
     await this.route(false);
   }
 
@@ -187,10 +202,13 @@ export class AppShell {
 
   /** Reads the settings and the study setup again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
+    this.reading += 1;
+    const { reading } = this;
     const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
     await this.untilReleased();
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
-    if (stored === null || this.saving > 0) return;
+    if (stored === null || this.saving > 0 || reading !== this.reading) return;
+    this.stored = stored;
     this.settings = stored;
     this.study = study;
     this.today = this.parts.session.today(stored.timeZone);
@@ -311,10 +329,24 @@ export class AppShell {
       this.saving -= 1;
     }
     if (this.saving > 0) return;
-    await this.follow();
+    await this.settle();
     await this.untilReleased();
     if (this.wrote === null) this.drawFoot();
     else this.offerUndo(this.wrote);
+  }
+
+  /** Draws what is stored, after a write. If that cannot be read, a change that was not saved is still taken off the screen. */
+  private async settle(): Promise<void> {
+    try {
+      await this.follow();
+    } catch (error) {
+      this.parts.report('follow', error);
+      if (this.problem === null) return;
+      this.settings = this.stored;
+      this.applyLook();
+      this.drawChrome();
+      await this.route(false);
+    }
   }
 
   /** Shows a change before it is saved. The control that made it stays where it was, under the finger, as sizes change. */
@@ -361,6 +393,8 @@ export class AppShell {
   }
 
   private async undo(): Promise<void> {
+    const label = this.undoLabel;
+    let again = false;
     clearTimeout(this.undoTimer);
     this.undoLabel = null;
     this.problem = null;
@@ -371,10 +405,13 @@ export class AppShell {
       if (!(await this.parts.session.undoLast())) this.problem = 'undo.failed';
     } catch (error) {
       this.parts.report('undo', error);
-      this.problem = 'undo.failed';
+      // Refused: something newer stands in its way. Otherwise it could not be written, and can be tried again.
+      again = !(error instanceof StorageRefused);
+      this.problem = again ? 'save.failed' : 'undo.failed';
     }
-    await this.follow();
-    this.drawFoot();
+    await this.settle();
+    if (again && label !== null) this.offerUndo(label);
+    else this.drawFoot();
   }
 
   // ── The parts around the screen ────────────────────────────────────────────────────────────

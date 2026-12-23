@@ -16,7 +16,7 @@ import { IdbPersonStore } from './person-store.ts';
 import { forge } from '../../tests/fixtures/forge.ts';
 import { NOTE, TALLY, TEST_KINDS } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser, settle } from '../../tests/browser/fake-browser.ts';
-import { keyMarkerOf, openDevice, plant, rawAll, rawPut, snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
+import { keyMarkerOf, openDevice, plant, rawAll, rawPut, snapshot, snapshotAll, withPerson, type Opened } from '../../tests/browser/setup.ts';
 
 const DAY = dayText(Temporal.PlainDate.from('2026-12-07'));
 
@@ -151,6 +151,23 @@ describe('the one write path', () => {
     });
     await assert.rejects(person.write(command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text: 'lost' })))), /observer failed/u);
     assert.equal(await snapshot(browser, profile), before);
+  });
+
+  it('is not saved, and is not said to be, if the browser gives up as it commits: a full disk', async () => {
+    const { browser, person, profile } = await withPerson();
+    assert.ok(person instanceof IdbPersonStore);
+    const before = await snapshotAll(browser);
+    // By the time this is answered every write has been asked for, and the command waits only for the commit.
+    const stop = person.observe((transaction) => {
+      transaction.objectStore('meta').get('counter').addEventListener('success', () => {
+        transaction.abort();
+      });
+    });
+    await assert.rejects(person.write(command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text: 'lost' })))));
+    assert.equal(await snapshotAll(browser), before, 'nothing in the databases, and nothing in the safety marker');
+    stop();
+    assert.equal((await person.write(command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text: 'kept' }))))).counter, 2);
+    assert.ok((await rawAll(browser, profile, 'records')).length > 1);
   });
 
   it('never overwrites newer work: a write from a stale reading is refused', async () => {

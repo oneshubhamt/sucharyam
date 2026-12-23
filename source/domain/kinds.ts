@@ -79,6 +79,8 @@ export interface KindDeclaration<E extends Envelope = Envelope, C = unknown> {
   readonly fields: readonly string[];
   /** The longest values its answers can take, so that the length stored never tells which was given (`paddedLength`). */
   readonly longest: Readonly<Record<string, unknown>>;
+  /** Whether a person has only one of it, so that undoing its removal never puts an older one beside a newer. */
+  readonly single: boolean;
   /** Checks a whole entry. */
   readonly entry: Codec<E>;
   /** Checks what a command gives to create or replace one (for a fact, also when it happened and its day). */
@@ -161,6 +163,8 @@ interface KindSpec<K extends string, S extends Shape> {
   readonly fields: S;
   /** For a kind that holds an answer: the longest value of every field that is part of it. */
   readonly longest?: { readonly [F in keyof S]?: unknown };
+  /** For a kind a person has only one of. */
+  readonly single?: true;
   readonly sync: SyncShape;
 }
 
@@ -177,6 +181,7 @@ export function declareRecord<const K extends string, const S extends Shape>(
     sync: spec.sync,
     fields,
     longest: spec.longest ?? {},
+    single: spec.single ?? false,
     entry: {
       decode: (raw, path) => {
         if (!isPlainObject(raw)) return fail(path, 'is not an object');
@@ -207,6 +212,7 @@ export function declareFact<const K extends string, const S extends Shape>(
     sync: spec.sync,
     fields,
     longest: spec.longest ?? {},
+    single: spec.single ?? false,
     entry: {
       decode: (raw, path) => {
         if (!isPlainObject(raw)) return fail(path, 'is not an object');

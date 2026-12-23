@@ -5,7 +5,8 @@
  *
  * - Nothing on the device and nothing known before: the first run.
  * - Nothing on the device, or a person's database gone, while the storage-health marker says data
- *   existed: the browser cleared it, and start-up says so plainly rather than starting afresh.
+ *   existed: the browser cleared it, and start-up says so plainly rather than starting afresh. But if the
+ *   person's database is there and only the list has lost them, they are put back on it.
  * - People on the device's list that this version cannot read, and none it can: start-up stops, and never
  *   takes it for a first run.
  * - A database that is damaged or has lost its key, laid out by an older version, blocked or unreachable:
@@ -139,6 +140,24 @@ async function choose(
   return profiles.length === 0 && first !== null ? first : { status: 'choose', device, profiles };
 }
 
+/**
+ * Puts back on the device's list whoever has data here though the list is empty: a first run that was cut off after
+ * their database was made, or a list that the browser lost alone. If a database may be there but cannot be asked for
+ * now, start-up stops rather than say that anything was cleared.
+ */
+async function unlisted(storage: StoragePort, device: DeviceStore, ids: readonly ProfileId[]): Promise<ProfileId[] | StartUp> {
+  const there: ProfileId[] = [];
+  for (const id of ids) {
+    const opening = await storage.openPerson(id, device.device);
+    if (opening.status === 'missing') continue;
+    if (opening.status === 'blocked' || opening.status === 'unavailable') return stopped('person', opening);
+    if (opening.status === 'open' || opening.status === 'read-only') opening.store.close();
+    there.push(id);
+  }
+  if (device.access === 'read-write') for (const id of there) await device.addProfile(id, false);
+  return there;
+}
+
 export async function startUp(storage: StoragePort): Promise<StartUp> {
   const saved = savedBefore(storage);
   const deviceOpening = await storage.openDevice();
@@ -147,14 +166,18 @@ export async function startUp(storage: StoragePort): Promise<StartUp> {
   const notices: StartNotice[] = deviceOpening.status === 'read-only' ? ['device-read-only'] : [];
   const state = await device.state();
 
-  if (state.profiles.length === 0) {
+  let { profiles } = state;
+  if (profiles.length === 0) {
     if (state.held > 0) return stopped('device', { status: 'damaged', why: "This version cannot read the device's list of people." });
-    if (saved.size > 0) return { status: 'cleared', device, lost: [...saved.keys()].sort() };
-    return { status: 'first-run', device, state };
+    if (saved.size === 0) return { status: 'first-run', device, state };
+    const there = await unlisted(storage, device, [...saved.keys()].sort());
+    if (!Array.isArray(there)) return there;
+    if (there.length === 0) return { status: 'cleared', device, lost: [...saved.keys()].sort() };
+    profiles = there;
   }
   // The only one on the list is taken, but not while there is someone on it who cannot be read: it may be the other's turn.
-  const [only] = state.profiles;
-  const active = state.active ?? (state.profiles.length === 1 && state.held === 0 ? only : undefined);
-  if (active === undefined) return choose(storage, device, state.profiles, saved);
+  const [only] = profiles;
+  const active = state.active ?? (profiles.length === 1 && state.held === 0 ? only : undefined);
+  if (active === undefined) return choose(storage, device, profiles, saved);
   return openActive(storage, device, active, saved, notices);
 }

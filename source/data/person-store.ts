@@ -304,6 +304,7 @@ class Writer extends Reader implements WriteTx {
   }
 
   async revert(changes: readonly Change[]): Promise<void> {
+    const reverted = new Set(changes.map((change) => change.id));
     for (let at = changes.length - 1; at >= 0; at -= 1) {
       const change = changes[at];
       if (change === undefined) continue;
@@ -316,6 +317,13 @@ class Writer extends Reader implements WriteTx {
       if (change.before === null) {
         this.record(change.store, change.kind, current, null);
         continue;
+      }
+      const kind = current === null ? this.owner.declared(change.store, change.kind) : undefined;
+      if (kind?.single === true) {
+        const { entries, held } = await this.list(kind);
+        if (held > 0 || entries.some((entry) => !reverted.has(entry.id))) {
+          throw new StorageRefused('stale', `There is another ${change.kind} since, so the one removed was not brought back.`);
+        }
       }
       const restored = this.restamp(reads, change.before, current?.rev ?? change.before.rev);
       this.record(change.store, change.kind, current, restored);
@@ -372,6 +380,7 @@ export class IdbPersonStore implements PersonStore {
   readonly profile: ProfileId;
   readonly device: DeviceId;
   readonly access: 'read-write' | 'read-only';
+  readonly lost: Promise<void>;
   readonly sealer: Sealer;
   private readonly database: IDBDatabase;
   private readonly environment: StorageEnvironment;
@@ -398,9 +407,14 @@ export class IdbPersonStore implements PersonStore {
     this.environment = options.environment;
     this.notices = options.notices;
     this.kinds = options.kinds;
-    // Another tab is upgrading the database: let it, and stop using this connection.
-    this.database.addEventListener('versionchange', () => {
-      this.close();
+    this.lost = new Promise((resolve) => {
+      // `versionchange`: another tab is upgrading the database, so let it. `close`: the browser ended the connection.
+      for (const ending of ['versionchange', 'close']) {
+        this.database.addEventListener(ending, () => {
+          this.close();
+          resolve();
+        });
+      }
     });
   }
 
@@ -424,8 +438,12 @@ export class IdbPersonStore implements PersonStore {
   /** How the entries of the kind named `kind` in a store are read, or `null` if this version does not know it. */
   readsOf(store: PersonStoreName, kind: string, id: string): Reads | null {
     if (store === STORES.settings) return isSettingKey(id) ? ofSetting(id) : null;
-    const declaration = this.kinds.find((candidate) => candidate.kind === kind && candidate.store === store);
+    const declaration = this.declared(store, kind);
     return declaration === undefined ? null : ofKind(declaration);
+  }
+
+  declared(store: PersonStoreName, kind: string): AnyKind | undefined {
+    return this.kinds.find((candidate) => candidate.kind === kind && candidate.store === store);
   }
 
   /** Reads a stored entry: a newer format is held unopened, and one that does not open is held as unreadable. */
@@ -497,7 +515,7 @@ export class IdbPersonStore implements PersonStore {
   }
 
   private assertOpen(): void {
-    if (this.closed) throw new Error("This person's database was closed, because another tab is upgrading it. Reload the page.");
+    if (this.closed) throw new Error("This person's database was closed, by the browser or because another tab is upgrading it. Reload the page.");
   }
 
   private async locked<T>(work: () => Promise<T>): Promise<T> {
@@ -528,7 +546,7 @@ export class IdbPersonStore implements PersonStore {
   }
 
   private async seal({ store, kind, id, before, after }: Change): Promise<SealedChange> {
-    const longest = this.kinds.find((declared) => declared.kind === kind)?.longest ?? {};
+    const longest = this.declared(store, kind)?.longest ?? {};
     const sealed = after === null ? null : await this.sealer.sealEntry(store, after, longest);
     return { changed: { store, kind, id }, isNew: before === null, sealed };
   }

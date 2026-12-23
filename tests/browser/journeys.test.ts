@@ -6,6 +6,7 @@
  * - Newer-format data is left untouched.
  * - The page opens light or dark as chosen, before the app has loaded, and that word is never the truth.
  * - Undo restores.
+ * - Nothing looks saved that is not, and nobody is hidden.
  * - Two tabs share one person's data without losing a save.
  * - Where Temporal is missing, the fallback is fetched, and only there.
  *
@@ -15,6 +16,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page } from 'playwright';
+import { DATABASES } from '../../contracts/canonical-identities.ts';
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import type { ProfileId } from '../../source/domain/profile-id.ts';
 import { decodeStorageHealth } from '../../source/domain/storage-health.ts';
@@ -251,6 +253,62 @@ describe('the word for light or dark', () => {
       const app = await openApp(context);
       assert.deepEqual(await rootOf(app), { start: 'ready', lang: 'hi', theme: 'dark', presentation: 'simple', profile, scale: '1.375' });
       assert.equal(await readStartupTheme(app), 'dark');
+    });
+  });
+});
+
+// ── Nothing looks saved that is not, and nobody is hidden ─────────────────────────────────────
+
+describe('when something goes wrong', () => {
+  it('a change that could not be saved, nor the data read again, leaves the screen and is said not to be saved', async () => {
+    await journey(
+      async (context) => {
+        await makePerson(await openHarness(context), { ...MAA, lang: 'en', presentation: 'everything', scale: 1 });
+        const page = await openApp(context, { hash: '#/settings' });
+        await page.evaluate(() => {
+          IDBDatabase.prototype.transaction = () => {
+            throw new DOMException('The database is gone.', 'InvalidStateError');
+          };
+        });
+        await page.click('#scale-more');
+        await page.waitForSelector('.foot .problem');
+        assert.equal((await rootOf(page)).scale, '1');
+        assert.equal(await page.locator('#undo').count(), 0);
+        await page.reload();
+        await page.waitForFunction(() => document.documentElement.dataset['start'] === 'ready');
+        assert.equal((await rootOf(page)).scale, '1');
+      },
+      {},
+      [/The database is gone/u, /InvalidStateError/u],
+    );
+  });
+
+  it('the app starts again by itself once its database was closed under it, and saves again or says why it cannot', async () => {
+    await journey(async (context) => {
+      const harness = await openHarness(context);
+      const profile = await makePerson(harness, { ...MAA, lang: 'en', presentation: 'everything', scale: 1 });
+      const page = await openApp(context, { hash: '#/settings' });
+      const again = page.waitForEvent('load');
+      await harness.evaluate(async (id) => window.harness.raiseLayout(id), profile);
+      await again;
+      await page.waitForSelector('[data-notice="notice.read-only"]');
+      assert.equal((await rootOf(page)).start, 'ready');
+    });
+  });
+
+  it('a first run left open in one tab opens the person made in another, and makes no second one', async () => {
+    await journey(async (context) => {
+      const [left, used] = [await openApp(context), await openApp(context)];
+      for (const page of [used, left]) {
+        await page.click('#first-run-en');
+        await page.click('#first-run-everything');
+        await page.waitForFunction(() => document.documentElement.dataset['start'] === 'ready');
+      }
+      const [first, second] = [await rootOf(used), await rootOf(left)];
+      assert.ok(first.profile !== null);
+      assert.equal(second.profile, first.profile);
+      const people = await left.evaluate(async (prefix) => (await indexedDB.databases()).filter(({ name }) => name?.startsWith(prefix) === true).length, DATABASES.person.name);
+      assert.equal(people, 1);
     });
   });
 });
