@@ -15,7 +15,7 @@ describe('design tokens', () => {
     for (const [theme, palette] of Object.entries(THEMES)) {
       assert.deepEqual(Object.keys(palette).sort(), roles, theme);
       for (const [role, value] of Object.entries(palette)) {
-        if (role === 'scrim' || role === 'shadow' || role === 'figure-shade') assert.match(value, /^rgb\(\d+ \d+ \d+ \/ 0?\.\d+\)$/u, `${theme} ${role}`);
+        if (role === 'scrim' || role === 'shadow') assert.match(value, /^rgb\(\d+ \d+ \d+ \/ 0?\.\d+\)$/u, `${theme} ${role}`);
         else assert.match(value, /^#[0-9a-f]{6}$/u, `${theme} ${role} is a lower-case #rrggbb colour`);
       }
     }

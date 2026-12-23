@@ -1,0 +1,302 @@
+/**
+ * An exercise done by one of the figure's people (PLAN §10): it repeats until paused, rests while it is off
+ * the screen, and can be turned and brought nearer (`hold-camera.ts`). For whoever asks for less motion it
+ * is the moments that explain it, side by side, still. Until it is drawn, and where it cannot be, its
+ * description stands in its place.
+ */
+
+import { faceOf, personFor, showingOf } from '../../../app/people.ts';
+import { ease, framed, framedBy, homeOf, pictured, type Camera, type Framing } from '../../../core/motion/camera.ts';
+import { meshOf } from '../../../core/motion/furniture.ts';
+import { posePerson, type Person } from '../../../core/motion/person.ts';
+import { momentAt, readTrack } from '../../../core/motion/showing.ts';
+import { jointAt } from '../../../core/motion/skeleton.ts';
+import { add, type Vec } from '../../../core/motion/space.ts';
+import type { Exercise } from '../../../domain/exercise.ts';
+import type { PersonId } from '../../../domain/figure-person.ts';
+import type { Side, View } from '../../../domain/figure.ts';
+import type { Cue, Showing } from '../../../domain/figure-showing.ts';
+import type { MuscleId } from '../../../domain/muscles.ts';
+import { button, el } from '../../kit/dom.ts';
+import { icon } from '../../kit/icons.ts';
+import { holdCamera, type HeldCamera } from './hold-camera.ts';
+import { lookOf, type Look, type Working } from './looks.ts';
+import type { Heat, Piece } from './painter.ts';
+import { canDrawFigure, drawOn } from './studio.ts';
+
+export interface FigureOptions {
+  readonly exercise: Exercise;
+  readonly person: PersonId;
+  /** What the figure is doing, in one sentence. */
+  readonly description: string;
+  /** Shown as in a mirror, so the other leg works. */
+  readonly mirrored?: boolean;
+}
+
+export interface PlayerWords {
+  readonly play: string;
+  readonly pause: string;
+}
+
+export interface FigurePlayer {
+  readonly element: HTMLElement;
+  /** Ends it for good, when its screen goes. */
+  close(): void;
+}
+
+/** How much of the full colour the muscles that help are given. */
+const HELP = 0.55;
+/** A picture sharper than this costs time and shows nothing more. */
+const SHARPEST = 2;
+/** The longest a moment may last, in seconds, so that a phone that was busy goes on from where it was. */
+const LONGEST_STEP = 0.1;
+/** Brought this near by hand, the whole picture shows what the nearer one would. */
+const NEAR_ENOUGH = 1.6;
+/** The nearer picture never looks from below this, in degrees. */
+const LOWEST_NEAR = 4;
+/** Lengths are in the page's own pixels. */
+const ARROW = { colour: '#0f6b5c', round: '#fbf9f5', shortest: 26, head: 9 } as const;
+
+type Spot = readonly [number, number];
+
+/** Everything a picture of it needs, read and worked out once. */
+interface Ready {
+  readonly person: Person;
+  readonly showing: Showing;
+  readonly track: Int16Array;
+  readonly look: Look;
+  readonly working: Working;
+  readonly pieces: readonly (Piece & { readonly carried: boolean })[];
+  readonly mirrored: boolean;
+}
+
+const each = (muscles: readonly MuscleId[], level: 1 | 2): Working['muscles'] => Object.fromEntries(muscles.map((id) => [id, level]));
+
+async function ready({ exercise, person: id, mirrored = false }: FigureOptions): Promise<Ready> {
+  if (!canDrawFigure()) throw new Error('This browser cannot draw the figure.');
+  const face = new Image();
+  face.src = faceOf(id);
+  const [person, showing] = await Promise.all([personFor(id), showingOf(exercise.id, id), face.decode()]);
+  return {
+    person,
+    showing,
+    track: readTrack(showing.track),
+    look: lookOf(id, face),
+    working: { muscles: { ...each(exercise.muscles.secondary, 2), ...each(exercise.muscles.primary, 1) }, help: HELP },
+    pieces: showing.furniture.map(({ shape, carried = false, ...piece }) => ({ ...piece, mesh: meshOf(shape), carried })),
+    mirrored,
+  };
+}
+
+/** What a picture shows, and how it is framed. */
+interface Shot extends Framing {
+  readonly view: View;
+  readonly nearer: boolean;
+}
+
+/** The whole picture, as the camera has it. */
+const wholeShot = ({ showing, mirrored }: Ready, camera: Camera, aspect: number): Shot => ({
+  view: camera,
+  nearer: false,
+  ...framedBy(framed(showing.bounds, showing.view, aspect), camera, aspect, mirrored),
+});
+
+/** The nearer picture of a small movement, if there is one. It turns with the camera, and is not needed once the camera is near. */
+function nearerShot({ person, showing: { nearer, view, rate }, track }: Ready, camera: Camera): Shot | null {
+  if (nearer === undefined || camera.zoom >= NEAR_ENOUGH) return null;
+  const start = jointAt(momentAt(track, rate, person.body, 0).frame, nearer.at);
+  return {
+    view: { yaw: nearer.view.yaw + camera.yaw - view.yaw, pitch: Math.max(LOWEST_NEAR, nearer.view.pitch + camera.pitch - view.pitch) },
+    nearer: true,
+    center: add(start, nearer.shift),
+    tall: nearer.tall,
+  };
+}
+
+/** How strongly an arrow shows at a moment: it comes and goes with the movement, or stays through the hold. */
+export function strengthOf({ during: [from, to], until }: Cue, seconds: number, length: number): number {
+  const at = seconds % length;
+  if (at < from || at > (until ?? to)) return 0;
+  const part = Math.min(1, (at - from) / (to - from));
+  return until === undefined ? Math.sin(Math.PI * part) ** 0.6 : ease(Math.min(1, part * 3));
+}
+
+/** An arrow, light round dark so that it shows on anything. */
+function drawArrow(paper: CanvasRenderingContext2D, [x, y]: Spot, [toX, toY]: Spot, unit: number, strength: number): void {
+  const long = Math.hypot(toX - x, toY - y) || 1;
+  const [alongX, alongY] = [(toX - x) / long, (toY - y) / long];
+  const reach = Math.max(long, ARROW.shortest * unit);
+  const [tipX, tipY] = [x + alongX * reach, y + alongY * reach];
+  const head = ARROW.head * unit;
+  const path = new Path2D();
+  path.moveTo(x, y);
+  path.lineTo(tipX, tipY);
+  for (const side of [1, -1]) {
+    path.moveTo(tipX, tipY);
+    path.lineTo(tipX - head * (alongX + 0.75 * side * alongY), tipY - head * (alongY - 0.75 * side * alongX));
+  }
+  paper.save();
+  paper.globalAlpha = strength;
+  paper.lineCap = 'round';
+  paper.lineJoin = 'round';
+  for (const [colour, wide] of [[ARROW.round, 7.5], [ARROW.colour, 3.6]] as const) {
+    paper.strokeStyle = colour;
+    paper.lineWidth = wide * unit;
+    paper.stroke(path);
+  }
+  paper.restore();
+}
+
+/** Draws a moment on a canvas as large as it is shown, with its arrows. */
+function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, shotFor: (aspect: number) => Shot | null, arrows: 'whole' | 'nearer' | 'all'): void {
+  const { clientWidth: wide, clientHeight: tall } = canvas;
+  const shot = wide === 0 || tall === 0 ? null : shotFor(wide / tall);
+  if (shot === null) return;
+  const { person, showing, track, look, working, pieces, mirrored } = made;
+  const { frame, small, warmth, carried } = momentAt(track, showing.rate, person.body, seconds);
+  const warm = (which: Side): Heat['left'] => (showing.works.includes(which) ? warmth : [0, 0]);
+  const sharp = Math.min(SHARPEST, devicePixelRatio);
+  const [across, down] = [Math.round(wide * sharp), Math.round(tall * sharp)];
+  const [side, other] = showing.works;
+  const began = shot.nearer && side !== undefined && other === undefined ? { side, posed: posePerson(person, momentAt(track, showing.rate, person.body, 0).frame) } : undefined;
+  drawOn(canvas, across, down, [
+    {
+      person,
+      posed: posePerson(person, frame, small),
+      look,
+      working,
+      heat: { left: warm('left'), right: warm('right') },
+      view: shot.view,
+      center: shot.center,
+      tall: shot.tall,
+      pieces: pieces.map((piece) => (piece.carried ? { ...piece, at: carried } : piece)),
+      shades: showing.shades,
+      mirrored,
+      night: getComputedStyle(canvas).colorScheme === 'dark',
+      hem: showing.hem,
+      ...(began === undefined ? {} : { began }),
+    },
+  ]);
+  const paper = canvas.getContext('2d');
+  if (paper === null) return;
+  const spot = (point: Vec): Spot => {
+    const [right, below] = pictured(point, shot.view, shot, mirrored);
+    return [across / 2 + right * down, down / 2 + below * down];
+  };
+  for (const cue of showing.cues) {
+    const strength = arrows === 'all' || (cue.near === true) === (arrows === 'nearer') ? strengthOf(cue, seconds, showing.seconds) : 0;
+    if (strength <= 0) continue;
+    const from = add(jointAt(frame, cue.at), cue.from);
+    drawArrow(paper, spot(from), spot(add(from, cue.way)), sharp, strength);
+  }
+}
+
+/** The moments that explain an exercise, side by side: one picture, with one description. */
+export function figureStills(options: FigureOptions): FigurePlayer {
+  const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [options.description])]);
+  const closing = new AbortController();
+  void ready(options).then((made) => {
+    if (closing.signal.aborted) return;
+    const pictures = made.showing.stills.map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
+    const measured = new ResizeObserver(() => {
+      for (const { seconds, canvas } of pictures) drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, homeOf(made.showing.view), aspect), 'all');
+    });
+    element.setAttribute('role', 'img');
+    element.setAttribute('aria-label', options.description);
+    element.replaceChildren(...pictures.map(({ canvas }) => canvas));
+    measured.observe(element);
+    closing.signal.addEventListener('abort', () => {
+      measured.disconnect();
+    });
+  }, () => undefined);
+  return {
+    element,
+    close: () => {
+      closing.abort();
+    },
+  };
+}
+
+export function figurePlayer(options: FigureOptions, words: PlayerWords): FigurePlayer {
+  const element = el('div', { class: 'figure-player' }, [el('p', { class: 'figure-words' }, [options.description])]);
+  const closing = new AbortController();
+  void ready(options).then((made) => {
+    if (!closing.signal.aborted) play(element, made, options.description, words, closing.signal);
+  }, () => undefined);
+  return {
+    element,
+    close: () => {
+      closing.abort();
+    },
+  };
+}
+
+function play(element: HTMLElement, made: Ready, description: string, words: PlayerWords, closing: AbortSignal): void {
+  const canvas = el('canvas', { class: 'figure-picture', role: 'img', 'aria-label': description, tabindex: 0 });
+  const nearer = made.showing.nearer === undefined ? null : el('canvas', { class: 'figure-nearer', 'aria-hidden': true });
+  let playing = true;
+  let onScreen = true;
+  let stale = true;
+  let request = 0;
+  let last: number | undefined;
+  let seconds = 0;
+
+  const step = (now: number): void => {
+    request = 0;
+    if (playing) seconds += last === undefined ? 0 : Math.min(LONGEST_STEP, (now - last) / 1000);
+    last = now;
+    if (playing || stale) draw();
+    stale = false;
+    ask();
+  };
+  const draw = (): void => {
+    const now = camera.now();
+    const near = nearer === null ? null : nearerShot(made, now);
+    drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, now, aspect), near === null ? 'all' : 'whole');
+    if (nearer === null) return;
+    nearer.hidden = near === null;
+    drawMoment(nearer, made, seconds, () => near, 'nearer');
+  };
+  /** Asks for the next picture, if there is one to draw. */
+  function ask(): void {
+    if (request === 0 && onScreen && (playing || stale)) request = requestAnimationFrame(step);
+  }
+  const redraw = (): void => {
+    stale = true;
+    ask();
+  };
+  const camera: HeldCamera = holdCamera(canvas, {
+    view: made.showing.view,
+    changed: redraw,
+    still: () => matchMedia('(prefers-reduced-motion: reduce)').matches,
+    mirrored: () => made.mirrored,
+  });
+  camera.home(made.showing.view, made.showing.turns);
+  const toggle = button({ class: 'button quiet icon-only figure-toggle' }, [], () => {
+    playing = !playing;
+    last = undefined;
+    say();
+    ask();
+  });
+  const say = (): void => {
+    toggle.setAttribute('aria-label', playing ? words.pause : words.play);
+    toggle.replaceChildren(icon(playing ? 'pause' : 'play'));
+  };
+  const watcher = new IntersectionObserver((entries) => {
+    onScreen = entries.at(-1)?.isIntersecting ?? true;
+    last = undefined;
+    ask();
+  });
+  const measured = new ResizeObserver(redraw);
+  closing.addEventListener('abort', () => {
+    cancelAnimationFrame(request);
+    watcher.disconnect();
+    measured.disconnect();
+    camera.close();
+  });
+  say();
+  element.replaceChildren(canvas, ...(nearer === null ? [] : [nearer]), toggle);
+  watcher.observe(canvas);
+  measured.observe(canvas);
+  ask();
+}

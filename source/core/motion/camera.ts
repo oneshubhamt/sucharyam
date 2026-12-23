@@ -5,7 +5,8 @@
  */
 
 import type { View } from '../../domain/figure.ts';
-import { clamp, cross, mix, radians, type Vec } from './space.ts';
+import type { Freedom } from '../../domain/figure-showing.ts';
+import { add, clamp, cross, dot, mix, radians, scale, subtract, type Vec } from './space.ts';
 
 export const FRONT: View = { yaw: 0, pitch: 0 };
 export const BEHIND: View = { yaw: 180, pitch: 0 };
@@ -40,12 +41,6 @@ export interface Camera extends View {
   readonly zoom: number;
   readonly x: number;
   readonly y: number;
-}
-
-/** How far a picture may be turned and tilted. Without `yaw` it turns all the way round. */
-export interface Freedom {
-  readonly yaw?: readonly [number, number];
-  readonly pitch: readonly [number, number];
 }
 
 /** Nobody gets lost: never under the floor or over the top, never smaller than the whole, nor so near that nothing can be told apart. */
@@ -95,4 +90,39 @@ export function cameraBetween(from: Camera, to: Camera, t: number, freedom: Free
   const view = freedom.yaw === undefined ? viewBetween(from, to, t) : { yaw: mix(from.yaw, to.yaw, eased), pitch: mix(from.pitch, to.pitch, eased) };
   const zoom = Math.exp(mix(Math.log(from.zoom), Math.log(to.zoom), eased));
   return keptWithin({ ...view, zoom, x: mix(from.x, to.x, eased), y: mix(from.y, to.y, eased) }, freedom);
+}
+
+/** What a picture holds: the point in its middle, and how many centimetres tall it is. */
+export interface Framing {
+  readonly center: Vec;
+  readonly tall: number;
+}
+
+/** The picture, `aspect` times as wide as it is tall, that holds every point with a little room round them. */
+export function framed(points: readonly Vec[], view: View, aspect: number, room = 1.12): Framing {
+  const { right, top, toward } = eyeAt(view);
+  const along = (axis: Vec): { readonly middle: number; readonly size: number } => {
+    const at = points.map((point) => dot(axis, point));
+    const [least, most] = [Math.min(...at), Math.max(...at)];
+    return { middle: (least + most) / 2, size: most - least };
+  };
+  const [x, y, z] = [along(right), along(top), along(toward)];
+  return {
+    center: add(add(scale(right, x.middle), scale(top, y.middle)), scale(toward, z.middle)),
+    tall: Math.max(y.size, x.size / aspect) * room,
+  };
+}
+
+/** The same picture as someone's camera has it: nearer, and aside. */
+export function framedBy({ center, tall }: Framing, camera: Camera, aspect: number, mirrored: boolean): Framing {
+  const { right, top } = eyeAt(camera);
+  const across = camera.x * tall * aspect * (mirrored ? -1 : 1);
+  return { center: add(center, add(scale(right, across), scale(top, -camera.y * tall))), tall: tall / camera.zoom };
+}
+
+/** Where a point is in the picture: from its middle, right and down, in parts of its height. */
+export function pictured(point: Vec, view: View, { center, tall }: Framing, mirrored: boolean): readonly [right: number, down: number] {
+  const { right, top } = eyeAt(view);
+  const from = subtract(point, center);
+  return [(dot(right, from) / tall) * (mirrored ? -1 : 1), -dot(top, from) / tall];
 }

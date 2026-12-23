@@ -34,27 +34,30 @@ after(async () => {
 
 const PHONE_SLOWDOWN = 4;
 const PLAYER = '.figure-player >> nth=0';
+const PICTURE = `${PLAYER} >> canvas`;
 
 async function open(reducedMotion: 'reduce' | 'no-preference' = 'no-preference'): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });
   await openAddress(page, `${served.origin}/`);
-  await page.waitForSelector('#gallery-figure');
-  await page.locator('.figure-stills').last().scrollIntoViewIfNeeded();
-  if (reducedMotion === 'no-preference') await page.locator(PLAYER).scrollIntoViewIfNeeded();
+  await page.locator('#gallery-figure').scrollIntoViewIfNeeded();
+  await page.waitForSelector(reducedMotion === 'reduce' ? '#gallery-figure .figure-stills canvas' : PICTURE);
+  if (reducedMotion === 'no-preference') await page.locator(PICTURE).scrollIntoViewIfNeeded();
   return page;
 }
 
-const headOf = async (page: Page): Promise<string | null> => page.locator(PLAYER).locator('.figure-skin').first().getAttribute('d');
+/** The pictures now on some canvases, as the browser would save them. */
+const picturesOf = async (page: Page, canvases: string): Promise<string[]> => page.locator(canvases).evaluateAll((all) => all.map((one) => (one instanceof HTMLCanvasElement ? one.toDataURL() : '')));
 /** Whether the figure changes over a third of a second. Where it holds a pose it does not, so a test waits until it moves. */
 async function moves(page: Page): Promise<boolean> {
-  const from = await headOf(page);
+  const [from] = await picturesOf(page, PICTURE);
   await page.waitForTimeout(350);
-  return (await headOf(page)) !== from;
+  return (await picturesOf(page, PICTURE))[0] !== from;
 }
-const waitUntilMoving = async (page: Page): Promise<void> => {
-  for (let tries = 0; tries < 12; tries += 1) if (await moves(page)) return;
-  assert.fail('the figure never moves');
-};
+async function until(so: () => Promise<boolean>, otherwise: string): Promise<void> {
+  for (let tries = 0; tries < 12; tries += 1) if (await so()) return;
+  assert.fail(otherwise);
+}
+const waitUntilMoving = async (page: Page): Promise<void> => until(async () => moves(page), 'the figure never moves');
 
 describe('the moving figure', () => {
   it('plays, pauses where it is, and goes on, by touch and by keyboard', async () => {
@@ -74,6 +77,27 @@ describe('the moving figure', () => {
     }
   });
 
+  it('can be turned and brought nearer while it is paused, and goes back', async () => {
+    const page = await open();
+    try {
+      await page.locator(PLAYER).getByRole('button').click();
+      const picture = page.locator(PICTURE);
+      await picture.focus();
+      const now = async (): Promise<string | undefined> => (await picturesOf(page, PICTURE))[0];
+      await page.waitForTimeout(100);
+      const home = await now();
+      await picture.press('ArrowLeft');
+      await until(async () => (await now()) !== home, 'it never turns');
+      await picture.press('+');
+      await page.waitForTimeout(600);
+      await picture.press('0');
+      await page.waitForTimeout(600);
+      await until(async () => (await now()) === home, 'it never comes back');
+    } finally {
+      await page.close();
+    }
+  });
+
   it('rests while it is off the screen', async () => {
     const page = await open();
     try {
@@ -82,23 +106,38 @@ describe('the moving figure', () => {
         window.scrollTo(0, 0);
       });
       await page.waitForTimeout(200);
-      const from = await headOf(page);
+      const from = await picturesOf(page, PICTURE);
       await page.waitForTimeout(1600);
-      assert.equal(await headOf(page), from);
+      assert.deepEqual(await picturesOf(page, PICTURE), from);
     } finally {
       await page.close();
     }
   });
 
-  it('is its key poses, still, for whoever asks for less motion', async () => {
+  it('is the moments that explain it, still, for whoever asks for less motion', async () => {
     const page = await open('reduce');
     try {
       assert.equal(await page.locator('.figure-player').count(), 0);
-      const stills = page.locator('#gallery-figure .figure-stills').first();
-      assert.equal(await stills.locator('svg').count(), 3);
-      assert.match((await stills.getAttribute('aria-label')) ?? '', /leans forward, stands up/u);
-      const paths = await stills.locator('svg').evaluateAll((all) => all.map((one) => one.querySelector('.figure-skin')?.getAttribute('d')));
-      assert.equal(new Set(paths).size, 3, 'three different poses');
+      const stills = '#gallery-figure .figure-stills >> nth=0';
+      const pictures = `${stills} >> canvas`;
+      assert.match((await page.locator(stills).getAttribute('aria-label')) ?? '', /leans forward, stands up/u);
+      await until(async () => {
+        await page.waitForTimeout(100);
+        return new Set(await picturesOf(page, pictures)).size === 3;
+      }, 'there are not three different pictures');
+    } finally {
+      await page.close();
+    }
+  });
+
+  it('is its description where it cannot be drawn', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.route('**/*.bin', async (route) => route.abort());
+      await openAddress(page, `${served.origin}/`);
+      await page.waitForTimeout(500);
+      assert.match(await page.locator(PLAYER).innerText(), /leans forward, stands up/u);
+      assert.equal(await page.locator('.figure-player canvas').count(), 0);
     } finally {
       await page.close();
     }
@@ -107,8 +146,11 @@ describe('the moving figure', () => {
   it('draws each picture within its budget on a slowed phone', { skip: chromiumOnly("only it can be slowed to a phone's speed") }, async (t) => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
-      // Times each picture's own work, whoever asks for it, from before anything on the page can ask.
+      // Times each picture's own work, whoever asks for it, from before anything on the page can ask. There is
+      // no graphics chip here to do the painting, only the slowed processor, so the painting itself is left out.
       await page.addInitScript(() => {
+        WebGL2RenderingContext.prototype.drawElements = () => undefined;
+        CanvasRenderingContext2D.prototype.drawImage = () => undefined;
         const ask = window.requestAnimationFrame.bind(window);
         window.requestAnimationFrame = (draw) =>
           ask((now) => {
@@ -119,11 +161,12 @@ describe('the moving figure', () => {
           });
       });
       await page.goto(`${served.origin}/`);
-      await page.locator('.figure-player').last().evaluate((other) => {
-        other.remove();
+      await page.waitForSelector(PICTURE);
+      await page.locator('.figure-player').evaluateAll((all) => {
+        for (const other of all.slice(1)) other.remove();
       });
       await page.locator(PLAYER).scrollIntoViewIfNeeded();
-      await waitUntilMoving(page);
+      await page.waitForTimeout(500);
       const session = await page.context().newCDPSession(page);
       await session.send('Emulation.setCPUThrottlingRate', { rate: PHONE_SLOWDOWN });
       await page.evaluate(() => {

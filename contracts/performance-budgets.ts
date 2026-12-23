@@ -35,7 +35,7 @@ export const PERFORMANCE_BUDGETS = {
     source: 'BUILD §3 (owner)',
   },
   figureMoment: {
-    measures: 'Drawing the moving figure once, on a phone',
+    measures: 'Working out one picture of the moving figure, on a phone, before its graphics chip paints it',
     limit: 16,
     unit: 'ms',
     reason:
