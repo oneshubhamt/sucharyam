@@ -68,6 +68,8 @@ async function open(look: Look, viewport = PHONE, reducedMotion: 'reduce' | 'no-
   });
   await openAddress(page, `${served.origin}/?theme=${look.theme}&lang=${look.lang}&scale=${String(look.scale)}`);
   await page.waitForSelector('main.gallery');
+  // Each figure stands in for its own description once it is read.
+  await page.waitForFunction(() => document.querySelector('.figure-words') === null);
   return { page, errors };
 }
 
@@ -112,7 +114,7 @@ describe('the kit gallery', () => {
         const expected = await page.evaluate(() => {
           const groups = new Set<string>();
           const ids: string[] = [];
-          for (const node of document.querySelectorAll('main a[href], main button, main input')) {
+          for (const node of document.querySelectorAll('main a[href], main button, main input, main canvas[tabindex]')) {
             if (!(node instanceof HTMLElement) || node.closest('dialog') !== null || (node instanceof HTMLButtonElement && node.disabled)) continue;
             if (node instanceof HTMLInputElement && node.type === 'radio') {
               if (groups.has(node.name) || !node.checked) continue;

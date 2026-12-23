@@ -10,6 +10,7 @@ import { outward } from '../../../core/motion/skeleton.ts';
 import { add, apply, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
+import type { Shades } from '../../../domain/figure-showing.ts';
 import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, colourOf, type Look, type Working } from './looks.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
@@ -18,19 +19,12 @@ export interface Piece {
   readonly mesh: Mesh;
   readonly light: string;
   readonly dark?: string;
+  /** Its outline. Without one it is drawn bare, with no shadow on it: a seam, a handle. */
   readonly line?: string;
-  /** Drawn without an outline or a shadow on it: a seam, a handle. */
-  readonly bare?: boolean;
   /** Where it has been carried to. */
   readonly at?: Vec;
   /** Drawn only when seen from this side: a wall. */
   readonly faces?: Vec;
-}
-
-/** What the furniture keeps the light from: its legs, as sticks with a radius at each end, and one soft rectangle. */
-export interface Shades {
-  readonly sticks: readonly (readonly [Vec, number, Vec, number])[];
-  readonly pad?: { readonly middle: readonly [number, number]; readonly half: readonly [number, number]; readonly height: number; readonly blur: number };
 }
 
 /** How warm the muscles are now, on each side: those that work hardest, and those that help. */
@@ -84,7 +78,6 @@ const FLOOR_HALF = 190;
 const SHADOW: Vec = [0.3, 0.22, 0.16];
 const BEGAN = [0.06, 0.47, 0.4, 0.9] as const;
 const NIGHT_RIM = '#e6d5c0';
-const PIECE_LINE = '#7d6f63';
 const NECK_OPENS = 16;
 const STAYS: Float32Array = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0]);
 const movedTo = (at: Vec): Float32Array => new Float32Array([1, 0, 0, at[0], 0, 1, 0, at[1], 0, 0, 1, at[2]]);
@@ -361,13 +354,12 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       for (const piece of scene.pieces) {
         if (piece.faces !== undefined && dot(piece.faces, toward) < 0.02) continue;
         boned(piece.at === undefined ? STAYS : movedTo(piece.at));
-        const bare = piece.bare === true;
         solid(piece.mesh, tone(piece.light), {
           back: 1,
-          outline: bare ? 0 : unitWidth * 0.7,
-          line: tone(piece.line ?? PIECE_LINE),
+          outline: piece.line === undefined ? 0 : unitWidth * 0.7,
+          line: tone(piece.line ?? LINE),
           dark: piece.dark === undefined ? undefined : tone(piece.dark),
-          shadowed: !bare,
+          shadowed: piece.line !== undefined,
         });
       }
 
@@ -394,7 +386,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         gl.disable(gl.DEPTH_TEST);
         gl.clear(gl.STENCIL_BUFFER_BIT);
         gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
-        const leg = drawn.filter(({ id }) => id !== 'eyes' && id !== 'hair');
+        const leg = drawn.filter(({ id }) => id === 'trousers' || id === 'skin');
         for (const { id, part } of leg) pass(send(part), [0, 0, 0, 0], around(id), 0, 0);
         for (const { id, part } of leg) pass(send(part), BEGAN, around(id), unitWidth * 1.3, 0);
         gl.enable(gl.DEPTH_TEST);

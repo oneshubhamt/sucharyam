@@ -5,8 +5,9 @@
  * minus bring it nearer and farther, zero goes back.
  */
 
-import { FREE, cameraBetween, homeOf, moved, turned, turnedBy, zoomed, type Camera, type Freedom } from '../../../core/motion/camera.ts';
+import { FREE, cameraBetween, homeOf, moved, turned, turnedBy, zoomed, type Camera } from '../../../core/motion/camera.ts';
 import type { View } from '../../../domain/figure.ts';
+import type { Freedom } from '../../../domain/figure-showing.ts';
 
 const GLIDE_MS = 380;
 const DOUBLE_TAP_MS = 350;

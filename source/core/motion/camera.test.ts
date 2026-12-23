@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { FREE, cameraBetween, homeOf, isHome, keptWithin, moved, turned, turnedBy, zoomed, type Freedom } from './camera.ts';
+import { FREE, cameraBetween, homeOf, isHome, keptWithin, moved, turned, turnedBy, zoomed } from './camera.ts';
+import type { Freedom } from '../../domain/figure-showing.ts';
 
 const home = homeOf({ yaw: -60, pitch: 15 });
 const near = (actual: number, expected: number): void => assert.ok(Math.abs(actual - expected) < 1e-9, `${String(actual)} is not ${String(expected)}`);

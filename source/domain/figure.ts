@@ -14,6 +14,9 @@ export type Side = (typeof SIDES)[number];
 export const JOINT_NAMES = ['neck', 'shoulder', 'elbow', 'wrist', 'spine', 'hip', 'knee', 'ankle'] as const;
 export type JointName = (typeof JOINT_NAMES)[number];
 
+/** One joint of the figure: the head, or a limb's joint on its side. */
+export type JointId = 'head' | `${Side}.${'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'wrist'}`;
+
 /**
  * The angles down the middle of the body. `pelvis` is how the whole body is turned in the room; the rest
  * are at joints. Positive is: tilt and flex forward, turn to the left, lean and bend to the left.

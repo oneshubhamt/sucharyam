@@ -7,12 +7,10 @@
  */
 
 import { RULES } from '../../core/rules.ts';
-import { bodyOf, exerciseOf } from '../../app/library.ts';
+import { exerciseOf } from '../../app/library.ts';
 import { LANGUAGES, isOneOf, type Language } from '../../domain/choices.ts';
 import type { Exercise } from '../../domain/exercise.ts';
-import { BODY_IDS } from '../../domain/figure.ts';
-import { exercisePlayer, exerciseStills, highlightsOf } from '../art/exercise-player.ts';
-import { muscleMap } from '../art/muscle-map.ts';
+import { figurePlayer, figureStills } from '../art/figure/player.ts';
 import { band, barChart, heatmap, lineChart, ring, sparkline, weekStrip, type StripDay } from './charts/charts.ts';
 import { choiceGroup } from './choice.ts';
 import { action, chip, field, stepper, toggle } from './controls.ts';
@@ -98,13 +96,11 @@ const SPECIMENS_EN = {
   heatLabel: 'Days trained over twelve weeks',
   stripLabel: 'This week: kept four days, partly one, today to come',
   icons: 'Icons',
-  figure: 'Muscle colours',
-  figureLine: 'The body calm, the muscles helping lighter, the muscles working hardest strongest. Never red.',
+  figure: 'The figure',
   figurePlays: 'Sit to stand, playing',
   figureStill: 'Sit to stand, as still pictures',
   play: 'Play',
   pause: 'Pause',
-  figureMap: 'The muscle map: the thighs and buttocks work hardest',
   figureDoes: 'A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.',
   days: ['M', 'T', 'W', 'T', 'F', 'S', 'S'],
 } as const;
@@ -179,13 +175,11 @@ const SPECIMENS_HI: Specimens = {
   heatLabel: 'बारह हफ़्तों में कसरत के दिन',
   stripLabel: 'यह हफ़्ता: चार दिन पूरे, एक दिन कुछ, आज बाक़ी',
   icons: 'चिह्न',
-  figure: 'मांसपेशियों के रंग',
-  figureLine: 'शरीर शांत, मदद करती मांसपेशियाँ हल्की, सबसे ज़्यादा काम करती मांसपेशियाँ सबसे गहरी। लाल कभी नहीं।',
+  figure: 'व्यायाम के चित्र',
   figurePlays: 'कुर्सी से उठना-बैठना, चलते हुए',
   figureStill: 'कुर्सी से उठना-बैठना, रुकी तस्वीरों में',
   play: 'चलाएँ',
   pause: 'रोकें',
-  figureMap: 'मसल्स का नक़्शा: जाँघें और कूल्हे सबसे ज़्यादा काम कर रहे हैं',
   figureDoes: 'कुर्सी पर बैठा व्यक्ति आगे झुकता है, हाथों के बिना खड़ा होता है, फिर धीरे-धीरे बैठता है।',
   days: ['सो', 'मं', 'बु', 'गु', 'शु', 'श', 'र'],
 };
@@ -256,13 +250,11 @@ const SPECIMENS_KN: Specimens = {
   heatLabel: 'ಹನ್ನೆರಡು ವಾರಗಳಲ್ಲಿ ವ್ಯಾಯಾಮ ಮಾಡಿದ ದಿನಗಳು',
   stripLabel: 'ಈ ವಾರ: ನಾಲ್ಕು ದಿನ ಪೂರ್ತಿ, ಒಂದು ದಿನ ಸ್ವಲ್ಪ, ಇಂದು ಬಾಕಿ',
   icons: 'ಚಿಹ್ನೆಗಳು',
-  figure: 'ಸ್ನಾಯುಗಳ ಬಣ್ಣಗಳು',
-  figureLine: 'ದೇಹ ಶಾಂತ, ಸಹಾಯ ಮಾಡುವ ಸ್ನಾಯುಗಳು ತಿಳಿ, ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುವವು ಗಾಢ. ಕೆಂಪು ಎಂದೂ ಇಲ್ಲ.',
+  figure: 'ವ್ಯಾಯಾಮದ ಚಿತ್ರಗಳು',
   figurePlays: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ಚಲಿಸುವ ಚಿತ್ರ',
   figureStill: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ನಿಂತ ಚಿತ್ರಗಳು',
   play: 'ಚಲಿಸಿ',
   pause: 'ನಿಲ್ಲಿಸಿ',
-  figureMap: 'ಸ್ನಾಯುಗಳ ನಕ್ಷೆ: ತೊಡೆಗಳು ಮತ್ತು ಪೃಷ್ಠ ಹೆಚ್ಚು ಕೆಲಸ ಮಾಡುತ್ತಿವೆ',
   figureDoes: 'ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತವರು ಮುಂದಕ್ಕೆ ಬಾಗಿ, ಕೈ ಬಳಸದೆ ಎದ್ದು ನಿಂತು, ನಿಧಾನವಾಗಿ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ.',
   days: ['ಸೋ', 'ಮಂ', 'ಬು', 'ಗು', 'ಶು', 'ಶ', 'ಭಾ'],
 };
@@ -494,7 +486,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     dueCard({
       item: { ...item, id },
       numbers,
-      picture: exerciseStills(shown, bodyOf('female'), s.figureDoes),
+      picture: figureStills({ exercise: shown, person: 'female-older', description: s.figureDoes }).element,
       done: { label: words['simple.done'], run: () => undefined },
       notToday: { label: words['simple.not-today'], run: () => undefined },
     });
@@ -507,15 +499,12 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
 
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);
 
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const muscles = section('figure', s.figure, [
-    el('p', { class: 'muted' }, [s.figureLine]),
-    el('ul', { class: 'swatches' }, (['figure-skin', 'muscle-tertiary', 'muscle-secondary', 'muscle-primary'] as const).map((role) => el('li', { class: 'swatch' }, [el('span', { style: `background: var(--${role})` }), el('code', {}, [role]), el('span', { class: 'muted' }, [palette[role]])]))),
     el('h3', {}, [s.figurePlays]),
-    el('div', { class: 'figures' }, BODY_IDS.map((id) => exercisePlayer({ exercise: shown, body: bodyOf(id), words: { description: s.figureDoes, play: s.play, pause: s.pause }, still: matchMedia('(prefers-reduced-motion: reduce)').matches }).element)),
+    el('div', { class: 'figures' }, (['female-older', 'male'] as const).map((person) => (calm ? figureStills({ exercise: shown, person, description: s.figureDoes }) : figurePlayer({ exercise: shown, person, description: s.figureDoes }, { play: s.play, pause: s.pause })).element)),
     el('h3', {}, [s.figureStill]),
-    el('div', { class: 'figures' }, BODY_IDS.map((id) => exerciseStills(shown, bodyOf(id), s.figureDoes))),
-    el('h3', {}, [s.figureMap]),
-    el('div', { class: 'figures' }, BODY_IDS.map((id) => muscleMap(bodyOf(id), highlightsOf(shown), s.figureMap))),
+    el('div', { class: 'figures' }, (['female', 'male-older'] as const).map((person) => figureStills({ exercise: shown, person, description: s.figureDoes }).element)),
   ]);
 
   document.title = s.title;

@@ -1,10 +1,15 @@
-/** The figure's people for the screens: each one's body, read from its file when first needed and kept (PLAN §10). */
+/**
+ * The figure for the screens (PLAN §10): each person's body, and each exercise as that person does it, read
+ * when first needed and kept.
+ */
 
 import { BODIES } from '../../content/bodies.ts';
 import { FIGURE_FILES } from '../../content/figure/files.ts';
 import { BONES, PEOPLE } from '../../content/figure/people.ts';
+import { SHOWINGS } from '../../content/figure/showings.ts';
 import { personOf, readParts, type Person } from '../core/motion/person.ts';
 import type { PersonId } from '../domain/figure-person.ts';
+import type { Showing } from '../domain/figure-showing.ts';
 
 /** The build gives each file's address from the script that names it. */
 const full = (address: string): string => new URL(address, import.meta.url).href;
@@ -29,4 +34,11 @@ export function personFor(id: PersonId): Promise<Person> {
   known.set(id, read);
   read.catch(() => known.delete(id));
   return read;
+}
+
+/** An exercise as this person does it. */
+export async function showingOf(exercise: string, person: PersonId): Promise<Showing> {
+  const read = new Map(Object.entries(SHOWINGS)).get(exercise);
+  if (read === undefined) throw new Error(`Nobody has been drawn doing ${exercise}.`);
+  return (await read())[person];
 }
