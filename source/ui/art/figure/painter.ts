@@ -125,7 +125,7 @@ interface Sent {
   readonly shape: WebGLVertexArrayObject;
   readonly points: number;
   readonly corners: number;
-  /** How much of the muscles that work, and of those that help, lies beneath each point: a number for each lane. */
+  /** How far inside the muscles that work, and those that help, each point lies: a number for each lane. */
   readonly glow: readonly [working: WebGLBuffer | null, helping: WebGLBuffer | null];
   /** The muscles its glow was last worked out for. */
   glowing: Working | null;
@@ -225,7 +225,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     sent.set(mesh, made);
     return made;
   };
-  /** Marks each point of the cloth with how much of the working muscles lies beneath it. */
+  /** Marks each point of the cloth with how far inside the working muscles it lies: of two in one lane, the one it is further inside. */
   const warm = (part: BodyPart, on: Sent, working: Working): void => {
     if (on.glowing === working || part.beneath === undefined) return;
     on.glowing = working;
@@ -236,7 +236,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         if (lies === undefined || working.muscles[muscle] !== which + 1) continue;
         for (let point = 0; point < on.points; point += 1) {
           const at = point * LANES + LANE[muscle];
-          amounts[at] = Math.min(255, (amounts[at] ?? 0) + (lies[point] ?? 0));
+          amounts[at] = Math.max(amounts[at] ?? 0, lies[point] ?? 0);
         }
       }
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);

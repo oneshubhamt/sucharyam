@@ -66,7 +66,6 @@ export const kn: WordList = {
   'simple.done': 'ಆಯಿತು',
   'simple.partly': 'ಸ್ವಲ್ಪ ಆಯಿತು',
   'simple.not-today': 'ಇದು ಇವತ್ತು ಬೇಡ',
-  'simple.to-come': 'ಆಮೇಲೆ',
   'simple.day.how': 'ಮಾಡುವ ವಿಧಾನ',
   'simple.day.did': 'ಈ ವ್ಯಾಯಾಮ ಮಾಡಿದಿರಾ?',
   'simple.day.next': 'ಮುಂದಿನ ವ್ಯಾಯಾಮ',

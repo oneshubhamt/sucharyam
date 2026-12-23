@@ -14,15 +14,33 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 
 **"As straight as it goes."** Many of these knees no longer straighten fully, so no exercise asks for a straight knee. The moving figure should show a slightly bent version too.
 
+## Her five components
+
+The owner's sister named them on 23 Dec 2026: the study's programme holds **range of motion, stretching, strengthening, balance and aerobic exercise.** This is the draft under her headings. Which exercises stay under each is hers to say.
+
+| Component | From the draft | The figure shows |
+|---|---|---|
+| **Range of motion** | Ankle pumps (5); heel slide (2); sitting knee bend (9); heel on a roll, press the knee down (6) | 5, 2 |
+| **Stretching** | Back-of-thigh stretch, sitting (16); calf stretch (18) | *none yet* |
+| **Strengthening** | Lying: thigh squeeze (1); knee straightening over a roll (3); straight leg raise (4); buttock squeeze (7); heel press (10); lying leg slide (11); bridge (12); side-lying leg lift (13). Sitting: sitting knee straightening (8); sit to stand (14); arm push-up in a chair (17). Standing: heel raises (15); small knee bend (19); side leg lift (20); leg back (21); heel lift behind (22); low step-up (23) | 1, 3, 4, 8, 12, 13, 14, 15 |
+| **Balance** | Balance, in three stages (24) | *none yet* |
+| **Aerobic** | Walking (25) | *none yet* |
+
+Deep breathing (26) is in none of the five, so it is left out of the study's programme unless she wants it.
+
+**What this changed.** The draft had stretching, balance and walking as optional, and no level's day held them. They now belong in every level (the table below; the session's reading of her word, for her to confirm), and their figures are being drawn first. A day stays short: about seven things, the stretches and the walk among them.
+
+**The order within a day** (*proposed; hers to confirm*): range of motion to loosen the knee, then strengthening, then balance while still fresh enough to stand safely, then the walk, then the stretches while warm.
+
 ## A day at each level
 
 | Level | Exercises |
 |---|---|
-| Level 1 | thigh squeeze (1); heel slide (2); heel on a roll, press the knee down (6); heel press (10); lying leg slide (11); buttock squeeze (7); ankle pumps (5); sitting knee straightening (8) |
-| Level 2 | heel on a roll, press the knee down (6); bridge (12); side-lying leg lift (13); sitting knee straightening (8); sitting knee bend (9); sit to stand, from a high seat (14); heel raises, holding on (15) |
-| Level 3 | heel on a roll, press the knee down (6); bridge (12); sitting knee bend (9); sit to stand, from a high seat (14); small knee bend, holding on (19); heel raises, holding on (15); side leg lift, standing (20); heel lift behind, standing (22) |
+| Level 1 | *Range:* ankle pumps (5); heel slide (2). *Strength:* thigh squeeze (1); sitting knee straightening (8). *Balance:* moving the weight from side to side (24, first stage). *Aerobic:* a walk of 5 minutes (25). *Stretch:* back of the thigh, sitting (16) |
+| Level 2 | *Range:* heel slide (2); sitting knee bend (9). *Strength:* bridge (12); sit to stand, with the hands (14); heel raises, holding on (15). *Balance:* feet together (24, second stage). *Aerobic:* a walk of 10 minutes. *Stretch:* back of the thigh (16); calf (18) |
+| Level 3 | *Range:* sitting knee bend (9). *Strength:* sit to stand (14); small knee bend, holding on (19); side leg lift, standing (20); heel lift behind, standing (22). *Balance:* one foot in front (24, third stage). *Aerobic:* a walk of 15 to 20 minutes. *Stretch:* back of the thigh (16); calf (18) |
 | When usual pain is about 8 of 10 | thigh squeeze (1); heel slide (2); ankle pumps (5); buttock squeeze (7), 5 times each; only if she agrees |
-| Swaps | knee straightening over a roll (3) in place of sitting knee straightening (8); straight leg raise (4) once the thigh squeeze is easy; the rest are hers to add |
+| Swaps | *For the walk,* where someone cannot walk far: hers to say. *Strength:* knee straightening over a roll (3) in place of sitting knee straightening (8); straight leg raise (4) once the thigh squeeze is easy; the other lying ones (6, 7, 10, 11, 13) where standing hurts |
 
 ## Before starting: for her to check
 
@@ -139,7 +157,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 14 of 31. Research: [9, 10]
 - **For the picture:** Close-up of the feet.
 
-### 6. Heel on a roll, press the knee down (in the suggested day)
+### 6. Heel on a roll, press the knee down (optional)
 
 *Also called: Heel prop with thigh squeeze, active knee extension.*
 
@@ -157,7 +175,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 8 of 31 with the squeeze, 8 resting. Research: [9, 46, 47]
 - **For the picture:** Rolled towel under the heel; close-up of the knee.
 
-### 7. Buttock squeeze (in the suggested day)
+### 7. Buttock squeeze (optional)
 
 *Also called: Gluteal set.*
 
@@ -209,7 +227,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 13 of 31 (the helped version, 8). Research: [9]
 - **For the picture:** Chair; side view; close-up of the knee.
 
-### 10. Heel press (in the suggested day)
+### 10. Heel press (optional)
 
 *Also called: Hamstring set, heel dig.*
 
@@ -227,7 +245,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 1 of 31. No study read for it
 - **For the picture:** Almost no movement: close-up, with the muscle shown.
 
-### 11. Lying leg slide (in the suggested day)
+### 11. Lying leg slide (optional)
 
 *Also called: Hip abduction in lying.*
 
@@ -265,7 +283,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 3 of 31. Research: [9, 35, 36]
 - **For the picture:** Bed or mat; feet must not slide; side view.
 
-### 13. Side-lying leg lift (in the suggested day)
+### 13. Side-lying leg lift (optional)
 
 *Also called: Hip abduction in side-lying.*
 
@@ -318,7 +336,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 7 of 31 (sitting version, 2). Research: [44]
 - **For the picture:** Something solid to hold; close-up of the feet.
 
-### 16. Back-of-thigh stretch, sitting (optional)
+### 16. Back-of-thigh stretch, sitting (in the suggested day)
 
 *Also called: Hamstring stretch.*
 
@@ -353,7 +371,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 8 of 31 (wall version, 2). No study read for it
 - **For the picture:** Armchair: a new prop.
 
-### 18. Calf stretch (optional)
+### 18. Calf stretch (in the suggested day)
 
 - **Start:** Standing with both hands on a wall, one foot well behind the other, back heel down and toes forward.
 - **Movement:** (1) Bend the front knee and lean towards the wall. (2) Keep the back knee straight and its heel down. (3) Feel the pull in the back calf, and stay.
@@ -457,7 +475,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 3 of 31. Research: [19, 38, 42]
 - **For the picture:** Step: a new prop.
 
-### 24. Balance, in three stages (optional)
+### 24. Balance, in three stages (in the suggested day)
 
 *Also called: Weight shift, feet together, one foot in front.*
 
@@ -476,7 +494,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 
 ## At any level
 
-### 25. Walking (optional)
+### 25. Walking (in the suggested day)
 
 - **Start:** Good footwear, never barefoot; a flat way; the stick in the hand opposite the sorer knee, or a walker if both are bad.
 - **Movement:** (1) Walk so that you breathe a little faster but can still talk. (2) Stop and rest when you need to.
@@ -491,7 +509,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 - **In leaflets:** 12 of 31 (walking or something like it). No study read for it
 - **For the picture:** Shown walking on the spot.
 
-### 26. Deep breathing (optional)
+### 26. Deep breathing (not in the five components)
 
 - **Start:** Sitting or lying, shoulders loose, a hand on the belly.
 - **Movement:** (1) Breathe in slowly through the nose; the hand rises. (2) Pause. (3) Breathe out slowly through the mouth.
@@ -523,7 +541,7 @@ Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft
 
 ## What only she can answer
 
-1. Which exercises stay, at what dose, and how many a day?
+1. Under each of your five components, which exercises stay, at what dose, and how many a day? In which order, and should the patient see the five names? For the aerobic part, is walking enough, or also something seated for those who cannot walk far?
 2. Is it the same programme for everyone, or does each patient start at a level she chooses and move up (she asked for progression, 22 Dec 2026)? What is the rule for moving up, and who does it? The study's "same for every patient" may need one or the other.
 3. On the daily 0 to 10 pain question: its exact words, when it is asked, from which number her message comes up, and what else changes that day?
 4. Her message for when the pain is bad: what to do, and whom to call.

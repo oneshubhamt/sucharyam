@@ -4,6 +4,26 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Package S.2a, the exercise day, is built (23 Dec 2026),** on `working`. What waits on people is in the [LEDGER](LEDGER.md): items 2 to 5, 9, 17, 20, 31 and 32. Nobody can be given it in the app that is staged until the owner's sister has checked the exercises and written the words for bad pain.
+
+*What is there* ([PLAN §6](PLAN.md)):
+
+- **One exercise at a time,** moving, with its steps and three answers: Done, Did some, Not today. After "Did some", how many sets. Every answer can be undone at once, or changed later from the whole day.
+- **A patient's day begins with the pain,** 0 to 10, which can be skipped; from 7 the physiotherapist's message comes at once, and stays on the day. The owner's mother may show a face after an exercise instead, and is shown no numbers.
+- **Last week's steps,** Monday to Sunday, where the setup turns them on.
+- **Behind the door:** giving the programme, its level, taking it away, and saying that the day's exercises were supervised.
+- **A copy for trying out** (`npm run trial`), marked on every screen.
+
+*How it was made:* two designs apart and a judge who did not know whose was whose; then the session built it. Two fresh reviewers looked at it: one at the screens alone, as an older patient, a physiotherapist and a designer; the other tried to make it lose or mix up an answer.
+
+*What the look at the screens changed:* the steps fade under the buttons, where they were sliced through; at the largest letters the buttons come after the steps, which they had hidden; the pause mark is a button that looks like one; the way on from the day names its exercise; who decides about the next level is said first, and that level is paler; small pictures show the exercise at work; no numbers of sets are asked of someone who is shown none. Left for people to decide: a line on when to stop, the pain question's exact words and the word for "Undo".
+
+*The words:* 123 lines in each language through the blind review ([LANGUAGE](LANGUAGE.md)), the exercises' names and steps among them.
+
+*What the attack found* (all reproduced, and put right with a test for each of the worst): a double tap on "Next exercise" in My day wrote "Not today" for an exercise nobody had answered; an answer given just after waking the phone on a new morning went to yesterday; the number of sets was lost if a face was tapped quickly after it; an answer taken back could still be shown as done; with a slow save the screen changed under the finger; exercises were offered after the operation if the setup had been saved by a newer version; the mother's message for bad pain lay half under the buttons. *The cure is one, not many:* everything a person says is shown at once, merged with what is stored inside the save, and drawn by one path in the shell, which passes over taps whenever another page comes, and refuses a page drawn on an earlier day. GitHub's Safari run had failed on the same slow-save fault. *Left as they are:* one answer saved by a newer version hides the exercises until the week ends (safe, and only after going back a version); the time zone is the one of the first run.
+
+*The figure, in the same pass:* hands close round the ends of the arm rests they push on. The glow's edge is smooth: each point of the clothes holds how far inside the muscle it lies, where it held a strength that made a saw of the edge. The calf is one shape, a man's chest is whole, a woman's glows only above the breast, and the back of the arm is one patch. All 27 muscles were compared before and after. *Still not right:* the yellow is a little different on a sleeve and on skin; hands on the counter lie flat; the buttock's glow in the bridge is only its lower part.
+
 **Package 1.9, encryption, is built (23 Dec 2026),** on `working` (this entry's commit). What waits on people: a try on a real iPhone, a restored backup above all ([LEDGER](LEDGER.md), item 30), and a native reader for five new lines.
 
 *What is there* ([SECURITY §3](SECURITY.md)):

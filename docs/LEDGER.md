@@ -7,15 +7,15 @@
 | | What | Who | Meanwhile, the app has | Before |
 |---|---|---|---|---|
 | 1 | **Look over the exercise list** ([EXERCISES.md](EXERCISES.md)): cut, add, and mark the ones you and your friend really do | You, your friend | The whole proposed list, most common first | The gym (step 8) |
-| 2 | **Say which exercises to add** (she has said she will); the draft is there to correct: which stay, doses, order ([PREHAB_DRAFT.md](PREHAB_DRAFT.md), with eight questions at its end) | Your sister | The draft as written | Any patient; your mother |
+| 2 | **Say which exercises go under each of her five components** (she named them on 23 Dec: range of motion, stretching, strengthening, balance, aerobic), with doses and order. The draft, now grouped under them, is there to correct ([PREHAB_DRAFT.md](PREHAB_DRAFT.md), with eight questions at its end). *First:* is walking right for the aerobic part, and what instead for someone who can't walk far; may patients do the balance ones alone at home, holding on; do they see the five names, and in which order do they do them? | Your sister | The draft as written | Any patient; your mother |
 | 3 | **The daily pain scale, 0 to 10:** its exact question, when it is asked, from which number her message shows, what else changes that day ([RESEARCH §4](RESEARCH.md)); and are eleven buttons, laid out like a phone's keypad, right for this scale? | Your sister | Once a day, before the exercises, 0 to 10, can be skipped; the message from 7; nothing else changes | The pilot |
 | 4 | **Progression:** the levels, the rule for moving up or back, and who moves the patient on ([RESEARCH §4](RESEARCH.md)) | Your sister | The draft's three levels; she moves them on, never the app | The pilot |
-| 31 | **Four questions about the day of exercises:** is a patient told which leg? Are the exercises still offered after her message for bad pain? Do they stop on the day of the operation? Is "a hand span, about 20 cm" the right height for the straight leg raise? | Your sister | No leg is named; still offered; they stop; a hand span | The pilot |
+| 31 | **Five questions about the day of exercises:** your mother sees no numbers, so how is she told how much to do? Is a patient told which leg? Are the exercises still offered after her message for bad pain? Do they stop on the day of the operation, and the steps with them? Is "a hand span, about 20 cm" the right height for the straight leg raise? | Your sister | She is not told; no leg is named; still offered; they stop; a hand span | The pilot |
 | 5 | **Choose your mother's first few,** with doses | Your sister | Four suggested ones | Your mother starts (step 6) |
 | 6 | **Read the Kannada words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Any patient, in Kannada |
 | 7 | **Read the Hindi words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Your mother; any patient, in Hindi |
 | 8 | **Ask your mother:** does she say सेव for saving? 1-2-3 or १-२-३? When does she walk and exercise? Which phone? | You | सेव; 1-2-3; common times | Your mother starts |
-| 9 | **What to do when the pain is bad:** a sentence or two, and whom to call. For patients, and for your mother | Your sister | A marked blank place. Claude never writes this one | Any patient; your mother; the ethics committee |
+| 9 | **What to do when the pain is bad:** a sentence or two, and whom to call. For patients, and for your mother. And should each exercise say when to stop? | Your sister | A marked blank place. Claude never writes this one | Any patient; your mother; the ethics committee |
 | 10 | **Confirm the setup:** what her study codes look like, whether exercises are timed to the operation date, and the door's name "For the physio" ([RESEARCH §4](RESEARCH.md)) | Your sister | Codes like TKR-012; an optional date; that name | The pilot (step 7) |
 | 11 | **Who keeps the spare key** to the study's files | Your sister, her guide | Her guide, sealed ([SECURITY §8](SECURITY.md)) | The export is used |
 | 12 | **Put the app online and try it** on an Android phone and an iPhone: install, open, flight mode, open again ([BUILD §2](BUILD.md)) | You | Tested in browser engines only | Anyone's real use |
@@ -46,6 +46,7 @@
 
 | Date | What | Outcome |
 |---|---|---|
+| 23 Dec 2026 | What the study's programme is made of (your sister) | Five components: range of motion, stretching, strengthening, balance, aerobic ([RESEARCH §2](RESEARCH.md)). Which exercises in each is still item 2 |
 | 23 Dec 2026 | How far the anatomical figure should go (was item 31) | Later: the study's app comes first ([ANATOMY §7](ANATOMY.md)) |
 | 23 Dec 2026 | The corrected man standing still (was item 15) | You said he looks fine; any further corrections will come later. Your sister's check is item 18 |
 | 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |

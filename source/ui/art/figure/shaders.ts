@@ -108,15 +108,16 @@ float shadowAt(vec3 q) {
 float most(vec4 v) { return max(max(v.x, v.y), max(v.z, v.w)); }
 
 /**
- * How much of the glow is on a point, and how strong a yellow it is there: those of the muscle that lies there
- * most. A paler line is left where two that are lit meet, so that each keeps its own shape.
+ * How much of the glow is on a point, and how strong a yellow it is there: those of the muscle it lies furthest
+ * inside. A lane's number is how far inside: a half on the muscle's edge, one from 4 cm in. The glow fades over
+ * the 2 cm about that edge, and a paler line is left where two that are lit meet, so that each keeps its shape.
  */
 vec2 glowAt() {
   vec4 all_ = max(vWorking, vHelping);
   float first = most(all_), second = most(all_ - step(first, all_) * 9.);
   float hardest = most(vWorking), helper = most(vHelping);
-  float warm = hardest * vHeat.x >= helper * vHeat.y * help ? vHeat.x : vHeat.y * help;
-  float there = smoothstep(.03, .75, first) * mix(.22, 1., smoothstep(.0, .55, first - max(second, 0.)));
+  float warm = hardest >= helper ? vHeat.x : vHeat.y * help;
+  float there = smoothstep(.38, .62, first) * mix(.22, 1., smoothstep(.0, .2, first - max(second, 0.)));
   return vec2(there * smoothstep(0., .45, warm), warm);
 }
 

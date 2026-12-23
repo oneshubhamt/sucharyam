@@ -145,6 +145,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
 - **Output** goes to `dist/`, never committed.
 - **Release identity:** `release.config.ts` holds the release number, the Firebase project of each address, and is the only place either is written. (TypeScript, not the `.mjs` first planned: first-party code outside `legacy/` is TypeScript, so `JAVASCRIPT_ALLOWED` stays empty.) The build adds a fingerprint of every byte of the app and its worker (`0.1.0+3f9a…`), in the page's `release` meta line; a changed byte is a new version, whether or not the number was raised. Copy diagnostics (1.6) reads it from there.
 - **Hosting:** **two addresses, each a Firebase project of its own** (owner, 22 Dec 2026): the family's, `sucharyam.web.app`, and the study's, `swasthos.web.app`. They serve the same app but are staged and deployed one at a time, so neither deployment can touch the other, and each keeps its own data on a phone. Both projects exist (owner), so there is no site to create. The owner deploys by hand; nothing in the repository deploys, and a test holds that.
+  - `npm run trial` (`build/trial.mts`) builds and serves a copy only for trying out: a programme nobody has checked can be given in it, and every screen of it says so. It is never staged.
   - `npm run stage` (`build/stage-firebase.mts`, modelled on Study Director) refuses uncommitted changes, runs `npm audit`, and writes `dist/firebase/`: the app in `public/`, `firebase.json`, `.firebaserc`, and `release.json` with the release, the commit, the project and every file. `npm run stage` is for the family's address, `npm run stage -- study` for the study's. `npm run build` and `npm run check` clear `dist/`, so stage last.
   - `npm run launch` serves the staged app at `http://127.0.0.1:8766/` with the staged headers.
   - `firebase deploy --only hosting`, run in `dist/firebase/`, puts the staged address live, and only that one. `firebase hosting:channel:deploy try` there gives a temporary address of its own, to try on a phone first.
@@ -181,6 +182,16 @@ The same five steps serve a whole package and each pass within it (owner, 22 Dec
 - every screen in every presentation, language and theme, at three widths and at the largest text, looked at;
 - the main journeys walked through, offline and after an update too;
 - the code read whole for dead, doubled or needlessly hard parts, and the documents read against it, by an agent that did not write them.
+
+### When an answer comes (session, 23 Dec 2026, asked for by the owner)
+
+Word from the owner's sister, the owner's mother, a native reader or anyone else who checks is taken in the same day, in this order:
+
+1. **Record it as it was said,** with who said it and when, in its one home: [RESEARCH](RESEARCH.md) for the study, [PREHAB_DRAFT](PREHAB_DRAFT.md) for its exercises and doses, [ANATOMY](ANATOMY.md) for the figure, [LANGUAGE](LANGUAGE.md) for words, PLAN for the rest. What was said, and what a session adds to it, are kept apart: an addition is marked "session", and stays hers to change.
+2. **Look for what it changes or contradicts,** in every document, in `content/` and in the code. A draft gives way to it. If it clashes with something decided earlier, say so and ask which holds.
+3. **Close its line in the [LEDGER](LEDGER.md),** or cut the line to what is still open, and add what it newly asks of people. Add a line to [DECISIONS](DECISIONS.md), and move the order of work in [STATUS](STATUS.md) if it moves.
+4. **Build it,** with a test that holds it wherever a test can. A document says a test holds something only once it does.
+5. **A yes to a frame is not a check of what is in it.** "Checked by" is written on an exercise only when she has checked that exercise, as drawn.
 
 ### Several agents on one task (owner, 22 Dec 2026)
 

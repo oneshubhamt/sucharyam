@@ -8,7 +8,8 @@ const threeDays = (id: string, exercise: string, sets: number, each: number): Pl
 /**
  * A stand-in for the study's programme, from the draft in docs/PREHAB_DRAFT.md and only with exercises already drawn. The
  * owner's sister decides the exercises, the doses, the levels and the words for bad pain (docs/LEDGER.md); until then
- * nobody can be given it (`mayBeGiven`), and it is there to build and try the screens with.
+ * nobody can be given it (`mayBeGiven`), and it is there to build and try the screens with. Of her five components
+ * (docs/RESEARCH.md) it holds two so far, range of motion and strengthening; the others join as they are drawn.
  */
 export const BEFORE_SURGERY: Plan = {
   id: 'before-surgery',

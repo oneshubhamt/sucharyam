@@ -71,7 +71,11 @@ export interface PackedPart {
   readonly trim?: Column;
   /** For hair: how thick it is at a point, thinning to nothing at the hairline. */
   readonly full?: Column;
-  /** For each muscle, how much of it lies beneath a point of the cloth. */
+  /**
+   * For each muscle, how far inside its edge a point of the cloth lies: 0 from 4 cm outside, half on the edge,
+   * 255 from 4 cm inside. A distance, not a strength: between points up to 3 cm apart only a distance runs
+   * evenly, so only from a distance is the edge drawn smooth.
+   */
   readonly beneath?: Readonly<Record<string, Column>>;
 }
 

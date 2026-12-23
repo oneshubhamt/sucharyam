@@ -144,8 +144,8 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
 1. **The app opens on what is to be done now:** the exercise's name, the figure doing it, its steps, and three answers that stay in reach: **Done**, **Did some**, **Not today**.
 2. **One tap answers it.** A short stop says what was said, with Undo beside it, asks what belongs there (after "Did some", how many sets; for the mother, the three faces), and shows what comes next. Everything but "Next exercise" can be passed by.
 3. **"My day",** at the top left, is the whole day as a list, each thing with its picture and its mark. An answer can be changed there, or taken back. The day's pain, last week's steps and the level are below it.
-4. **A patient gives the day's pain first,** so that what to do about bad pain comes before any exercise. It can be skipped.
-5. **For a moment after each screen comes, taps are passed over,** so the second of a double tap answers nothing.
+4. **A patient gives the day's pain first,** so that what to do about bad pain comes before any exercise. It can be skipped, and taken away later. **When the pain is bad,** hers or the mother's worst face, that message takes the whole screen until "Next exercise" is pressed, and again if the app is opened anew.
+5. **For a moment after each screen comes, taps are passed over,** so the second of a double tap answers nothing. A tap on a page left open since yesterday answers nothing either: the new day is drawn first.
 6. When all is answered it says "That is all today", and no more: no praise, no blame.
 
 Which screen she is on is not stored: opening the app begins with what is still to be done.
@@ -231,7 +231,7 @@ Which screen she is on is not stored: opening the app begins with what is still 
 **One catalogue for everyone (owner, 16 Dec 2026):** today's gym lifts (about 90) plus walking, yoga, physio movements and breathing. Gym, physio and yoga overlap a great deal (squat and sit-to-stand, step-ups, bridges, calf raises), so each exercise is made once, its art and words included, and plans pick from it; what anyone actually does lives in a plan, never in a copy of the library. Each exercise has:
 
 - names in Hindi and English, other names, and short steps in both;
-- its kind: strength, cardio, yoga, mobility, balance, stretch or breathing;
+- its kind: strength, cardio, yoga, mobility, balance, stretch or breathing (five of them are the components of the study's programme: mobility is its range of motion, cardio its aerobic exercise);
 - its **collections:** any combination of gym, physio and yoga, from a list in `content/` that can grow;
 - the muscles worked, primary and secondary, from a detailed list of muscles, each in a group (today's 12 groups refined; package 1.5);
 - equipment, and position (chair, floor or standing);
@@ -268,6 +268,7 @@ Simple should not depend on reading, so each exercise's steps can be played alou
 - **Simple** (the default everywhere at first, and always in the Simple presentation and the study): an ordinary, decent, clothed person with a natural face, drawn as calm illustration. The muscles at work show as a soft **marigold** glow in the cloth that follows the muscle beneath. Never orange or peach there: next to skin it looks like bare skin. No anatomy.
 - **Detailed:** the same body, in the same movement, showing its muscles, tendons, ligaments and bony landmarks. **A choice of Anatomical or Clothed** (owner, 22 Dec 2026): Anatomical, the default (owner), shows the muscles alone, as a teaching atlas does, the groin always plain; Clothed puts a plain top and mid-thigh shorts on everyone, with working muscles showing softly through. In both, no view looks up between the legs. For exercises that work the knee, **"See inside the knee"** shows its ligaments, menisci, cartilage and tendons by name, as a healthy knee, up to 90 degrees of bend. Offered once the owner's sister has checked it.
 - **Older people by default,** since most who use it first are over 60; younger ones too.
+- **A stretch does not look like work** (session, 23 Dec 2026; being drawn): a muscle being stretched shows in a calm colour of its own, not the glow of one at work.
 - **Turn and zoom, in both** (owner, 22 Dec 2026): by touch, mouse or keys, with a button to go back. A finger moving up or down still scrolls the page.
 - **Small movements come close:** tightening the thigh hardly shows from afar, so such an exercise has a close-up, an arrow, and a line where the movement began.
 - **What is shown is safe to copy:** holds are counted down on the picture, the working leg is named, words say "as straight as it goes", and there is a version for a stiffer knee.
@@ -338,7 +339,7 @@ A development-only pose bench for adjusting angles by eye.
 
 ### The owner's sister's study (packages S.1 to S.3; owner, 16 Dec 2026)
 
-Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations from the app's own exercise data, shown as the figure in Simple, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
+Her first study, on knee replacement, needs the app only for **the set of exercises patients do before surgery** (prehabilitation, the same for every patient), in five components: range of motion, stretching, strengthening, balance and aerobic exercise (the owner's sister, 23 Dec 2026): a study setup on the patient's phone, the exercises with their doses and demonstrations, any education she wants, adherence, an export file, English, Hindi and Kannada, and a pilot. **Graded motor imagery is given by her offline, not in the app** (the owner's sister, 16 Dec 2026). **It shares one design with the owner's mother's** (owner, 16 Dec 2026): a patient's programme is a plan written for someone else, shown in the Simple presentation (§6) in the patient's language, so what is built for the study serves her exercises too. Outcome measures and allocation stay outside the app for now. Its demonstrations are animations from the app's own exercise data, shown as the figure in Simple, the same way the app shows every exercise (owner, 16 Dec 2026); weekly steps is an optional log; sessions work at home or supervised. It does not use OpenSim. The details are in [RESEARCH.md](RESEARCH.md); its ethics committee is to see the app in about mid-March 2027.
 
 ### Care (phase 5; owner, 16 Dec 2026)
 

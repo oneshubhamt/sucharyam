@@ -9,6 +9,11 @@
  * - **Writing:** a screen asks `act` to run a command. A setting is shown at once, saved behind it, and
  *   then the page is set again from what was stored, so a refused or failed save never stays on screen.
  *   While changes come faster than they are saved, the page waits for the last before it is set again.
+ *   What a person says of their day is shown and saved the same way. A page drawn on an earlier day writes nothing:
+ *   it is drawn again first.
+ * - **Another page under the finger:** where the screen becomes another, whatever the reason, it starts from its
+ *   top and its heading. In Simple, taps are then passed over for a moment, so that the second of a double tap, or
+ *   one meant for what was there, answers nothing that has just come.
  * - **The door:** where settings sit behind the For family door, they open only through its page, and the
  *   door closes again on Today, so the browser's back never leads a patient into them (package S.1).
  * - **Following:** when the settings change (here or in another tab), the look, the tab bar and the
@@ -36,7 +41,7 @@ import { applyThemeColour } from './kit/theme-colour.ts';
 import { hashOf, hasDoor, isBehindDoor, resolve, tabFor, type ScreenId } from './kit/routes.ts';
 import { wordsFor, type TextKey, type WordList } from './kit/words/words.ts';
 import { labelOf, needsOf, SCREENS } from './places/registry.ts';
-import type { Preview, PreviewFrom, ScreenView, StoreNeed } from './places/screen.ts';
+import type { Preview, ScreenView, StoreNeed } from './places/screen.ts';
 import type { Preset } from './presentations/preset.ts';
 import { presetFor } from './presentations/presets.ts';
 import { updateLine } from './update-line.ts';
@@ -70,8 +75,8 @@ const START_NOTICES: { readonly [K in StartNotice]: NoticeKey | null } = {
 export class AppShell {
   private readonly parts: ShellParts;
   private settings: SettingValues;
-  /** The settings as last read from the database; `settings` may be ahead of them while a change is being saved. */
-  private stored: SettingValues;
+  /** As last read from the database; what is shown may be ahead of it while a change is being saved. */
+  private stored: { readonly settings: SettingValues; readonly programme: ProgrammeReading };
   /** Raised by every reading of what is stored; an older one that ends late is not drawn. */
   private reading = 0;
   private study: StudyReading = NO_STUDY;
@@ -82,6 +87,9 @@ export class AppShell {
   /** Whether the door to the settings has been opened since the person was last on Today. */
   private doorOpen = false;
   private screen: ScreenId | null = null;
+  /** The heading last drawn, and its language: another one in the same language is another page. */
+  private drawn: { readonly heading: string | null; readonly lang: string } | null = null;
+  private passing: ReturnType<typeof setTimeout> | undefined;
   /** Raised by every move; a screen loaded for an older one is not drawn. */
   private generation = 0;
   private readonly closed = new Set<NoticeKey>();
@@ -106,7 +114,7 @@ export class AppShell {
   constructor(parts: ShellParts, settings: SettingValues) {
     this.parts = parts;
     this.settings = settings;
-    this.stored = settings;
+    this.stored = { settings, programme: NO_PROGRAMME };
     this.today = parts.session.today(settings.timeZone);
   }
 
@@ -121,6 +129,7 @@ export class AppShell {
   /** Draws the shell and the screen the address names, and follows the address from then on. */
   async start(): Promise<void> {
     [this.study, this.programme] = await Promise.all([this.parts.session.study(), this.parts.session.programme(this.today)]);
+    this.stored = { settings: this.settings, programme: this.programme };
     this.parts.container.replaceChildren(this.noticesArea, this.main, this.door, this.foot, this.tabs);
     this.applyLook();
     this.drawChrome();
@@ -210,12 +219,12 @@ export class AppShell {
     const { reading } = this;
     const { session } = this.parts;
     const today = session.today(this.settings.timeZone);
-    const [stored, study, programme] = await Promise.all([session.settings(), session.study(), session.programme(today)]);
+    const [settings, study, programme] = await Promise.all([session.settings(), session.study(), session.programme(today)]);
     await this.untilReleased();
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
-    if (stored === null || this.saving > 0 || reading !== this.reading) return;
-    this.stored = stored;
-    this.settings = stored;
+    if (settings === null || this.saving > 0 || reading !== this.reading) return;
+    this.stored = { settings, programme };
+    this.settings = settings;
     this.study = study;
     this.programme = programme;
     this.today = today;
@@ -280,21 +289,38 @@ export class AppShell {
     await this.untilReleased();
     if (generation !== this.generation) return;
 
-    const focused = document.activeElement;
-    const keepFocus = !moved && focused instanceof HTMLElement && focused.id !== '' && this.main.contains(focused) ? focused.id : null;
+    const focused = this.main.contains(document.activeElement) ? document.activeElement : null;
     this.main.replaceChildren();
     this.main.dataset['screen'] = screen;
     loaded.render(this.main, this.view());
     document.title = `${this.words[labelOf(screen, this.preset)]} · ${this.words['app.name']}`;
-    if (moved) {
+    const before = this.drawn;
+    this.drawn = { heading: this.main.querySelector('h1')?.textContent ?? null, lang: this.settings.lang };
+    if (moved || (before?.lang === this.drawn.lang && before.heading !== this.drawn.heading)) {
       window.scrollTo(0, 0);
       focusHeading(this.main);
-    } else if (keepFocus !== null) {
-      const again = document.getElementById(keepFocus);
+      if (hasDoor(this.preset)) this.passOverTaps();
+    } else if (focused !== null) {
+      const again = focused.id === '' ? null : document.getElementById(focused.id);
       if (again === null) focusHeading(this.main);
       // Drawn again, not moved: the page stays where the person left it (Safari would centre the control).
       else again.focus({ preventScroll: true });
     }
+  }
+
+  /** Draws the screen again; `after` runs once it is there. */
+  private redraw(after?: () => void): void {
+    this.drawScreen(false).then(after, (error: unknown) => {
+      this.parts.report('redraw', error);
+    });
+  }
+
+  private passOverTaps(): void {
+    this.main.classList.add('settling');
+    clearTimeout(this.passing);
+    this.passing = setTimeout(() => {
+      this.main.classList.remove('settling');
+    }, RULES.settleSeconds * 1000);
   }
 
   private view(): ScreenView {
@@ -317,23 +343,46 @@ export class AppShell {
         this.doorOpen = true;
         window.location.hash = hashOf('settings');
       },
-      act: (label, command, preview) =>
-        this.act(label, command, preview).catch((error: unknown) => {
-          this.parts.report(command.name, error);
-          return false;
+      act: async (label, command, preview) =>
+        this.tryTo(label, command, () => {
+          if (preview !== undefined) this.show(typeof preview === 'function' ? preview(this.settings) : preview);
         }),
+      say: (saying) => {
+        void this.tryTo(null, saying, () => {
+          this.programme = saying.shown(this.programme);
+          this.redraw();
+        });
+      },
+      redraw: () => {
+        this.redraw();
+      },
     };
   }
 
   // ── Writing ────────────────────────────────────────────────────────────────────────────────
 
-  private async act(label: TextKey | null, command: Command<void>, preview?: PreviewFrom): Promise<boolean> {
+  private async tryTo(label: TextKey | null, command: Command<void>, show: () => void): Promise<boolean> {
+    try {
+      return await this.act(label, command, show);
+    } catch (error) {
+      this.parts.report(command.name, error);
+      return false;
+    }
+  }
+
+  /** Shows a change, then saves it and draws what is stored. Says whether it was saved. */
+  private async act(label: TextKey | null, command: Command<void>, show: () => void): Promise<boolean> {
+    if (this.parts.session.today(this.settings.timeZone) !== this.today) {
+      // Tapped on yesterday's page, before the new day was drawn: it would be written down for the wrong day.
+      await this.follow();
+      return false;
+    }
     if (this.saving === 0) {
       this.problem = null;
       this.wrote = null;
     }
     this.saving += 1;
-    if (preview !== undefined) this.show(typeof preview === 'function' ? preview(this.settings) : preview);
+    show();
     if (label === null) this.dropUndo();
     let saved = true;
     try {
@@ -361,7 +410,7 @@ export class AppShell {
     } catch (error) {
       this.parts.report('follow', error);
       if (this.problem === null) return;
-      this.settings = this.stored;
+      ({ settings: this.settings, programme: this.programme } = this.stored);
       this.applyLook();
       this.drawChrome();
       await this.route(false);
@@ -385,9 +434,7 @@ export class AppShell {
     this.drawChrome();
     this.markTab();
     steady();
-    this.drawScreen(false).then(steady, (error: unknown) => {
-      this.parts.report('preview', error);
-    });
+    this.redraw(steady);
   }
 
   private offerUndo(label: TextKey): void {

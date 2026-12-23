@@ -477,7 +477,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     ]),
   ]);
 
-  const marks = { done: words['simple.done'], partly: words['simple.partly'], 'not-today': words['simple.not-today'], next: words['simple.day-cards'], 'to-come': words['simple.to-come'] };
+  const marks = { done: words['simple.done'], partly: words['simple.partly'], 'not-today': words['simple.not-today'], next: words['simple.day-cards'], 'to-come': words['simple.day.open'] };
   const things: readonly (readonly [string, DayMark])[] = [[s.walk, 'done'], [s.heel, 'partly'], [s.breathing, 'not-today'], [s.sitToStand, 'next'], [s.steps, 'to-come']];
   const day = section('day', s.day, [
     dayMarks(things.map(([name, mark]) => ({ name, mark })), words['simple.day-strip'], marks),

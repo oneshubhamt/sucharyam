@@ -69,7 +69,6 @@ export const en = {
   'simple.done': 'Done',
   'simple.partly': 'Did some',
   'simple.not-today': 'Not today',
-  'simple.to-come': 'Still to come',
   // A day of a programme: one exercise at a time, what was said of each, the pain, and the level.
   'simple.day.how': 'How to do it',
   'simple.day.did': 'Did you do it?',

@@ -1,6 +1,6 @@
-# Health Director
+# Sucharyam
 
-Health Director is a local-first fitness and health planner and tracker (started from **Plate Log**). It is being redesigned, in phases, into **Sucharyam**: one app for several people, each with a presentation of their own, covering meals and all physical activity, with exercises prescribed by the owner's sister to her patients, first for her study ([docs/RESEARCH.md](docs/RESEARCH.md)), and a Care presentation for clinicians later. Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md); [docs/STATUS.md](docs/STATUS.md) says where the building stands.
+This repository (`Health-Director` until 23 Dec 2026) began as **Health Director**, a local-first fitness and health planner and tracker, itself started from **Plate Log**. It is being redesigned, in phases, into **Sucharyam**: one app for several people, each with a presentation of their own, covering meals and all physical activity, with exercises prescribed by the owner's sister to her patients, first for her study of the weeks before a knee replacement (range of motion, stretching, strengthening, balance and aerobic exercise; [docs/RESEARCH.md](docs/RESEARCH.md)), and a Care presentation for clinicians later. Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md); [docs/STATUS.md](docs/STATUS.md) says where the building stands.
 
 The repository holds two apps until package 1.8:
 

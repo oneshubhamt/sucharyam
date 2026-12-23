@@ -31,7 +31,7 @@
 | [ANATOMY.md](ANATOMY.md) | The figure's anatomy: what is there, what is missing, and where it departs from the library and why |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
-| [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |
+| [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, under the owner's sister's five components, for her to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
 | [figure-trial/](figure-trial/README.md) | How the figure's bodies, clothes and glow are made, and the anatomical man; until those tools are part of the app's own |
 | [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md) | Today's gym tracker in `legacy/`, until package 1.8 retires it and them |

@@ -172,7 +172,7 @@ describe('the kit gallery', () => {
   it('says aloud what became of each thing of the day, which its mark says to the eye', async () => {
     const { page } = await open({ theme: 'light', lang: 'en', scale: RULES.simpleScale });
     try {
-      assert.deepEqual(await page.$$eval('.day-marks .spoken', (all) => all.map((item) => item.textContent)), ['Morning walk: Done', 'Heel slides: Did some', 'Breathing: Not today', 'Sit to stand: Now', 'Steps: Still to come']);
+      assert.deepEqual(await page.$$eval('.day-marks .spoken', (all) => all.map((item) => item.textContent)), ['Morning walk: Done', 'Heel slides: Did some', 'Breathing: Not today', 'Sit to stand: Now', 'Steps: Still to do']);
     } finally {
       await page.close();
     }

@@ -153,6 +153,7 @@ What waits on the owner and others is in the [LEDGER](LEDGER.md).
 | 23 Dec 2026 | **A copy for trying out** (session): `npm run trial` builds the app so that a programme nobody has checked can be given, and every screen of it says it is only for testing. The app that is staged cannot give one: `mayBeGiven` asks for every exercise's check and the words for bad pain |
 | 23 Dec 2026 | **Weekly steps are asked for the last whole week,** Monday to Sunday, any day of the week after it (session): a week not yet over has no total |
 | 23 Dec 2026 | **What people read of an exercise goes through the word review too,** known by its English, so that one line has one translation however many exercises say it (session; [LANGUAGE](LANGUAGE.md)) |
+| 23 Dec 2026 | **The study's programme has five components:** range of motion, stretching, strengthening, balance and aerobic exercise (the owner's sister, by the owner; [RESEARCH §2](RESEARCH.md)). They are the library's own kinds of exercise, so nothing new is stored; every level of the study's plan is to hold all five, by a test, once they are drawn (session). Within a day the draft goes range, strength, balance, the walk, stretches (session; hers to confirm). The missing ones are drawn before the export (S.2b), since she corrects what she can see (session) |
 
 ## 2. What is taken from each repository, and what is left
 

@@ -15,8 +15,8 @@ import { fullPose, placeFigure } from './pose.ts';
 import { posedAt, stageOf } from './stage.ts';
 import { stopAt } from './timeline.ts';
 
-/** Two muscles are seen to touch where both lie this plainly (of 255) under a point. */
-const PLAIN = 40;
+/** Two muscles are seen to touch where a point is this far (of 255) inside both: where each begins to glow. */
+const BEGINS = 97;
 
 describe('the people of the figure', () => {
   for (const id of PERSON_IDS) {
@@ -25,7 +25,7 @@ describe('the people of the figure', () => {
     it(`keeps muscles that touch in different lanes: ${id}`, () => {
       for (const [name, { beneath = {}, positions }] of Object.entries(person.parts)) {
         for (let point = 0; point < positions.length / 3; point += 1) {
-          const here = MUSCLE_IDS.filter((muscle) => (beneath[muscle]?.[point] ?? 0) > PLAIN);
+          const here = MUSCLE_IDS.filter((muscle) => (beneath[muscle]?.[point] ?? 0) > BEGINS);
           // The calf glows as one.
           const apart = here.filter((muscle) => muscle !== 'soleus' || !here.includes('gastrocnemius'));
           assert.equal(new Set(apart.map((muscle) => LANE[muscle])).size, apart.length, `${here.join(' and ')} share a lane on the ${name}`);

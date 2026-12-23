@@ -13,7 +13,7 @@
  */
 
 import { exerciseOf, latestPlans } from '../../app/library.ts';
-import { changeLevel, markSupervised, removeProgramme, saveProgramme } from '../../app/programme.ts';
+import { changeLevel, doneOn, markSupervised, removeProgramme, saveProgramme } from '../../app/programme.ts';
 import { OPTIONAL_LOGS, removeStudySetup, saveStudySetup } from '../../app/study.ts';
 import { mayBeGiven } from '../../core/programme.ts';
 import { checkStudyDraft, operationBounds, type StudyDraft, type StudyField } from '../../core/study.ts';
@@ -26,7 +26,7 @@ import { icon } from '../kit/icons.ts';
 import { fullDate } from '../kit/locale.ts';
 import { card, line, list, row } from '../kit/surfaces.ts';
 import type { TextKey } from '../kit/words/words.ts';
-import { inWords, nowOf, type Now } from './programme.ts';
+import { inWords, nowOf } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** Each optional log's name; a log `content/` adds without one does not compile. */
@@ -44,10 +44,10 @@ let editing: Editing | null = null;
 /** The latest version of each plan that may be given to someone; in a copy only for trying out, any. */
 const givable = (view: ScreenView): readonly Plan[] => latestPlans().filter((plan) => view.trial || mayBeGiven(plan, exerciseOf));
 
-/** Whether today's exercises were supervised, which can be said once one is answered. */
-function supervision(view: ScreenView, { due }: Now): HTMLElement {
+/** Whether today's exercises were supervised, which can be said once one is done. */
+function supervision(view: ScreenView): HTMLElement {
   const { words } = view;
-  const answers = due.flatMap(({ answer }) => (answer === null ? [] : [answer]));
+  const answers = doneOn(view.programme.week, view.today);
   const none = answers.length === 0;
   return el('div', { class: 'field' }, [
     toggle({
@@ -98,7 +98,7 @@ function programmeCard(view: ScreenView): HTMLElement {
         void view.act('undo.level', changeLevel(direction, plan.levels.length));
       },
     }),
-    ...(canWrite && now.due.length > 0 ? [supervision(view, now)] : []),
+    ...(canWrite && now.due.length > 0 ? [supervision(view)] : []),
     ...(canWrite ? [action('quiet', [words['setup.programme.remove']], () => {
       void view.act('undo.programme-removed', removeProgramme());
     }, { id: 'programme-remove' })] : []),

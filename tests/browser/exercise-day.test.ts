@@ -3,19 +3,22 @@
  *
  * - A programme runs in each language, in a patient's setup and in the owner's mother's: every answer is recorded whole,
  *   each screen passes the kit's audit, and the day carries on where it was when the app is opened again.
- * - An answer can be taken back at once, and changed or taken back later; a second tap answers nothing.
+ * - An answer can be taken back at once, and changed or taken back later; a second tap answers nothing, on whichever
+ *   screen it lands, and nor does one on a page drawn yesterday.
+ * - What was said is shown before it is saved, and stays what was said when more is said meanwhile.
  * - Nobody can be given a programme that nobody has checked, but in a copy for trying out.
  */
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { isDeepStrictEqual } from 'node:util';
 import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
 import type { Step } from './harness.ts';
-import { journey, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
+import { journey, makeNewer, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
 
 const PHONE = { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } as const;
 /** A Wednesday, when everything of the first level is due. */
@@ -27,8 +30,21 @@ async function screen(page: Page, name: string): Promise<void> {
   await page.waitForSelector(`main[data-screen="${name}"]`);
 }
 
+/** Makes it a copy for trying out: only there can a programme that nobody has checked be shown. */
+async function trying(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    // What `npm run trial` writes in the page.
+    document.addEventListener('readystatechange', () => {
+      const meta = document.createElement('meta');
+      meta.name = 'trial';
+      document.head.append(meta);
+    }, { once: true });
+  });
+}
+
 /** Someone on the programme, and their phone opened on that Wednesday. */
 async function onProgramme(context: BrowserContext, lang: Language, patient: boolean): Promise<{ readonly page: Page; readonly profile: string }> {
+  await trying(context);
   const harness = await openHarness(context);
   const profile = await makePerson(harness, { name: 'Maa', lang, presentation: 'simple', theme: 'auto', scale: RULES.simpleScale });
   assert.equal((await run(harness, profile, patient ? [PROGRAMME, PATIENT] : [PROGRAMME])).status, 'written');
@@ -46,6 +62,31 @@ async function answers(context: BrowserContext, profile: string): Promise<readon
   const [sessions, measured] = [await openedEntries(harness, profile, 'session'), await openedEntries(harness, profile, 'measurement')];
   await harness.close();
   return [...inOrder(sessions.map(({ occ, state, did, pain }) => [occ, state, did ?? null, pain ?? null])), ...inOrder(measured.map(({ measure, value, day }) => [measure, value, day]))];
+}
+
+/** Waits until exactly this is stored: what was said is on the screen before it is saved. */
+async function areStored(context: BrowserContext, profile: string, expected: readonly unknown[]): Promise<void> {
+  let found = await answers(context, profile);
+  for (const end = Date.now() + 5000; !isDeepStrictEqual(found, expected) && Date.now() < end; ) found = await answers(context, profile);
+  assert.deepEqual(found, expected);
+}
+
+/** Holds every save until the word is given, as a slow phone might. */
+async function holdSaves(page: Page): Promise<() => Promise<void>> {
+  await page.evaluate(() => {
+    const word = new Promise((resolve) => {
+      document.addEventListener('let-go', resolve, { once: true });
+    });
+    const { subtle } = crypto;
+    const encrypt = subtle.encrypt.bind(subtle);
+    subtle.encrypt = async (...given): Promise<ArrayBuffer> => {
+      await word;
+      return encrypt(...given);
+    };
+  });
+  return async () => page.evaluate(() => {
+    document.dispatchEvent(new Event('let-go'));
+  });
 }
 
 /** Lets the moment pass in which taps are passed over; the page's clock is the test's. */
@@ -111,7 +152,7 @@ describe('a day of exercises', () => {
         await tap(page, '#steps-save');
         await page.waitForSelector('#day-steps .row-value');
 
-        assert.deepEqual(await answers(context, profile), [
+        await areStored(context, profile, [
           ['ankle-pumps:2026-12-23:any-time', 'done', null, null],
           ['heel-slide:2026-12-23:any-time', 'not-today', null, null],
           ['knee-straightening:2026-12-23:any-time', 'done', null, null],
@@ -135,7 +176,11 @@ describe('a day of exercises', () => {
         await page.waitForSelector('#bad-pain');
         assert.equal(await page.textContent('#bad-pain h2'), words['simple.pain.read'], 'what to do comes with it');
         await passes(page, 'what to do when the pain is bad');
-        assert.deepEqual(await answers(context, profile), [['ankle-pumps:2026-12-23:any-time', 'done', null, 2]]);
+        await areStored(context, profile, [['ankle-pumps:2026-12-23:any-time', 'done', null, 2]]);
+        await tap(page, '#go-on');
+        await tap(page, '#answer-partly');
+        await page.waitForSelector('#pain-lot');
+        assert.equal(await page.locator('.big-answers.sets').count(), 0, 'nor a number of sets asked for');
       }, PHONE);
     });
   }
@@ -144,10 +189,12 @@ describe('a day of exercises', () => {
     await journey(async (context) => {
       const { page } = await onProgramme(context, 'en', true);
       await tap(page, '#pain-0');
+      await page.waitForSelector('#answer-done');
       const first = await heading(page);
       await tap(page, '#answer-done');
       await page.waitForSelector('#said-undo');
       await tap(page, '#go-on');
+      await page.waitForSelector('#answer-done');
       const second = await heading(page);
       assert.notEqual(second, first);
       await page.close();
@@ -168,7 +215,7 @@ describe('an answer', () => {
       await tap(page, '#answer-not-today');
       await tap(page, '#said-undo');
       await page.waitForSelector('#answer-done');
-      assert.deepEqual(await answers(context, profile), []);
+      await areStored(context, profile, []);
       await tap(page, '#answer-done');
       await tap(page, '#my-day');
       await tap(page, '#exercise-ankle-pumps');
@@ -179,7 +226,7 @@ describe('an answer', () => {
       await tap(page, '#exercise-ankle-pumps');
       await tap(page, '#change-open');
       await page.waitForSelector('#exercise-ankle-pumps .mark.next');
-      assert.deepEqual(await answers(context, profile), []);
+      await areStored(context, profile, []);
     }, PHONE);
   });
 
@@ -195,7 +242,99 @@ describe('an answer', () => {
       assert.equal(covered, undefined, 'what has just come cannot be pressed yet');
       await tap(page, '#go-on');
       await page.waitForSelector('#answer-done');
-      assert.deepEqual(await answers(context, profile), [['pain', 8, '2026-12-23']]);
+      await areStored(context, profile, [['pain', 8, '2026-12-23']]);
+    }, PHONE);
+  });
+
+  it('is not given by a double tap on the way to its exercise', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await onProgramme(context, 'en', false);
+      await tap(page, '#my-day');
+      await screen(page, 'day');
+      await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
+      const box = await page.locator('#go-on').boundingBox();
+      assert.ok(box !== null);
+      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
+      await page.touchscreen.tap(x, y);
+      await page.waitForSelector('#answer-done');
+      for (const place of [y, y - 60, y + 20]) await page.touchscreen.tap(x, place);
+      await tap(page, '#answer-done');
+      await areStored(context, profile, [['ankle-pumps:2026-12-23:any-time', 'done', null, null]]);
+    }, PHONE);
+  });
+
+  it('is shown at once while the phone is slow to save it, and so is what is said next', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await onProgramme(context, 'en', true);
+      await page.waitForSelector('#pain-3');
+      const letGo = await holdSaves(page);
+      await tap(page, '#pain-3');
+      await tap(page, '#answer-done');
+      await tap(page, '#go-on');
+      await tap(page, '#answer-partly');
+      await tap(page, '#sets-1');
+      await page.waitForSelector('#sets-1[aria-pressed="true"]');
+      await tap(page, '#go-on');
+      await page.waitForSelector('#answer-done');
+      const next = await heading(page);
+      await letGo();
+      await areStored(context, profile, [
+        ['ankle-pumps:2026-12-23:any-time', 'done', null, null],
+        ['thigh-squeeze:2026-12-23:any-time', 'partly', { sets: 1 }, null],
+        ['pain', 3, '2026-12-23'],
+      ]);
+      assert.equal(await heading(page), next, 'nothing changed under the finger');
+    }, PHONE);
+  });
+
+  it('is not written down for yesterday on a page left open overnight', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await onProgramme(context, 'en', true);
+      await tap(page, '#pain-skip');
+      await page.waitForSelector('#answer-done');
+      await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
+      // The clock has moved on, and no timer has run yet.
+      await page.clock.setSystemTime('2026-12-24T05:00:00Z');
+      await page.tap('#answer-done');
+      await page.waitForSelector('#pain-0');
+      await areStored(context, profile, []);
+    }, PHONE);
+  });
+});
+
+describe('when it matters most', () => {
+  it('the message for bad pain comes whole, before anything else, until it is read; and again if the pain is said anew', async () => {
+    await journey(async (context) => {
+      const { page } = await onProgramme(context, 'en', true);
+      await tap(page, '#pain-9');
+      await page.waitForSelector('#bad-pain');
+      await page.close();
+      const again = await openApp(context, { from: '2026-12-23T12:00:00Z' });
+      await again.waitForSelector('#bad-pain');
+      await tap(again, '#go-on');
+      await tap(again, '#my-day');
+      await tap(again, '#day-pain');
+      await tap(again, '#pain-2');
+      await again.waitForSelector('#day-pain');
+      assert.equal(await again.locator('#bad-pain').count(), 0);
+      await tap(again, '#day-pain');
+      await tap(again, '#pain-8');
+      await tap(again, '#go-on');
+      await again.waitForSelector('main[data-screen="today"] #bad-pain');
+    }, PHONE);
+  });
+
+  it('nothing is asked for while the setup, with its operation day, cannot be read', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await onProgramme(context, 'en', true);
+      await page.close();
+      const harness = await openHarness(context);
+      const [setup] = await openedEntries(harness, profile, 'study-setup');
+      await makeNewer(harness, profile, 'records', String(setup?.['id']));
+      await harness.close();
+      const again = await openApp(context, { from: WEDNESDAY });
+      await again.waitForSelector('main[data-screen="today"] .caution');
+      assert.equal(await again.locator('main button').count(), 0);
     }, PHONE);
   });
 });
@@ -224,14 +363,7 @@ describe('giving a programme', () => {
 
   it('can be tried in a copy for trying out, moved on a level, and taken away; every screen of it says so', async () => {
     await journey(async (context) => {
-      await context.addInitScript(() => {
-        // What `npm run trial` writes in the page.
-        document.addEventListener('readystatechange', () => {
-          const meta = document.createElement('meta');
-          meta.name = 'trial';
-          document.head.append(meta);
-        }, { once: true });
-      });
+      await trying(context);
       const page = await toSetup(context);
       await page.tap('#give-before-surgery');
       await page.waitForSelector('#level-more');

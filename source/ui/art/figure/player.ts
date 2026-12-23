@@ -191,7 +191,7 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   }
 }
 
-/** The moments that explain an exercise, side by side: one picture, with one description. Or only the main one, as near as shows it, for a small picture. */
+/** The moments that explain an exercise, side by side: one picture, with one description. Or only the main one (the second: the work itself, before any standing up after it), as near as shows it, for a small picture. */
 export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'all'): FigurePlayer {
   const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [options.description])]);
   const closing = new AbortController();
@@ -199,7 +199,7 @@ export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'al
     if (closing.signal.aborted) return;
     const home = homeOf(made.showing.view);
     const near = which === 'main' ? nearerShot(made, home) : null;
-    const pictures = made.showing.stills.slice(which === 'main' ? -1 : 0).map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
+    const pictures = (which === 'main' ? made.showing.stills.slice(1, 2) : made.showing.stills).map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
     let request = 0;
     const draw = (): void => {
       request = 0;

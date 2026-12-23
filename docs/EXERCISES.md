@@ -19,7 +19,18 @@
 
 ## A. Before knee surgery (26)
 
-Thigh squeeze; Heel slide; Knee straightening over a roll; Straight leg raise; Ankle pumps; Heel on a roll, press the knee down; Buttock squeeze; Sitting knee straightening; Sitting knee bend; Heel press; Lying leg slide; Bridge; Side-lying leg lift; Sit to stand, from a high seat; Heel raises, holding on; Back-of-thigh stretch, sitting; Arm push-up in a chair; Calf stretch; Small knee bend, holding on; Side leg lift, standing; Leg back, standing; Heel lift behind, standing; Low step-up; Balance, in three stages; Walking; Deep breathing.
+In the five components the owner's sister named for her study (23 Dec 2026; [RESEARCH §2](RESEARCH.md)):
+
+| Component | Exercises | |
+|---|---|---|
+| **Range of motion** | Ankle pumps; Heel slide; Sitting knee bend; Heel on a roll, press the knee down | 4 |
+| **Stretching** | Back-of-thigh stretch, sitting; Calf stretch | 2 |
+| **Strengthening** | Thigh squeeze; Knee straightening over a roll; Straight leg raise; Buttock squeeze; Sitting knee straightening; Heel press; Lying leg slide; Bridge; Side-lying leg lift; Sit to stand, from a high seat; Heel raises, holding on; Arm push-up in a chair; Small knee bend, holding on; Side leg lift, standing; Leg back, standing; Heel lift behind, standing; Low step-up | 17 |
+| **Balance** | Balance, in three stages | 1 |
+| **Aerobic** | Walking | 1 |
+| *In none of the five* | Deep breathing | 1 |
+
+**Being drawn now** (23 Dec 2026), because no figure showed them: the two stretches, the three stages of balance, walking, and the sitting knee bend.
 
 Doses, sources and questions are in [PREHAB_DRAFT.md](PREHAB_DRAFT.md). Suggested for your mother to start: sit to stand, heel raises holding on, sitting knee straightening, and a walk.
 

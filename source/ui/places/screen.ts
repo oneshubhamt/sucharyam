@@ -4,7 +4,7 @@
  * failure. Every screen is registered once (`registry.ts`) and loaded only when first opened.
  */
 
-import type { ProgrammeReading } from '../../app/programme.ts';
+import type { ProgrammeReading, Saying } from '../../app/programme.ts';
 import type { Command } from '../../domain/store.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { ProfileEntry } from '../../domain/profile.ts';
@@ -44,6 +44,10 @@ export interface ScreenView {
   readonly openDoor: () => void;
   /** Runs a command, and says whether it was saved. `label` names it on the undo line; without one the screen has its own way back. */
   readonly act: (label: TextKey | null, command: Command<void>, preview?: PreviewFrom) => Promise<boolean>;
+  /** Shows what the person said at once, and saves it behind that. */
+  readonly say: (saying: Saying) => void;
+  /** Draws this screen again, as another page of itself or with more on it. */
+  readonly redraw: () => void;
 }
 
 export interface Screen {

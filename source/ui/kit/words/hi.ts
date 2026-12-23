@@ -64,7 +64,6 @@ export const hi: WordList = {
   'simple.done': 'हो गया',
   'simple.partly': 'थोड़ा हो गया',
   'simple.not-today': 'आज नहीं',
-  'simple.to-come': 'अभी समय नहीं हुआ',
   'simple.day.how': 'कैसे करें',
   'simple.day.did': 'कसरत हो गई?',
   'simple.day.next': 'अगली कसरत',

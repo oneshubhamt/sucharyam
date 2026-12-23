@@ -86,12 +86,14 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 **A second round the same day (owner: settle the words now, and let the readers' corrections come later)** took the lines the judges had split on or a last reader had doubted, 24 Hindi and 28 Kannada, past two fresh judges a language, at high effort, with seven planted faults each, five of them subtle. Plain faults caught: 8 of 8. Subtle: 19 of 20 (one Hindi judge passed over "steps taken" in place of steps walked). It changed 4 Hindi and 8 Kannada lines, read back blind without a fault. In all, 73 Hindi and 69 Kannada lines now differ from before the first run.
 
+**The run for the day of exercises (23 Dec 2026):** 123 lines in each language, the names, descriptions and steps of eleven exercises among them. Both judges of each language caught all 12 planted faults, most of them subtle (the wrong side, direction, tense or part), and chose none. They agreed on 57 of the 97 Hindi lines that had more than one version, and on 85 of 100 in Kannada; the session settled the rest. The last readers understood every line as meant. The writers also found faults in the English: "the other knee" and "a hand's length" could be taken two ways, and both were put right there first. In Hindi सीधा पैर also means "the right leg", so the straight leg is said another way.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
 |---|---|---|
 | `simple.not-today` | ಇದು ಇವತ್ತು ಬೇಡ | ಇವತ್ತು ಆಗುವುದಿಲ್ಲ |
-| `simple.to-come` | ಆಮೇಲೆ; अभी समय नहीं हुआ | ಇನ್ನೂ ಸಮಯವಿದೆ; बाद में |
+| `undo.button` | पहले जैसा करें; ಮೊದಲಿನಂತೆ ಮಾಡಿ | Beside an exercise, could it be heard as "do it again, as before"? |
 | the study | ಸಂಶೋಧನೆ; रिसर्च | ಅಧ್ಯಯನ |
 | `simple.study-door` | ಫಿಸಿಯೋ ಅವರಿಗೆ; फ़िज़ियो के लिए | ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಅವರಿಗೆ; फ़िज़ियोथेरेपिस्ट के लिए |
 | `simple.door.back` | वापस मेरा दिन दिखाएँ | वापस मेरे दिन पर |
@@ -102,4 +104,4 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 ## Exercises (from package S.2c)
 
-The names, steps, doses and precautions of exercises go through the same rounds, with one addition: the back-reading of every instruction is checked by the owner's sister, because a misunderstood instruction can hurt someone.
+The names, steps, doses and precautions of exercises go through the same rounds (`npm run words` lists them by their English, one translation for each English line), with one addition: the back-reading of every instruction is checked by the owner's sister, because a misunderstood instruction can hurt someone.

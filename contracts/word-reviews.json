@@ -200,11 +200,6 @@
       "text": "आज नहीं",
       "blind": "2026-12-22"
     },
-    "simple.to-come": {
-      "en": "Still to come",
-      "text": "अभी समय नहीं हुआ",
-      "blind": "2026-12-22"
-    },
     "simple.day.how": {
       "en": "How to do it",
       "text": "कैसे करें",
@@ -1410,11 +1405,6 @@
     "simple.not-today": {
       "en": "Not today",
       "text": "ಇದು ಇವತ್ತು ಬೇಡ",
-      "blind": "2026-12-22"
-    },
-    "simple.to-come": {
-      "en": "Still to come",
-      "text": "ಆಮೇಲೆ",
       "blind": "2026-12-22"
     },
     "simple.day.how": {

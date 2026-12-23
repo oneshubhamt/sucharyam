@@ -22,7 +22,7 @@ export const LANE: Readonly<Record<MuscleId, 0 | 1 | 2 | 3>> = {
   'gluteus-maximus': 1,
   'gluteus-medius': 2,
   'hip-flexors': 2,
-  'rectus-abdominis': 0,
+  'rectus-abdominis': 3,
   obliques: 1,
   'erector-spinae': 3,
   'latissimus-dorsi': 0,

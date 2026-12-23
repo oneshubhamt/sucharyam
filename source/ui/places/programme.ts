@@ -4,8 +4,8 @@
  */
 
 import { exerciseOf, planOf } from '../../app/library.ts';
-import type { SessionEntry } from '../../app/programme.ts';
-import { programmeDay, type Occurrence, type ProgrammeDay } from '../../core/programme.ts';
+import { doneOn, type GivenAnswer } from '../../app/programme.ts';
+import { mayBeGiven, programmeDay, type Occurrence, type ProgrammeDay } from '../../core/programme.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
 import type { Plan, PlanItem } from '../../domain/plan.ts';
@@ -16,7 +16,7 @@ import { line } from '../kit/surfaces.ts';
 import type { ScreenView } from './screen.ts';
 
 /** An occurrence with the exercise its plan names. */
-export interface Due extends Occurrence<SessionEntry> {
+export interface Due extends Occurrence<GivenAnswer> {
   readonly exercise: Exercise;
 }
 
@@ -34,10 +34,11 @@ export const inWords = (words: Words, lang: Language): string => words[lang] ?? 
 /** The person's day; `null` without a programme, and `unknown` where this version of the app cannot show all of it. */
 export function nowOf(view: ScreenView): Now | 'unknown' | null {
   const { programme, week, held } = view.programme;
-  if (held) return 'unknown';
+  if (held || view.study.held) return 'unknown';
   if (programme === null) return null;
   const plan = planOf(programme.plan.id, programme.plan.version);
-  if (plan === undefined || programme.level > plan.levels.length) return 'unknown';
+  // Nobody is shown a plan nobody has checked, however it came here.
+  if (plan === undefined || programme.level > plan.levels.length || !(view.trial || mayBeGiven(plan, exerciseOf))) return 'unknown';
   const day = programmeDay(plan, programme, view.today, week, view.study.setup?.operationDay);
   const found = day.phase === 'on' ? day.due.map((one) => ({ ...one, exercise: exerciseOf(one.item.exercise.id, one.item.exercise.version) })) : [];
   const due = found.filter((one): one is Due => one.exercise !== undefined);
@@ -65,7 +66,7 @@ export const markNames = ({ words }: ScreenView): MarkNames => ({
   partly: words['simple.partly'],
   'not-today': words['simple.not-today'],
   next: words['simple.day-cards'],
-  'to-come': words['simple.to-come'],
+  'to-come': words['simple.day.open'],
 });
 
 export const markOf = ({ occ, answer }: Due, next: Due | null): DayMark => answer?.state ?? (occ === next?.occ ? 'next' : 'to-come');
@@ -111,15 +112,17 @@ export const painToday = (view: ScreenView): number | null => (asksDaily(view) ?
 /** Whether the steps of the week are written down, which the study's setup turns on. */
 export const logsSteps = (view: ScreenView): boolean => view.study.setup?.logs.includes('weekly-steps') === true;
 
-/** Whether what was said today asks for the physiotherapist's message. */
-export function painIsBad(view: ScreenView, { plan, due }: Now): boolean {
+/** What was said today that asks for the physiotherapist's message, or null: said anew, it is another. */
+export function badPain(view: ScreenView, { plan }: Now): string | null {
   const pain = painToday(view);
-  return (pain !== null && pain >= plan.badPain.from) || due.some(({ answer }) => answer?.pain === 2);
+  if (pain !== null && pain >= plan.badPain.from) return String(pain);
+  const after = doneOn(view.programme.week, view.today).filter((answer) => answer.pain === 2);
+  return after.length === 0 ? null : after.map(({ occ }) => occ).join(' ');
 }
 
 /** What to do when the pain is bad, in the words written for it. */
-export const badPainMessage = ({ lang, words }: ScreenView, { badPain }: Plan): HTMLElement =>
-  el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [inWords(badPain.message, lang)])]);
+export const badPainMessage = ({ lang, words }: ScreenView, plan: Plan): HTMLElement =>
+  el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [inWords(plan.badPain.message, lang)])]);
 
 /** The eleven numbers, the two ends across the whole width with their words. */
 export function painNumbers({ words }: ScreenView, chosen: number | null, answer: (value: number) => void): readonly BigAnswer[] {

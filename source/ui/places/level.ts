@@ -30,6 +30,7 @@ export const level: Screen = {
       el('a', { class: 'back', id: 'level-back', href: view.href('day') }, [icon('back'), words['simple.day-strip']]),
       heading(words['simple.level.title']),
       ...trialLine(view),
+      el('p', {}, [words['day.level.line']]),
       el('ol', { class: 'levels' }, now.plan.levels.map((_, index) => {
         const number = index + 1;
         const exercises = itemsAt(now.plan, number).flatMap(({ exercise }) => exerciseOf(exercise.id, exercise.version) ?? []);
@@ -39,7 +40,6 @@ export const level: Screen = {
           el('ul', { class: 'level-exercises' }, exercises.map((exercise) => el('li', {}, [el('span', { class: 'thumb', 'aria-hidden': 'true' }, [pictureOf(view, exercise)]), inWords(exercise.name, lang)]))),
         ]);
       })),
-      el('p', {}, [words['day.level.line']]),
     );
   },
 };
