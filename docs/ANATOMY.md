@@ -11,7 +11,7 @@ Audit of 23 Dec 2026, on paper: nothing on the figure was changed. The owner ask
 | | Known (this list) | In the figure | Not in the figure |
 |---|---|---|---|
 | **Muscles** (named kinds, one side) | 185 | 94 | 48 under our own head, hands and feet; 43 deep, the pelvic floor among them |
-| **Bones** | 206 | Those that show beside the muscles | The library has 199 of them. It lacks the six tiny ear bones, and the tailbone as a bone of its own (its sacrum is 14 cm tall, so the tailbone is probably joined to it) |
+| **Bones** | 206 | Those that show beside the muscles | The library has 200 of them, lacking only the six tiny ear bones. The tailbone is joined to its sacrum |
 | **Tendons, ligaments, fasciae** | 68 looked for | Tendons as pale ends of their muscles; heel tendon, iliotibial tract, back fascia, midline of the belly | **Nearly every ligament**, in the figure and in the library |
 
 How many muscles a body has depends on how they are split; 185 counts, for example, biceps as one and each layer of the ribs' muscles once.
@@ -41,7 +41,7 @@ How many muscles a body has depends on how they are split; 185 counts, for examp
 
 The first standing man took rectus abdominis, latissimus dorsi and the back fascia from Z-Anatomy, whose terms are share-alike. BodyParts3D **3.0** has the first two itself, and internal oblique, transversus abdominis, quadratus lumborum, multifidus, pyramidalis, the chewing and face muscles and extensor digitorum brevis. Its page gives CC BY 4.0: credit, and nothing else [5].
 
-It is the same man. Ten trunk, shoulder and hip shapes that both releases have sit 1.1 to 1.8 cm apart (he was re-posed a little; the legs differ more), and once moved they typically match within 0.3 cm (95 of 100 points within 0.8). Z-Anatomy's trunk sat 5 to 8 cm away. **Not yet done:** bringing them over, and looking at the result.
+It is the same man. Ten trunk, shoulder and hip shapes that both releases have sit 1.1 to 1.8 cm apart (he was re-posed a little; the legs differ more), and once moved they typically match within 0.3 cm (95 of 100 points within 0.8). Z-Anatomy's trunk sat 5 to 8 cm away. **Brought over and looked at against the bones (23 Dec):** rectus abdominis runs from the pubis to the ribs' cartilage with its cross bands, internal oblique fans up from the pelvis's rim, latissimus dorsi runs from the spine to the upper arm. Because latissimus comes with its flat tendon, the lower back needs no drawn sheet. Fitting them into the figure is under way.
 
 ## 4. Where the figure departs from the library
 
@@ -52,7 +52,7 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 | **Semitendinosus, semimembranosus** at the knee | — | Up to 1.6 cm further back | Lever arms nearer published ones | Fairly |
 | **Vastus lateralis:** where flesh ends | — | About 2.5 cm higher | It looked like flesh reaching the kneecap; **no source found** | Sister to check |
 | **Joint capsule of the knee** | None | A plain cover, ours | Closes the gap where the kneecap's side bands belong | A stand-in |
-| **Rectus abdominis, latissimus dorsi, back fascia** | Not in 4.0 | Z-Anatomy's, for now | To be replaced by 3.0's, and the fascia by our own | Position good to 1 or 2 cm |
+| **Rectus abdominis, latissimus dorsi, back fascia** | Not in 4.0 | Z-Anatomy's, for now | Being replaced by 3.0's two muscles; latissimus's own flat tendon takes the fascia's place | Position good to 1 or 2 cm |
 | **Front of the belly** | Rectus lies under its sheath | Sheath opened along the muscle | The usual way to teach it | Yes, a convention |
 | **Flesh and tendon told apart** | Not told apart | By Z-Anatomy's labels, for now | To be redone from general anatomy | Sister to check |
 | **Head, hands, feet** | Bones and muscles | Our own, with skin | Calm to look at | Yes |
@@ -68,9 +68,19 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 ## 5. Making a shape ourselves
 
 - **Copying a Z-Anatomy shape, or redrawing it by tracing, still falls under its terms,** credited or not; leaving the credit out breaks them. So neither is done.
-- **Anatomy itself belongs to nobody.** Where a muscle starts, ends and runs can be taken from textbooks and papers, and a shape made from that on BodyParts3D's bones is ours. Whoever makes it works from those, without Z-Anatomy open. (This is a working rule, not a lawyer's opinion.)
-- **To be made this way:** the back fascia, a flat sheet from the spine to the pelvis's rim and latissimus; the nuchal ligament; the flesh and tendon areas; later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
+- **Anatomy itself belongs to nobody.** Where a muscle starts, ends and runs can be taken from textbooks and papers, and a shape made from that on BodyParts3D's bones is ours. Whoever makes it works from those. **Z-Anatomy may be looked at, as any atlas may, to check the finished shape** (owner, 23 Dec 2026): if ours is plainly wrong, it is put right from a book or a paper. Its points, outlines and labels go into no file, and ours is never adjusted until it matches. (This is a working rule, not a lawyer's opinion.)
+- **To be made this way:** the nuchal ligament, to close a slit at the nape; the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones; later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
 - **What stays owed:** one credit line for BodyParts3D on the app's About screen. No permission.
+
+### How a shape of ours is shown to be right
+
+The first muscles were outlined by hand and never compared with anything. So, for every shape or area we make:
+
+1. It starts from a real shape of the library wherever one exists; only what no release has is made.
+2. Its ends are written down first, with the source, and measured against the bones afterwards.
+3. Its pull is measured at each joint it crosses: a muscle that bends the knee must bend it.
+4. A fresh reviewer, shown pictures only, looks for faults; then the owner; then the owner's sister.
+5. It is listed in §4 with how sure we are.
 
 ## 6. Sources
 
@@ -83,9 +93,9 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 
 Of 1 to 4 and 6, the abstracts were read, not the full papers. The knee's other sources are in `KNEE.md`, in [figure-trial/](figure-trial/README.md). Everything without a number is general anatomy, from the session's own knowledge.
 
-## 7. When the figure is taken up again, in this order
+## 7. What comes next, in this order
 
-1. Bring over rectus abdominis, latissimus dorsi and internal oblique from 3.0; drop Z-Anatomy; make the back fascia and nuchal ligament.
+1. Bring over rectus abdominis, latissimus dorsi and internal oblique from 3.0; drop Z-Anatomy; make the flesh and tendon areas and the nuchal ligament.
 2. Raise semimembranosus' end.
 3. The owner approves the man; then the hip, for sitting.
 4. Deep trunk layer, with the first exercise that needs it. Ligaments in phase 5.

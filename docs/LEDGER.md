@@ -38,7 +38,7 @@
 | 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
-| 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | You, then your sister | When convenient: the figure's anatomy rests while the app is built | Sitting is built on it; her answers before Detailed is offered |
+| 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | You, then your sister | Now, with the next picture | Sitting is built on it; her answers before Detailed is offered |
 
 ## Done
 
