@@ -16,8 +16,9 @@ export const ANKLE_PUMPS: Exercise = {
   kind: 'mobility',
   collections: ['physio'],
   muscles: {
-    primary: ['gastrocnemius', 'soleus', 'tibialis-anterior'],
-    secondary: [],
+    // The calf points the feet away, and is what the pump is for; the shin brings them back.
+    primary: ['gastrocnemius', 'soleus'],
+    secondary: ['tibialis-anterior'],
     tertiary: [],
   },
   equipment: ['bed'],
