@@ -66,7 +66,7 @@ Collected from the conversation, in the owner's terms.
 - The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
 - **Learning from the other repos** (Practice Director, Study Director, Calendar, Ayana) is learning only, filtered through what this app needs. It has its own identity.
-- **IndexedDB** is the main database. `localStorage` is fine for startup mirrors and recovery markers.
+- **IndexedDB** is the main database. `localStorage` is for emergencies: today a marker that says data was saved here, and the one word light or dark (owner, 23 Dec 2026).
 - **Firebase hosting**, as in Study Director. No bloat.
 - **Look:** visually appealing and tasteful, nothing overdone. Streak, flame and confetti are kept as an optional setting.
 - **Fasting days across the Hindu calendar** are wanted, but much later, as their own programme.
@@ -94,7 +94,7 @@ Collected from the conversation, in the owner's terms.
 ### Profiles
 
 - Each person's data lives in its own IndexedDB database from the start ([DATA §2](DATA.md)).
-- A device keeps a list of profiles. A profile id is random and never changes (from package 1.9; until then it holds the name, and no real data uses it).
+- A device keeps a list of profiles. A profile id is random and never changes, and the list holds nothing else.
 - There are no accounts and no passwords; this is not a privacy lock. Every record is encrypted all the same, on the phone and in every file that leaves it (owner, 22 Dec 2026); what that does and does not protect is in [SECURITY.md](SECURITY.md).
 - For now each device has one profile. The "Who's using?" switcher comes only when a device is shared (§14).
 

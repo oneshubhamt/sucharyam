@@ -1,6 +1,6 @@
 # How health data is protected
 
-Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). Nothing here is built until [STATUS.md](STATUS.md) says so.
+Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). §3 is built; the files of §4 come with package S.2b.
 
 ## 1. In short
 
@@ -29,41 +29,45 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 
 **What encrypting on the phone is still worth:** no health record lies in readable form in the browser's files, in a phone maker's diagnostics or in a careless copy; an iPhone's storage is no use without its Keychain; and an app lock can be added later without converting anyone's data.
 
-## 3. On the phone (package 1.9)
+## 3. On the phone (built, package 1.9)
 
-**What is encrypted.** The whole content of every record, fact and setting, its time included, and the person's name. Every content is padded to a multiple of 256 bytes first: without that, the length alone tells "done" from "done, with pain".
+**What is encrypted.** The whole content of every record, fact and setting: its real kind, its time, its version stamp and the person's name included. The name is a record in the person's own database; the device's list of people holds only their random ids.
 
-**What stays readable,** because the database or the later sync needs it:
+**One length for every answer.** Each content is padded to a multiple of 256 bytes: without that, the length alone tells "done" from "done, with pain". Padding alone is not enough, since an answer near a step could still spill over it, so a kind says what its longest answer is (`longest`), and every answer is padded to that one's length.
+
+**What stays readable,** because the database or the app's own bookkeeping needs it:
 
 | Readable | What it gives away |
 |---|---|
-| random ids, format numbers, and codes in place of the kind, the day and the occurrence (HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day, not which kind or day |
-| the version stamps, with this device's id | the order of changes, and the type of phone and browser |
-| the names of settings; how many people use the app here | harmless |
-| the startup mirror | the look: language, light or dark, size |
+| random ids, format numbers, and codes in place of the kind, the day and the occurrence (the first 12 bytes of an HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day; not which kind or day |
+| how long each stored content is, in steps of 256 bytes | that a long note is a long note |
+| the names of settings, and how many people use the app here | harmless |
+| when the databases were made, when data was last saved here, and how many saves there have been | that the app is used, and how much |
+| this device's id | the type of phone and browser, and when the app was first opened |
+| `light` or `dark` in `localStorage`, if the person chose one | that choice |
 
-**The profile id becomes random.** Today it holds the person's name and the moment it was made, and it is also the name of their database and is written in several more places. It can never change once used, so it changes now.
+**The profile id is random.** It held the person's name and the moment it was made, and it is also the name of their database.
 
-**How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library. A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry or another day unnoticed. An entry that is not encrypted is refused. Putting back a whole older entry, or removing one, is **not** detected: whoever could do that could read everything already.
+**How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library (`source/domain/sealed.ts`, `source/data/sealing.ts`). A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry, store or day unnoticed. An entry that is changed, moved or not encrypted is held: never shown, never written over. Putting back a whole older entry, or removing one, is **not** detected: whoever could do that could read everything already.
 
-**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as a key the browser will use but not hand to a script.
+**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written.
 
-- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, says so, and offers to restore a saved file. It never makes a new key for a database that exists. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
+- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says the records are damaged. It never makes a new key for a database that exists. Saying which it is, and offering to restore a saved file, come with the saved file (S.2b). This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
 
-**The write path changes** ([DATA §2](DATA.md)). A database's transaction ends once anything else is waited for, and Web Crypto has to be waited for. So a command:
+**The write path** ([DATA §2](DATA.md)). A database's transaction ends once anything else is waited for, and Web Crypto has to be waited for. So a command:
 
 1. reads the change counter, then what it needs, and decrypts it;
 2. decides;
 3. encrypts what it will write, and works out the codes;
 4. opens one transaction, checks that the counter and the key are as in step 1, and makes every write at once.
 
-If the check fails it starts again once, then refuses. It is still whole or not at all, and never over newer work. A plain read fetches everything in one transaction and decrypts afterwards. The part that opens the write transaction is handed finished bytes and never the key, so the order cannot be got wrong.
+If the check fails, or a read finds that something moved, it starts again once, then refuses. It is still whole or not at all, and never over newer work. A command may therefore run twice, so it must keep nothing outside itself. The part that opens the write transaction (`source/data/commit.ts`) is handed finished bytes and never the key, so the order cannot be got wrong.
 
 **Tested in Safari's engine above all:** Chromium forgives crypto inside a transaction, so its tests cannot show this mistake.
 
 **No lock of the app's own, for now.** A lock by fingerprint or face was in the first draft. It is left out: it would be off for everyone this is being built for; it does not stop whoever knows the phone's code; and a lost passkey would lose the records. The format leaves room for it. If it is built, turning it on makes a new key and encrypts everything again. A short number is never offered: it looks like protection, and is guessed in seconds.
 
-**Instead, the study's setup asks two things** of whoever hands the phone over: that the phone has a screen lock, and that the app was opened from its icon on the home screen. (Safari clears the storage of a site not opened for seven days of use; an installed app is not treated so.)
+**Instead, the study's setup asks two things** of whoever hands the phone over: that the phone has a screen lock, and that the app was opened from its icon on the home screen. The phone is not handed over until both are answered yes; the second is answered by the app itself when it can tell. Neither answer is stored. (Safari clears the storage of a site not opened for seven days of use; an installed app is not treated so.)
 
 **Why now:** no one's records exist yet, so nothing has to be converted.
 
@@ -102,7 +106,7 @@ The exercise library, figures, recordings, words, fonts and food tables are the 
 ## 7. How it is proved
 
 - Every byte in storage is searched for known content (a name, a study code, a day, a pain answer) in a browser test: none may be found.
-- Every answer a session can hold gives the same stored length.
+- Every answer a session can hold gives the same stored length, and so do every measurement, every study setup and every name.
 - A changed, swapped, moved or shortened entry is refused and held; an unencrypted one is refused.
 - A missing key stops the app and changes nothing.
 - A command that fails part-way, two tabs, and undo behave as they do today, in Chromium and in Safari's engine.

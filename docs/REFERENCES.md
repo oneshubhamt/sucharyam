@@ -78,7 +78,7 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 | Data rules: unknown is not empty, newer work never overwritten, derived only from complete inputs, deletions explicit and journals before destructive work once sync or backups exist | [DATA §2](DATA.md) |
 | Change clock (epoch) for "needs a backup" | [DATA §2](DATA.md) |
 | Storage health: noticing a cleared database | [DATA §2](DATA.md) |
-| Early boot script and startup mirror | [BUILD §2](BUILD.md), [DATA §2](DATA.md) |
+| Early boot script. *Its startup mirror was taken too, and dropped on 23 Dec 2026 for one word, light or dark* | [BUILD §2](BUILD.md), [DATA §2](DATA.md) |
 | Pinned toolchain; one compiler project per environment; every file admitted; negative probes | [BUILD §2](BUILD.md) |
 | Executable `contracts/` | [BUILD §2](BUILD.md) |
 | The service worker is not a data authority; updates wait for pending writes | [BUILD §2](BUILD.md) |
@@ -92,8 +92,8 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 
 | Lesson | Where it lives here |
 |---|---|
-| Profile ids in one exact, short form (`prof_<name>_<time>_<random>`), because the id is part of a database name | `contracts/canonical-identities.ts`, `source/domain/profile-id.ts` |
-| An unreadable or ambiguous start-up record never becomes "no profile": nothing is guessed, and storage decides | `core/first-paint.ts`; noted for package 1.2 in [STATUS](STATUS.md) |
+| Profile ids in one exact, short form, because the id is part of a database name (`prof_` and 32 random digits since package 1.9; its form named the person) | `contracts/canonical-identities.ts`, `source/domain/profile-id.ts` |
+| An unreadable or ambiguous start-up record never becomes "no profile": nothing is guessed, and storage decides | `source/app/start-up.ts` |
 | The early script tested as it ships, in a sandbox holding only `localStorage` | `tests/boot.test.ts` |
 | The dependency inventory covers the whole lockfile (transitive packages and platform binaries too), with version, licence and use; what ships is checked against the bundler's own inputs | `contracts/dependency-inventory.ts`, `tests/contracts.test.ts`, `tests/build.test.ts` |
 | `devEngines` with `onFail: error`, beside `engines` | `package.json` |
@@ -106,7 +106,7 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 | Lesson | Where it lives here |
 |---|---|
 | A device id that says what the device is (`inst_<type>_<browser>_<first use>_<random>`), so any device can be named from its id; an iPad that reports itself as a Mac is told apart by its touch screen. Here the id is kept in the device's IndexedDB database, not in `localStorage` | `contracts/canonical-identities.ts`, `source/domain/device-id.ts` |
-| The fail-closed start-up noted in 1.1: a mirror that is there but unreadable, newer or blocked is not a first run, and the device's database names the person | `source/app/start-up.ts`, `source/root.ts`, the journeys in `tests/browser/` |
+| The fail-closed start-up noted in 1.1: only the device's database says who is here, and a list that cannot be read is not a first run | `source/app/start-up.ts`, `source/root.ts`, the journeys in `tests/browser/` |
 
 **Taken in package 1.3, from its code** (`source/core/navigation.ts` at `5805e62`, read for the router):
 
@@ -181,7 +181,7 @@ Not read, because they are exam-specific: the memory schedule, papers, scoring a
 | Repeat rules with quotas; occurrences keyed by item and day; whole-number quantities | [PLAN §9](PLAN.md), [DATA §1](DATA.md) |
 | "Instant, then true"; "tap, don't type; type, don't fill in forms" | [PLAN §4](PLAN.md) |
 | How SVG is drawn (pure views, layers, beats, seeded variation, a still frame under reduced motion), for exercise figures | [PLAN §10](PLAN.md) |
-| Settings in three tiers, with the startup mirror never read as the truth | [DATA §2](DATA.md) |
+| Settings in tiers, with what the first paint reads never taken for the truth | [DATA §2](DATA.md) |
 | A registry of every place data lives, checked by a test | [DATA §2](DATA.md) |
 | Test principles: laws over examples, relations over magic numbers, the real thing with only the edges faked, determinism, tests that fail for their bug | [BUILD §3](BUILD.md) |
 | Its astronomy code, for the later fasting-days programme | [PLAN §14](PLAN.md) |
