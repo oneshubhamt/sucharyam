@@ -1,15 +1,14 @@
 /**
  * The small values kept beside the data: the databases' markers, the lines of the device's list of people, the
- * storage-health marker, the device-only choices and the notice to other tabs. Each round-trips, is used
+ * storage-health marker, the browser's answer about keeping the data and the notice to other tabs. Each round-trips, is used
  * whole or not at all, and one from a newer version is held.
  */
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { readChangeNotice } from './change-notice.ts';
-import { decodeDeviceOnly, encodeDeviceOnly } from './device-only.ts';
 import { makeDeviceId } from './device-id.ts';
-import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker, readListedProfile } from './markers.ts';
+import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker, readListedProfile, readPersistenceMarker } from './markers.ts';
 import { makeProfileId } from './profile-id.ts';
 import { decodeStorageHealth, encodeStorageHealth, recordGoodWrite } from './storage-health.ts';
 import { instantText } from './time.ts';
@@ -60,14 +59,18 @@ describe('the storage-health marker', () => {
   });
 });
 
-describe('the device-only choices', () => {
-  it('round-trip, with and without the persistence answer', () => {
-    for (const value of [{ v: 1 }, { v: 1, persistence: { asked: MOMENT, granted: false } }] as const) {
-      const reading = decodeDeviceOnly(encodeDeviceOnly(value));
-      assert.ok(reading.status === 'read');
-      assert.deepEqual(reading.value, value);
-    }
-    assert.deepEqual(decodeDeviceOnly('{"v":3}'), { status: 'newer', v: 3 });
+/** Why an answer is held, or `null` if it is read. */
+function whyHeld(raw: unknown): string | null {
+  const reading = readPersistenceMarker(raw);
+  return reading.status === 'held' ? reading.held.why : null;
+}
+
+describe("the browser's answer about keeping the data", () => {
+  it('is read as written, held if newer, and unreadable if it is no answer', () => {
+    const marker = { key: 'persistence', v: 1, granted: false, at: MOMENT };
+    assert.deepEqual(readPersistenceMarker(marker), { status: 'read', entry: marker });
+    assert.equal(whyHeld({ ...marker, v: 2 }), 'newer-format');
+    assert.equal(whyHeld({ ...marker, granted: 'yes' }), 'unreadable');
   });
 });
 

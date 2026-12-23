@@ -26,18 +26,11 @@ export interface FormatLedger {
   readonly kinds: Readonly<Record<string, FormatEntry>>;
   /** Format numbers of the operational markers in the device and meta stores. */
   readonly markers: Readonly<Record<string, FormatEntry>>;
-  /** The localStorage startup mirror read by the early boot script. */
-  readonly startupMirror: FormatEntry;
   /** The localStorage storage-health marker: the recovery marker (DATA §2). */
   readonly storageHealth: FormatEntry;
-  /** The localStorage choices that belong to this device only. */
-  readonly deviceOnly: FormatEntry;
   /** The message other tabs receive over `BroadcastChannel` when something changed. */
   readonly changeNotice: FormatEntry;
 }
-
-/** The startup mirror's format, a constant of its own so the early boot script carries only this one. */
-export const STARTUP_MIRROR_FORMAT_ENTRY = { current: 1, readable: [1] } as const satisfies FormatEntry;
 
 export const FORMAT_LEDGER = {
   layouts: {
@@ -54,13 +47,12 @@ export const FORMAT_LEDGER = {
   markers: {
     device: { current: 1, readable: [1] },
     active: { current: 1, readable: [1] },
+    persistence: { current: 1, readable: [1] },
     library: { current: 1, readable: [1] },
     counter: { current: 1, readable: [1] },
     key: { current: 1, readable: [1] },
     listed: { current: 1, readable: [1] },
   },
-  startupMirror: STARTUP_MIRROR_FORMAT_ENTRY,
   storageHealth: { current: 1, readable: [1] },
-  deviceOnly: { current: 1, readable: [1] },
   changeNotice: { current: 1, readable: [1] },
 } as const satisfies FormatLedger;

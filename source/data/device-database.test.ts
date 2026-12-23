@@ -10,8 +10,8 @@ import { isDeviceId } from '../domain/device-id.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
 import { StorageRefused } from '../domain/store.ts';
 import type { ChangeNotice } from '../domain/change-notice.ts';
-import { FakeBrowser, settle } from '../../tests/browser/fake-browser.ts';
-import { rawOpen } from '../../tests/browser/setup.ts';
+import { FakeBrowser, FakePersistence, settle } from '../../tests/browser/fake-browser.ts';
+import { openDevice, rawOpen } from '../../tests/browser/setup.ts';
 import { readAll } from './idb.ts';
 import { createStorage } from './storage.ts';
 
@@ -131,5 +131,42 @@ describe('the device database', () => {
       again.store.addProfile(MAA, true),
       (error: unknown) => error instanceof StorageRefused && error.reason === 'read-only',
     );
+  });
+});
+
+/** The answer about keeping the data, as stored. */
+async function answers(browser: FakeBrowser): Promise<unknown[]> {
+  const database = await rawOpen(browser, DATABASES.device.name);
+  const entries = await readAll(database.transaction('device', 'readonly').objectStore('device'));
+  database.close();
+  return entries.filter((entry) => JSON.stringify(entry).includes('"persistence"'));
+}
+
+describe('persistent storage', () => {
+  it('is asked for once per device, and the answer is remembered', async () => {
+    const persistence = new FakePersistence(false);
+    const browser = new FakeBrowser({ persistence });
+    assert.equal(await (await openDevice(createStorage(browser.tab()))).ensurePersistence(), 'refused');
+    assert.equal(await (await openDevice(createStorage(browser.tab()))).ensurePersistence(), 'refused');
+    assert.equal(persistence.asked, 1);
+    assert.deepEqual(await answers(browser), [{ key: 'persistence', v: 1, granted: false, at: AT }]);
+  });
+
+  it('is not asked for when the browser already keeps the data, and says when it cannot be asked at all', async () => {
+    const persistence = new FakePersistence(true);
+    persistence.alreadyPersisted = true;
+    assert.equal(await (await openDevice(createStorage(new FakeBrowser({ persistence }).tab()))).ensurePersistence(), 'granted');
+    assert.equal(persistence.asked, 0);
+    const without = await openDevice(createStorage(new FakeBrowser({ persistence: null }).tab()));
+    assert.equal(await without.ensurePersistence(), 'unsupported');
+  });
+
+  it("gives the browser's answer, but leaves one that a newer version wrote as it is", async () => {
+    const browser = new FakeBrowser({ persistence: new FakePersistence(true) });
+    const device = await openDevice(createStorage(browser.tab()));
+    const newer = { key: 'persistence', v: 4, answer: 'x' };
+    await rawDevicePut(browser, 'device', newer);
+    assert.equal(await device.ensurePersistence(), 'granted');
+    assert.deepEqual(await answers(browser), [newer]);
   });
 });

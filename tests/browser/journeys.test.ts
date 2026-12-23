@@ -4,7 +4,7 @@
  *
  * - A write is whole or not at all.
  * - Newer-format data is left untouched.
- * - The mirror is never read as the truth.
+ * - The page opens light or dark as chosen, before the app has loaded, and that word is never the truth.
  * - Undo restores.
  * - Two tabs share one person's data without losing a save.
  * - Where Temporal is missing, the fallback is fetched, and only there.
@@ -16,9 +16,9 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page } from 'playwright';
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
-import { makeProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
-import { decodeStartupMirror, encodeStartupMirror, STARTUP_MIRROR_FORMAT } from '../../source/domain/startup-mirror.ts';
+import type { ProfileId } from '../../source/domain/profile-id.ts';
 import { decodeStorageHealth } from '../../source/domain/storage-health.ts';
+import { DARK, LIGHT } from '../../source/ui/kit/tokens.ts';
 import type { NewPerson, Notes, Outcome, Step } from './harness.ts';
 import {
   counter,
@@ -29,12 +29,12 @@ import {
   openApp,
   openHarness,
   readHealth,
-  readMirror,
+  readStartupTheme,
   rootOf,
   run,
   site,
   snapshot,
-  writeMirror,
+  writeStartupTheme,
 } from './pages.ts';
 
 const MAA: NewPerson = { name: 'Maa', lang: 'hi', presentation: 'simple', theme: 'dark', scale: 1.375 };
@@ -53,11 +53,6 @@ function entryText(whole: string, id: string): string {
   assert.notEqual(from, -1, id);
   return whole.slice(from, whole.indexOf('}', from));
 }
-
-/** A profile id no database holds, for a mirror to lie with. */
-const STRANGER = makeProfileId('deadbeef'.repeat(4));
-
-const LYING_MIRROR = encodeStartupMirror({ v: STARTUP_MIRROR_FORMAT, theme: 'light', lang: 'en', scale: 2, presentation: 'gym', profile: STRANGER });
 
 // ── A write is whole or not at all ────────────────────────────────────────────────────────────
 
@@ -160,7 +155,7 @@ describe('two tabs', () => {
     });
   });
 
-  it("follow each other: the app shows a setting changed in another tab, and the mirror follows", async () => {
+  it("follow each other: the app shows a setting changed in another tab, and so will the next page to open", async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness, { ...MAA, theme: 'light' });
@@ -168,9 +163,7 @@ describe('two tabs', () => {
       assert.equal((await rootOf(app)).theme, 'light');
       assert.equal((await run(harness, profile, [{ op: 'theme', theme: 'dark' }])).status, 'written');
       await app.waitForFunction(() => document.documentElement.dataset['theme'] === 'dark');
-      const mirror = decodeStartupMirror(await readMirror(app));
-      assert.ok(mirror.status === 'read');
-      assert.equal(mirror.mirror.theme, 'dark');
+      assert.equal(await readStartupTheme(app), 'dark');
     });
   });
 });
@@ -211,80 +204,53 @@ describe('newer-format data', () => {
     });
   });
 
-  it('the app starts on settings in a newer format without guessing, and leaves them and the mirror alone', async () => {
+  it('the app starts on settings in a newer format without guessing, and leaves them alone', async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness);
       await makeNewer(harness, profile, 'settings', 'theme');
       const settings = await snapshot(harness, profile, ['settings']);
-      const mirror = await readMirror(harness);
 
       const app = await openApp(context);
       const root = await rootOf(app);
       assert.equal(root.start, 'ready');
       assert.equal(root.profile, profile, "the device's database names the person");
       assert.equal(await snapshot(harness, profile, ['settings']), settings);
-      assert.equal(await readMirror(app), mirror, 'no mirror is written from a guess');
-    });
-  });
-
-  it("a newer version's mirror is left as it is, while the page shows the truth", async () => {
-    await journey(async (context) => {
-      const harness = await openHarness(context);
-      const profile = await makePerson(harness);
-      const newer = '{"v":2,"theme":"light","lang":"en","scale":2,"presentation":"gym","layout":"columns"}';
-      await writeMirror(harness, newer);
-      const app = await openApp(context);
-      const root = await rootOf(app);
-      assert.deepEqual([root.start, root.mirror, root.theme, root.lang, root.profile], ['ready', 'newer', 'dark', 'hi', profile]);
-      assert.equal(await readMirror(app), newer);
     });
   });
 });
 
-// ── The mirror is never read as the truth ─────────────────────────────────────────────────────
+// ── Light or dark, before the app has loaded ──────────────────────────────────────────────────
 
-describe('the startup mirror', () => {
-  it('is overruled when it lies about the look and the person: the page shows the databases, and the mirror is rewritten', async () => {
+describe('the word for light or dark', () => {
+  it('colours the page before the app has loaded, against what the device says', async () => {
+    for (const [colorScheme, theme, background] of [['light', 'dark', DARK.canvas], ['dark', 'light', LIGHT.canvas]] as const) {
+      await journey(
+        async (context) => {
+          await makePerson(await openHarness(context), { ...MAA, theme });
+          await context.route(/\.js$/u, (route) => route.fulfill({ contentType: 'text/javascript', body: '' }));
+          const page = await context.newPage();
+          await page.goto(`${site.origin}/`);
+          const painted = await page.evaluate(() => ({
+            start: document.documentElement.dataset['start'] ?? null,
+            background: getComputedStyle(document.body).backgroundColor,
+          }));
+          const [red, green, blue] = [1, 3, 5].map((at) => String(Number.parseInt(background.slice(at, at + 2), 16)));
+          assert.deepEqual(painted, { start: null, background: `rgb(${red ?? ''}, ${green ?? ''}, ${blue ?? ''})` });
+        },
+        { colorScheme },
+      );
+    }
+  });
+
+  it('is overruled when it lies: the page shows what the databases say, and the word is put right', async () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness);
-      await writeMirror(harness, LYING_MIRROR);
+      await writeStartupTheme(harness, 'light');
       const app = await openApp(context);
-      assert.deepEqual(await rootOf(app), {
-        start: 'ready',
-        mirror: 'read',
-        lang: 'hi',
-        theme: 'dark',
-        presentation: 'simple',
-        profile,
-        scale: '1.375',
-      });
-      const mirror = decodeStartupMirror(await readMirror(app));
-      assert.ok(mirror.status === 'read');
-      assert.deepEqual(mirror.mirror, { v: STARTUP_MIRROR_FORMAT, theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', profile });
-    });
-  });
-
-  it('is not a first run when unreadable: the person is found in the databases, and the mirror repaired', async () => {
-    await journey(async (context) => {
-      const harness = await openHarness(context);
-      const profile = await makePerson(harness);
-      await writeMirror(harness, '{"v":1,"theme":');
-      const app = await openApp(context);
-      const root = await rootOf(app);
-      assert.deepEqual([root.start, root.mirror, root.theme, root.profile], ['ready', 'unreadable', 'dark', profile]);
-      assert.equal(decodeStartupMirror(await readMirror(app)).status, 'read');
-    });
-  });
-
-  it('is not a person: with no databases the app starts the first run, and names nobody', async () => {
-    await journey(async (context) => {
-      const app = await openApp(context, { mirror: LYING_MIRROR });
-      const root = await rootOf(app);
-      assert.equal(root.start, 'first-run');
-      assert.equal(root.mirror, 'read', 'the boot script read it, for the first paint only');
-      assert.equal(root.profile, null, 'no profile is taken from the mirror');
+      assert.deepEqual(await rootOf(app), { start: 'ready', lang: 'hi', theme: 'dark', presentation: 'simple', profile, scale: '1.375' });
+      assert.equal(await readStartupTheme(app), 'dark');
     });
   });
 });
@@ -308,9 +274,7 @@ describe('undo', () => {
       assert.equal((await page.evaluate(async (id) => window.harness.undo(id), profile)).status, 'written');
       assert.deepEqual(await notes(page, profile), notesBefore);
       assert.deepEqual(await page.evaluate(async (id) => window.harness.settings(id), profile), settingsBefore);
-      const mirror = decodeStartupMirror(await readMirror(page));
-      assert.ok(mirror.status === 'read');
-      assert.equal(mirror.mirror.theme, 'dark', 'the mirror follows the undo');
+      assert.equal(await readStartupTheme(page), 'dark', 'and so will the next page to open');
     });
   });
 });

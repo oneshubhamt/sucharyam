@@ -1,14 +1,12 @@
 /**
- * Start-up (DATA §2): the device's database and the person's decide; the mirror is never read as the
- * truth; data the browser removed is said plainly; nothing is guessed.
+ * Start-up (DATA §2): the device's database and the person's decide; data the browser removed is said plainly; nothing is guessed.
  */
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
-import { encodeStartupMirror, STARTUP_MIRROR_FORMAT } from '../domain/startup-mirror.ts';
 import { isPlainObject } from '../domain/codec.ts';
-import { makeProfileId, type ProfileId } from '../domain/profile-id.ts';
+import type { ProfileId } from '../domain/profile-id.ts';
 import { instantText, timeZoneOf } from '../domain/time.ts';
 import { transactionDone } from '../data/idb.ts';
 import { createStorage } from '../data/storage.ts';
@@ -17,7 +15,6 @@ import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
 import { plant, rawAll, rawDelete, rawOpen, rawPut, snapshotAll, watchedSubtle } from '../../tests/browser/setup.ts';
 import { createProfile } from './profiles.ts';
 import { startUp } from './start-up.ts';
-import { mirrorFrom } from './mirror.ts';
 
 const KOLKATA = timeZoneOf('Asia/Kolkata');
 
@@ -89,34 +86,16 @@ describe('start-up', () => {
     assert.deepEqual(started.profile, { id: profile, name: 'Maa' }, 'the name is read from their database');
     assert.deepEqual(started.settings, { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: KOLKATA });
     assert.deepEqual(started.notices, []);
-    assert.equal(started.mirror, 'kept', 'making the profile already wrote the mirror');
   });
 
-  it('never reads the mirror as the truth: a mirror that disagrees is rewritten from the database', async () => {
-    const { browser, profile } = await deviceWithMaa();
-    const stranger = makeProfileId('deadbeef'.repeat(4));
-    const lie = encodeStartupMirror({ v: STARTUP_MIRROR_FORMAT, theme: 'light', lang: 'en', scale: 2, presentation: 'gym', profile: stranger });
-    browser.localStorage.setItem(LOCAL_STORAGE_KEYS.startupMirror, lie);
-
+  it('keeps the word for light or dark as the settings say, whatever it said', async () => {
+    const { browser } = await deviceWithMaa();
+    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.theme), 'dark', 'from the making of the profile');
+    browser.localStorage.setItem(LOCAL_STORAGE_KEYS.theme, 'light');
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'ready');
-    assert.equal(started.profile.id, profile, 'the device database says who is using the app');
-    const { settings } = started;
-    assert.ok(settings !== null);
-    assert.equal(settings.theme, 'dark', "the person's database says how it looks");
-    assert.equal(started.mirror, 'written');
-    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.startupMirror), encodeStartupMirror(mirrorFrom(settings, profile)));
-  });
-
-  it('is the first run, not a guess, when only a mirror is left: no profile is taken from it', async () => {
-    const browser = new FakeBrowser();
-    const someone = makeProfileId('deadbeef'.repeat(4));
-    browser.localStorage.setItem(
-      LOCAL_STORAGE_KEYS.startupMirror,
-      encodeStartupMirror({ v: STARTUP_MIRROR_FORMAT, theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', profile: someone }),
-    );
-    const started = await startUp(createStorage(browser.tab()));
-    assert.equal(started.status, 'first-run');
+    assert.equal(started.settings?.theme, 'dark');
+    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.theme), 'dark');
   });
 
   it("says the browser cleared a person's data when their database is gone but the marker says it existed", async () => {
@@ -147,19 +126,15 @@ describe('start-up', () => {
     assert.equal(started.profile.id, profile);
   });
 
-  it('holds settings in a newer format: no mirror is written from a guess', async () => {
+  it('holds settings in a newer format, and guesses nothing from the others', async () => {
     const { browser, profile } = await deviceWithMaa();
-    const before = browser.localStorage.getItem(LOCAL_STORAGE_KEYS.startupMirror);
-    browser.localStorage.setItem(LOCAL_STORAGE_KEYS.startupMirror, '{"v":1,"theme":');
     await plant(browser, profile, 'settings', [{ id: 'theme', kind: 'setting', v: 2, at: instantText(browser.clock.now), rev: {} }]);
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'ready');
     assert.equal(started.settings, null);
     assert.deepEqual(started.held, ['theme']);
     assert.deepEqual(started.notices, ['settings-held']);
-    assert.equal(started.mirror, null);
-    assert.notEqual(before, null);
-    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.startupMirror), '{"v":1,"theme":', 'left as it was');
+    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.theme), 'dark', 'left as it was');
   });
 
   it('stops plainly, changing nothing, when the person database is damaged', async () => {
@@ -198,7 +173,7 @@ describe('start-up', () => {
     const before = await snapshotAll(browser);
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'ready' && started.settings === null);
-    assert.deepEqual([started.profile, started.held, started.notices, started.mirror], [{ id: profile }, ['name'], ['settings-held'], null]);
+    assert.deepEqual([started.profile, started.held, started.notices], [{ id: profile }, ['name'], ['settings-held']]);
     assert.equal(await snapshotAll(browser), before);
   });
 

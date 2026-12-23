@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { isProfileId, type ProfileId } from '../domain/profile-id.ts';
-import type { StartupMirror } from '../domain/startup-mirror.ts';
-import { MIRROR_STATUSES } from '../domain/startup-mirror.ts';
-import { clampScale, firstRunPaint, planFirstPaint, stepScale } from './first-paint.ts';
+import type { SettingValues } from '../domain/settings.ts';
+import { timeZoneOf } from '../domain/time.ts';
+import { clampScale, firstRunPaint, paintFromSettings, stepScale } from './first-paint.ts';
 import { RULES } from './rules.ts';
 
 /** A profile id for a test, checked as the app checks one. */
@@ -12,42 +12,19 @@ function profileId(text: string): ProfileId {
   return text;
 }
 
-const MIRROR: StartupMirror = {
-  v: 1,
-  theme: 'dark',
-  lang: 'hi',
-  scale: 1.375,
-  presentation: 'simple',
-  profile: profileId('prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6'),
-};
+const SETTINGS: SettingValues = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: timeZoneOf('Asia/Kolkata') };
+const MAA = profileId('prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6');
 
-describe('the first paint', () => {
-  it('follows a usable mirror exactly', () => {
-    assert.deepEqual(planFirstPaint({ status: 'read', mirror: MIRROR }), {
-      lang: 'hi',
-      theme: 'dark',
-      scale: 1.375,
-      presentation: 'simple',
-      profileScope: 'prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6',
-      mirror: 'read',
-    });
+describe('the look of the page', () => {
+  it('is as the settings say, once they are read', () => {
+    assert.deepEqual(paintFromSettings(SETTINGS, MAA), { lang: 'hi', theme: 'dark', scale: 1.375, presentation: 'simple', profileScope: MAA });
   });
 
-  it('starts from the first-run defaults whenever the mirror cannot be used, and says why', () => {
-    for (const status of MIRROR_STATUSES) {
-      if (status === 'read') continue;
-      const reading =
-        status === 'newer'
-          ? ({ status, v: 2 } as const)
-          : status === 'unreadable'
-            ? ({ status, why: 'theme' } as const)
-            : ({ status } as const);
-      const paint = planFirstPaint(reading);
-      assert.deepEqual(paint, firstRunPaint(status));
-      assert.equal(paint.mirror, status);
-      assert.equal(paint.profileScope, null, 'no profile is guessed');
-      assert.equal(paint.presentation, null, 'no presentation is guessed');
-    }
+  it("before anyone is known, speaks the first of the device's languages that the app does, and guesses no one", () => {
+    assert.deepEqual(firstRunPaint(['kn-IN', 'hi-IN', 'en-GB']), { lang: 'kn', theme: 'auto', scale: RULES.textScaleMin, presentation: null, profileScope: null });
+    assert.equal(firstRunPaint(['ta-IN', 'HI']).lang, 'hi');
+    // `knx` and `hil` are other languages, though they begin alike.
+    for (const others of [[], ['ta-IN', 'fr'], ['hil-PH', 'knx']]) assert.equal(firstRunPaint(others).lang, 'en');
   });
 
   it('keeps the scale within the rules: below is raised, above is capped, between is kept', () => {
@@ -58,7 +35,7 @@ describe('the first paint', () => {
     for (const broken of [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
       assert.equal(clampScale(broken), RULES.textScaleMin);
     }
-    assert.equal(planFirstPaint({ status: 'read', mirror: { ...MIRROR, scale: 40 } }).scale, RULES.textScaleMax);
+    assert.equal(paintFromSettings({ ...SETTINGS, scale: 40 }, MAA).scale, RULES.textScaleMax);
   });
 });
 

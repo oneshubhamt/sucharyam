@@ -1,22 +1,22 @@
 /**
  * The running app's link to one person's data: it runs commands through the one write path, keeps
- * the last one for undo, repairs the startup mirror when a setting changes, and asks for persistent
+ * the last one for undo, keeps light or dark for the next page to open in, and asks for persistent
  * storage at the first real save (DATA §2). Every error is noted for diagnostics, then passed on.
  */
 
 import type { ProfileEntry } from '../domain/profile.ts';
 import { completeSettings, type SettingValues } from '../domain/settings.ts';
-import type { Command, MirrorRepair, PersistenceState, PersonStore, StoragePort, Written } from '../domain/store.ts';
+import type { Change, Command, DeviceStore, PersistenceState, PersonStore, StoragePort, Written } from '../domain/store.ts';
 import type { StudyReading } from '../domain/study-setup.ts';
-import { instantText, type IsoDay, type TimeZoneId } from '../domain/time.ts';
+import type { IsoDay, TimeZoneId } from '../domain/time.ts';
 import { dayOf, nextDayStart } from '../core/day.ts';
 import type { ErrorLog } from './diagnostics.ts';
-import { mirrorFrom } from './mirror.ts';
 import { readStudy } from './study.ts';
 import { revertCommand, UndoKeeper } from './undo.ts';
 
 export interface SessionParts {
   readonly storage: StoragePort;
+  readonly device: DeviceStore;
   readonly person: PersonStore;
   readonly profile: ProfileEntry;
   readonly now: () => Temporal.Instant;
@@ -79,12 +79,6 @@ export class Session {
     return nextDayStart(now, timeZone).epochMilliseconds - now.epochMilliseconds;
   }
 
-  /** Writes the mirror from the person's settings as stored; `null` if they cannot say what it holds. */
-  async repairMirror(): Promise<MirrorRepair | null> {
-    const settings = await this.settings();
-    return settings === null ? null : this.parts.storage.repairMirror(mirrorFrom(settings, this.parts.profile.id));
-  }
-
   /** Resolves once no write is under way, those begun while it waits included. A failed write counts as ended. */
   async settled(): Promise<void> {
     while (this.writing.size > 0) await Promise.allSettled(this.writing);
@@ -108,11 +102,22 @@ export class Session {
       this.parts.errors.record(command.name, error, this.parts.now());
       throw error;
     }
-    if (written.changes.length === 0) return written;
-    if (written.changes.some((change) => change.store === 'settings')) await this.repairMirror();
-    if (this.persistenceState === 'not-asked') {
-      this.persistenceState = await this.parts.storage.ensurePersistence(instantText(this.parts.now()));
+    if (written.changes.length > 0) {
+      try {
+        await this.afterSaving(written.changes);
+      } catch (error) {
+        // What the command wrote is safe, so it did not fail.
+        this.parts.errors.record('after saving', error, this.parts.now());
+      }
     }
     return written;
+  }
+
+  private async afterSaving(changes: readonly Change[]): Promise<void> {
+    if (changes.some((change) => change.store === 'settings')) {
+      const theme = await this.parts.person.read((tx) => tx.setting('theme'));
+      if (theme !== null) this.parts.storage.keepStartupTheme(theme.value);
+    }
+    if (this.persistenceState === 'not-asked') this.persistenceState = await this.parts.device.ensurePersistence();
   }
 }

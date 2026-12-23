@@ -8,12 +8,8 @@
  * type has every key, so a cap without its reason is a compile error.
  */
 
-/** The startup mirror's cap, a constant of its own so the early boot script carries only this one. */
-export const STARTUP_MIRROR_MAX_CHARS = 1024;
-
 export const PRODUCTION_LIMITS = {
-  startupMirrorMaxChars: STARTUP_MIRROR_MAX_CHARS,
-  bootScriptMaxBytes: 3000,
+  bootScriptMaxBytes: 1000,
   diagnosticsErrors: 200,
   profileNameMaxChars: 40,
   versionVectorMaxDevices: 32,
@@ -46,17 +42,11 @@ export interface LimitNote {
 }
 
 export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
-  startupMirrorMaxChars: {
-    unit: 'chars',
-    reason:
-      'The startup mirror holds five short fields. A longer value was not written by this app, so the ' +
-      'boot script ignores it rather than spend first-paint time parsing it.',
-  },
   bootScriptMaxBytes: {
     unit: 'bytes',
     reason:
       'The early boot script is inlined in the page and runs before the first paint on every start. ' +
-      'It reads the mirror and sets a few attributes; anything larger means it has pulled in code it should not.',
+      'It reads one word and sets one attribute; anything larger means it has pulled in code it should not.',
   },
   diagnosticsErrors: {
     unit: 'entries',
@@ -117,8 +107,8 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   localMarkerMaxChars: {
     unit: 'chars',
     reason:
-      'The storage-health marker and the device-only choices are small JSON in localStorage. A longer value was not ' +
-      'written by this app, so it is held unread rather than parsed.',
+      'The storage-health marker is small JSON in localStorage. A longer value was not written by this app, so it is ' +
+      'held unread rather than parsed.',
   },
   storageHealthMaxProfiles: {
     unit: 'entries',

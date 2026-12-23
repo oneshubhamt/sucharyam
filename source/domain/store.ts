@@ -9,14 +9,13 @@
  */
 
 import type { ChangeNotice } from './change-notice.ts';
+import type { Theme } from './choices.ts';
 import type { DeviceId } from './device-id.ts';
-import type { DeviceOnly } from './device-only.ts';
 import type { Envelope } from './envelope.ts';
 import type { Held, KindDeclaration } from './kinds.ts';
 import type { LocalReading } from './local-marker.ts';
 import type { ProfileId } from './profile-id.ts';
 import type { SettingEntry, SettingKey, SettingValues } from './settings.ts';
-import type { StartupMirror } from './startup-mirror.ts';
 import type { StorageHealthMarker } from './storage-health.ts';
 import type { IsoDay, IsoInstant } from './time.ts';
 
@@ -152,6 +151,9 @@ export interface DeviceState {
   readonly held: number;
 }
 
+/** Whether the browser keeps this site's data until the person clears it (`navigator.storage.persist()`). */
+export type PersistenceState = 'granted' | 'refused' | 'unsupported' | 'not-asked';
+
 export interface DeviceStore {
   readonly device: DeviceId;
   readonly access: 'read-write' | 'read-only';
@@ -159,6 +161,8 @@ export interface DeviceStore {
   /** Adds a profile to the list and, if asked, makes it the active one, in one transaction. */
   addProfile(profile: ProfileId, makeActive: boolean): Promise<void>;
   setActive(profile: ProfileId): Promise<void>;
+  /** Asks the browser once to keep this site's data, and remembers its answer. It never fails: nothing of a person's hangs on it. */
+  ensurePersistence(): Promise<PersistenceState>;
   close(): void;
 }
 
@@ -185,12 +189,6 @@ export type Opening<S> =
   /** IndexedDB itself cannot be used here (a private window, a blocked site, an error). */
   | { readonly status: 'unavailable'; readonly why: string };
 
-/** What repairing the startup mirror did. */
-export type MirrorRepair = 'written' | 'kept' | 'held-newer' | 'unavailable';
-
-/** Whether the browser keeps this site's data until the person clears it (`navigator.storage.persist()`). */
-export type PersistenceState = 'granted' | 'refused' | 'unsupported' | 'not-asked';
-
 /** Everything the app needs from storage, implemented by `data/` and handed over by the composition root. */
 export interface StoragePort {
   openDevice(): Promise<Opening<DeviceStore>>;
@@ -198,11 +196,8 @@ export interface StoragePort {
   /** Creates a person's database whole, with their key, name and settings, in its one upgrade transaction; refuses one that exists. */
   createPerson(profile: ProfileId, device: DeviceId, first: FirstEntries): Promise<PersonStore>;
   readHealth(): LocalReading<StorageHealthMarker>;
-  /** Writes the mirror from the truth when it differs; a newer version's mirror is left untouched. */
-  repairMirror(mirror: StartupMirror): MirrorRepair;
-  readDeviceOnly(): LocalReading<DeviceOnly>;
-  /** Asks for persistent storage once per device, and remembers the answer. */
-  ensurePersistence(now: IsoInstant): Promise<PersistenceState>;
+  /** Keeps light or dark, if one was chosen, for the next page to open in. */
+  keepStartupTheme(theme: Theme): void;
   /** Listens for other tabs' changes; returns a function that stops listening. */
   onNotice(listener: (notice: ChangeNotice) => void): () => void;
 }

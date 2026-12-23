@@ -11,8 +11,7 @@ import { openDeviceDatabase } from './device-database.ts';
 import type { StorageEnvironment } from './environment.ts';
 import { Notices } from './notices.ts';
 import { createPersonDatabase, openPersonDatabase } from './person-database.ts';
-import { ensurePersistence, readDeviceOnly } from './persistence.ts';
-import { repairStartupMirror } from './startup-mirror.ts';
+import { keepStartupTheme } from './startup-theme.ts';
 import { readStorageHealth } from './storage-health.ts';
 
 export interface Storage extends StoragePort {
@@ -29,9 +28,9 @@ export function createStorage(environment: StorageEnvironment, kinds: readonly A
     openPerson: (profile, device) => openPersonDatabase(context, profile, device),
     createPerson: (profile, device, first) => createPersonDatabase(context, profile, device, first),
     readHealth: () => readStorageHealth(environment),
-    repairMirror: (mirror) => repairStartupMirror(mirror, environment.localStorage),
-    readDeviceOnly: () => readDeviceOnly(environment),
-    ensurePersistence: (now) => ensurePersistence(environment, now),
+    keepStartupTheme: (theme) => {
+      keepStartupTheme(theme, environment.localStorage);
+    },
     onNotice: (listener) => notices.listen(listener),
     close: () => {
       notices.close();

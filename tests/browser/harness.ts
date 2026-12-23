@@ -68,7 +68,7 @@ export interface Notes {
 }
 
 export interface Harness {
-  /** Makes a person as the app does: their database, their line in the device's list (active), the mirror. */
+  /** Makes a person as the app does: their database, their line in the device's list (active). */
   makePerson(person: NewPerson): Promise<string>;
   /** Runs one command through the person's session, which keeps it for undo. */
   run(profile: string, steps: readonly Step[]): Promise<Outcome>;
@@ -142,7 +142,7 @@ async function sessionFor(text: string): Promise<{ readonly person: PersonStore;
   if (name === null) throw new Error('The person has no name that can be read.');
   const opened = {
     person: opening.store,
-    session: new Session({ storage, person: opening.store, profile: { id: profile, name }, now: () => environment.now(), errors: new ErrorLog() }),
+    session: new Session({ storage, device: store, person: opening.store, profile: { id: profile, name }, now: () => environment.now(), errors: new ErrorLog() }),
   };
   sessions.set(profile, opened);
   return opened;

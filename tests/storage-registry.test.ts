@@ -2,8 +2,8 @@
  * Every place data lives is listed once, in `contracts/canonical-identities.ts` (DATA §2; Ayana's
  * storage registry test). This test reads every file of the app and fails on a storage name written
  * anywhere else: a store, index, database, localStorage key, channel or lock spelt out in the code, or
- * any `sucharyam` name. It also holds the list of the startup mirror's readers, so the mirror can never
- * become something the app reads as the truth.
+ * any `sucharyam` name. It also holds who may read the word for light or dark, so that it never becomes
+ * something the app takes for the truth.
  */
 
 import assert from 'node:assert/strict';
@@ -51,7 +51,7 @@ describe('the registry of storage names', () => {
       "transaction.objectStore('meta')",
       "store.index('occ')",
       "database.transaction(['profiles', 'device'], 'readonly')",
-      "localStorage.getItem('sucharyam.device-only')",
+      "localStorage.getItem('sucharyam.theme')",
       "new BroadcastChannel('changes')",
       "navigator.locks.request('sucharyam', work)",
       "indexedDB.open('sucharyam~prof_maa')",
@@ -66,7 +66,7 @@ describe('the registry of storage names', () => {
       'transaction.objectStore(STORES.meta)',
       'store.index(INDEXES.occurrence)',
       "database.transaction([STORES.profiles, STORES.device], 'readonly')",
-      'storage.getItem(LOCAL_STORAGE_KEYS.deviceOnly)',
+      'storage.getItem(LOCAL_STORAGE_KEYS.theme)',
       "'app.name': 'Sucharyam',",
     ]) {
       assert.deepEqual(findUnregisteredNames(clean), [], clean);
@@ -88,19 +88,13 @@ describe('the registry of storage names', () => {
     for (const lock of Object.keys(LOCKS)) assert.ok(data.includes(`LOCKS.${lock}`), lock);
     const worker = APP_FILES.filter((file) => file.startsWith('source/worker/')).map(read).join('\n');
     for (const cache of Object.keys(CACHES)) assert.ok(worker.includes(`CACHES.${cache}`), cache);
-    assert.ok(!boot.includes('LOCAL_STORAGE_KEYS'), 'the boot script reads the mirror through the data layer');
+    assert.ok(!boot.includes('LOCAL_STORAGE_KEYS'), 'the boot script reads its word through the data layer');
   });
 });
 
-describe('the startup mirror', () => {
-  /** The only files that may read the mirror: the boot script, for the first paint, and the data layer. */
-  const READERS = new Set(['source/boot.ts', 'source/data/startup-mirror.ts', 'source/domain/startup-mirror.ts']);
-
-  it('is read only by the early boot script for the first paint, and never as the truth', () => {
-    const readers = APP_FILES.filter((file) => /\b(?:readStartupMirror|decodeStartupMirror)\s*\(/u.test(read(file)));
-    assert.deepEqual(readers.filter((file) => !READERS.has(file)), []);
-    assert.ok(readers.includes('source/boot.ts'));
-    const repair = read('source/data/startup-mirror.ts');
-    assert.match(repair, /decodeStartupMirror\(stored\)\.status === 'newer'/u, "the repair reads it only to leave a newer version's mirror alone");
+describe('the word for light or dark', () => {
+  it('is read only by the early boot script, and never as the truth', () => {
+    const readers = APP_FILES.filter((file) => /\breadStartupTheme\s*\(/u.test(read(file)));
+    assert.deepEqual(readers.sort(), ['source/boot.ts', 'source/data/startup-theme.ts']);
   });
 });

@@ -19,12 +19,11 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
-import { decodeStartupMirror } from '../../source/domain/startup-mirror.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
 import { ENGINE } from './engine.ts';
 import type { NewPerson } from './harness.ts';
-import { journey, makePerson, openApp, openHarness, readMirror, rootOf, site, storedSettings } from './pages.ts';
+import { journey, makePerson, openApp, openHarness, rootOf, site, storedSettings } from './pages.ts';
 
 const hindi = wordsFor('hi');
 
@@ -83,7 +82,7 @@ async function databases(page: Page): Promise<readonly string[]> {
 // ── First run ─────────────────────────────────────────────────────────────────────────────────
 
 describe('first run', () => {
-  it('works by touch: हिंदी, then Simple, opens her Today, with the profile, settings and mirror saved', async () => {
+  it('works by touch: हिंदी, then Simple, opens her Today, with the profile and settings saved', async () => {
     await journey(
       async (context) => {
         const page = await openApp(context);
@@ -107,9 +106,6 @@ describe('first run', () => {
         assert.equal(await headingOf(page), 'आज');
         assert.equal(await page.locator('#family-door').textContent(), hindi['simple.family']);
 
-        const mirror = decodeStartupMirror(await readMirror(page));
-        assert.equal(mirror.status, 'read');
-        assert.deepEqual([mirror.mirror.presentation, mirror.mirror.lang, mirror.mirror.profile], ['simple', 'hi', root.profile]);
         const harness = await openHarness(context);
         const stored = await storedSettings(harness, root.profile);
         assert.deepEqual(
@@ -160,7 +156,6 @@ describe('first run', () => {
       assert.equal((await rootOf(page)).lang, 'en', 'back to the first paint');
       assert.equal(await focusedId(page), 'H1');
       assert.deepEqual(await databases(page), ['sucharyam'], "only the device's own database, with nobody in it");
-      assert.equal(await readMirror(page), null, 'no mirror is written');
       await page.reload();
       await page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined);
       assert.equal((await rootOf(page)).start, 'first-run', 'still a first run');
@@ -403,7 +398,7 @@ describe('the day', () => {
 // ── Settings ──────────────────────────────────────────────────────────────────────────────────
 
 describe('settings', () => {
-  it('shows a change at once, saves it, and the mirror follows; Undo puts it back', async () => {
+  it('shows a change at once and saves it; Undo puts it back', async () => {
     await journey(async (context) => {
       const { page, profile } = await openAs(context, OWNER, '#/settings');
       await waitForScreen(page, 'settings');
@@ -413,8 +408,6 @@ describe('settings', () => {
       assert.equal(await page.locator('nav.tabs a').first().textContent(), 'आज', 'the tab bar speaks Hindi too');
       // The change shows before it is saved; the undo line comes once it is.
       await page.waitForSelector('#undo');
-      const mirror = decodeStartupMirror(await readMirror(page));
-      assert.ok(mirror.status === 'read' && mirror.mirror.lang === 'hi', 'the mirror follows');
       assert.equal(await page.locator('#undo').textContent(), hindi['undo.button']);
       await page.click('#undo');
       await page.waitForFunction(() => document.documentElement.lang === 'en');

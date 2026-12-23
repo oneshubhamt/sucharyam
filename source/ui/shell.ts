@@ -24,7 +24,6 @@ import type { StartNotice } from '../app/start-up.ts';
 import type { Updates } from '../app/updates.ts';
 import type { ProfileEntry } from '../domain/profile.ts';
 import type { SettingValues } from '../domain/settings.ts';
-import type { MirrorStatus } from '../domain/startup-mirror.ts';
 import type { Command } from '../domain/store.ts';
 import type { StudyReading } from '../domain/study-setup.ts';
 import type { IsoDay } from '../domain/time.ts';
@@ -47,8 +46,6 @@ export interface ShellParts {
   readonly container: HTMLElement;
   readonly session: Session;
   readonly profile: ProfileEntry;
-  /** What reading the startup mirror found, kept on the page for diagnostics. */
-  readonly mirror: MirrorStatus;
   readonly notices: readonly StartNotice[];
   /** Says when a new version is ready, and moves to it when asked. */
   readonly updates: Updates;
@@ -217,7 +214,7 @@ export class AppShell {
   }
 
   private applyLook(): void {
-    applyFirstPaint(this.parts.page, paintFromSettings(this.settings, this.parts.profile.id, this.parts.mirror));
+    applyFirstPaint(this.parts.page, paintFromSettings(this.settings, this.parts.profile.id));
     applyThemeColour(this.settings.theme);
   }
 

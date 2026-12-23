@@ -8,10 +8,11 @@
 import type { DeviceSelfDescription } from '../domain/device-id.ts';
 import { hex, type Bytes } from '../domain/sealed.ts';
 
-/** The part of `localStorage` the app uses. Either call may throw (storage blocked, quota full). */
+/** The part of `localStorage` the app uses. Any call may throw (storage blocked, quota full). */
 export interface LocalStore {
   getItem(key: string): string | null;
   setItem(key: string, value: string): void;
+  removeItem(key: string): void;
 }
 
 /** Runs work alone under a name: the part of `navigator.locks` the data layer uses. */
@@ -79,6 +80,9 @@ const BROWSER_LOCAL_STORE: LocalStore = {
   getItem: (key) => localStorage.getItem(key),
   setItem: (key, value) => {
     localStorage.setItem(key, value);
+  },
+  removeItem: (key) => {
+    localStorage.removeItem(key);
   },
 };
 

@@ -245,9 +245,7 @@ describe('the data architecture and the canonical identities', () => {
 describe('the format ledger', () => {
   const ledger: FormatLedger = FORMAT_LEDGER;
   const entries: readonly (readonly [string, FormatEntry])[] = [
-    ['startupMirror', ledger.startupMirror],
     ['storageHealth', ledger.storageHealth],
-    ['deviceOnly', ledger.deviceOnly],
     ['changeNotice', ledger.changeNotice],
     ...Object.entries(ledger.layouts),
     ...Object.entries(ledger.kinds),

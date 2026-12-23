@@ -46,7 +46,7 @@ export const DATA_ARCHITECTURE = {
   device: {
     class: 'device-only',
     home: { in: 'indexeddb', database: 'device', store: 'device' },
-    holds: 'The active profile and the device id',
+    holds: "The active profile, the device id, and the browser's answer when asked to keep the data",
   },
   records: {
     class: 'canonical',
@@ -68,15 +68,10 @@ export const DATA_ARCHITECTURE = {
     home: { in: 'indexeddb', database: 'person', store: 'meta' },
     holds: "The person's key, which the browser uses but hands to no script, whose database this is, and this device's change counter",
   },
-  startupMirror: {
+  theme: {
     class: 'device-only',
-    home: { in: 'localStorage', key: 'startupMirror' },
-    holds: 'A disposable copy of theme, language, scale, presentation and active profile, for the first paint',
-  },
-  deviceOnly: {
-    class: 'device-only',
-    home: { in: 'localStorage', key: 'deviceOnly' },
-    holds: 'Hints seen and permissions asked on this device',
+    home: { in: 'localStorage', key: 'theme' },
+    holds: 'Light or dark, if the person chose one, so that the page opens without a flash',
   },
   storageHealth: {
     class: 'operational',

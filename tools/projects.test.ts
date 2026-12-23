@@ -13,11 +13,11 @@ import {
 describe('home projects', () => {
   it('gives each kind of file the project for its environment', () => {
     const cases: readonly (readonly [string, ProjectId | null])[] = [
-      ['source/domain/startup-mirror.ts', 'pure'],
+      ['source/domain/markers.ts', 'pure'],
       ['source/core/rules.ts', 'pure'],
       ['content/foods.ts', 'pure'],
       ['contracts/format-ledger.ts', 'pure'],
-      ['source/data/startup-mirror.ts', 'browser'],
+      ['source/data/startup-theme.ts', 'browser'],
       ['source/ui/shell.ts', 'browser'],
       ['source/app/today.ts', 'browser'],
       ['source/boot.ts', 'browser'],

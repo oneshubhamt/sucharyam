@@ -85,10 +85,8 @@ export const CACHES = {
 } as const satisfies Readonly<Record<string, string>>;
 
 export const LOCAL_STORAGE_KEYS = {
-  /** Theme, language, scale, presentation and active profile, for a first paint with no flash. */
-  startupMirror: 'sucharyam.startup-mirror',
-  /** Choices that belong to this device only: hints seen, permissions asked. */
-  deviceOnly: 'sucharyam.device-only',
+  /** `light` or `dark`, if the person chose one: a page can read nothing else before its first paint. */
+  theme: 'sucharyam.theme',
   /** When data was last saved here: the engine's recovery marker (DATA §2). */
   storageHealth: 'sucharyam.storage-health',
 } as const satisfies Readonly<Record<string, string>>;

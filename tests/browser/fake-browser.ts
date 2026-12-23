@@ -26,6 +26,11 @@ export class MemoryLocalStore implements LocalStore {
     if (this.full) throw new DOMException('Storage is full.', 'QuotaExceededError');
     this.values.set(key, value);
   }
+
+  removeItem(key: string): void {
+    if (this.blocked) throw new DOMException('Storage is blocked.', 'SecurityError');
+    this.values.delete(key);
+  }
 }
 
 /** A clock that moves only when told. */

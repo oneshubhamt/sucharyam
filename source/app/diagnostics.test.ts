@@ -24,8 +24,6 @@ describe('copy diagnostics', () => {
       release: 'unreleased',
       at: browser.clock.now,
       start: 'ready',
-      mirror: 'read',
-      mirrorRepair: 'kept',
       device: { type: 'iphone', browser: 'safari' },
       access: person.access,
       persistence: 'granted',

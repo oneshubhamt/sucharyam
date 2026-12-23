@@ -26,7 +26,7 @@ function setup(code: string, operationDay = '', logs: readonly string[] = []): S
 async function open(): Promise<{ readonly opened: Opened; readonly session: Session }> {
   const opened = await withPerson(KINDS);
   const profile = { id: opened.profile, name: 'Me' };
-  return { opened, session: new Session({ storage: opened.storage, person: opened.person, profile, now: () => opened.browser.clock.now, errors: new ErrorLog() }) };
+  return { opened, session: new Session({ storage: opened.storage, device: opened.device, person: opened.person, profile, now: () => opened.browser.clock.now, errors: new ErrorLog() }) };
 }
 
 describe('the study setup', () => {

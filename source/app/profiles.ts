@@ -1,6 +1,6 @@
 /**
  * Making a profile (PLAN §5): its random id, its own database created whole with its key, name and
- * settings, then its line in the device's list, made active, and the mirror written from the truth. The
+ * settings, then its line in the device's list, made active. The
  * database comes first: if adding the line fails, an unlisted database is left, which the device list does
  * not show and nothing reads; never a listed person with no database.
  *
@@ -13,9 +13,8 @@ import { latestOf } from '../domain/envelope.ts';
 import { PROFILE, type ProfileEntry } from '../domain/profile.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
 import type { SettingValues } from '../domain/settings.ts';
-import type { DeviceStore, MirrorRepair, PersonStore, ReadTx, StoragePort } from '../domain/store.ts';
+import type { DeviceStore, PersonStore, ReadTx, StoragePort } from '../domain/store.ts';
 import { instantText, type TimeZoneId } from '../domain/time.ts';
-import { mirrorFrom } from './mirror.ts';
 
 export interface NewProfile {
   readonly name: string;
@@ -30,7 +29,6 @@ export interface NewProfile {
 export interface MadeProfile {
   readonly profile: ProfileEntry;
   readonly person: PersonStore;
-  readonly mirror: MirrorRepair;
 }
 
 /** The person's name as stored: `null` if there is none that can be read, and `held` if there is one that cannot. */
@@ -56,5 +54,6 @@ export async function createProfile(
   };
   const person = await storage.createPerson(id, device.device, { name: input.name, settings, at: instantText(made) });
   await device.addProfile(id, true);
-  return { profile: { id, name: input.name }, person, mirror: storage.repairMirror(mirrorFrom(settings, id)) };
+  storage.keepStartupTheme(settings.theme);
+  return { profile: { id, name: input.name }, person };
 }

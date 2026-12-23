@@ -1,11 +1,10 @@
 /**
- * Making a profile (PLAN §5): its database first, whole, then its line on the device, then the mirror.
+ * Making a profile (PLAN §5): its database first, whole, then its line on the device.
  */
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
-import { decodeStartupMirror } from '../domain/startup-mirror.ts';
 import { StorageRefused } from '../domain/store.ts';
 import { timeZoneOf } from '../domain/time.ts';
 import { createStorage } from '../data/storage.ts';
@@ -17,7 +16,7 @@ const RANDOM = '3f9c2b1e7a604d1c8e5b2f90a1c3d4e6';
 const KOLKATA = timeZoneOf('Asia/Kolkata');
 
 describe('making a profile', () => {
-  it('creates the database with the name and settings, lists the profile as active, and writes the mirror', async () => {
+  it('creates the database with the name and settings, and lists the profile as active', async () => {
     const browser = new FakeBrowser();
     const storage = createStorage(browser.tab());
     const opening = await storage.openDevice();
@@ -29,10 +28,7 @@ describe('making a profile', () => {
     assert.equal(state.active, made.profile.id);
     assert.deepEqual(state.profiles, [made.profile.id]);
     assert.equal((await made.person.read((tx) => tx.setting('presentation')))?.value, 'simple');
-    const mirror = decodeStartupMirror(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.startupMirror));
-    assert.ok(mirror.status === 'read');
-    assert.deepEqual(mirror.mirror, { v: 1, theme: 'auto', lang: 'hi', scale: 1.375, presentation: 'simple', profile: made.profile.id });
-    assert.equal(made.mirror, 'written');
+    assert.equal(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.theme), null, 'a page that follows the device needs no telling');
   });
 
   it('refuses a name it cannot keep before anything is made', async () => {

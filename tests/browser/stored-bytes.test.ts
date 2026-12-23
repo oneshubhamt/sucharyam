@@ -78,8 +78,9 @@ describe('the stored bytes', () => {
       assert.ok(device.length > 0);
       const bookkeeping = [`${DATABASES.device.name} device`, `${person} meta`, `localStorage ${LOCAL_STORAGE_KEYS.storageHealth}`];
       assert.deepEqual(found(stored, device).filter((where) => !bookkeeping.includes(where)), []);
-      // The look is readable in the startup mirror, for the first paint, and nowhere else.
-      for (const look of ['dark', '1.375', '"hi"', 'simple']) assert.deepEqual(found(stored, look), [`localStorage ${LOCAL_STORAGE_KEYS.startupMirror}`], look);
+      // Of the look, one word can be read, so that the page opens in it.
+      assert.deepEqual(found(stored, 'dark'), [`localStorage ${LOCAL_STORAGE_KEYS.theme}`]);
+      for (const look of ['1.375', '"hi"', 'simple']) assert.deepEqual(found(stored, look), [], look);
       // Of a setting, only which it is.
       for (const key of SETTING_KEYS) assert.ok(found(stored, key).includes(`${person} settings`), key);
 

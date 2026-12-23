@@ -1,7 +1,9 @@
 /**
- * The device's own database, `sucharyam` (DATA §2): which people are on this device, the active one and the
- * device id. It is not encrypted, so it names nobody: a person is their random id here (SECURITY §3). It is created at the first start, with its stores and this installation's device id in the same
- * upgrade transaction; afterwards a missing device id means the database is damaged.
+ * The device's own database, `sucharyam` (DATA §2): which people are on this device, the active one, the
+ * device id, and whether the browser agreed to keep the data. It is not encrypted, so it names nobody: a
+ * person is their random id here (SECURITY §3). It is created at the first start, with its stores and this
+ * installation's device id in the same upgrade transaction; afterwards a missing device id means the database
+ * is damaged.
  */
 
 import { DATABASES, LOCKS, STORES } from '../../contracts/canonical-identities.ts';
@@ -11,12 +13,15 @@ import {
   readActiveMarker,
   readDeviceMarker,
   readListedProfile,
+  readPersistenceMarker,
   type ActiveMarker,
   type DeviceMarker,
   type ListedProfile,
+  type PersistenceMarker,
 } from '../domain/markers.ts';
+import type { Reading } from '../domain/kinds.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
-import { StorageRefused, type DeviceState, type DeviceStore, type Opening } from '../domain/store.ts';
+import { StorageRefused, type DeviceState, type DeviceStore, type Opening, type PersistenceState } from '../domain/store.ts';
 import { instantText } from '../domain/time.ts';
 import type { StorageEnvironment } from './environment.ts';
 import {
@@ -105,10 +110,40 @@ class IdbDeviceStore implements DeviceStore {
     });
   }
 
+  async ensurePersistence(): Promise<PersistenceState> {
+    const remembered = await this.persistenceAnswer().catch(() => null);
+    if (remembered?.status === 'read') return remembered.entry.granted ? 'granted' : 'refused';
+    const manager = this.environment.persistence;
+    if (manager === null) return 'unsupported';
+    let granted: boolean;
+    try {
+      granted = (await manager.persisted()) || (await manager.persist());
+    } catch {
+      return 'unsupported';
+    }
+    // An answer written by a newer version is left as it is.
+    if (remembered?.status !== 'held' || remembered.held.why !== 'newer-format') {
+      const at = instantText(this.environment.now());
+      const marker: PersistenceMarker = { key: 'persistence', v: FORMAT_LEDGER.markers.persistence.current, granted, at };
+      await this.write((transaction) => {
+        transaction.objectStore(STORES.device).put(marker);
+      }).catch(() => {
+        // Not remembered: it is asked again next time, which is harmless.
+      });
+    }
+    return granted ? 'granted' : 'refused';
+  }
+
   close(): void {
     if (this.closed) return;
     this.closed = true;
     this.database.close();
+  }
+
+  private async persistenceAnswer(): Promise<Reading<PersistenceMarker>> {
+    this.assertOpen();
+    const transaction = this.database.transaction(STORES.device, 'readonly');
+    return readPersistenceMarker(await readOne(transaction.objectStore(STORES.device), 'persistence'));
   }
 
   private activeMarker(profile: ProfileId): ActiveMarker {
