@@ -1108,6 +1108,7 @@ button.row:focus-visible {
 .figure-picture { display: block; inline-size: 100%; aspect-ratio: 1; max-block-size: 24rem; }
 .figure-player .figure-picture { touch-action: pan-y; cursor: grab; }
 .figure-nearer { position: absolute; inset-block-start: var(--space-2); inset-inline-end: var(--space-2); inline-size: min(45%, 17rem); aspect-ratio: 3 / 2; border: 1.5px solid var(--control-line); border-radius: var(--radius-md); background: var(--surface); pointer-events: none; }
+.figure-nearer.at-left { inset-inline: var(--space-2) auto; }
 .figure-nearer[hidden] { display: none; }
 .figure-words { color: var(--ink-muted); }
 .figure-toggle { position: absolute; inset-block-end: 0; inset-inline-end: 0; }

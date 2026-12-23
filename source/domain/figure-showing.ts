@@ -60,6 +60,8 @@ export interface Nearer {
   readonly shift: Point;
   readonly tall: number;
   readonly view: View;
+  /** Which upper corner it is in, where the right one would hide what moves; in a mirror, the other. */
+  readonly corner?: 'left';
 }
 
 /** How far a picture may be turned and tilted, in degrees. Without `yaw` it turns all the way round. */

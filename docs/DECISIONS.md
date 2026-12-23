@@ -142,7 +142,8 @@ Newest last. Reversals are marked.
 | 23 Dec 2026 | **Nothing of Z-Anatomy's in the app** (owner asked for a way without permissions; session): BodyParts3D 3.0 has the muscles 4.0 lacks, for credit alone; the rest is made from published anatomy, never traced. This replaces its use set on 16 Dec. |
 | 23 Dec 2026 | **`localStorage` is only for emergencies; data belongs in IndexedDB** (owner). The startup copy of the look is gone, and whether the browser agreed to keep the data moves to the device's database. One word stays, `light` or `dark`, so that the page opens without a flash (owner); so does the marker that says data was saved here, which must sit outside IndexedDB to be of use (session). This reverses "keep the `localStorage` startup copy" of 7 Dec. |
 | 23 Dec 2026 | **How the encryption was built** (session; [SECURITY §3](SECURITY.md)): the version stamp and the time are encrypted too; the person's name moves into their own database; the codes are 12 bytes, not 32, and there is no index of kind and day together, so that a year stays within its 5 MB; a kind says its longest answer, since padding alone still gave some answers away. |
-| 23 Dec 2026 | **The anatomical man is approved standing still** (owner): "looks fine", with any further corrections to come later. The owner will show him to the owner's sister. How far he goes next is asked in the [LEDGER](LEDGER.md), item 31. |
+| 23 Dec 2026 | **The anatomical man is approved standing still** (owner): "looks fine", with any further corrections to come later. The owner will show him to the owner's sister. |
+| 23 Dec 2026 | **The study's app comes first** (owner): finish the figure in Simple, then the exercise screens, then the rest of the study's app; the anatomical man, food and whatever else can wait come after it. |
 
 ### Open
 

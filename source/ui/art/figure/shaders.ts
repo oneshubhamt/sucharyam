@@ -5,14 +5,14 @@
  */
 
 /** The most bones a body may have, and the most rounded sticks the contact shadow is worked out from. */
-export const MAX_BONES = 70;
+export const MAX_BONES = 73;
 export const MAX_STICKS = 26;
 
 export const VERTEX = `#version 300 es
 precision highp float;
 in vec3 position, normal, shading;
 in vec4 boneIds, boneWeights;
-in vec2 glow;
+in vec4 working, helping;
 in float trim, full;
 uniform vec4 bones[${String(MAX_BONES * 3)}];
 uniform mat4 camera;
@@ -20,7 +20,8 @@ uniform vec4 heat;
 uniform vec2 pixel;
 uniform float hips, grow, lined, back;
 out vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
-out vec2 vGlow, vHeat, vScreen;
+out vec4 vWorking, vHelping;
+out vec2 vHeat, vScreen;
 out float vTrim, vFull, vLeft, vLeg;
 void main() {
   ivec4 b = ivec4(boneIds) * 3;
@@ -42,7 +43,8 @@ void main() {
   }
   vModel = position;
   vModelNormal = normal;
-  vGlow = glow;
+  vWorking = working;
+  vHelping = helping;
   vTrim = trim;
   vFull = full;
   vLeft = smoothstep(-1., 1., position.x);
@@ -54,7 +56,8 @@ void main() {
 export const FRAGMENT = `#version 300 es
 precision highp float;
 in vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
-in vec2 vGlow, vHeat, vScreen;
+in vec4 vWorking, vHelping;
+in vec2 vHeat, vScreen;
 in float vTrim, vFull, vLeft, vLeg;
 out vec4 colour;
 
@@ -102,6 +105,16 @@ float shadowAt(vec3 q) {
   return 1. - open;
 }
 
+float most(vec4 v) { return max(max(v.x, v.y), max(v.z, v.w)); }
+
+/** How warm a point is: as the muscle that lies there most, with a paler line where two that are lit meet, so that each keeps its own shape. */
+float warmthAt() {
+  vec4 all_ = max(vWorking, vHelping);
+  float first = most(all_), second = most(all_ - step(first, all_) * 9.);
+  float warm = max(most(vWorking) * vHeat.x, most(vHelping) * vHeat.y * help);
+  return smoothstep(.03, .88, warm) * mix(.22, 1., smoothstep(.0, .55, first - max(second, 0.)));
+}
+
 void drawCloth(float trim) {
   if (band.w > 0.) both(band.rgb, band.rgb * .84, 1. - smoothstep(band.w - .10, band.w + .10, trim));
   if (placket.w > 0. && vModelNormal.z > .2) { // the short opening at the neck
@@ -110,8 +123,7 @@ void drawCloth(float trim) {
     both(band.rgb * .66, band.rgb * .6, (1. - smoothstep(.05, .05 + edge, x)) * step(1.3, y));
   }
   if (warmed > 0.) { // a working muscle warms the cloth over it, mixed as light mixes, so blue or green cloth does not turn it to mud
-    float over = 1. - (1. - vGlow.x * vHeat.x) * (1. - vGlow.y * vHeat.y * help);
-    float a = smoothstep(.03, .88, over);
+    float a = warmthAt();
     vec3 gold = workColour * workColour;
     light = sqrt(mix(light * light, gold, a * .80));
     dark = sqrt(mix(dark * dark, gold * .66, a * .78));

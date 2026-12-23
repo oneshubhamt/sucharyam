@@ -164,7 +164,8 @@ export function personOf(id: PersonId, shape: PersonShape, bones: readonly Bone[
     stands('foot', { turn: foot, at: at('ankle') });
     stands('toes', { turn: foot, at: at('toes') });
     stands('clavicle', { turn: LEVEL, at: at('clavicle') });
-    stands('upperArm', { turn: turnedTo(DOWN, from('shoulder', 'elbow'), from('elbow', 'wrist')), at: at('shoulder') });
+    const upperArm: Rest = { turn: turnedTo(DOWN, from('shoulder', 'elbow'), from('elbow', 'wrist')), at: at('shoulder') };
+    for (const part of ['upperArm', 'upperArmNear', 'upperArmMid'] as const) stands(part, upperArm);
     for (const part of ['forearm', 'forearmNear', 'forearmMid'] as const) stands(part, forearm);
     stands('hand', { turn: hand, at: at('wrist') });
     stands('fingers', { turn: LEVEL, at: at('knuckles') });
@@ -235,6 +236,13 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
     const carrier = segment(parent);
     return { turn: compose(carrier.turn, own), at: add(carrier.at, apply(carrier.turn, subtract(restOf(id).at, restOf(parent).at))) };
   };
+  /** The near end of a limb: it goes where the limb points, but does not turn about the limb's length with its far end. */
+  const swungWith = (parent: SegmentId, id: SegmentId, next: SegmentId): Now => {
+    const [before, moved] = [segment(parent), segment(id)];
+    const along = subtract(restOf(next).at, restOf(id).at);
+    return { turn: compose(carry(apply(before.turn, along), apply(moved.turn, along)), before.turn), at: moved.at };
+  };
+  const halfWay = (near: SegmentId, far: SegmentId): Now => ({ turn: between(segment(near).turn, segment(far).turn, 0.5), at: segment(far).at });
   const middle = (id: MiddleSegment): Now => {
     const { at, turn } = frame.trunk;
     const joint = { pelvis: at.pelvis, waist: at.waist, chest: at.ribs, neck: at.neck, head: at.skull }[id];
@@ -266,16 +274,16 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
       }
       case 'upperArm':
         return { turn: since(id, arm.turn.upperArm), at: onArm(arm.at.shoulder) };
+      case 'upperArmNear':
+        return swungWith('chest', `${side}.upperArm`, `${side}.forearm`);
+      case 'upperArmMid':
+        return halfWay(`${side}.upperArmNear`, `${side}.upperArm`);
       case 'forearm':
         return { turn: since(id, arm.turn.forearm), at: onArm(arm.at.elbow) };
       case 'forearmNear':
-      case 'forearmMid': {
-        const upper = segment(`${side}.upperArm`);
-        const fore = segment(`${side}.forearm`);
-        const along = subtract(restOf(`${side}.hand`).at, restOf(id).at);
-        const near = compose(carry(apply(upper.turn, along), apply(fore.turn, along)), upper.turn);
-        return { turn: part === 'forearmNear' ? near : between(near, fore.turn, 0.5), at: fore.at };
-      }
+        return swungWith(`${side}.upperArm`, `${side}.forearm`, `${side}.hand`);
+      case 'forearmMid':
+        return halfWay(`${side}.forearmNear`, `${side}.forearm`);
       case 'hand':
         return { turn: since(id, arm.turn.hand), at: onArm(arm.at.wrist) };
       case 'fingers':

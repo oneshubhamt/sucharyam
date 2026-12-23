@@ -1,6 +1,6 @@
 /** What several movements share: how a body lies on its back, and what then bears its weight. */
 
-import { SIDES, type Side } from '../../source/domain/figure.ts';
+import { SIDES, type LimbAngle, type Side } from '../../source/domain/figure.ts';
 import type { Freedom } from '../../source/domain/figure-showing.ts';
 import type { Bearing, Contact, PoseSpec, SidePart, SupportId } from './movement.ts';
 
@@ -12,6 +12,12 @@ export const onBothSides = (make: (side: Side) => Contact): readonly Contact[] =
 
 export const FLAT_HAND = ['hand.heel', 'fingers'] as const;
 export const FLAT_FOOT = ['heel', 'ball'] as const;
+
+/**
+ * Arms that hang at ease: rolled a little inward with a soft elbow, so that the forearm hangs straight down
+ * from it, the palm to the thigh. How far out they hang is found for each person.
+ */
+export const ARMS_HANG = { 'shoulder.flex': 8, 'shoulder.rotate': -45, 'elbow.flex': 18, 'forearm.turn': 25 } as const satisfies Partial<Record<LimbAngle, number>>;
 
 /** Lying on the back: head, upper back and both whole arms bear weight, whatever the legs do. */
 export const BACK_BEARS: readonly Bearing<never>[] = [

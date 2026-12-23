@@ -15,6 +15,8 @@ export const LIMITS = {
   soft: 2,
   hard: 0.5,
   shirt: 1,
+  /** And an upper arm, which below the armpit rests on the side of the chest: both give. */
+  armpit: 2,
   /** What share of its own width a limb may gain or lose as it bends; and at the wrist itself, where a hand bent well back folds it. */
   width: 0.15,
   wrist: 0.25,

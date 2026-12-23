@@ -17,6 +17,9 @@ export type LimbSegment =
   | 'toes'
   | 'clavicle'
   | 'upperArm'
+  /** The upper arm where it does not turn about its own length with the elbow (at the shoulder), and where it half does. */
+  | 'upperArmNear'
+  | 'upperArmMid'
   | 'forearm'
   /** The forearm where it does not turn with the hand (at the elbow), and where it half does. */
   | 'forearmNear'

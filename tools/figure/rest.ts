@@ -88,8 +88,8 @@ export function buriedFaults(stage: Stage, count: number): Faults {
   const body = surfaceOf(person, (point) => armsShare(point) < ARMS);
   const bodyCorners = [...new Set(body.flat())];
   // Every other point is plenty.
-  const arms = bareArms(person).map(([name, points]) => ({ name, points: points.filter((_, index) => index % 2 === 0) }));
-  const skin = arms.flatMap(({ points }) => points);
+  const arms = bareArms(person).map(({ side, name, gives, points }) => ({ name: `${side} ${name}`, gives, points: points.filter((_, index) => index % 2 === 0) }));
+  const skin = arms.flatMap(({ points, gives }) => points.map((point) => ({ point, gives })));
   return moments(stage, count).flatMap((seconds) => {
     const posed = posedAt(stage, seconds);
     const now = new Map(bodyCorners.map((point) => [point, posed.point(point.of, point.index)]));
@@ -97,16 +97,16 @@ export function buriedFaults(stage: Stage, count: number): Faults {
     const surface = body.map(([a, b, c]): Triangle => [at(a), at(b), at(c)]);
     const { pelvis, neck } = posed.frame.trunk.at;
     const spine = unit(subtract(neck, pelvis));
-    /** A little further out from the spine: the shirt gives by so much. */
-    const pressed = (point: Vec): Vec => {
+    /** A little further out from the spine: the shirt and the flesh give by so much. */
+    const pressed = (point: Vec, gives: number): Vec => {
       const from = subtract(point, pelvis);
-      return add(point, scale(unit(subtract(from, scale(spine, dot(from, spine)))), LIMITS.shirt));
+      return add(point, scale(unit(subtract(from, scale(spine, dot(from, spine)))), gives));
     };
-    const skinAt = skin.map(({ of, index }) => posed.point(of, index));
+    const skinAt = skin.map(({ point: { of, index } }) => posed.point(of, index));
     const inside = [
-      { what: 'the body or its clothes', is: insideOf(surface, skinAt.map(pressed)) },
+      { what: 'the body or its clothes', is: insideOf(surface, skinAt.map((point, index) => pressed(point, skin[index]?.gives ?? 0))) },
       { what: 'a thing', is: skinAt.map((point) => things.some((thing) => isDeepIn(thing, point))) },
-    ].map(({ what, is }) => ({ what, points: new Set(skin.filter((_, index) => is[index] === true)) }));
+    ].map(({ what, is }) => ({ what, points: new Set(skin.filter((_, index) => is[index] === true).map(({ point }) => point)) }));
     return arms.flatMap(({ name, points }) =>
       inside.flatMap(({ what, points: hidden }) => {
         const share = points.filter((point) => hidden.has(point)).length / points.length;

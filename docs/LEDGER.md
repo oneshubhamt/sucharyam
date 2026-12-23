@@ -38,13 +38,13 @@
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
 | 30 | **Try the encrypted app on a real iPhone:** does it open quickly, and what happens after the phone is restored from a backup? The records may come back without their key; the app should then stop and say so | You, with an iPhone that can be restored | Once the app is online (item 12) | The pilot |
-| 29 | **Three questions about the knee:** does it bend rightly? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | Your sister | With 18; the bend only if the figure is to move (31) | Detailed is offered in the app |
-| 31 | **How far should the anatomical figure go?** Standing still, a man and a woman, turning, with the working muscles lit (recommended for now); or moving through every exercise, which is far more work ([ANATOMY §7](ANATOMY.md)) | You | Now; nothing waits for it | More work on Detailed |
+| 29 | **Three questions about the knee:** does it bend rightly? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | Your sister | With 18; the bend when he is taken up again | Detailed is offered in the app |
 
 ## Done
 
 | Date | What | Outcome |
 |---|---|---|
+| 23 Dec 2026 | How far the anatomical figure should go (was item 31) | Later: the study's app comes first ([ANATOMY §7](ANATOMY.md)) |
 | 23 Dec 2026 | The corrected man standing still (was item 15) | You said he looks fine; any further corrections will come later. Your sister's check is item 18 |
 | 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |
 | 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked eight muscles, found on 23 Dec; the corrected man is the line above* |

@@ -1,6 +1,6 @@
 import { SIDES, type LimbAngle } from '../../source/domain/figure.ts';
 import { movement, type PoseSpec } from './movement.ts';
-import { FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
+import { ARMS_HANG, FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
 
 type Arms = Readonly<Partial<Record<LimbAngle, number>>>;
 const OFF_THE_SEAT = ['rising', 'nearly up', 'standing', 'starting down', 'lowering'] as const;
@@ -22,8 +22,6 @@ function sitToStand(withHands: boolean) {
   const pushing = { 'shoulder.flex': -10, 'shoulder.abduct': 20, 'elbow.flex': 40 };
   const [arms, up] = withHands ? [pushing, pushing] : [inFront(58), inFront(50)];
   const holding = withHands ? 1 : 0;
-  /** The hands come off the arm rests forward, and hang just in front of them. */
-  const hanging = withHands ? { 'shoulder.flex': 10, 'elbow.flex': 16 } : { 'elbow.flex': 10 };
   const leaning = flatFooted(87, 15, 34, 9, arms);
   const rising = withHands ? flatFooted(54, 18, 34, 8, arms) : flatFooted(54, 20, 38, 8, arms);
   const nearlyUp = (tilt: number): PoseSpec => (withHands ? flatFooted(32, 12, 28, 6, up) : flatFooted(16, 6, tilt, 4, up));
@@ -35,7 +33,7 @@ function sitToStand(withHands: boolean) {
       { name: 'leaning', travel: 1.2, hold: 0.25, effort: 0.6, hands: holding, pose: leaning },
       { name: 'rising', travel: 1.5, hold: 0, effort: 0.7, hands: holding, seated: 0, pose: rising },
       { name: 'nearly up', travel: 1.2, hold: 0, effort: 0.6, hands: holding, seated: 0, pose: nearlyUp(12) },
-      { name: 'standing', travel: withHands ? 1.3 : 1, hold: 1.3, effort: 0, hands: 0, seated: 0, pose: { both: { 'hip.abduct': 2, 'shoulder.abduct': 9, ...hanging } } },
+      { name: 'standing', travel: withHands ? 1.3 : 1, hold: 1.3, effort: 0, hands: 0, seated: 0, pose: { both: { 'hip.abduct': 2, ...ARMS_HANG } } },
       { name: 'starting down', travel: withHands ? 1.5 : 1, hold: withHands ? 0.4 : 0, effort: 0.6, hands: holding, seated: 0, pose: nearlyUp(13) },
       { name: 'lowering', travel: 1.5, hold: 0, effort: 0.7, hands: holding, seated: 0, pose: rising },
       { name: 'sitting', travel: 1.6, hold: 0.1, effort: 0.6, hands: holding, pose: leaning },

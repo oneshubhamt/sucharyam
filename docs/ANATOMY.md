@@ -113,7 +113,7 @@ The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's point
 | Raising the arm | Large | The shoulder blade glides and turns, and muscles slide under one another |
 | The back bending, then every exercise | Largest | Each joint must hold in every combination |
 
-**Recommended (session; the owner decides, LEDGER item 31):** make the first two, and stop there for now. The clothed person shows how an exercise is done; the still anatomical figure beside it shows which muscles do the work, and serves the gym's muscle map (package 1.6). Movement in Detailed then waits for phase 4 or 5.
+**All of it waits until the study's app is built** (owner, 23 Dec 2026). Recommended then (session): the first two steps, and movement not before phase 4. The clothed person shows how an exercise is done; the still anatomical figure beside it shows which muscles do the work, and serves the gym's muscle map (package 1.6).
 
 If he is to move, in this order:
 

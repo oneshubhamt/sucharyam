@@ -10,8 +10,10 @@ import { outward } from '../../../core/motion/skeleton.ts';
 import { add, apply, axis, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
+import { MUSCLE_IDS } from '../../../domain/muscles.ts';
 import type { Shades } from '../../../domain/figure-showing.ts';
 import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, colourOf, type Look, type Working } from './looks.ts';
+import { LANE, LANES } from './lanes.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
 /** Something that stands or lies about the person. */
@@ -123,7 +125,8 @@ interface Sent {
   readonly shape: WebGLVertexArrayObject;
   readonly points: number;
   readonly corners: number;
-  readonly glow: WebGLBuffer | null;
+  /** How much of the muscles that work, and of those that help, lies beneath each point: a number for each lane. */
+  readonly glow: readonly [working: WebGLBuffer | null, helping: WebGLBuffer | null];
   /** The muscles its glow was last worked out for. */
   glowing: Working | null;
 }
@@ -214,7 +217,8 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     column('boneWeights', mesh.boneWeights, 4, [1, 0, 0, 0], mesh.boneWeights !== undefined);
     column('trim', mesh.trim, 1, [99]);
     column('full', mesh.full, 1, [-9]);
-    const glow = column('glow', new Uint8Array(points * 2), 2, [], true);
+    const lanes = (name: string): WebGLBuffer | null => column(name, new Uint8Array(points * LANES), LANES, [], true);
+    const glow = [lanes('working'), lanes('helping')] as const;
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.triangles, gl.STATIC_DRAW);
     const made: Sent = { shape, points, corners: mesh.triangles.length, glow, glowing: null };
@@ -225,17 +229,19 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
   const warm = (part: BodyPart, on: Sent, working: Working): void => {
     if (on.glowing === working || part.beneath === undefined) return;
     on.glowing = working;
-    const amounts = new Uint8Array(on.points * 2);
-    for (const [muscle, level] of Object.entries(working.muscles)) {
-      const lies = part.beneath[muscle];
-      if (lies === undefined) continue;
-      for (let point = 0; point < on.points; point += 1) {
-        const at = point * 2 + level - 1;
-        amounts[at] = Math.min(255, (amounts[at] ?? 0) + (lies[point] ?? 0));
+    for (const [which, buffer] of on.glow.entries()) {
+      const amounts = new Uint8Array(on.points * LANES);
+      for (const muscle of MUSCLE_IDS) {
+        const lies = part.beneath[muscle];
+        if (lies === undefined || working.muscles[muscle] !== which + 1) continue;
+        for (let point = 0; point < on.points; point += 1) {
+          const at = point * LANES + LANE[muscle];
+          amounts[at] = Math.min(255, (amounts[at] ?? 0) + (lies[point] ?? 0));
+        }
       }
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, amounts, gl.STATIC_DRAW);
     }
-    gl.bindBuffer(gl.ARRAY_BUFFER, on.glow);
-    gl.bufferData(gl.ARRAY_BUFFER, amounts, gl.STATIC_DRAW);
   };
 
   const pictures = new WeakMap<HTMLImageElement, WebGLTexture>();

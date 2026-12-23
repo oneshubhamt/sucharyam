@@ -6,7 +6,6 @@ import { degrees } from '../../source/core/motion/space.ts';
 import { ARMS, armsShare, bodyPoints } from './body-points.ts';
 import { fit, type Fitted } from './fit.ts';
 import { skinOf } from './patches.ts';
-import { LIMITS } from './limits.ts';
 import { bareArms } from './parts.ts';
 import { planOf, settledAt, type Plan } from './plan.ts';
 import { fullPose, placeFigure, type Pose } from './pose.ts';
@@ -38,12 +37,15 @@ function armsHungClear(person: Person, keys: readonly WholeKey[]): readonly Whol
     const square = squareOf(y, z);
     widest.set(square, Math.max(widest.get(square) ?? 0, Math.abs(x)));
   }
-  const arm = bareArms(person).filter(([name]) => name.startsWith('left')).flatMap(([, points]) => points);
+  // The shirt gives, and the flesh of the upper arm, by a little less than the check allows.
+  const arm = bareArms(person).filter(({ side }) => side === 'left').flatMap(({ points, gives }) => points.map((point) => ({ ...point, gives: gives * 0.8 })));
   const clear = (key: WholeKey, out: number): boolean => {
     const frame = placeFigure(person.body, abducted(key, out));
     const hung = posePerson(person, frame);
-    // The shirt gives, by a little less than the check allows.
-    return arm.map(({ of, index }) => hung.point(of, index)).every(([x, y, z]) => x > (widest.get(squareOf(y, z)) ?? 0) - LIMITS.shirt * 0.8);
+    return arm.every(({ of, index, gives }) => {
+      const [x, y, z] = hung.point(of, index);
+      return x > (widest.get(squareOf(y, z)) ?? 0) - gives;
+    });
   };
   return keys.map((key) => {
     if (!hangsFree(key)) return key;

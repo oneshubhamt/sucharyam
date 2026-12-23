@@ -3,8 +3,9 @@
 import type { BearingPart, SidePart } from '../../content/movements/movement.ts';
 import type { Person } from '../../source/core/motion/person.ts';
 import { dot, subtract } from '../../source/core/motion/space.ts';
-import type { Side } from '../../source/domain/figure.ts';
+import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { along, bodyPoints, isLong, mostlyOn, restOf, type BodyPoint } from './body-points.ts';
+import { LIMITS } from './limits.ts';
 
 const WHOLE = [-Infinity, Infinity] as const;
 /** Where each part is: on which segments, and which stretch of each, from its own joint (0) to the next (1); of a foot, from the ankle in lengths of the foot. */
@@ -75,14 +76,29 @@ export function bearingPart(person: Person, part: BearingPart): readonly BodyPoi
 /** Under the arm, skin lies against the shirt this far (of the upper arm) below the sleeve's hem: that is no arm inside a shirt. */
 const ARMPIT = 0.08;
 
+/** Bare skin of an arm, and how far (cm) it may press into the shirt beside it. */
+export interface BareArm {
+  readonly side: Side;
+  readonly name: 'hand' | 'forearm' | 'upper arm';
+  readonly gives: number;
+  readonly points: readonly BodyPoint[];
+}
+const BARE = [
+  { name: 'hand', on: ['hand', 'fingers', 'thumb'], gives: LIMITS.shirt },
+  { name: 'forearm', on: ['forearm'], gives: LIMITS.shirt },
+  { name: 'upper arm', on: ['upperArm'], gives: LIMITS.armpit },
+] as const;
+
 /** The bare skin of each hand, forearm and upper arm below the sleeve. */
-export function bareArms(person: Person): readonly (readonly [name: string, points: readonly BodyPoint[]])[] {
+export function bareArms(person: Person): readonly BareArm[] {
   const bare = placesOf(person).filter(({ point, on, at }) => point.part === 'skin' && (on !== 'upperArm' || at > 0));
   const sleeve = Math.min(...bare.flatMap(({ on, at }) => (on === 'upperArm' ? [at] : [])));
-  return (['left', 'right'] as const).flatMap((its) =>
-    ([['hand', ['hand', 'fingers', 'thumb']], ['forearm', ['forearm']], ['upper arm', ['upperArm']]] as const).map(
-      ([name, segments]) =>
-        [`${its} ${name}`, bare.filter(({ side, on, at }) => side === its && segments.some((segment) => segment === on) && (on !== 'upperArm' || at > sleeve + ARMPIT)).map(({ point }) => point)] as const,
-    ),
+  return SIDES.flatMap((side) =>
+    BARE.map(({ name, on: segments, gives }) => ({
+      side,
+      name,
+      gives,
+      points: bare.filter((place) => place.side === side && segments.some((segment) => segment === place.on) && (place.on !== 'upperArm' || place.at > sleeve + ARMPIT)).map(({ point }) => point),
+    })),
   );
 }

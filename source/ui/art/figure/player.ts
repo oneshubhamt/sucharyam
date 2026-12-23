@@ -240,7 +240,8 @@ export function figurePlayer(options: FigureOptions, words: PlayerWords): Figure
 
 function play(element: HTMLElement, made: Ready, description: string, words: PlayerWords, closing: AbortSignal): void {
   const canvas = el('canvas', { class: 'figure-picture', role: 'img', 'aria-label': description, tabindex: 0 });
-  const nearer = made.showing.nearer === undefined ? null : el('canvas', { class: 'figure-nearer', 'aria-hidden': true });
+  const atLeft = made.showing.nearer?.corner === 'left' && !made.mirrored;
+  const nearer = made.showing.nearer === undefined ? null : el('canvas', { class: atLeft ? 'figure-nearer at-left' : 'figure-nearer', 'aria-hidden': true });
   let playing = true;
   let onScreen = true;
   let stale = true;

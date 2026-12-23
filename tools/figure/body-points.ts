@@ -32,6 +32,7 @@ type Share = readonly [segment: SegmentId, share: number];
 function shared(id: SegmentId, share: number): readonly Share[] {
   const side = id.startsWith('left') ? 'left' : 'right';
   if (id === `${side}.clavicle`) return [['chest', share / 2], [`${side}.upperArm`, share / 2]];
+  if (id === `${side}.upperArmNear` || id === `${side}.upperArmMid`) return [[`${side}.upperArm`, share]];
   if (id === `${side}.forearmNear` || id === `${side}.forearmMid`) return [[`${side}.forearm`, share]];
   if (id === `${side}.fingers` || id === `${side}.tips` || id === `${side}.thumb`) return [[`${side}.hand`, share]];
   return [[id, share]];
