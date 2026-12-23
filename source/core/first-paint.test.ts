@@ -12,7 +12,7 @@ function profileId(text: string): ProfileId {
   return text;
 }
 
-const SETTINGS: SettingValues = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: timeZoneOf('Asia/Kolkata') };
+const SETTINGS: SettingValues = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: timeZoneOf('Asia/Kolkata'), figure: 'female-older' };
 const MAA = profileId('prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6');
 
 describe('the look of the page', () => {

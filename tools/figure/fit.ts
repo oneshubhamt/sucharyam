@@ -2,12 +2,13 @@
 
 import type { Contact, Furniture, Patch } from '../../content/movements/movement.ts';
 import { RELAXED, posePerson, type Person } from '../../source/core/motion/person.ts';
-import { outward } from '../../source/core/motion/skeleton.ts';
+import { outward, type Frame } from '../../source/core/motion/skeleton.ts';
 import { NONE, add, clamp, radians, type Vec } from '../../source/core/motion/space.ts';
 import type { Shades } from '../../source/domain/figure-showing.ts';
 import type { Side } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints } from './body-points.ts';
-import { ARM_REST, BACK_LEANS, GRIP_SLOPES, bed, chair, cloth, counter, cushion, frontLegAt, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
+import { PALM, heldEnd, type HeldEnd } from './flat-hand.ts';
+import { ARM_REST, BACK_LEANS, GRIP_SLOPES, HELD_REST, bed, chair, cloth, counter, cushion, frontLegAt, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
 import { placeFigure } from './pose.ts';
 import { holdsOf, settle, type Settled } from './settle.ts';
@@ -97,25 +98,30 @@ const FEET_FLAT: readonly Contact[] = [{ do: 'feet' }, { do: 'plant', side: 'lef
 /** Arm rests, as they hold and as they are made. */
 interface Rests {
   readonly support: Support;
-  readonly size: Pick<ChairSize, 'restOut' | 'restHigh' | 'restFront' | 'grip'>;
+  readonly size: Pick<ChairSize, 'rest' | 'restOut' | 'restHigh' | 'restFront' | 'grip'>;
 }
-type Over = Pick<ChairSize, 'restOut' | 'restHigh'>;
-const overRest = ({ restOut }: Over, y: number, z: number) => (side: Side): Vec => [outward(side) * restOut, y, z];
+type Over = Pick<ChairSize, 'rest' | 'restOut' | 'restHigh'>;
+const overRest = (x: number, y: number, z: number) => (side: Side): Vec => [outward(side) * x, y, z];
 
 /** Level all the way, as far forward as the fingertips. */
-const levelRests = (over: Over, restFront: number): Rests => ({ support: { top: level(over.restHigh), handAt: overRest(over, over.restHigh, restFront) }, size: { ...over, restFront } });
+const levelRests = (over: Over, restFront: number): Rests => ({ support: { top: level(over.restHigh), handAt: overRest(over.restOut, over.restHigh, restFront) }, size: { ...over, restFront } });
 
-/** To push up from: they reach forward of the seat, as on many armchairs, and curve down at the end, where the palms go, so that the wrists need not fold back as the body comes over them. */
-function gripRests({ restOut, restHigh: palmHigh }: Over, hand: number, palmAt: number): Rests {
+/**
+ * To push up from: they reach forward of the seat, as on many armchairs, and curve down at the end, where the
+ * palms go, so that the wrists need not fold back as the body comes over them. They end where the fingers of
+ * the hand (so long) closes round them, and their inner sides are against the thumbs.
+ */
+function gripRests(over: Over, held: HeldEnd, hand: number, palmAt: number): Rests {
+  const { rest, restOut, restHigh: palmHigh } = over;
   const slope = radians(GRIP_SLOPES);
   // The heel of the hand is at the top of the slope.
-  const along = hand * 0.45 - 1;
+  const along = hand * PALM - 1;
   const restHigh = palmHigh + along * Math.sin(slope);
   const restFront = palmAt - along * Math.cos(slope);
-  const grip = hand + 2;
+  const grip = along + held.front;
   const end = restFront + grip * Math.cos(slope);
   const top = (_: number, z: number): number | null => (z > end ? null : restHigh - Math.max(0, z - restFront) * Math.tan(slope));
-  return { support: { top, handAt: overRest({ restOut, restHigh }, palmHigh, palmAt), slope: GRIP_SLOPES }, size: { restOut, restHigh, restFront, grip } };
+  return { support: { top, handAt: overRest(restOut - rest.half - held.inner, palmHigh, palmAt), slope: GRIP_SLOPES }, size: { ...over, restHigh, restFront, grip } };
 }
 
 function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furniture, { is: 'chair' }>): Fitted {
@@ -130,10 +136,8 @@ function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furni
   const seat = clearance(pointsOf(['left.thigh.back', 'right.thigh.back']), FLOOR.top) + 1.6;
   const knee = seated.frame.legs.left.at.knee[2];
   // To stand up, one sits near the front, and the seat is clear of the calves all the way.
-  const calves = keys.flatMap(({ pose }) => {
-    const { frame } = settle({ skin, supports: { floor: FLOOR }, contacts: FEET_FLAT }, { pose, root: start, holds: holdsOf({}), anchors: seated.anchors });
-    return skin.points(frame, 'left.calf', RELAXED).filter(([, y]) => y < seat + 2);
-  });
+  const risen = keys.map(({ pose }) => settle({ skin, supports: { floor: FLOOR }, contacts: FEET_FLAT }, { pose, root: start, holds: holdsOf({}), anchors: seated.anchors }).frame);
+  const calves = risen.flatMap((frame) => skin.points(frame, 'left.calf', RELAXED).filter(([, y]) => y < seat + 2));
   const front = raised === true ? Math.min(knee - 22, ...calves.map(([, , z]) => z - 0.6)) : knee - 11;
   const deep = Math.max(41, front - Math.min(...pointsOf(['seat']).map(([, , z]) => z)) + 1);
   const lift = raised === true ? clamp(seat - 41, 6, 12) : 0;
@@ -142,26 +146,36 @@ function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furni
 
   // The arm rests stand clear of the hips and whatever is worn, as high as an elbow that hangs by the side.
   const sat = settle({ skin, supports: { floor: FLOOR, seat: seatTop }, contacts: without(contacts, 'arm', 'hand') }, { pose: first.pose, root: start, holds: holdsOf(first) });
-  const sitting = posePerson(person, sat.frame);
-  const hips = bodyPoints(person)
-    .filter((point) => armsShare(point) < ARMS)
-    .map(({ of, index }) => sitting.point(of, index))
-    .filter(([, y, z]) => y > seat - 2 && y < sat.frame.trunk.at.ribs[1] + 6 && z < front);
+  const trunkAndLegs = bodyPoints(person).filter((point) => armsShare(point) < ARMS);
+  /** How far out the body is, posed so, where it is so high and so far forward. */
+  const widest = (frame: Frame, isThere: (y: number, z: number) => boolean): number => {
+    const posed = posePerson(person, frame);
+    return Math.max(0, ...trunkAndLegs.map(({ of, index }) => posed.point(of, index)).flatMap(([x, y, z]) => (isThere(y, z) ? [Math.abs(x)] : [])));
+  };
+  const hips = widest(sat.frame, (y, z) => y > seat - 2 && y < sat.frame.trunk.at.ribs[1] + 6 && z < front) + 1;
   const shoulder = add(sat.frame.arms.left.at.shoulder, skin.shoulderShift(sat.frame, 'left'));
-  const restOut = Math.max(Math.max(...hips.map(([x]) => Math.abs(x))) + 1 + ARM_REST.half, shoulder[0] + 4);
+  const pushing = contacts.find((contact) => contact.do === 'hand');
+  const held = pushing && heldEnd(skin, pushing.fingers, HELD_REST);
+  const rest = held === undefined ? ARM_REST : HELD_REST;
+  const palmAt = knee - 5;
+  const elbowHigh = shoulder[1] - body.upperArm;
+  // Where hands hold their ends, the thighs pass the thumbs on the way up.
+  const thumbs = held === undefined ? 0 : Math.max(...risen.map((frame) => widest(frame, (y, z) => Math.abs(y - elbowHigh) < 8 && Math.abs(z - palmAt) < 5))) + held.thumb;
+  const restOut = Math.max(Math.max(hips, thumbs) + rest.half, shoulder[0] + 4);
   const [, forearm] = widthsAt(person, 'left.forearm', 0.2);
   const restHigh = shoulder[1] - Math.sqrt(body.upperArm ** 2 - (restOut - shoulder[0]) ** 2) * 0.985 - forearm / 2;
-  const over = { restOut, restHigh };
+  const over = { rest, restOut, restHigh };
   const supports = { floor: FLOOR, seat: seatTop };
-  const does = (what: Contact['do']): boolean => contacts.some((contact) => contact.do === what);
   let rests = levelRests(over, front + 2);
-  if (does('hand')) rests = gripRests({ restOut, restHigh: restHigh - 1 }, body.hand, knee - 5);
-  if (does('arm')) {
+  // Palms that push are a little lower than that, which keeps the forearms off the wood behind them.
+  if (held !== undefined) rests = gripRests({ ...over, restHigh: restHigh - 2 }, held, body.hand, palmAt);
+  if (contacts.some((contact) => contact.do === 'arm')) {
     const lying = settle({ skin, supports: { ...supports, 'arm rests': levelRests(over, 0).support }, contacts }, { pose: first.pose, root: start, holds: holdsOf(first) });
     rests = levelRests(over, Math.max(...skin.points(lying.frame, 'left.fingers', lying.small).map(([, , z]) => z)) + 1);
   }
 
-  const wide = (restOut + ARM_REST.half) * 2 - 3;
+  // Each leg stands under the middle of its arm rest, nearly.
+  const wide = restOut * 2 + 5.4;
   const legs = ([-1, 1] as const).flatMap((x) => [frontLegAt({ front, ...rests.size }), front - deep - 1].map((z) => {
     const at = (y: number): Vec => [x * restOut, y, z];
     return [at(1), 1.7, at(9), 1.7] as const;
@@ -170,7 +184,7 @@ function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furni
     supports: { ...supports, 'arm rests': rests.support },
     pieces: [
       ...chair({ front, seat: seat - lift, wide, deep, ...rests.size }),
-      ...(raised === true ? [cushion([0, seat, front - deep / 2 + 0.5], (restOut - ARM_REST.half) * 2 - 1, lift, deep - 1), ...wall(front - deep - BACK_LEANS - 3)] : []),
+      ...(raised === true ? [cushion([0, seat, front - deep / 2 + 0.5], (restOut - rest.half) * 2 - 1, lift, deep - 1), ...wall(front - deep - BACK_LEANS - 3)] : []),
     ],
     shades: { sticks: legs, pad: { middle: [0, front - deep / 2], half: [restOut + 3, deep / 2], height: seat - 5, blur: 13 } },
     start,

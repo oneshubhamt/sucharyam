@@ -621,38 +621,21 @@ button.row:focus-visible {
   color: var(--ink-muted);
 }
 
-.waiting {
+.calm {
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   padding: var(--space-8) var(--space-5);
   text-align: center;
-  font-size: var(--text-lg);
 }
 
-.waiting .icon {
+.calm p { margin: 0; }
+.calm-title { font-size: var(--text-lg); font-weight: var(--weight-strong); }
+
+.calm .icon {
   width: 4rem;
   height: 4rem;
   color: var(--accent);
-}
-
-.day-strip {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-4);
-  margin: 0 0 var(--space-5);
-  padding: 0;
-  list-style: none;
-}
-
-.day-strip li {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-1);
-}
-
-.day-strip li > .icon {
-  color: var(--ink-muted);
 }
 
 .mark {
@@ -682,50 +665,93 @@ button.row:focus-visible {
   background: linear-gradient(to right, var(--accent) 50%, transparent 50%);
 }
 
+.mark.next { border: 0.3rem solid var(--accent); }
+
 .mark.not-today {
   height: 0;
   margin: 0.5625rem 0;
-  border-width: 2px 0 0;
+  border-width: 3px 0 0;
   border-radius: 0;
 }
 
-.day-list .dose {
-  margin: 0;
+/* ── A day of exercises, one thing at a time (PLAN §6) ───────────────────────────────────── */
+.day-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 var(--space-4); }
+.day-marks { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.back > .icon { margin-inline-end: var(--space-1); }
+
+main[data-screen='today']:has(> .day-top) { padding-block-start: var(--space-2); }
+.day-top ~ h1 { margin-block: var(--space-1); }
+.dose { margin: 0; font-size: var(--text-lg); font-weight: var(--weight-strong); }
+.steps { display: grid; gap: var(--space-2); margin: 0; padding-inline-start: 1.4em; }
+.steps li::marker { color: var(--accent); font-weight: var(--weight-strong); }
+
+/* The figure's place keeps its size before the figure comes, so nothing below it moves. */
+.figure-place .figure-picture { aspect-ratio: 4 / 3; max-block-size: 45dvh; }
+.figure-place > .figure-words { display: grid; place-content: center; margin: 0; aspect-ratio: 4 / 3; max-block-size: 45dvh; text-align: center; }
+.thumb { flex: none; inline-size: 4.25rem; overflow: hidden; border-radius: var(--radius-sm); }
+.picture-place .figure-picture { aspect-ratio: 4 / 3; }
+.picture-place > .figure-words, .picture-place .figure-stills > .figure-words { inline-size: 100%; aspect-ratio: 4 / 3; margin: 0; }
+
+/* Said on every screen of a copy only for trying out. */
+.trial { margin: 0; color: var(--caution); font-size: var(--text-sm); }
+
+/* What can be pressed next stays in reach, with every answer in it. */
+.reach { container-type: inline-size; position: sticky; inset-block-end: 0; z-index: 1; display: grid; gap: var(--space-2); margin: var(--space-4) calc(-1 * var(--space-side)) 0; padding: var(--space-2) var(--space-side) var(--space-3); border-block-start: 1px solid var(--line); background: var(--canvas); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: var(--space-2); }
+.two .button { padding-inline: var(--space-2); }
+.button .mark { border-color: currentColor; }
+.button.primary .mark.done { background: var(--on-accent); color: var(--accent); }
+
+.said { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-lg); background: var(--accent-soft); color: var(--accent-ink); }
+.said p { flex: 1 1 6rem; min-inline-size: 0; margin: 0; }
+.said strong { display: block; }
+.said .mark { inline-size: 2.25rem; block-size: 2.25rem; }
+.said .mark.not-today { block-size: 0; }
+.said .mark .icon { inline-size: 1.5rem; block-size: 1.5rem; }
+
+.next-up { display: grid; gap: var(--space-1); margin-block-start: var(--space-5); }
+.next-up p { margin: 0; }
+.next-up .next-name { font-size: var(--text-xl); font-weight: var(--weight-strong); }
+
+.big-answers { display: grid; gap: var(--space-2); }
+.big-answers.numbers { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.big-answers .button { min-block-size: 3.25rem; font-size: var(--text-xl); }
+.big-answers .wide { grid-column: 1 / -1; }
+.big-answers.sets { grid-template-columns: repeat(auto-fit, minmax(min(5rem, 100%), 1fr)); }
+.big-answers.sets .button:not(.wide) { min-block-size: 5rem; font-size: 2.25rem; }
+.big-answers.numbers .wide { gap: var(--space-3); }
+.big-answers.rows .button { justify-content: flex-start; gap: var(--space-4); font-size: var(--text-lg); text-align: start; }
+.big-answers.rows .icon { inline-size: 3rem; block-size: 3rem; stroke-width: 1.4; color: var(--accent); }
+.big-answers.rows .mark .icon { inline-size: 0.875rem; block-size: 0.875rem; stroke-width: 3.5; color: inherit; }
+.big-answers small { font-size: var(--text-base); font-weight: var(--weight-regular); }
+.big-answers.rows .button { flex-wrap: wrap; }
+.big-answers.rows small { margin-inline-start: auto; }
+.big-answers .chosen { border: 3px solid var(--accent); background: var(--accent-soft); color: var(--accent-ink); }
+.big-answers + .button.quiet { display: flex; margin: var(--space-3) auto 0; }
+.question { margin-block: var(--space-4) var(--space-2); }
+
+.day-list { container-type: inline-size; }
+.day-list .row-text { hyphens: auto; }
+.day-list .row-detail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
+.day-list .row.next { background: var(--accent-soft); color: var(--accent-ink); }
+.change { margin-inline-start: auto; color: var(--accent); font-weight: var(--weight-strong); text-decoration: underline; text-underline-offset: 0.2em; }
+.of-what { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-lg); }
+.message { border: 2px solid var(--caution); background: var(--caution-soft); }
+
+.levels, .level-exercises { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.level-exercises li { display: flex; align-items: center; gap: var(--space-3); }
+.levels .here { border: 2px solid var(--accent); }
+
+/* With very large letters on a phone: the answers stay side by side, so that the exercise is still seen above them. */
+@container (max-width: 16rem) {
+  .two { grid-template-columns: 1fr 1fr; }
+  .two .button { flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
+  .day-list .row > .icon { display: none; }
+  .day-list .thumb { inline-size: 3rem; }
 }
 
-/* The one thing due now fills a phone, so the rest of the day waits below it. */
-.due {
-  display: grid;
-  gap: var(--space-3);
-  min-height: min(70dvh, 34rem);
-  grid-template-rows: auto auto 1fr auto auto;
-  border: 2px solid var(--accent);
-}
-
-.due h2 {
-  margin: 0;
-  font-size: var(--text-xl);
-}
-
-.due .dose {
-  margin: 0;
-  color: var(--ink-muted);
-}
-
-.due .picture {
-  display: grid;
-  place-items: center;
-  grid-row: 3;
-}
-
-.due .button.primary {
-  grid-row: 4;
-}
-
-.due .button.quiet {
-  grid-row: 5;
-  justify-self: center;
-}
+/* Just after one question took another's place, a second tap of the same finger answers nothing (`RULES.settleSeconds`). */
+.settling :is(a, button) { pointer-events: none; }
 
 /* Said by a screen reader, where the drawing says it to the eye. */
 .spoken {

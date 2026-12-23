@@ -1,5 +1,5 @@
 /**
- * Settings basics (PLAN §5): language, light or dark, text size, and who the app is for. Reached from
+ * Settings basics (PLAN §5): language, light or dark, text size, who the app is for, and who shows the exercises. Reached from
  * More, or in Simple through the For family door. Each change is a command, shown at once and saved
  * behind it, with Undo at the foot of the screen; moving to another presentation also gives its text size.
  */
@@ -14,6 +14,7 @@ import { line, list, row } from '../kit/surfaces.ts';
 import { icon } from '../kit/icons.ts';
 import { LANGUAGE_ORDER, localeOf } from '../kit/locale.ts';
 import { backFromSettings, hasDoor } from '../kit/routes.ts';
+import { PERSON_IDS } from '../../domain/figure-person.ts';
 import type { TextKey } from '../kit/words/words.ts';
 import { PRESET_ORDER, PRESETS } from '../presentations/presets.ts';
 import type { Screen, ScreenView } from './screen.ts';
@@ -98,6 +99,17 @@ export const settings: Screen = {
         },
       }),
       el('p', { class: 'muted' }, [words['settings.who.line']]),
+      choiceGroup({
+        name: 'figure',
+        legend: words['settings.figure'],
+        options: PERSON_IDS.map((id) => ({ value: id, label: [words[`figure.${id}`]] })),
+        chosen: now.figure,
+        disabled: !canWrite,
+        onChoose: (figure) => {
+          void view.act('undo.figure', setSetting('figure', figure), { figure });
+        },
+      }),
+      el('p', { class: 'muted' }, [`${words['settings.credit']} ${words['figure.credit']}`]),
     );
   },
 };

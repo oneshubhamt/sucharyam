@@ -27,7 +27,7 @@ import { canDrawFigure, drawOn } from './studio.ts';
 export interface FigureOptions {
   readonly exercise: Exercise;
   readonly person: PersonId;
-  /** What the figure is doing, in one sentence. */
+  /** What the figure is doing, in one sentence; empty for a picture beside its own name, which says nothing more. */
   readonly description: string;
   /** Shown as in a mirror, so the other leg works. */
   readonly mirrored?: boolean;
@@ -191,24 +191,30 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   }
 }
 
-/** The moments that explain an exercise, side by side: one picture, with one description. */
-export function figureStills(options: FigureOptions): FigurePlayer {
+/** The moments that explain an exercise, side by side: one picture, with one description. Or only the main one, as near as shows it, for a small picture. */
+export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'all'): FigurePlayer {
   const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [options.description])]);
   const closing = new AbortController();
   void ready(options).then((made) => {
     if (closing.signal.aborted) return;
-    const pictures = made.showing.stills.map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
+    const home = homeOf(made.showing.view);
+    const near = which === 'main' ? nearerShot(made, home) : null;
+    const pictures = made.showing.stills.slice(which === 'main' ? -1 : 0).map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
     let request = 0;
     const draw = (): void => {
       request = 0;
-      for (const { seconds, canvas } of pictures) drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, homeOf(made.showing.view), aspect), 'all');
+      for (const { seconds, canvas } of pictures) drawMoment(canvas, made, seconds, (aspect) => near ?? wholeShot(made, home, aspect), near === null ? 'all' : 'nearer');
     };
     // Drawn on the next frame: a size may not change while sizes are being told.
     const measured = new ResizeObserver(() => {
       if (request === 0) request = requestAnimationFrame(draw);
     });
-    element.setAttribute('role', 'img');
-    element.setAttribute('aria-label', options.description);
+    if (options.description === '') {
+      element.setAttribute('aria-hidden', 'true');
+    } else {
+      element.setAttribute('role', 'img');
+      element.setAttribute('aria-label', options.description);
+    }
     element.replaceChildren(...pictures.map(({ canvas }) => canvas));
     measured.observe(element);
     closing.signal.addEventListener('abort', () => {

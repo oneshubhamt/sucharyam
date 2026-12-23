@@ -16,7 +16,7 @@ import { TODAY_SCREEN } from '../tools/budgets.ts';
 import { TOKENS_INPUT, WORKER_FILE, buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
 import { GALLERY_ENTRY, buildGallery } from '../tools/build-gallery.ts';
 import { packageOf } from '../tools/layers.ts';
-import { makeScratchDir } from '../tools/repo.ts';
+import { ROOT, makeScratchDir } from '../tools/repo.ts';
 
 /** The packages whose code may reach the browser: the runtime dependencies and what they ship. */
 const SHIPPABLE = new Set([
@@ -35,6 +35,9 @@ const first = await buildApp({ outDir: path.join(scratch, 'first') });
 const second = await buildApp({ outDir: path.join(scratch, 'second') });
 const page = fs.readFileSync(path.join(first.outDir, first.page), 'utf8');
 const boot = await buildBoot();
+
+/** The figure's own code, and each exercise it shows, come when they are first shown. */
+const FIGURE = ['source/ui/art/figure/player.ts', ...fs.readdirSync(path.join(ROOT, 'content/figure/showings')).map((file) => `content/figure/showings/${file}`)];
 
 describe('the built app', () => {
   it('comes out byte for byte the same from the same source', () => {
@@ -63,7 +66,7 @@ describe('the built app', () => {
       assert.equal(file.integrity, `sha256-${createHash('sha256').update(bytes).digest('base64')}`, file.path);
     }
     const later = first.offline.filter((file) => file.keep !== 'now');
-    for (const file of later) assert.ok(file.keep === 'no-temporal' || file.path.endsWith('.woff2'), `${file.path} may wait`);
+    for (const file of later) assert.ok(file.keep === 'no-temporal' || /\.(?:woff2|bin|webp)$/u.test(file.path), `${file.path} may wait`);
     const fallback = first.chunks.find((chunk) => chunk.entryPoint === 'source/temporal-fallback.ts');
     assert.ok(fallback !== undefined);
     assert.ok(later.some((file) => file.path === fallback.path && file.keep === 'no-temporal'));
@@ -139,21 +142,21 @@ describe('the built app', () => {
     assert.ok(first.chunks.some((chunk) => chunk.entryPoint === TODAY_SCREEN), 'the shell budget can find Today');
   });
 
-  it('puts the rest of the app in the shell: what arrives later is the fallback and the screens, reached only by their imports', () => {
+  it('puts the rest of the app in the shell: what arrives later is the fallback, the screens and the figure, reached only by their imports', () => {
     const shellChunks = first.chunks.filter((chunk) => chunk.inShell);
-    const lazy = new Set([RUNTIME_DEPENDENCIES['temporal-polyfill'].importedBy, ...SCREEN_IDS.map((id) => `source/ui/places/${id}.ts`)]);
-    // The shell loads later only the fallback and the screens, each by its dynamic import.
+    const lazy = new Set([RUNTIME_DEPENDENCIES['temporal-polyfill'].importedBy, ...SCREEN_IDS.map((id) => `source/ui/places/${id}.ts`), ...FIGURE]);
+    // The shell loads later only the fallback, the screens and the figure, each by its dynamic import.
     for (const chunk of shellChunks) {
       for (const loaded of chunk.loads) {
         const target = first.chunks.find((built) => built.path === loaded);
-        assert.ok(target?.entryPoint != null && lazy.has(target.entryPoint), `${chunk.path} loads ${loaded} only as a screen or the fallback`);
+        assert.ok(target?.entryPoint != null && lazy.has(target.entryPoint), `${chunk.path} loads ${loaded} only as a screen, the figure or the fallback`);
       }
     }
     // Every chunk outside the shell arrives with one of those, never on its own.
     const reached = new Set(
       first.chunks.filter((chunk) => chunk.entryPoint !== null && lazy.has(chunk.entryPoint)).flatMap((chunk) => chunkClosure(first.chunks, chunk.path)),
     );
-    for (const chunk of first.chunks.filter((built) => !built.inShell)) assert.ok(reached.has(chunk.path), `${chunk.path} arrives with a screen or the fallback`);
+    for (const chunk of first.chunks.filter((built) => !built.inShell)) assert.ok(reached.has(chunk.path), `${chunk.path} arrives with a screen, the figure or the fallback`);
     assert.ok(first.chunks.some((chunk) => chunk.inShell && chunk.inputs.includes('source/root.ts')), 'the composition root arrives with the entry');
     assert.ok(first.chunks.some((chunk) => chunk.inShell && chunk.inputs.includes('source/ui/shell.ts')), 'the app shell arrives with the entry');
   });
@@ -164,6 +167,13 @@ describe('the built app', () => {
     const css = fs.readFileSync(path.join(first.outDir, first.stylesheet), 'utf8');
     assert.match(css, /--accent:#0f6b5c/u, 'the light accent');
     assert.match(css, /\[data-theme=['"]?dark['"]?\][^{]*\{[^}]*--accent:#5cc8b0/u, 'the dark accent');
+  });
+
+  it('is for someone, not for trying out, unless it is asked for: only then can an unchecked plan be given', async () => {
+    assert.doesNotMatch(page, /name="trial"/u);
+    const trial = await buildApp({ outDir: '.tmp/build-trial', trial: true });
+    assert.match(fs.readFileSync(path.join(trial.outDir, 'index.html'), 'utf8'), /<meta name="trial" content="yes" \/>/u);
+    assert.notEqual(trial.release, first.release);
   });
 
   it('refuses to build anywhere but dist or .tmp', async () => {

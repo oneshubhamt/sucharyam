@@ -6,7 +6,7 @@ import type { SessionState } from '../domain/exercise-session.ts';
 import { itemOfOccurrence, occurrenceKey } from '../domain/occurrence.ts';
 import type { Plan, PlanItem, Repeat } from '../domain/plan.ts';
 import { dayText, type IsoDay } from '../domain/time.ts';
-import { partlySets, programmeDay, weekUpTo, type Answer } from './programme.ts';
+import { lastWeek, partlySets, programmeDay, weekUpTo, type Answer } from './programme.ts';
 
 const on = (text: string): IsoDay => dayText(Temporal.PlainDate.from(text));
 /** A Monday. */
@@ -14,7 +14,7 @@ const MONDAY = on('2026-12-21');
 const WEDNESDAY = on('2026-12-23');
 
 const item = (id: string, repeat: Repeat): PlanItem => ({ id, slot: 'any-time', exercise: { id: 'sit-to-stand', version: 1 }, dose: { sets: 3, each: 10 }, repeat });
-const planOf = (...levels: readonly (readonly PlanItem[])[]): Plan => ({ id: 'a-plan', version: 1, name: { en: 'A plan' }, by: 'A test', levels, badPain: null });
+const planOf = (...levels: readonly (readonly PlanItem[])[]): Plan => ({ id: 'a-plan', version: 1, name: { en: 'A plan' }, by: 'A test', levels, badPain: { from: 7, message: { en: 'Words' }, written: null } });
 const answer = (id: string, day: IsoDay, state: SessionState): Answer => ({ occ: occurrenceKey(id, day, 'any-time'), day, state });
 
 /** The ids of what is due, or the phase if nothing can be. */
@@ -68,6 +68,7 @@ describe('what goes with it', () => {
     assert.deepEqual(weekUpTo(WEDNESDAY), ['2026-12-21', '2026-12-22', '2026-12-23']);
     assert.equal(weekUpTo(on('2026-12-27')).length, 7);
     assert.equal(weekUpTo(on('2027-01-01'))[0], '2026-12-28');
+    for (const day of [MONDAY, WEDNESDAY, on('2026-12-27')]) assert.deepEqual(lastWeek(day), { first: '2026-12-14', last: '2026-12-20' }, day);
   });
 
   it('names an occurrence by its item, day and slot', () => {

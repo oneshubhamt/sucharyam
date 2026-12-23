@@ -12,10 +12,10 @@ import { PLACE_IDS, type PlaceId } from '../../domain/presentation.ts';
 import { isOneOf } from '../../domain/choices.ts';
 
 /**
- * Every screen: the places a tab bar can hold; settings, which every presentation reaches; and, where
- * settings sit behind the For family door (Simple), the page at the door and "set up for someone else".
+ * Every screen: the places a tab bar can hold; settings, which every presentation reaches; and in Simple, where
+ * settings sit behind the For family door, the whole day, the level, the page at the door and "set up for someone else".
  */
-export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'family', 'setup'] as const;
+export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'day', 'level', 'family', 'setup'] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
 /** The screens behind the door: reached only through its page (`family`). */
@@ -53,12 +53,12 @@ export function homeOf(reach: Reach): ScreenId {
   return reach.places[0] ?? 'today';
 }
 
-/** The screens a presentation reaches: its places, Today (every presentation has a day), settings, and the door's own where it has one. */
+/** The screens a presentation reaches: its places, Today (every presentation has a day), settings, and Simple's own where it has a door. */
 export function reachable(reach: Reach): readonly ScreenId[] {
   const screens: ScreenId[] = [...reach.places];
   if (!screens.includes('today')) screens.unshift('today');
   screens.push('settings');
-  if (hasDoor(reach)) screens.push('family', 'setup');
+  if (hasDoor(reach)) screens.push('day', 'level', 'family', 'setup');
   return screens;
 }
 

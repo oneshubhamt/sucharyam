@@ -35,7 +35,7 @@ describe('copy diagnostics', () => {
     assert.match(text, /^Sucharyam diagnostics\n/u);
     assert.match(text, /Device: iphone · safari/u);
     assert.match(text, /Change counter: 2/u);
-    assert.match(text, /Counts: profile 1, setting 5, test-note 1/u);
+    assert.match(text, /Counts: profile 1, setting 6, test-note 1/u);
     assert.match(text, /Held \(newer or unreadable\): 1\n {2}test-note · format 3 · newer-format/u);
     assert.match(text, /add note · StorageRefused · stale/u);
     assert.match(text, /start-up · TypeError/u);

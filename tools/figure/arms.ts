@@ -3,9 +3,9 @@
 import type { Contact, LimbPatch } from '../../content/movements/movement.ts';
 import type { Small } from '../../source/core/motion/person.ts';
 import { outward, type Arm, type Frame } from '../../source/core/motion/skeleton.ts';
-import { aboutX, add, apply, axis, clamp, compose, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
+import { aboutX, add, apply, clamp, compose, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { Side } from '../../source/domain/figure.ts';
-import { flatHand } from './flat-hand.ts';
+import { HAND_SINKS, layHand, toSpot } from './flat-hand.ts';
 import { armThrough, armTo, elbowSwung, partWay, withArm } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { clearance, type Support } from './supports.ts';
@@ -19,14 +19,13 @@ interface Laid {
 
 /** Near enough (cm) to stop at: moving one end of the arm moves the shoulder, and so the other end. */
 const NEAR_ENOUGH = 0.03;
-/** How deep a whole arm's hand goes at most, and how deep a hand laid by itself does, in centimetres. */
+/** How deep (cm) a whole arm's hand goes at most. */
 const HAND_OF_ARM_SINKS = 0.3;
-const HAND_SINKS = 0.15;
-/** The middle of the palm, along the hand from the wrist. */
-const PALM = 0.45;
 /** Between holding and hanging free, a hand is lifted clear of the edge of what it held: about 9 cm at most, its turn trailing behind its place. */
 const GOES_OVER = 12;
 const TURN_TRAILS = 2.2;
+/** A hand that grips is in its place by so much of the way; for the rest its fingers close, which on the way would go through what they are to hold. */
+const IN_PLACE = 0.9;
 
 /** A way written for the left hand, seen from above. */
 const forSide = (side: Side, way: Vec): Vec => unit([way[0] * outward(side), 0, way[2]]);
@@ -36,7 +35,7 @@ const gripping = (small: Small, side: Side, grip: number): Small => ({ ...small,
 export function armLaid(skin: Skin, { top, handAt }: Support, { frame, small: loose }: Laid, { side, upper, fore, palm, sink }: ArmContact): Laid {
   const { upperArm, forearm } = skin.body;
   const [upperWay, foreWay] = [forSide(side, upper), forSide(side, fore)];
-  const hand = flatHand(skin, side, palm, foreWay);
+  const hand = layHand(skin, side, palm, foreWay);
   const small = gripping(loose, side, hand.grip);
   const free = frame.arms[side];
   let laid = frame;
@@ -70,12 +69,14 @@ export function armLaid(skin: Skin, { top, handAt }: Support, { frame, small: lo
   return { frame: laid, small };
 }
 
-/** Lays a hand flat, as far (`held`, 0 to 1) as it is on what it holds; the rest of the way it is where the pose has it. */
-export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], fingers, swing }: HandContact, held: number): Laid {
+/** Lays a hand flat, or closes it round what it grips, as far (`hold`, 0 to 1) as it has got there; the rest of the way it is where the pose has it. */
+export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], grips, fingers, swing }: HandContact, hold: number): Laid {
   const { body } = skin;
-  const flat = flatHand(skin, side, 'down', forSide(side, fingers));
-  const turn = compose(aboutX(slope), flat.turn);
-  const small = gripping(loose, side, flat.grip * held);
+  const hand = layHand(skin, side, grips === true ? 'holding' : 'down', forSide(side, fingers));
+  const turn = compose(aboutX(slope), hand.turn);
+  const held = grips === true ? 1 - (1 - Math.min(1, hold / IN_PLACE)) ** 2 : hold;
+  const closed = grips === true ? Math.max(0, hold - IN_PLACE) / (1 - IN_PLACE) : hold;
+  const small = gripping(loose, side, hand.grip * closed);
   const free = frame.arms[side];
   let shift = skin.shoulderShift(frame, side);
   const reached = (): Vec => {
@@ -84,16 +85,13 @@ export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { fram
     return [x, top(x, z) ?? y, z];
   };
   const spot = handAt?.(side) ?? reached();
-  /** The wrist, from the spot under the middle of the palm. */
-  const [x, , z] = scale(axis(flat.turn, 1), body.hand * PALM);
-  const toWrist = apply(aboutX(slope), [x, flat.high - HAND_SINKS, z]);
   const armOnTheWay = (wrist: Vec): Arm => {
     const place = add(mixVec(free.at.wrist, subtract(wrist, shift), held), [0, GOES_OVER * held * (1 - held ** 10), 0]);
     return elbowSwung(armTo(body, free, place, partWay(free.turn.hand, turn, held ** TURN_TRAILS)), side, swing, held);
   };
   let laid = frame;
-  let wrist = add(spot, toWrist);
-  for (let i = 0; i < 3; i += 1) {
+  let wrist = subtract(spot, apply(aboutX(slope), toSpot(skin, hand)));
+  for (let i = 0; i < 8; i += 1) {
     laid = withArm(frame, side, armOnTheWay(wrist));
     shift = skin.shoulderShift(laid, side);
     if (held < 1) continue;

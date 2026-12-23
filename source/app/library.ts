@@ -12,4 +12,7 @@ function versionOf<T extends LibraryVersion>(all: readonly (readonly T[])[], id:
 }
 
 export const exerciseOf = (id: string, version?: number): Exercise | undefined => versionOf(EXERCISES, id, version);
+/** The latest version of every plan. */
+export const latestPlans = (): readonly Plan[] => PLANS.flatMap((versions) => versions.slice(-1));
+
 export const planOf = (id: string, version?: number): Plan | undefined => versionOf(PLANS, id, version);

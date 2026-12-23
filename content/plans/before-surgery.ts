@@ -13,11 +13,11 @@ const threeDays = (id: string, exercise: string, sets: number, each: number): Pl
 export const BEFORE_SURGERY: Plan = {
   id: 'before-surgery',
   version: 1,
-  name: { en: 'Before knee surgery' },
+  name: { en: 'Before knee surgery', hi: 'घुटने के ऑपरेशन से पहले', kn: 'ಮೊಣಕಾಲಿನ ಆಪರೇಷನ್‌ಗೆ ಮೊದಲು' },
   by: 'A draft with the app, for a physiotherapist to correct',
   levels: [
     [daily('ankle-pumps', 'ankle-pumps', 1, 20), daily('thigh-squeeze', 'quad-set', 2, 10), daily('heel-slide', 'heel-slide', 2, 10), threeDays('knee-straightening', 'seated-knee-extension', 3, 10)],
     [daily('thigh-squeeze-2', 'quad-set', 3, 10), daily('heel-slide-2', 'heel-slide', 2, 10), threeDays('bridge', 'bridge', 2, 8), threeDays('sit-to-stand', 'sit-to-stand-with-hands', 2, 5), threeDays('heel-raise', 'heel-raise', 2, 10)],
   ],
-  badPain: null,
+  badPain: { from: 7, message: { en: 'The physiotherapist’s words go here: what to do now, and whom to call.' }, written: null },
 };

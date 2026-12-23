@@ -18,6 +18,7 @@
 
 import { paintFromSettings } from '../core/first-paint.ts';
 import { RULES } from '../core/rules.ts';
+import { NO_PROGRAMME, type ProgrammeReading } from '../app/programme.ts';
 import { NO_STUDY } from '../app/study.ts';
 import type { Session } from '../app/session.ts';
 import type { StartNotice } from '../app/start-up.ts';
@@ -49,6 +50,8 @@ export interface ShellParts {
   readonly notices: readonly StartNotice[];
   /** Says when a new version is ready, and moves to it when asked. */
   readonly updates: Updates;
+  /** Whether this copy is for trying out (`npm run trial`). */
+  readonly trial: boolean;
   readonly report: (where: string, error: unknown) => void;
 }
 
@@ -72,6 +75,7 @@ export class AppShell {
   /** Raised by every reading of what is stored; an older one that ends late is not drawn. */
   private reading = 0;
   private study: StudyReading = NO_STUDY;
+  private programme: ProgrammeReading = NO_PROGRAMME;
   /** The day last drawn: once a later one starts, the screen is drawn again. */
   private today: IsoDay;
   private dayTimer: ReturnType<typeof setTimeout> | undefined;
@@ -116,7 +120,7 @@ export class AppShell {
 
   /** Draws the shell and the screen the address names, and follows the address from then on. */
   async start(): Promise<void> {
-    this.study = await this.parts.session.study();
+    [this.study, this.programme] = await Promise.all([this.parts.session.study(), this.parts.session.programme(this.today)]);
     this.parts.container.replaceChildren(this.noticesArea, this.main, this.door, this.foot, this.tabs);
     this.applyLook();
     this.drawChrome();
@@ -200,18 +204,21 @@ export class AppShell {
     });
   }
 
-  /** Reads the settings and the study setup again, as stored, and draws everything from them. */
+  /** Reads the settings, the study setup and the programme again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
     this.reading += 1;
     const { reading } = this;
-    const [stored, study] = await Promise.all([this.parts.session.settings(), this.parts.session.study()]);
+    const { session } = this.parts;
+    const today = session.today(this.settings.timeZone);
+    const [stored, study, programme] = await Promise.all([session.settings(), session.study(), session.programme(today)]);
     await this.untilReleased();
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
     if (stored === null || this.saving > 0 || reading !== this.reading) return;
     this.stored = stored;
     this.settings = stored;
     this.study = study;
-    this.today = this.parts.session.today(stored.timeZone);
+    this.programme = programme;
+    this.today = today;
     this.applyLook();
     this.drawChrome();
     await this.route(false);
@@ -253,9 +260,14 @@ export class AppShell {
   /** The door closes on Today, and takes the undo line with it: what was changed behind it is not the patient's to undo. */
   private closeDoor(): void {
     this.doorOpen = false;
+    this.problem = null;
+    this.dropUndo();
+  }
+
+  /** Takes the undo line away at once. */
+  private dropUndo(): void {
     clearTimeout(this.undoTimer);
     this.undoLabel = null;
-    this.problem = null;
     this.drawFoot();
   }
 
@@ -293,6 +305,8 @@ export class AppShell {
       settings: this.settings,
       profile: this.parts.profile,
       study: this.study,
+      programme: this.programme,
+      trial: this.parts.trial,
       today: this.today,
       canWrite: this.parts.session.canWrite,
       href: hashOf,
@@ -306,33 +320,38 @@ export class AppShell {
       act: (label, command, preview) =>
         this.act(label, command, preview).catch((error: unknown) => {
           this.parts.report(command.name, error);
+          return false;
         }),
     };
   }
 
   // ── Writing ────────────────────────────────────────────────────────────────────────────────
 
-  private async act(label: TextKey, command: Command<void>, preview?: PreviewFrom): Promise<void> {
+  private async act(label: TextKey | null, command: Command<void>, preview?: PreviewFrom): Promise<boolean> {
     if (this.saving === 0) {
       this.problem = null;
       this.wrote = null;
     }
     this.saving += 1;
     if (preview !== undefined) this.show(typeof preview === 'function' ? preview(this.settings) : preview);
+    if (label === null) this.dropUndo();
+    let saved = true;
     try {
       const written = await this.parts.session.run(label, command);
       if (written.changes.length > 0) this.wrote = label;
     } catch (error) {
       this.parts.report(command.name, error);
       this.problem = 'save.failed';
+      saved = false;
     } finally {
       this.saving -= 1;
     }
-    if (this.saving > 0) return;
+    if (this.saving > 0) return saved;
     await this.settle();
     await this.untilReleased();
     if (this.wrote === null) this.drawFoot();
     else this.offerUndo(this.wrote);
+    return saved;
   }
 
   /** Draws what is stored, after a write. If that cannot be read, a change that was not saved is still taken off the screen. */

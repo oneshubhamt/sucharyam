@@ -3,7 +3,7 @@ import { describe, it } from 'node:test';
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { makeDeviceId } from './device-id.ts';
 import { stampRev } from './envelope.ts';
-import { completeSettings, readSetting, SETTING_KEYS, SETTINGS, settingValue, type SettingEntry } from './settings.ts';
+import { completeSettings, FIRST_FIGURE, readSetting, SETTING_KEYS, SETTINGS, settingValue, type SettingEntry } from './settings.ts';
 import { timeZoneOf } from './time.ts';
 
 const DEVICE = makeDeviceId({ type: 'android', browser: 'chrome' }, Temporal.Instant.from('2026-12-07T05:30:00Z'), '0a1b2c3d');
@@ -16,7 +16,7 @@ describe('settings', () => {
   });
 
   it('round-trip each setting, and refuse a value of another setting', () => {
-    const values = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: 'Asia/Kolkata' } as const;
+    const values = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: 'Asia/Kolkata', figure: 'female-older' } as const;
     for (const key of SETTING_KEYS) {
       const raw = { id: key, ...STAMP, value: values[key] };
       const reading = readSetting(key, raw);
@@ -38,7 +38,7 @@ describe('settings', () => {
 
   it('give every value or none: nothing is filled in by guessing', () => {
     const entries: SettingEntry[] = [];
-    const values = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: timeZoneOf('Asia/Kolkata') } as const;
+    const values = { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: timeZoneOf('Asia/Kolkata'), figure: 'male' } as const;
     for (const key of SETTING_KEYS) {
       const reading = readSetting(key, { id: key, ...STAMP, value: values[key] });
       assert.ok(reading.status === 'read');
@@ -46,6 +46,7 @@ describe('settings', () => {
     }
     assert.deepEqual(completeSettings(entries), values);
     assert.equal(completeSettings(entries.filter((entry) => entry.id !== 'scale')), null);
+    assert.equal(completeSettings(entries.filter((entry) => entry.id !== 'figure'))?.figure, FIRST_FIGURE, 'the figure came later, and only shows');
     assert.equal(settingValue(entries, 'lang'), 'hi');
   });
 });

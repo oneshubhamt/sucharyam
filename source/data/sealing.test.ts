@@ -216,7 +216,7 @@ describe('what is stored', () => {
     for (const store of ['records', 'settings']) {
       for (const raw of await rawAll(opened.browser, opened.profile, store)) if (isPlainObject(raw) && raw['id'] !== id) seen.add(Buffer.from(bytesOf(raw, 'sealed')).subarray(0, 12).toString('hex'));
     }
-    assert.equal(seen.size, 25 + 1 + 5, 'the note each time, the name and every setting');
+    assert.equal(seen.size, 25 + 1 + 6, 'the note each time, the name and every setting');
     assert.equal(contents.size, 25);
     assert.ok(places.every((values) => values.size > 12), 'every byte of it is random');
   });
@@ -315,7 +315,7 @@ describe('an entry changed outside the app', () => {
 
     await rawPut(browser, profile, 'settings', [{ ...(await stored(opened, 'settings', 'lang')), id: 'theme' }]);
     const { entries, held: heldKeys } = await person.read((tx) => tx.settings());
-    assert.deepEqual([heldKeys, entries.length], [['theme'], 4]);
+    assert.deepEqual([heldKeys, entries.length], [['theme'], 5]);
     // A record put among the facts.
     const { day, occ } = raw;
     const note = await stored(opened, 'records', await addNote(person, 'a note'));

@@ -27,6 +27,7 @@ export const SETTINGS: SettingValues = {
   scale: 1.375,
   presentation: 'simple',
   timeZone: timeZoneOf('Asia/Kolkata'),
+  figure: 'female-older',
 };
 
 export interface Opened {

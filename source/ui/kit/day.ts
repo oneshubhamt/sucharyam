@@ -1,96 +1,100 @@
 /**
- * A day of big cards (PLAN §6), shared by patients and the owner's mother: the strip that fills as the
- * day is kept, the card due now drawn large with its picture and one thing to do, and the rest of the
- * day compact below it. Words come from the caller. A dose is shown only where the presentation shows
- * numbers. Nothing is ever "missed": what is over and not done says "not today".
- *
- * Package S.2a draws a programme with these; until a person has one, Today shows the waiting card.
+ * The parts of a day of exercises (PLAN §6), shared by patients and the owner's mother: a mark for what became of
+ * each, the row of them, the list of the day, what was just said, and the large things to press. Words come from the
+ * caller. Nothing is ever "missed", and no mark speaks by its colour alone: each has its own shape, and its word
+ * beside it or read aloud.
  */
 
-import type { NumberLevel } from '../../domain/presentation.ts';
-import { action } from './controls.ts';
-import { el, type Child } from './dom.ts';
+import { button, el, type Child } from './dom.ts';
 import { icon, type IconName } from './icons.ts';
 
-export const DAY_MARKS = ['done', 'partly', 'not-today', 'to-come'] as const;
+export const DAY_MARKS = ['done', 'partly', 'not-today', 'next', 'to-come'] as const;
 export type DayMark = (typeof DAY_MARKS)[number];
 
-export interface DayItem {
-  readonly id: string;
-  /** What it is, in the words of the plan. */
-  readonly name: string;
-  readonly icon: IconName;
-  readonly mark: DayMark;
-  /** How much, such as "10 times, 3 rounds", if the plan says. */
-  readonly dose?: string;
-}
-
-/** What each mark is called, for the compact cards and for screen readers. */
+/** What each mark is called. */
 export type MarkNames = { readonly [K in DayMark]: string };
 
-/** The mark's shape: filled when done, half when partly, a dash for not today, a ring for still to come. */
-function markShape(mark: DayMark): HTMLElement {
+/** The mark's shape: filled when done, half when partly, a dash for not today, a thick ring for the next, a thin one for later. */
+export function markShape(mark: DayMark): HTMLElement {
   return el('span', { class: `mark ${mark}`, 'aria-hidden': 'true' }, mark === 'done' ? [icon('check')] : []);
 }
 
-/** The whole day at a glance, in order: each thing's picture, and whether it is kept. */
-export function dayStrip(items: readonly DayItem[], label: string, marks: MarkNames): HTMLElement {
+export interface Marked {
+  readonly name: string;
+  readonly mark: DayMark;
+}
+
+/** The whole day at a glance, in order. */
+export function dayMarks(items: readonly Marked[], label: string, marks: MarkNames): HTMLElement {
   return el(
     'ul',
-    { class: 'day-strip', 'aria-label': label },
-    items.map((item) =>
-      el('li', { 'data-mark': item.mark }, [
-        icon(item.icon),
-        markShape(item.mark),
-        el('span', { class: 'spoken' }, [`${item.name}: ${marks[item.mark]}`]),
-      ]),
-    ),
+    { class: 'day-marks', 'aria-label': label },
+    items.map(({ name, mark }) => el('li', {}, [markShape(mark), el('span', { class: 'spoken' }, [`${name}: ${marks[mark]}`])])),
   );
 }
 
-function doseLine(item: DayItem, numbers: NumberLevel): readonly Child[] {
-  return numbers === 'none' || item.dose === undefined ? [] : [el('p', { class: 'dose num' }, [item.dose])];
-}
-
-export interface DueCard {
-  readonly item: DayItem;
-  readonly numbers: NumberLevel;
-  /** The moving figure, or a picture of the dish. */
+export interface DayRow extends Marked {
+  readonly id: string;
   readonly picture: Child;
-  readonly done: { readonly label: string; readonly run: () => void };
-  readonly notToday: { readonly label: string; readonly run: () => void };
+  /** The word that says it can be changed; without one, an arrow says that it opens. */
+  readonly change?: string;
+  readonly onSelect: () => void;
 }
 
-/** The one thing to do now, large enough to fill a phone: its name, its picture, one big button and a quiet way out. */
-export function dueCard(card: DueCard): HTMLElement {
-  const titleId = `due-${card.item.id}`;
-  return el('section', { class: 'card due', 'aria-labelledby': titleId }, [
-    el('h2', { id: titleId }, [card.item.name]),
-    ...doseLine(card.item, card.numbers),
-    el('div', { class: 'picture' }, [card.picture]),
-    action('primary', [icon('check'), card.done.label], card.done.run, { id: `${titleId}-done` }),
-    action('quiet', [card.notToday.label], card.notToday.run, { id: `${titleId}-not-today` }),
-  ]);
-}
-
-/** The rest of the day, compact: each thing's picture and name, and what became of it. */
-export function dayList(items: readonly DayItem[], numbers: NumberLevel, marks: MarkNames): HTMLElement {
+/** The day as a list, each thing with its picture and what became of it; every row can be pressed. */
+export function dayList(rows: readonly DayRow[], marks: MarkNames): HTMLElement {
   return el(
     'ul',
     { class: 'list day-list' },
-    items.map((item) =>
+    rows.map(({ id, name, mark, picture, change, onSelect }) =>
       el('li', {}, [
-        el('div', { class: 'row' }, [
-          icon(item.icon),
-          el('span', { class: 'row-text' }, [el('span', { class: 'row-label' }, [item.name]), ...doseLine(item, numbers), el('span', { class: 'row-detail' }, [marks[item.mark]])]),
-          markShape(item.mark),
-        ]),
+        button({ class: `row ${mark}`, id }, [
+          el('span', { class: 'thumb', 'aria-hidden': 'true' }, [picture]),
+          el('span', { class: 'row-text' }, [el('span', { class: 'row-label' }, [name]), el('span', { class: 'row-detail' }, [markShape(mark), marks[mark], ...(change === undefined ? [] : [el('span', { class: 'change' }, [change])])])]),
+          ...(change === undefined ? [icon('chevron')] : []),
+        ], onSelect),
       ]),
     ),
   );
 }
 
-/** What Today shows before there is anything in the day: one calm card. */
-export function waitingCard(text: string, picture: IconName): HTMLElement {
-  return el('div', { class: 'card waiting' }, [icon(picture), el('p', {}, [text])]);
+/** What was just said, and the way back from it, which stays until the person goes on. */
+export function saidCard(said: { readonly name: string; readonly what: string; readonly shape: Child }, undo: { readonly label: string; readonly run: () => void }): HTMLElement {
+  return el('div', { class: 'said' }, [
+    said.shape,
+    el('p', { role: 'status' }, [el('strong', {}, [said.name]), ' ', el('span', {}, [said.what])]),
+    button({ class: 'button', id: 'said-undo' }, [icon('undo'), undo.label], undo.run),
+  ]);
+}
+
+export interface BigAnswer {
+  readonly id: string;
+  readonly label: string;
+  /** Beside a number: what it stands for. Such an answer takes the whole width. */
+  readonly means?: string;
+  /** Whether it takes the whole width without one. */
+  readonly wide?: true;
+  readonly before?: Child;
+  readonly chosen?: boolean;
+  readonly run: () => void;
+}
+
+/** Large answers to press: numbers in rows of three, or as many as fit, faces or words one below the other. One tap answers. */
+export function bigAnswers(label: string, answers: readonly BigAnswer[], layout: 'numbers' | 'sets' | 'rows'): HTMLElement {
+  return el(
+    'div',
+    { class: `big-answers ${layout}`, role: 'group', 'aria-label': label },
+    answers.map(({ id, label: name, means, wide, before, chosen, run }) =>
+      button(
+        { class: `button${means !== undefined || wide === true ? ' wide' : ''}${chosen === true ? ' chosen' : ''}`, id, 'aria-pressed': chosen === undefined ? undefined : String(chosen) },
+        [...(before === undefined ? [] : [before]), el('span', { class: 'num' }, [name]), ...(means === undefined ? [] : [el('small', {}, [means])])],
+        run,
+      ),
+    ),
+  );
+}
+
+/** A calm card that says how the day stands: nothing yet, a rest day, all of it answered. */
+export function calmCard(title: string | HTMLHeadingElement, lines: readonly string[], picture: IconName): HTMLElement {
+  return el('div', { class: 'card calm' }, [icon(picture), typeof title === 'string' ? el('p', { class: 'calm-title' }, [title]) : title, ...lines.map((text) => el('p', {}, [text]))]);
 }

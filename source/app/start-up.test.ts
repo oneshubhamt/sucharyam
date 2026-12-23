@@ -85,7 +85,7 @@ describe('start-up', () => {
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'ready', started.status);
     assert.deepEqual(started.profile, { id: profile, name: 'Maa' }, 'the name is read from their database');
-    assert.deepEqual(started.settings, { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: KOLKATA });
+    assert.deepEqual(started.settings, { theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', timeZone: KOLKATA, figure: 'female-older' });
     assert.deepEqual(started.notices, []);
   });
 

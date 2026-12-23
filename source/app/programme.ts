@@ -4,7 +4,7 @@
  */
 
 import { measureOf, type MeasureId } from '../../content/measures.ts';
-import { weekUpTo } from '../core/programme.ts';
+import { lastWeek, weekUpTo } from '../core/programme.ts';
 import { latestOf } from '../domain/envelope.ts';
 import { EXERCISE_SESSION, type SessionState } from '../domain/exercise-session.ts';
 import type { Decoded } from '../domain/codec.ts';
@@ -18,12 +18,16 @@ import { readOnly, removeOnly, saveOnly } from './only-one.ts';
 export type SessionEntry = Decoded<typeof EXERCISE_SESSION.entry>;
 export type MeasurementEntry = Decoded<typeof MEASUREMENT.entry>;
 
+export const NO_PROGRAMME: ProgrammeReading = { programme: null, week: [], pain: null, steps: null, held: false };
+
 export interface ProgrammeReading {
   readonly programme: Programme | null;
   /** The answers of this week, up to today. */
   readonly week: readonly SessionEntry[];
   /** Today's pain on the 0 to 10 scale, if it was given. */
   readonly pain: MeasurementEntry | null;
+  /** The steps walked last week, if they were given. */
+  readonly steps: MeasurementEntry | null;
   /** Something of it is in a format this version cannot read: what is shown is not the whole story. */
   readonly held: boolean;
 }
@@ -36,17 +40,31 @@ const measuredOn = async (tx: ReadTx, measure: MeasureId, day: IsoDay): Promise<
 export async function readProgramme(tx: ReadTx, today: IsoDay): Promise<ProgrammeReading> {
   const { entry, held } = await readOnly(tx, PROGRAMME);
   const days = await Promise.all(weekUpTo(today).map(async (day) => tx.list(EXERCISE_SESSION, { day })));
-  const pain = await measuredOn(tx, 'pain', today);
+  const [pain, steps] = [await measuredOn(tx, 'pain', today), await measuredOn(tx, 'weekly-steps', lastWeek(today).last)];
   return {
     programme: entry,
     week: days.flatMap(({ entries }) => entries),
     pain: pain.entry,
-    held: held || pain.held > 0 || days.some((listed) => listed.held > 0),
+    steps: steps.entry,
+    held: held || pain.held > 0 || steps.held > 0 || days.some((listed) => listed.held > 0),
   };
 }
 
 /** Puts a person on a programme, or on another level of it. */
 export const saveProgramme = (programme: Programme): Command<void> => ({ name: 'save programme', run: async (tx) => saveOnly(tx, PROGRAMME, programme) });
+
+/** Moves the person one level on or back, from the level they are on as it is stored now. */
+export function changeLevel(direction: -1 | 1, levels: number): Command<void> {
+  return {
+    name: 'change level',
+    run: async (tx) => {
+      const { entry } = await readOnly(tx, PROGRAMME);
+      if (entry === null) return;
+      const { plan, level, from } = entry;
+      await saveOnly(tx, PROGRAMME, { plan, level: Math.min(levels, Math.max(1, level + direction)), from });
+    },
+  };
+}
 
 /** Takes the programme away. What was recorded of it stays. */
 export const removeProgramme = (): Command<void> => ({ name: 'remove programme', run: async (tx) => removeOnly(tx, PROGRAMME) });
@@ -56,7 +74,6 @@ export interface Said {
   readonly state: SessionState;
   readonly did?: { readonly sets: number };
   readonly pain?: number;
-  readonly supervised?: true;
 }
 
 /** The occurrence it is said of, and what was shown. */
@@ -82,8 +99,8 @@ export function recordAnswer(shown: Shown, said: Said): Command<void> {
     run: async (tx) => {
       const { occ, day, plan, exercise } = shown;
       const seen = await answerTo(tx, shown);
-      // A correction keeps when it was done.
-      const content = { ...said, occ, day, at: seen?.at ?? tx.now, plan: versionOnly(plan), exercise: versionOnly(exercise) };
+      // A correction keeps when it was done, and that it was supervised.
+      const content = { ...said, ...(seen?.supervised === true ? { supervised: seen.supervised } : {}), occ, day, at: seen?.at ?? tx.now, plan: versionOnly(plan), exercise: versionOnly(exercise) };
       if (seen === null) tx.create(EXERCISE_SESSION, content);
       else await tx.replace(EXERCISE_SESSION, seen, content);
     },
@@ -101,13 +118,34 @@ export function takeBackAnswer(of: Pick<Shown, 'occ' | 'day'>): Command<void> {
   };
 }
 
+/** Marks every exercise answered on a day as supervised, or none of them. */
+export function markSupervised(day: IsoDay, supervised: boolean): Command<void> {
+  return {
+    name: 'mark supervised',
+    run: async (tx) => {
+      const { entries, held } = await tx.list(EXERCISE_SESSION, { day });
+      if (held > 0) throw new StorageRefused('held', 'An answer of this day is in a format this version cannot read.');
+      for (const entry of entries) {
+        const { occ, at, plan, exercise, state, did, pain } = entry;
+        const content = { occ, day, at, plan, exercise, state, ...(did === undefined ? {} : { did }), ...(pain === undefined ? {} : { pain }), ...(supervised ? { supervised } : {}) };
+        await tx.replace(EXERCISE_SESSION, entry, content);
+      }
+    },
+  };
+}
+
+/** Whether a measure can have this value; one it cannot is a slip of the finger. */
+export function canBe(measure: MeasureId, value: number): boolean {
+  const { min, max, whole } = measureOf(measure);
+  return value >= min && value <= max && (!whole || Number.isInteger(value));
+}
+
 /** Records a measure's value for a day, in place of an earlier one for it. */
 export function recordMeasure(measure: MeasureId, value: number, day: IsoDay): Command<void> {
   return {
     name: `record ${measure}`,
     run: async (tx) => {
-      const { min, max, whole } = measureOf(measure);
-      if (value < min || value > max || (whole && !Number.isInteger(value))) throw new StorageRefused('invalid', `That is not a value ${measure} can have.`);
+      if (!canBe(measure, value)) throw new StorageRefused('invalid', `That is not a value ${measure} can have.`);
       const { entry, held } = await measuredOn(tx, measure, day);
       if (held > 0) throw new StorageRefused('held', 'A measurement of this day is in a format this version cannot read.');
       const content = { measure, value, day, at: entry?.at ?? tx.now, how: 'entered' as const };

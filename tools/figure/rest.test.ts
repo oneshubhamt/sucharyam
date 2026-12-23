@@ -11,7 +11,7 @@ import { insideOf, type Triangle } from './inside.ts';
 import type { Faults } from './limits.ts';
 import { balanceFaults, playedFaults, speedFaults } from './pace.ts';
 import { personFor } from './people.ts';
-import { buriedFaults, crossedFaults, restFaults, widthFaults, wristFaults } from './rest.ts';
+import { buriedFaults, crossedFaults, gripFaults, restFaults, widthFaults, wristFaults } from './rest.ts';
 import { stageOf, type Stage } from './stage.ts';
 
 /** Moments looked at through each movement, besides its key poses. */
@@ -27,6 +27,7 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
         assert.deepEqual([
           ...restFaults(stage, MOMENTS),
           ...buriedFaults(stage, MOMENTS),
+          ...gripFaults(stage),
           ...crossedFaults(stage, MOMENTS),
           ...widthFaults(stage, MOMENTS),
           ...wristFaults(stage, MOMENTS),
@@ -47,12 +48,15 @@ interface Spoiled {
   readonly travel?: number;
   /** How far out a hand is laid, in lengths of the arm. */
   readonly reach?: number;
+  /** Hands that should close round something lie flat on it. */
+  readonly flat?: true;
 }
-function spoiled(name: string, { without = () => false, middle, both, travel, reach }: Spoiled): Stage {
+function spoiled(name: string, { without = () => false, middle, both, travel, reach, flat }: Spoiled): Stage {
   const movement = MOVEMENTS[name];
   assert.ok(movement !== undefined);
+  const laid = ({ grips, ...hand }: Extract<Contact, { do: 'hand' }>): Contact => ({ ...hand, ...(reach !== undefined && { reach: [0, 0, reach] }), ...(grips && flat !== true && { grips }) });
   const keys = movement.keys.map((key) => ({ ...key, travel: travel ?? key.travel, pose: { ...key.pose, middle: { ...key.pose.middle, ...middle }, both: { ...key.pose.both, ...both } } }));
-  return stageOf(personFor('female-older'), { ...movement, keys, contacts: movement.contacts.filter((contact) => !without(contact)).map((contact) => (contact.do === 'hand' && reach !== undefined ? { ...contact, reach: [0, 0, reach] } : contact)) });
+  return stageOf(personFor('female-older'), { ...movement, keys, contacts: movement.contacts.filter((contact) => !without(contact)).map((contact) => (contact.do === 'hand' ? laid(contact) : contact)) });
 }
 const ofLegs = (contact: Contact): boolean => contact.do === 'leg';
 const ofArms = (contact: Contact): boolean => contact.do === 'arm' || contact.do === 'hand';
@@ -67,6 +71,17 @@ describe('the check', () => {
   it('sees arms in the bed, and in the body', () => {
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.flex': -30 } }), 1), /is in a thing/u);
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.abduct': -8 } }), 1), /is in the body or its clothes/u);
+  });
+
+  it('sees hands that lie flat on what they should hold, and fingers off it or in it', () => {
+    const name = 'sit-to-stand-with-hands';
+    sees(gripFaults(spoiled(name, { flat: true })), /fingers do not go round/u);
+    const held = spoiled(name, {});
+    assert.deepEqual(gripFaults(held), []);
+    /** The same hands, and the end of each arm rest so much longer. */
+    const longer = (by: number): Stage => ({ ...held, fitted: { ...held.fitted, pieces: held.fitted.pieces.map((piece) => (piece.shape.is === 'box' && piece.shape.tipped !== undefined ? { ...piece, shape: { ...piece.shape, size: [piece.shape.size[0], piece.shape.size[1], piece.shape.size[2] + by * 2] } } : piece)) } });
+    sees(gripFaults(longer(1.5)), /fingers are .* in what they hold/u);
+    sees(gripFaults(longer(-3)), /fingers are .* off what they hold/u);
   });
 
   it('sees a foot in the other leg, a wrist folded back, and a thigh that lifts off the seat', () => {

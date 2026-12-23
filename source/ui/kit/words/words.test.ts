@@ -12,9 +12,9 @@ function wordsLong(n: number): string {
   return Array.from({ length: n }, () => 'शब्द').join(' ');
 }
 
-/** A language's own name, and Simple's two-script name in English, are the only words in another script. */
+/** A language's own name, Simple's two-script name in English, and a library's own name are the only words in another script. */
 function own(key: string): boolean {
-  return key.startsWith('language.') || key === 'presentation.simple';
+  return key.startsWith('language.') || key === 'presentation.simple' || key === 'figure.credit';
 }
 
 function text(word: unknown): string {

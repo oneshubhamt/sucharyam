@@ -12,7 +12,7 @@ import { StorageRefused } from '../domain/store.ts';
 import { dayText, type IsoDay } from '../domain/time.ts';
 import { plant, withPerson, type Opened } from '../../tests/browser/setup.ts';
 import { ErrorLog } from './diagnostics.ts';
-import { readProgramme, recordAnswer, recordMeasure, removeProgramme, saveProgramme, takeBackAnswer, type ProgrammeReading, type Shown } from './programme.ts';
+import { markSupervised, readProgramme, recordAnswer, recordMeasure, removeProgramme, saveProgramme, takeBackAnswer, type ProgrammeReading, type Shown } from './programme.ts';
 import { Session } from './session.ts';
 
 const on = (text: string): IsoDay => dayText(Temporal.PlainDate.from(text));
@@ -34,7 +34,7 @@ const reading = async (opened: Opened): Promise<ProgrammeReading> => opened.pers
 describe('a programme', () => {
   it('is none until given, stays one record when moved on, and undo puts the level back', async () => {
     const { opened, session } = await open();
-    assert.deepEqual(await reading(opened), { programme: null, week: [], pain: null, held: false });
+    assert.deepEqual(await reading(opened), { programme: null, week: [], pain: null, steps: null, held: false });
     await session.run('Given', saveProgramme({ plan: PLAN, level: 1, from: TODAY }));
     await session.run('Moved', saveProgramme({ plan: PLAN, level: 2, from: TODAY }));
     assert.equal((await reading(opened)).programme?.level, 2);
@@ -58,6 +58,19 @@ describe('what is said of an exercise', () => {
     assert.deepEqual([week[0]?.plan, week[0]?.exercise], [PLAN, { id: 'heel-slide', version: 1 }]);
     await session.undoLast();
     assert.deepEqual((await reading(opened)).week.map(({ state }) => state), ['done']);
+  });
+
+  it('is marked supervised for the whole day, which a correction keeps, and unmarked again', async () => {
+    const { opened, session } = await open();
+    const marks = async (): Promise<unknown> => (await reading(opened)).week.map(({ day, state, pain, supervised }) => [day, state, pain, supervised]).sort((a, b) => String(a[0]).localeCompare(String(b[0])));
+    await session.run('Yesterday', recordAnswer(shown(on('2026-12-22')), { state: 'done' }));
+    await session.run('Done', recordAnswer(shown(), { state: 'done', pain: 1 }));
+    await session.run('With them', markSupervised(TODAY, true));
+    assert.deepEqual(await marks(), [['2026-12-22', 'done', undefined, undefined], ['2026-12-23', 'done', 1, true]]);
+    await session.run('Partly', recordAnswer(shown(), { state: 'partly' }));
+    assert.deepEqual(await marks(), [['2026-12-22', 'done', undefined, undefined], ['2026-12-23', 'partly', undefined, true]]);
+    await session.run('Not with them', markSupervised(TODAY, false));
+    assert.deepEqual(await marks(), [['2026-12-22', 'done', undefined, undefined], ['2026-12-23', 'partly', undefined, undefined]]);
   });
 
   it('can be taken back, and is not brought back beside a newer answer', async () => {

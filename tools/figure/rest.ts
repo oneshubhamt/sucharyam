@@ -6,12 +6,12 @@
 
 import type { Bearing } from '../../content/movements/movement.ts';
 import type { Person, PosedPerson } from '../../source/core/motion/person.ts';
-import { jointAt } from '../../source/core/motion/skeleton.ts';
+import { jointAt, outward } from '../../source/core/motion/skeleton.ts';
 import { NONE, aboutX, add, apply, axis, clamp, degrees, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { Shape } from '../../source/domain/figure-showing.ts';
 import { SIDES } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints, mostlyOn, type BodyPoint } from './body-points.ts';
-import type { Piece } from './furniture.ts';
+import { outsideBox, type Piece } from './furniture.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
 import { bareArms, bearingPart } from './parts.ts';
@@ -63,21 +63,23 @@ function surfaceOf(person: Person, keep: (point: BodyPoint) => boolean): readonl
 
 /** How thick a pillow is on the way (0 to 1) from its middle to an edge. */
 const plump = (part: number): number => Math.sqrt(Math.max(0, 1 - part ** 4));
-/** Whether a point is in a thing: its rounded edges and a pillow's dent are too slight to matter here. */
-function isIn(shape: Shape, point: Vec): boolean {
+/** Whether a point is in a round thing: a pillow's dent is too slight to matter here. */
+function isIn(shape: Exclude<Shape, { is: 'box' }>, point: Vec): boolean {
   if (shape.is === 'rod') {
     const line = subtract(shape.to, shape.from);
     const part = dot(subtract(point, shape.from), line) / dot(line, line);
     return part >= 0 && part <= 1 && length(subtract(point, mixVec(shape.from, shape.to, part))) < mix(shape.radius, shape.end, part);
   }
-  const from = apply(aboutX(shape.is === 'box' ? -(shape.tipped ?? 0) : 0), subtract(point, shape.at));
+  const from = subtract(point, shape.at);
   const [x, y, z] = [Math.abs(from[0]), Math.abs(from[1]), Math.abs(from[2])];
   if (shape.is === 'roll' || shape.is === 'spiral') return x < shape.half && Math.hypot(y, z) < shape.radius;
-  if (shape.is === 'box') return x < shape.size[0] / 2 && y < shape.size[1] / 2 && z < shape.size[2] / 2;
   return y < shape.half[1] * plump(x / shape.half[0]) * plump(z / shape.half[2]);
 }
 /** Deep enough in it to count. */
-const isDeepIn = ({ shape, soft }: Piece, point: Vec): boolean => isIn(shape, point) && isIn(shape, add(point, [0, soft === true ? LIMITS.soft : LIMITS.hard, 0]));
+function isDeepIn({ shape, soft }: Piece, point: Vec): boolean {
+  const deep = soft === true ? LIMITS.soft : LIMITS.hard;
+  return shape.is === 'box' ? outsideBox(shape, point) < -deep : isIn(shape, point) && isIn(shape, add(point, [0, deep, 0]));
+}
 
 /** The arms are seen whole: not inside the body, its clothes, or a thing. */
 export function buriedFaults(stage: Stage, count: number): Faults {
@@ -114,6 +116,28 @@ export function buriedFaults(stage: Stage, count: number): Faults {
       }),
     );
   });
+}
+
+/** Hands on arm rests made to be gripped hold their ends: the fingers go round, touching them and not going in. */
+export function gripFaults(stage: Stage): Faults {
+  const { person, movement, fitted, plan } = stage;
+  const hands = movement.contacts.flatMap((contact) => (contact.do === 'hand' && supportOf(fitted.supports, contact.on).slope !== undefined ? [contact.side] : []));
+  return plan.timeline.stops
+    .filter(({ hands: held = 1 }) => held === 1)
+    .flatMap(({ from, name }) => hands.flatMap((side) => {
+      // The end that slopes, on this side.
+      const end = fitted.pieces.map(({ shape }) => shape).find((shape) => shape.is === 'box' && shape.tipped !== undefined && shape.at[0] * outward(side) > 0);
+      if (end?.is !== 'box') return [`the ${side} hand has nothing to hold`];
+      const posed = posedAt(stage, from);
+      const fingers = bearingPart(person, `${side}.fingers`).map(({ of, index }) => posed.point(of, index));
+      const gap = Math.min(...fingers.map((point) => outsideBox(end, point)));
+      const lowest = Math.min(...fingers.map((point) => apply(aboutX(-(end.tipped ?? 0)), subtract(point, end.at))[1]));
+      return [
+        ...(gap > LIMITS.hard ? [`the ${side} fingers are ${cm(gap)} off what they hold, ${name}`] : []),
+        ...(-gap > LIMITS.hard ? [`the ${side} fingers are ${cm(-gap)} in what they hold, ${name}`] : []),
+        ...(lowest > -end.size[1] / 2 ? [`the ${side} fingers do not go round what they hold, ${name}`] : []),
+      ];
+    }));
 }
 
 /** Whether a point is in the smallest upright box about some others. */

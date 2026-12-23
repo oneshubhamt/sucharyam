@@ -12,6 +12,7 @@ import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { LANGUAGES, PRESENTATION_IDS, THEMES, isOneOf } from './choices.ts';
 import { fail, guarded, isPlainObject, oneOf, succeed, within, type Codec, type Decoded, type Decoding } from './codec.ts';
 import { REV_CODEC, type Envelope } from './envelope.ts';
+import { PERSON_IDS, type PersonId } from './figure-person.ts';
 import { readEntry, type Reading, type SyncShape } from './kinds.ts';
 import { ISO_INSTANT_CODEC, TIME_ZONE_CODEC } from './time.ts';
 
@@ -33,12 +34,17 @@ export const SETTINGS = {
   presentation: oneOf(PRESENTATION_IDS),
   /** Filled in from the device when the profile is made; the day runs from 04:00 to 04:00 in it (PLAN §9). */
   timeZone: TIME_ZONE_CODEC,
+  /** Who shows the exercises (PLAN §10). */
+  figure: oneOf(PERSON_IDS),
 } as const;
+
+/** Who shows them until someone else is chosen: an older person, as those they are first for (PLAN §10). */
+export const FIRST_FIGURE: PersonId = 'female-older';
 
 export type SettingKey = keyof typeof SETTINGS;
 export type SettingValues = { readonly [K in SettingKey]: Decoded<(typeof SETTINGS)[K]> };
 
-export const SETTING_KEYS = ['theme', 'lang', 'scale', 'presentation', 'timeZone'] as const satisfies readonly SettingKey[];
+export const SETTING_KEYS = ['theme', 'lang', 'scale', 'presentation', 'timeZone', 'figure'] as const satisfies readonly SettingKey[];
 
 const CODECS: { readonly [K in SettingKey]: Codec<SettingValues[K]> } = SETTINGS;
 
@@ -114,15 +120,19 @@ export function settingValue<K extends SettingKey>(entries: readonly SettingEntr
   return undefined;
 }
 
-/** Every setting's value, or `null` if any is missing: nothing is filled in by guessing. */
+/**
+ * Every setting's value, or `null` if one is missing: nothing is filled in by guessing. Only the figure, which came
+ * after the first people were made and changes nothing but a picture, is then the first one.
+ */
 export function completeSettings(entries: readonly SettingEntry[]): SettingValues | null {
   const theme = settingValue(entries, 'theme');
   const lang = settingValue(entries, 'lang');
   const scale = settingValue(entries, 'scale');
   const presentation = settingValue(entries, 'presentation');
   const timeZone = settingValue(entries, 'timeZone');
+  const figure = settingValue(entries, 'figure') ?? FIRST_FIGURE;
   if (theme === undefined || lang === undefined || scale === undefined || presentation === undefined || timeZone === undefined) {
     return null;
   }
-  return { theme, lang, scale, presentation, timeZone };
+  return { theme, lang, scale, presentation, timeZone, figure };
 }

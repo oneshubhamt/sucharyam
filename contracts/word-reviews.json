@@ -205,6 +205,141 @@
       "text": "अभी समय नहीं हुआ",
       "blind": "2026-12-22"
     },
+    "simple.day.how": {
+      "en": "How to do it",
+      "text": "कैसे करें",
+      "blind": "2026-12-23"
+    },
+    "simple.day.did": {
+      "en": "Did you do it?",
+      "text": "कसरत हो गई?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.next": {
+      "en": "Next exercise",
+      "text": "अगली कसरत",
+      "blind": "2026-12-23"
+    },
+    "simple.day.how-many": {
+      "en": "How many sets?",
+      "text": "कितने सेट किए?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.finished": {
+      "en": "That is all today",
+      "text": "आज बस इतना ही",
+      "blind": "2026-12-23"
+    },
+    "simple.day.rest": {
+      "en": "Rest day",
+      "text": "आराम का दिन",
+      "blind": "2026-12-23"
+    },
+    "simple.day.rest.line": {
+      "en": "No exercises today",
+      "text": "आज कोई कसरत नहीं",
+      "blind": "2026-12-23"
+    },
+    "simple.day.over": {
+      "en": "These exercises are finished",
+      "text": "ये कसरतें पूरी हुईं",
+      "blind": "2026-12-23"
+    },
+    "simple.day.starts": {
+      "en": "They start on",
+      "text": "कसरत शुरू होगी",
+      "blind": "2026-12-23"
+    },
+    "simple.day.change": {
+      "en": "Change",
+      "text": "बदलें",
+      "blind": "2026-12-23"
+    },
+    "simple.day.change.ask": {
+      "en": "How did it go?",
+      "text": "कसरत कितनी हुई?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.chosen": {
+      "en": "Chosen",
+      "text": "चुना हुआ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.open": {
+      "en": "Still to do",
+      "text": "अभी बाक़ी है",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.ask": {
+      "en": "How much pain today?",
+      "text": "आज कितना दर्द है?",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.today": {
+      "en": "Pain today",
+      "text": "आज का दर्द",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.none": {
+      "en": "No pain",
+      "text": "दर्द नहीं",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.worst": {
+      "en": "Worst pain",
+      "text": "सबसे ज़्यादा दर्द",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.any": {
+      "en": "Any pain?",
+      "text": "दर्द हुआ?",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.some": {
+      "en": "Some pain",
+      "text": "थोड़ा दर्द",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.lot": {
+      "en": "A lot of pain",
+      "text": "बहुत दर्द",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.skip": {
+      "en": "Skip this",
+      "text": "रहने दें",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.read": {
+      "en": "Please read this",
+      "text": "इसे ज़रूर पढ़ें",
+      "blind": "2026-12-23"
+    },
+    "simple.steps.last": {
+      "en": "Steps last week",
+      "text": "पिछले हफ़्ते के क़दम",
+      "blind": "2026-12-23"
+    },
+    "simple.level.title": {
+      "en": "My level",
+      "text": "मेरा लेवल",
+      "blind": "2026-12-23"
+    },
+    "simple.level.here": {
+      "en": "You are here",
+      "text": "आप यहाँ हैं",
+      "blind": "2026-12-23"
+    },
+    "simple.level.next": {
+      "en": "Comes next",
+      "text": "अगला लेवल",
+      "blind": "2026-12-23"
+    },
+    "simple.level.before": {
+      "en": "Before",
+      "text": "पिछला लेवल",
+      "blind": "2026-12-23"
+    },
     "simple.family": {
       "en": "For family",
       "text": "घरवालों के लिए",
@@ -229,6 +364,61 @@
       "en": "Open settings",
       "text": "सेटिंग खोलें",
       "blind": "2026-12-22"
+    },
+    "day.level": {
+      "en": "Level {…}",
+      "text": "लेवल {…}",
+      "blind": "2026-12-23"
+    },
+    "day.level.line": {
+      "en": "Your physio decides when you move on.",
+      "text": "अगले लेवल पर कब जाना है, यह फ़ैसला आपके फ़िज़ियो का होगा।",
+      "blind": "2026-12-23"
+    },
+    "day.held": {
+      "en": "A newer version of Sucharyam saved these exercises. Update the app to see them.",
+      "text": "ये कसरतें Sucharyam के नए वर्ज़न में सेव हुई हैं। इन्हें देखने के लिए ऐप अपडेट करें।",
+      "blind": "2026-12-23"
+    },
+    "day.steps.wrong": {
+      "en": "Write only the number, such as 21500.",
+      "text": "सिर्फ़ नंबर लिखें, जैसे 21500।",
+      "blind": "2026-12-23"
+    },
+    "day.trial": {
+      "en": "Only to test the app, not for real use.",
+      "text": "यह सिर्फ़ ऐप आज़माने के लिए है, असली इस्तेमाल के लिए नहीं।",
+      "blind": "2026-12-23"
+    },
+    "dose.reps": {
+      "en": "{…} times",
+      "text": "{…} बार",
+      "blind": "2026-12-23"
+    },
+    "dose.time": {
+      "en": "{…} seconds",
+      "text": "{…} सेकंड",
+      "blind": "2026-12-23"
+    },
+    "dose.distance": {
+      "en": "{…} metres",
+      "text": "{…} मीटर",
+      "blind": "2026-12-23"
+    },
+    "dose.sets": {
+      "en": "{…} sets",
+      "text": "{…} सेट",
+      "blind": "2026-12-23"
+    },
+    "figure.play": {
+      "en": "Play",
+      "text": "चलाएँ",
+      "blind": "2026-12-23"
+    },
+    "figure.pause": {
+      "en": "Pause",
+      "text": "रोकें",
+      "blind": "2026-12-23"
     },
     "settings.title": {
       "en": "Settings",
@@ -290,6 +480,36 @@
       "text": "इसे बदलने से ऐप की स्क्रीनें, ‘आज’ में दिखने वाली चीज़ें और अक्षरों का साइज़ बदल जाएँगे।",
       "blind": "2026-12-22"
     },
+    "settings.figure": {
+      "en": "Who shows the exercises",
+      "text": "कसरत कौन करके दिखाए",
+      "blind": "2026-12-23"
+    },
+    "figure.female-older": {
+      "en": "An older woman",
+      "text": "बुज़ुर्ग महिला",
+      "blind": "2026-12-23"
+    },
+    "figure.male-older": {
+      "en": "An older man",
+      "text": "बुज़ुर्ग पुरुष",
+      "blind": "2026-12-23"
+    },
+    "figure.female": {
+      "en": "A younger woman",
+      "text": "युवा महिला",
+      "blind": "2026-12-23"
+    },
+    "figure.male": {
+      "en": "A younger man",
+      "text": "युवा पुरुष",
+      "blind": "2026-12-23"
+    },
+    "settings.credit": {
+      "en": "How the muscles lie is made from",
+      "text": "मसल्स की जगह और आकार इससे लिए गए हैं",
+      "blind": "2026-12-23"
+    },
     "settings.readOnly": {
       "en": "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
       "text": "यह जानकारी Sucharyam के नए वर्ज़न में सेव हुई है। सेटिंग बदलने के लिए ऐप अपडेट करें।",
@@ -304,6 +524,46 @@
       "en": "For a study: its code, the operation date and what to record.",
       "text": "रिसर्च के लिए: कोड, ऑपरेशन की तारीख़ और क्या-क्या लिखना है।",
       "blind": "2026-12-22"
+    },
+    "setup.programme": {
+      "en": "Exercise programme",
+      "text": "कसरत का प्रोग्राम",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.none": {
+      "en": "None can be given yet: a physiotherapist has to check the exercises first.",
+      "text": "अभी कोई प्रोग्राम नहीं दिया जा सकता। पहले किसी फ़िज़ियोथेरेपिस्ट को कसरतें जाँचनी होंगी।",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.give": {
+      "en": "Start",
+      "text": "शुरू करें",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.level": {
+      "en": "Level",
+      "text": "लेवल",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.from": {
+      "en": "Started on",
+      "text": "शुरुआत की तारीख़",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.with": {
+      "en": "I was with them for today's exercises",
+      "text": "आज की कसरत मेरी देखरेख में हुई",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.with.line": {
+      "en": "You can say so once an exercise has been answered.",
+      "text": "आज की किसी कसरत का जवाब देने के बाद इसे चुना जा सकेगा।",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.remove": {
+      "en": "Take this programme away",
+      "text": "यह प्रोग्राम हटाएँ",
+      "blind": "2026-12-23"
     },
     "setup.study": {
       "en": "For a study",
@@ -439,6 +699,26 @@
       "en": "Study setup removed.",
       "text": "रिसर्च की सेटिंग हट गई।",
       "blind": "2026-12-22"
+    },
+    "undo.figure": {
+      "en": "Figure changed.",
+      "text": "तस्वीर बदल गई।",
+      "blind": "2026-12-23"
+    },
+    "undo.programme": {
+      "en": "Programme started.",
+      "text": "प्रोग्राम शुरू हो गया।",
+      "blind": "2026-12-23"
+    },
+    "undo.level": {
+      "en": "Level changed.",
+      "text": "लेवल बदल गया।",
+      "blind": "2026-12-23"
+    },
+    "undo.programme-removed": {
+      "en": "Programme taken away.",
+      "text": "प्रोग्राम हटा दिया गया।",
+      "blind": "2026-12-23"
     },
     "undo.failed": {
       "en": "Not undone: it changed since.",
@@ -594,6 +874,341 @@
       "en": "Update the browser, or open Sucharyam in another one.",
       "text": "ब्राउज़र अपडेट करें, या Sucharyam किसी दूसरे ब्राउज़र में खोलें।",
       "blind": "2026-12-22"
+    },
+    "plan.name.Before knee surgery": {
+      "en": "Before knee surgery",
+      "text": "घुटने के ऑपरेशन से पहले",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Ankle pumps": {
+      "en": "Ankle pumps",
+      "text": "पंजे ऊपर-नीचे करना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed bends both feet up towards them, then points them away, again and again.": {
+      "en": "A person lying on a bed bends both feet up towards them, then points them away, again and again.",
+      "text": "बिस्तर पर लेटकर दोनों पंजे अपनी ओर मोड़ना, फिर अपने से दूर, आगे की ओर झुकाना, बार-बार।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie down, or sit with the legs supported.": {
+      "en": "Lie down, or sit with the legs supported.",
+      "text": "लेट जाएँ, या ऐसे बैठें कि पूरे पैरों को नीचे से सहारा मिले।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Bend both feet up towards you.": {
+      "en": "Bend both feet up towards you.",
+      "text": "दोनों पंजे अपनी ओर मोड़ें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Then point them away.": {
+      "en": "Then point them away.",
+      "text": "फिर दोनों पंजे अपने से दूर, आगे की ओर झुकाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep a steady rhythm.": {
+      "en": "Keep a steady rhythm.",
+      "text": "एक जैसी रफ़्तार बनाए रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Thigh squeeze": {
+      "en": "Thigh squeeze",
+      "text": "जाँघ कसना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed tightens the front of one thigh, pressing the back of the knee down, holds, then lets go.": {
+      "en": "A person lying on a bed tightens the front of one thigh, pressing the back of the knee down, holds, then lets go.",
+      "text": "बिस्तर पर लेटकर एक जाँघ का आगे का हिस्सा कसना, घुटने का पिछला हिस्सा नीचे दबाना, थोड़ा रुकना, फिर ढीला छोड़ना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, legs straight.": {
+      "en": "Lie on your back, legs straight.",
+      "text": "पीठ के बल लेटें, दोनों पैर सीधे रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up towards you.": {
+      "en": "Pull the toes up towards you.",
+      "text": "पैर का पंजा ऊपर, अपनी ओर मोड़ें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Tighten the front of the thigh and press the back of the knee down.": {
+      "en": "Tighten the front of the thigh and press the back of the knee down.",
+      "text": "जाँघ का आगे का हिस्सा कसें और घुटने के पिछले हिस्से को नीचे बिस्तर पर दबाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 5, breathing normally.": {
+      "en": "Hold for 5, breathing normally.",
+      "text": "ऐसे ही रुककर 5 तक गिनें, साँस सामान्य चलने दें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Let go completely.": {
+      "en": "Let go completely.",
+      "text": "जाँघ को पूरा ढीला छोड़ दें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Heel slide": {
+      "en": "Heel slide",
+      "text": "एड़ी सरकाना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed slides one heel towards them on a cloth, bending the knee, holds, then slides it back.": {
+      "en": "A person lying on a bed slides one heel towards them on a cloth, bending the knee, holds, then slides it back.",
+      "text": "बिस्तर पर लेटकर, कपड़े पर एक एड़ी अपनी ओर सरकाते हुए घुटना मोड़ना, थोड़ा रुकना, फिर एड़ी वापस सरकाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, a smooth cloth under the heel.": {
+      "en": "Lie on your back, a smooth cloth under the heel.",
+      "text": "पीठ के बल लेटें, एड़ी के नीचे चिकना कपड़ा रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Slide the heel towards you, as far as is comfortable.": {
+      "en": "Slide the heel towards you, as far as is comfortable.",
+      "text": "एड़ी को अपनी ओर सरकाएँ, जितना आराम से हो सके।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 3.": {
+      "en": "Hold for 3.",
+      "text": "ऐसे ही रुककर 3 तक गिनें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Slide it slowly back, as straight as it goes.": {
+      "en": "Slide it slowly back, as straight as it goes.",
+      "text": "एड़ी को धीरे-धीरे वापस सरकाएँ, जहाँ तक पैर सीधा हो सके।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Straight leg raise": {
+      "en": "Straight leg raise",
+      "text": "पैर सीधा रखकर उठाना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with one knee bent tightens the other thigh, lifts that leg straight a little way, holds, then lowers it slowly.": {
+      "en": "A person lying on a bed with one knee bent tightens the other thigh, lifts that leg straight a little way, holds, then lowers it slowly.",
+      "text": "बिस्तर पर एक घुटना मोड़कर लेटे हुए, दूसरे पैर की जाँघ कसना, उस पैर को सीधा रखते हुए थोड़ा उठाना, रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back. Bend the knee of the leg you are not lifting, foot flat.": {
+      "en": "Lie on your back. Bend the knee of the leg you are not lifting, foot flat.",
+      "text": "पीठ के बल लेटें। जो पैर नहीं उठाना है, उसका घुटना मोड़ें और तलवा बिस्तर पर टिकाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up and tighten the thigh.": {
+      "en": "Pull the toes up and tighten the thigh.",
+      "text": "जो पैर उठाना है, उसका पंजा ऊपर, अपनी ओर मोड़ें और जाँघ कसें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the heel about a hand span (20 cm) off the bed.": {
+      "en": "Lift the heel about a hand span (20 cm) off the bed.",
+      "text": "एड़ी को बिस्तर से लगभग एक बित्ता ऊपर उठाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower it slowly, the knee still straight.": {
+      "en": "Lower it slowly, the knee still straight.",
+      "text": "घुटना सीधा रखते हुए पैर धीरे-धीरे नीचे लाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Knee straightening over a roll": {
+      "en": "Knee straightening over a roll",
+      "text": "तौलिए पर घुटना सीधा करना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with a rolled towel under one knee lifts the heel until the knee is straight, holds, then lowers it slowly.": {
+      "en": "A person lying on a bed with a rolled towel under one knee lifts the heel until the knee is straight, holds, then lowers it slowly.",
+      "text": "बिस्तर पर लेटकर, एक घुटने के नीचे तौलिए का रोल रखकर, घुटना सीधा होने तक एड़ी उठाना, थोड़ा रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, a firm roll under the knee.": {
+      "en": "Lie on your back, a firm roll under the knee.",
+      "text": "पीठ के बल लेटें, घुटने के नीचे तौलिए का सख़्त रोल बनाकर रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the heel until the knee is as straight as it goes.": {
+      "en": "Lift the heel until the knee is as straight as it goes.",
+      "text": "एड़ी ऊपर उठाएँ और घुटने को जितना हो सके उतना सीधा करें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep the back of the knee on the roll.": {
+      "en": "Keep the back of the knee on the roll.",
+      "text": "घुटने का पिछला हिस्सा रोल पर ही टिकाए रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 5.": {
+      "en": "Hold for 5.",
+      "text": "ऐसे ही रुककर 5 तक गिनें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower slowly.": {
+      "en": "Lower slowly.",
+      "text": "धीरे-धीरे नीचे लाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Bridge": {
+      "en": "Bridge",
+      "text": "कूल्हे ऊपर उठाना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with both knees bent lifts the hips until shoulders, hips and knees are in a line, holds, then lowers them slowly.": {
+      "en": "A person lying on a bed with both knees bent lifts the hips until shoulders, hips and knees are in a line, holds, then lowers them slowly.",
+      "text": "बिस्तर पर दोनों घुटने मोड़कर लेटे हुए, कंधे, कूल्हे और घुटने एक सीध में आने तक कूल्हे ऊपर उठाना, थोड़ा रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, knees bent, feet flat.": {
+      "en": "Lie on your back, knees bent, feet flat.",
+      "text": "पीठ के बल लेटें, दोनों घुटने मोड़ें और तलवे बिस्तर पर टिकाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Tighten the buttocks.": {
+      "en": "Tighten the buttocks.",
+      "text": "कूल्हे कसें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the hips until shoulders, hips and knees are in a line, or as far as is comfortable.": {
+      "en": "Lift the hips until shoulders, hips and knees are in a line, or as far as is comfortable.",
+      "text": "कूल्हे इतने ऊपर उठाएँ कि कंधे, कूल्हे और घुटने एक सीध में आ जाएँ, या जहाँ तक आराम से हो सके।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Side-lying leg lift": {
+      "en": "Side-lying leg lift",
+      "text": "करवट लेकर पैर उठाना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on their side, the lower knee bent, lifts the straight upper leg a little way, holds, then lowers it slowly.": {
+      "en": "A person lying on their side, the lower knee bent, lifts the straight upper leg a little way, holds, then lowers it slowly.",
+      "text": "करवट लेकर, नीचे वाला घुटना मोड़कर, ऊपर वाले पैर को सीधा रखते हुए थोड़ा उठाना, रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your side, the lower knee bent.": {
+      "en": "Lie on your side, the lower knee bent.",
+      "text": "करवट लेकर लेटें, नीचे वाले पैर का घुटना मोड़ें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep the top leg straight, toes pointing forwards.": {
+      "en": "Keep the top leg straight, toes pointing forwards.",
+      "text": "ऊपर वाला पैर सीधा रखें, पंजा सामने की ओर।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift it, not very high.": {
+      "en": "Lift it, not very high.",
+      "text": "ऊपर वाला पैर उठाएँ, बहुत ऊँचा नहीं।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower it slowly.": {
+      "en": "Lower it slowly.",
+      "text": "पैर धीरे-धीरे नीचे लाएँ।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sitting knee straightening": {
+      "en": "Sitting knee straightening",
+      "text": "बैठकर घुटना सीधा करना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a chair straightens one knee until the leg is out in front, holds, then lowers it slowly.": {
+      "en": "A person sitting on a chair straightens one knee until the leg is out in front, holds, then lowers it slowly.",
+      "text": "कुर्सी पर बैठकर एक घुटना सीधा करना, पैर सामने आने तक, थोड़ा रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Sit tall on a firm chair, feet on the floor.": {
+      "en": "Sit tall on a firm chair, feet on the floor.",
+      "text": "मज़बूत कुर्सी पर पीठ सीधी रखकर बैठें, दोनों पैर ज़मीन पर रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up.": {
+      "en": "Pull the toes up.",
+      "text": "पैर का पंजा ऊपर की ओर मोड़ें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Straighten the knee slowly, as far as it goes.": {
+      "en": "Straighten the knee slowly, as far as it goes.",
+      "text": "घुटने को धीरे-धीरे सीधा करें, जितना सीधा हो सके।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sit to stand": {
+      "en": "Sit to stand",
+      "text": "कुर्सी से उठना-बैठना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.": {
+      "en": "A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.",
+      "text": "कुर्सी पर बैठे हुए आगे झुकना, हाथों का सहारा लिए बिना खड़े होना, फिर धीरे-धीरे बैठना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Sit near the front of the chair, feet hip-width apart.": {
+      "en": "Sit near the front of the chair, feet hip-width apart.",
+      "text": "कुर्सी के अगले हिस्से पर बैठें, दोनों पैरों के बीच कूल्हों की चौड़ाई जितनी दूरी रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lean forward a little.": {
+      "en": "Lean forward a little.",
+      "text": "थोड़ा आगे झुकें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand up slowly, using your legs, not your arms.": {
+      "en": "Stand up slowly, using your legs, not your arms.",
+      "text": "धीरे-धीरे उठें। ज़ोर पैरों से लगाएँ, हाथों से नहीं।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand tall, then sit down slowly.": {
+      "en": "Stand tall, then sit down slowly.",
+      "text": "उठकर शरीर पूरा सीधा करें, फिर धीरे-धीरे बैठें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sit to stand, with the hands": {
+      "en": "Sit to stand, with the hands",
+      "text": "हाथों के सहारे कुर्सी से उठना-बैठना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a raised chair with arm rests leans forward, pushes up with their hands and stands, then reaches back for the arm rests and slowly sits down again.": {
+      "en": "A person sitting on a raised chair with arm rests leans forward, pushes up with their hands and stands, then reaches back for the arm rests and slowly sits down again.",
+      "text": "हत्थे वाली ऊँची कुर्सी पर बैठे हुए आगे झुकना, हाथों से ज़ोर देकर खड़े होना, फिर हाथ पीछे करके हत्थे पकड़ना और धीरे-धीरे बैठना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Use a firm chair with arm rests, its back against a wall. A firm, flat cushion or a folded blanket raises the seat.": {
+      "en": "Use a firm chair with arm rests, its back against a wall. A firm, flat cushion or a folded blanket raises the seat.",
+      "text": "हत्थे वाली मज़बूत कुर्सी लें और उसकी पीठ दीवार से सटाकर रखें। सीट ऊँची करने के लिए उस पर सख़्त, सपाट गद्दी या तह किया हुआ कंबल रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hands on the front of the arm rests, lean forward until the nose is over the toes.": {
+      "en": "Hands on the front of the arm rests, lean forward until the nose is over the toes.",
+      "text": "दोनों हाथ हत्थों के अगले हिस्से पर रखें और इतना आगे झुकें कि नाक पैर की उँगलियों के ठीक ऊपर आ जाए।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Push up, hands on the arm rests until nearly upright, and stand tall.": {
+      "en": "Push up, hands on the arm rests until nearly upright, and stand tall.",
+      "text": "हाथों से हत्थों पर ज़ोर देकर उठें। शरीर लगभग सीधा होने तक हाथ हत्थों पर ही रखें, फिर शरीर पूरा सीधा कर लें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Reach back for the arm rests with both hands.": {
+      "en": "Reach back for the arm rests with both hands.",
+      "text": "दोनों हाथ पीछे ले जाकर हत्थे पकड़ें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower slowly, hands pressing all the way, until seated.": {
+      "en": "Lower slowly, hands pressing all the way, until seated.",
+      "text": "धीरे-धीरे बैठें। पूरा बैठ जाने तक हाथों से हत्थों पर ज़ोर बनाए रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Heel raises, holding on": {
+      "en": "Heel raises, holding on",
+      "text": "सहारा लेकर एड़ियाँ उठाना",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter rises onto the balls of both feet, holds, then lowers slowly.": {
+      "en": "A person standing with both hands on a kitchen counter rises onto the balls of both feet, holds, then lowers slowly.",
+      "text": "रसोई के स्लैब पर दोनों हाथ रखकर, दोनों पंजों पर ऊपर उठना, थोड़ा रुकना, फिर धीरे-धीरे नीचे आना।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand with both hands on a counter or a heavy table.": {
+      "en": "Stand with both hands on a counter or a heavy table.",
+      "text": "खड़े होकर दोनों हाथ रसोई के स्लैब या किसी भारी मेज़ पर रखें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Rise slowly onto the balls of both feet.": {
+      "en": "Rise slowly onto the balls of both feet.",
+      "text": "दोनों एड़ियाँ धीरे-धीरे ऊपर उठाएँ, पंजे ज़मीन पर ही टिके रहें।",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 2.": {
+      "en": "Hold for 2.",
+      "text": "ऐसे ही रुककर 2 तक गिनें।",
+      "blind": "2026-12-23"
     }
   },
   "kn": {
@@ -802,6 +1417,141 @@
       "text": "ಆಮೇಲೆ",
       "blind": "2026-12-22"
     },
+    "simple.day.how": {
+      "en": "How to do it",
+      "text": "ಮಾಡುವ ವಿಧಾನ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.did": {
+      "en": "Did you do it?",
+      "text": "ಈ ವ್ಯಾಯಾಮ ಮಾಡಿದಿರಾ?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.next": {
+      "en": "Next exercise",
+      "text": "ಮುಂದಿನ ವ್ಯಾಯಾಮ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.how-many": {
+      "en": "How many sets?",
+      "text": "ಎಷ್ಟು ಸೆಟ್ ಮಾಡಿದಿರಿ?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.finished": {
+      "en": "That is all today",
+      "text": "ಇವತ್ತಿಗೆ ಇಷ್ಟೇ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.rest": {
+      "en": "Rest day",
+      "text": "ವಿಶ್ರಾಂತಿಯ ದಿನ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.rest.line": {
+      "en": "No exercises today",
+      "text": "ಇವತ್ತು ವ್ಯಾಯಾಮ ಇಲ್ಲ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.over": {
+      "en": "These exercises are finished",
+      "text": "ಈ ವ್ಯಾಯಾಮಗಳ ಅವಧಿ ಮುಗಿದಿದೆ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.starts": {
+      "en": "They start on",
+      "text": "ವ್ಯಾಯಾಮ ಶುರುವಾಗುವ ದಿನ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.change": {
+      "en": "Change",
+      "text": "ಬದಲಿಸಿ",
+      "blind": "2026-12-23"
+    },
+    "simple.day.change.ask": {
+      "en": "How did it go?",
+      "text": "ವ್ಯಾಯಾಮ ಹೇಗಾಯಿತು?",
+      "blind": "2026-12-23"
+    },
+    "simple.day.chosen": {
+      "en": "Chosen",
+      "text": "ಆರಿಸಿದ್ದು",
+      "blind": "2026-12-23"
+    },
+    "simple.day.open": {
+      "en": "Still to do",
+      "text": "ಇನ್ನೂ ಮಾಡಬೇಕಿದೆ",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.ask": {
+      "en": "How much pain today?",
+      "text": "ಇವತ್ತು ಎಷ್ಟು ನೋವಿದೆ?",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.today": {
+      "en": "Pain today",
+      "text": "ಇವತ್ತಿನ ನೋವು",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.none": {
+      "en": "No pain",
+      "text": "ನೋವಿಲ್ಲ",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.worst": {
+      "en": "Worst pain",
+      "text": "ಅತಿ ಹೆಚ್ಚು ನೋವು",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.any": {
+      "en": "Any pain?",
+      "text": "ನೋವು ಇದೆಯಾ?",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.some": {
+      "en": "Some pain",
+      "text": "ಸ್ವಲ್ಪ ನೋವು",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.lot": {
+      "en": "A lot of pain",
+      "text": "ತುಂಬಾ ನೋವು",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.skip": {
+      "en": "Skip this",
+      "text": "ಉತ್ತರಿಸದೆ ಮುಂದೆ ಹೋಗಿ",
+      "blind": "2026-12-23"
+    },
+    "simple.pain.read": {
+      "en": "Please read this",
+      "text": "ದಯವಿಟ್ಟು ಇದನ್ನು ಓದಿ",
+      "blind": "2026-12-23"
+    },
+    "simple.steps.last": {
+      "en": "Steps last week",
+      "text": "ಕಳೆದ ವಾರ ನಡೆದ ಹೆಜ್ಜೆಗಳು",
+      "blind": "2026-12-23"
+    },
+    "simple.level.title": {
+      "en": "My level",
+      "text": "ನನ್ನ ಹಂತ",
+      "blind": "2026-12-23"
+    },
+    "simple.level.here": {
+      "en": "You are here",
+      "text": "ನೀವು ಈಗ ಇಲ್ಲಿದ್ದೀರಿ",
+      "blind": "2026-12-23"
+    },
+    "simple.level.next": {
+      "en": "Comes next",
+      "text": "ಮುಂದಿನ ಹಂತ",
+      "blind": "2026-12-23"
+    },
+    "simple.level.before": {
+      "en": "Before",
+      "text": "ಹಿಂದಿನ ಹಂತ",
+      "blind": "2026-12-23"
+    },
     "simple.family": {
       "en": "For family",
       "text": "ಕುಟುಂಬದವರಿಗೆ",
@@ -826,6 +1576,61 @@
       "en": "Open settings",
       "text": "ಸೆಟ್ಟಿಂಗ್ಸ್ ತೆರೆಯಿರಿ",
       "blind": "2026-12-22"
+    },
+    "day.level": {
+      "en": "Level {…}",
+      "text": "ಹಂತ {…}",
+      "blind": "2026-12-23"
+    },
+    "day.level.line": {
+      "en": "Your physio decides when you move on.",
+      "text": "ಮುಂದಿನ ಹಂತಕ್ಕೆ ಯಾವಾಗ ಹೋಗಬೇಕೆಂದು ನಿಮ್ಮ ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ನಿರ್ಧರಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "day.held": {
+      "en": "A newer version of Sucharyam saved these exercises. Update the app to see them.",
+      "text": "ಈ ವ್ಯಾಯಾಮಗಳು ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿವೆ. ನೋಡಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "day.steps.wrong": {
+      "en": "Write only the number, such as 21500.",
+      "text": "ಸಂಖ್ಯೆ ಮಾತ್ರ ಬರೆಯಿರಿ, ಉದಾಹರಣೆಗೆ 21500.",
+      "blind": "2026-12-23"
+    },
+    "day.trial": {
+      "en": "Only to test the app, not for real use.",
+      "text": "ಆ್ಯಪ್ ಪರೀಕ್ಷೆಗೆ ಮಾತ್ರ, ನಿಜವಾದ ಬಳಕೆಗೆ ಅಲ್ಲ.",
+      "blind": "2026-12-23"
+    },
+    "dose.reps": {
+      "en": "{…} times",
+      "text": "{…} ಸಲ",
+      "blind": "2026-12-23"
+    },
+    "dose.time": {
+      "en": "{…} seconds",
+      "text": "{…} ಸೆಕೆಂಡ್",
+      "blind": "2026-12-23"
+    },
+    "dose.distance": {
+      "en": "{…} metres",
+      "text": "{…} ಮೀಟರ್",
+      "blind": "2026-12-23"
+    },
+    "dose.sets": {
+      "en": "{…} sets",
+      "text": "{…} ಸೆಟ್",
+      "blind": "2026-12-23"
+    },
+    "figure.play": {
+      "en": "Play",
+      "text": "ಚಿತ್ರ ಶುರು ಮಾಡಿ",
+      "blind": "2026-12-23"
+    },
+    "figure.pause": {
+      "en": "Pause",
+      "text": "ಚಿತ್ರ ನಿಲ್ಲಿಸಿ",
+      "blind": "2026-12-23"
     },
     "settings.title": {
       "en": "Settings",
@@ -887,6 +1692,36 @@
       "text": "ಇದನ್ನು ಬದಲಿಸಿದರೆ ಪುಟಗಳು, ‘ಇವತ್ತು’ ಪುಟ ಮತ್ತು ಅಕ್ಷರಗಳ ಗಾತ್ರ ಬದಲಾಗುತ್ತವೆ.",
       "blind": "2026-12-22"
     },
+    "settings.figure": {
+      "en": "Who shows the exercises",
+      "text": "ವ್ಯಾಯಾಮ ಯಾರು ತೋರಿಸಬೇಕು",
+      "blind": "2026-12-23"
+    },
+    "figure.female-older": {
+      "en": "An older woman",
+      "text": "ಹಿರಿಯ ಮಹಿಳೆ",
+      "blind": "2026-12-23"
+    },
+    "figure.male-older": {
+      "en": "An older man",
+      "text": "ಹಿರಿಯ ಪುರುಷ",
+      "blind": "2026-12-23"
+    },
+    "figure.female": {
+      "en": "A younger woman",
+      "text": "ಯುವತಿ",
+      "blind": "2026-12-23"
+    },
+    "figure.male": {
+      "en": "A younger man",
+      "text": "ಯುವಕ",
+      "blind": "2026-12-23"
+    },
+    "settings.credit": {
+      "en": "How the muscles lie is made from",
+      "text": "ಸ್ನಾಯುಗಳ ಆಕಾರ ಮತ್ತು ಜಾಗಕ್ಕೆ ಆಧಾರ",
+      "blind": "2026-12-23"
+    },
     "settings.readOnly": {
       "en": "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
       "text": "ಇವರ ಮಾಹಿತಿ ಇದಕ್ಕಿಂತ ಹೊಸ Sucharyam ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿದೆ. ಸೆಟ್ಟಿಂಗ್ಸ್ ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.",
@@ -901,6 +1736,46 @@
       "en": "For a study: its code, the operation date and what to record.",
       "text": "ಸಂಶೋಧನೆಗಾಗಿ: ಅದರ ಕೋಡ್, ಆಪರೇಷನ್ ದಿನಾಂಕ ಮತ್ತು ಏನೇನು ಬರೆದಿಡಬೇಕು ಎಂಬುದು.",
       "blind": "2026-12-22"
+    },
+    "setup.programme": {
+      "en": "Exercise programme",
+      "text": "ವ್ಯಾಯಾಮದ ಯೋಜನೆ",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.none": {
+      "en": "None can be given yet: a physiotherapist has to check the exercises first.",
+      "text": "ಸದ್ಯಕ್ಕೆ ಯಾವುದನ್ನೂ ಕೊಡಲು ಆಗುವುದಿಲ್ಲ: ಮೊದಲು ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ವ್ಯಾಯಾಮಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.give": {
+      "en": "Start",
+      "text": "ಶುರು ಮಾಡಿ",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.level": {
+      "en": "Level",
+      "text": "ಹಂತ",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.from": {
+      "en": "Started on",
+      "text": "ಶುರು ಮಾಡಿದ ದಿನ",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.with": {
+      "en": "I was with them for today's exercises",
+      "text": "ಇವತ್ತಿನ ವ್ಯಾಯಾಮದ ವೇಳೆ ನಾನು ಅವರ ಜೊತೆಗಿದ್ದೆ",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.with.line": {
+      "en": "You can say so once an exercise has been answered.",
+      "text": "ಒಂದು ವ್ಯಾಯಾಮಕ್ಕಾದರೂ ಉತ್ತರ ಕೊಟ್ಟ ಮೇಲೆ ಇದನ್ನು ಹೇಳಬಹುದು.",
+      "blind": "2026-12-23"
+    },
+    "setup.programme.remove": {
+      "en": "Take this programme away",
+      "text": "ಈ ಯೋಜನೆ ತೆಗೆದುಹಾಕಿ",
+      "blind": "2026-12-23"
     },
     "setup.study": {
       "en": "For a study",
@@ -1036,6 +1911,26 @@
       "en": "Study setup removed.",
       "text": "ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆಯಲಾಗಿದೆ.",
       "blind": "2026-12-22"
+    },
+    "undo.figure": {
+      "en": "Figure changed.",
+      "text": "ವ್ಯಾಯಾಮ ತೋರಿಸುವವರನ್ನು ಬದಲಿಸಲಾಗಿದೆ.",
+      "blind": "2026-12-23"
+    },
+    "undo.programme": {
+      "en": "Programme started.",
+      "text": "ವ್ಯಾಯಾಮದ ಯೋಜನೆ ಶುರುವಾಗಿದೆ.",
+      "blind": "2026-12-23"
+    },
+    "undo.level": {
+      "en": "Level changed.",
+      "text": "ಹಂತ ಬದಲಾಗಿದೆ.",
+      "blind": "2026-12-23"
+    },
+    "undo.programme-removed": {
+      "en": "Programme taken away.",
+      "text": "ಯೋಜನೆ ತೆಗೆದುಹಾಕಲಾಗಿದೆ.",
+      "blind": "2026-12-23"
     },
     "undo.failed": {
       "en": "Not undone: it changed since.",
@@ -1191,6 +2086,341 @@
       "en": "Update the browser, or open Sucharyam in another one.",
       "text": "ಬ್ರೌಸರ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ, ಅಥವಾ ಬೇರೆ ಬ್ರೌಸರ್‌ನಲ್ಲಿ Sucharyam ತೆರೆಯಿರಿ.",
       "blind": "2026-12-22"
+    },
+    "plan.name.Before knee surgery": {
+      "en": "Before knee surgery",
+      "text": "ಮೊಣಕಾಲಿನ ಆಪರೇಷನ್‌ಗೆ ಮೊದಲು",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Ankle pumps": {
+      "en": "Ankle pumps",
+      "text": "ಪಾದ ಹಿಂದೆ-ಮುಂದೆ ಬಗ್ಗಿಸುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed bends both feet up towards them, then points them away, again and again.": {
+      "en": "A person lying on a bed bends both feet up towards them, then points them away, again and again.",
+      "text": "ಹಾಸಿಗೆಯಲ್ಲಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಎರಡೂ ಪಾದಗಳನ್ನು ತಮ್ಮ ಕಡೆಗೆ ಬಗ್ಗಿಸಿ, ನಂತರ ತಮ್ಮಿಂದ ದೂರಕ್ಕೆ ಬಗ್ಗಿಸುತ್ತಾರೆ. ಹೀಗೆ ಮತ್ತೆ ಮತ್ತೆ ಮಾಡುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie down, or sit with the legs supported.": {
+      "en": "Lie down, or sit with the legs supported.",
+      "text": "ಮಲಗಿಕೊಳ್ಳಿ, ಅಥವಾ ಕಾಲುಗಳಿಗೆ ಆಧಾರ ಕೊಟ್ಟು ಕುಳಿತುಕೊಳ್ಳಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Bend both feet up towards you.": {
+      "en": "Bend both feet up towards you.",
+      "text": "ಎರಡೂ ಪಾದಗಳನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ಮೇಲಕ್ಕೆ ಬಗ್ಗಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Then point them away.": {
+      "en": "Then point them away.",
+      "text": "ನಂತರ ಪಾದಗಳನ್ನು ನಿಮ್ಮಿಂದ ದೂರಕ್ಕೆ ಬಗ್ಗಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep a steady rhythm.": {
+      "en": "Keep a steady rhythm.",
+      "text": "ಒಂದೇ ವೇಗದಲ್ಲಿ ಮಾಡುತ್ತಿರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Thigh squeeze": {
+      "en": "Thigh squeeze",
+      "text": "ತೊಡೆ ಬಿಗಿ ಮಾಡುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed tightens the front of one thigh, pressing the back of the knee down, holds, then lets go.": {
+      "en": "A person lying on a bed tightens the front of one thigh, pressing the back of the knee down, holds, then lets go.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಮಲಗಿರುವ ಒಬ್ಬರು ಒಂದು ತೊಡೆಯ ಮುಂಭಾಗವನ್ನು ಬಿಗಿ ಮಾಡಿ, ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗವನ್ನು ಕೆಳಕ್ಕೆ ಒತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಸಡಿಲ ಬಿಡುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, legs straight.": {
+      "en": "Lie on your back, legs straight.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ, ಕಾಲುಗಳು ನೇರವಾಗಿರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up towards you.": {
+      "en": "Pull the toes up towards you.",
+      "text": "ಕಾಲ್ಬೆರಳುಗಳು ನಿಮ್ಮ ಕಡೆಗೆ ಬರುವಂತೆ ಪಾದವನ್ನು ಮೇಲಕ್ಕೆ ಬಗ್ಗಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Tighten the front of the thigh and press the back of the knee down.": {
+      "en": "Tighten the front of the thigh and press the back of the knee down.",
+      "text": "ತೊಡೆಯ ಮುಂಭಾಗವನ್ನು ಬಿಗಿ ಮಾಡಿ, ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗವನ್ನು ಕೆಳಗೆ ಹಾಸಿಗೆಗೆ ಒತ್ತಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 5, breathing normally.": {
+      "en": "Hold for 5, breathing normally.",
+      "text": "5 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ, ಉಸಿರಾಟ ಎಂದಿನಂತೆ ಇರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Let go completely.": {
+      "en": "Let go completely.",
+      "text": "ಪೂರ್ತಿ ಸಡಿಲ ಬಿಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Heel slide": {
+      "en": "Heel slide",
+      "text": "ಹಿಮ್ಮಡಿ ಜಾರಿಸುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed slides one heel towards them on a cloth, bending the knee, holds, then slides it back.": {
+      "en": "A person lying on a bed slides one heel towards them on a cloth, bending the knee, holds, then slides it back.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಮಲಗಿರುವ ಒಬ್ಬರು ಬಟ್ಟೆಯ ಮೇಲಿಟ್ಟ ಒಂದು ಹಿಮ್ಮಡಿಯನ್ನು ತಮ್ಮ ಕಡೆಗೆ ಜಾರಿಸುತ್ತಾ ಮೊಣಕಾಲು ಮಡಚುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಹಿಮ್ಮಡಿಯನ್ನು ವಾಪಸ್ ಜಾರಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, a smooth cloth under the heel.": {
+      "en": "Lie on your back, a smooth cloth under the heel.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ, ಹಿಮ್ಮಡಿಯ ಕೆಳಗೆ ನುಣುಪಾದ ಬಟ್ಟೆ ಇರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Slide the heel towards you, as far as is comfortable.": {
+      "en": "Slide the heel towards you, as far as is comfortable.",
+      "text": "ಹಿಮ್ಮಡಿಯನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ಜಾರಿಸಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 3.": {
+      "en": "Hold for 3.",
+      "text": "3 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Slide it slowly back, as straight as it goes.": {
+      "en": "Slide it slowly back, as straight as it goes.",
+      "text": "ಹಿಮ್ಮಡಿಯನ್ನು ನಿಧಾನವಾಗಿ ವಾಪಸ್ ಜಾರಿಸಿ, ಕಾಲನ್ನು ಆಗುವಷ್ಟು ನೇರ ಮಾಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Straight leg raise": {
+      "en": "Straight leg raise",
+      "text": "ಕಾಲು ಮಡಚದೆ ಎತ್ತುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with one knee bent tightens the other thigh, lifts that leg straight a little way, holds, then lowers it slowly.": {
+      "en": "A person lying on a bed with one knee bent tightens the other thigh, lifts that leg straight a little way, holds, then lowers it slowly.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಒಂದು ಮೊಣಕಾಲು ಮಡಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಇನ್ನೊಂದು ತೊಡೆಯನ್ನು ಬಿಗಿ ಮಾಡಿ, ಆ ಕಾಲನ್ನು ನೇರವಾಗಿಟ್ಟು ಸ್ವಲ್ಪ ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back. Bend the knee of the leg you are not lifting, foot flat.": {
+      "en": "Lie on your back. Bend the knee of the leg you are not lifting, foot flat.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ. ಎತ್ತದಿರುವ ಕಾಲಿನ ಮೊಣಕಾಲು ಮಡಚಿ, ಆ ಪಾದವನ್ನು ಹಾಸಿಗೆಯ ಮೇಲೆ ಪೂರ್ತಿ ಊರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up and tighten the thigh.": {
+      "en": "Pull the toes up and tighten the thigh.",
+      "text": "ಎತ್ತುವ ಕಾಲಿನ ಪಾದವನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ಬಗ್ಗಿಸಿ, ತೊಡೆ ಬಿಗಿ ಮಾಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the heel about a hand span (20 cm) off the bed.": {
+      "en": "Lift the heel about a hand span (20 cm) off the bed.",
+      "text": "ಹಿಮ್ಮಡಿಯನ್ನು ಹಾಸಿಗೆಯಿಂದ ಸುಮಾರು ಒಂದು ಗೇಣಿನಷ್ಟು ಮೇಲಕ್ಕೆ ಎತ್ತಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower it slowly, the knee still straight.": {
+      "en": "Lower it slowly, the knee still straight.",
+      "text": "ಮೊಣಕಾಲನ್ನು ನೇರವಾಗಿಯೇ ಇಟ್ಟು, ಕಾಲನ್ನು ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Knee straightening over a roll": {
+      "en": "Knee straightening over a roll",
+      "text": "ಟವೆಲ್ ಸುರುಳಿ ಮೇಲೆ ಮೊಣಕಾಲು ನೇರ ಮಾಡುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with a rolled towel under one knee lifts the heel until the knee is straight, holds, then lowers it slowly.": {
+      "en": "A person lying on a bed with a rolled towel under one knee lifts the heel until the knee is straight, holds, then lowers it slowly.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಮಲಗಿರುವ ಒಬ್ಬರ ಒಂದು ಮೊಣಕಾಲಿನ ಕೆಳಗೆ ಸುತ್ತಿದ ಟವೆಲ್ ಇದೆ. ಅವರು ಮೊಣಕಾಲು ನೇರವಾಗುವವರೆಗೆ ಹಿಮ್ಮಡಿ ಎತ್ತಿ, ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, a firm roll under the knee.": {
+      "en": "Lie on your back, a firm roll under the knee.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ, ಮೊಣಕಾಲಿನ ಕೆಳಗೆ ಗಟ್ಟಿಯಾಗಿ ಸುತ್ತಿದ ಟವೆಲ್ ಸುರುಳಿ ಇಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the heel until the knee is as straight as it goes.": {
+      "en": "Lift the heel until the knee is as straight as it goes.",
+      "text": "ಮೊಣಕಾಲು ಆಗುವಷ್ಟು ನೇರವಾಗುವವರೆಗೆ ಹಿಮ್ಮಡಿಯನ್ನು ಎತ್ತಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep the back of the knee on the roll.": {
+      "en": "Keep the back of the knee on the roll.",
+      "text": "ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗ ಟವೆಲ್ ಸುರುಳಿಯ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 5.": {
+      "en": "Hold for 5.",
+      "text": "5 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower slowly.": {
+      "en": "Lower slowly.",
+      "text": "ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Bridge": {
+      "en": "Bridge",
+      "text": "ಮಲಗಿ ಸೊಂಟ ಎತ್ತುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on a bed with both knees bent lifts the hips until shoulders, hips and knees are in a line, holds, then lowers them slowly.": {
+      "en": "A person lying on a bed with both knees bent lifts the hips until shoulders, hips and knees are in a line, holds, then lowers them slowly.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಎರಡೂ ಮೊಣಕಾಲು ಮಡಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಭುಜ, ಸೊಂಟ ಮತ್ತು ಮೊಣಕಾಲು ಒಂದೇ ಸಾಲಿಗೆ ಬರುವವರೆಗೆ ಸೊಂಟ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your back, knees bent, feet flat.": {
+      "en": "Lie on your back, knees bent, feet flat.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ. ಎರಡೂ ಮೊಣಕಾಲು ಮಡಚಿ, ಪಾದಗಳನ್ನು ಹಾಸಿಗೆಯ ಮೇಲೆ ಪೂರ್ತಿ ಊರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Tighten the buttocks.": {
+      "en": "Tighten the buttocks.",
+      "text": "ಪೃಷ್ಠವನ್ನು ಬಿಗಿ ಮಾಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift the hips until shoulders, hips and knees are in a line, or as far as is comfortable.": {
+      "en": "Lift the hips until shoulders, hips and knees are in a line, or as far as is comfortable.",
+      "text": "ಭುಜ, ಸೊಂಟ ಮತ್ತು ಮೊಣಕಾಲು ಒಂದೇ ಸಾಲಿಗೆ ಬರುವವರೆಗೆ, ಅಥವಾ ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ, ಸೊಂಟ ಎತ್ತಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Side-lying leg lift": {
+      "en": "Side-lying leg lift",
+      "text": "ಪಕ್ಕಕ್ಕೆ ತಿರುಗಿ ಮಲಗಿ ಕಾಲು ಎತ್ತುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person lying on their side, the lower knee bent, lifts the straight upper leg a little way, holds, then lowers it slowly.": {
+      "en": "A person lying on their side, the lower knee bent, lifts the straight upper leg a little way, holds, then lowers it slowly.",
+      "text": "ಪಕ್ಕಕ್ಕೆ ತಿರುಗಿ, ಕೆಳಗಿನ ಮೊಣಕಾಲು ಮಡಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಮೇಲಿನ ಕಾಲನ್ನು ನೇರವಾಗಿಟ್ಟು ಸ್ವಲ್ಪ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lie on your side, the lower knee bent.": {
+      "en": "Lie on your side, the lower knee bent.",
+      "text": "ಪಕ್ಕಕ್ಕೆ ತಿರುಗಿ ಮಲಗಿ, ಕೆಳಗಿನ ಕಾಲಿನ ಮೊಣಕಾಲು ಮಡಚಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Keep the top leg straight, toes pointing forwards.": {
+      "en": "Keep the top leg straight, toes pointing forwards.",
+      "text": "ಮೇಲಿನ ಕಾಲು ನೇರವಾಗಿರಲಿ, ಕಾಲ್ಬೆರಳುಗಳು ಮುಂದಕ್ಕೆ ತಿರುಗಿರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lift it, not very high.": {
+      "en": "Lift it, not very high.",
+      "text": "ಮೇಲಿನ ಕಾಲನ್ನು ಎತ್ತಿ, ತುಂಬಾ ಎತ್ತರಕ್ಕೆ ಬೇಡ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower it slowly.": {
+      "en": "Lower it slowly.",
+      "text": "ಕಾಲನ್ನು ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sitting knee straightening": {
+      "en": "Sitting knee straightening",
+      "text": "ಕುಳಿತು ಮೊಣಕಾಲು ನೇರ ಮಾಡುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a chair straightens one knee until the leg is out in front, holds, then lowers it slowly.": {
+      "en": "A person sitting on a chair straightens one knee until the leg is out in front, holds, then lowers it slowly.",
+      "text": "ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತಿರುವ ಒಬ್ಬರು ಕಾಲು ಮುಂದಕ್ಕೆ ಚಾಚುವವರೆಗೆ ಒಂದು ಮೊಣಕಾಲನ್ನು ನೇರ ಮಾಡುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Sit tall on a firm chair, feet on the floor.": {
+      "en": "Sit tall on a firm chair, feet on the floor.",
+      "text": "ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿಯಲ್ಲಿ ಬೆನ್ನು ನೇರ ಮಾಡಿ ಕುಳಿತುಕೊಳ್ಳಿ, ಪಾದಗಳು ನೆಲದ ಮೇಲಿರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Pull the toes up.": {
+      "en": "Pull the toes up.",
+      "text": "ಕಾಲ್ಬೆರಳುಗಳು ಮೇಲಕ್ಕೆ ಬರುವಂತೆ ಪಾದವನ್ನು ಬಗ್ಗಿಸಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Straighten the knee slowly, as far as it goes.": {
+      "en": "Straighten the knee slowly, as far as it goes.",
+      "text": "ಮೊಣಕಾಲನ್ನು ನಿಧಾನವಾಗಿ, ಆಗುವಷ್ಟು ನೇರ ಮಾಡಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sit to stand": {
+      "en": "Sit to stand",
+      "text": "ಕುರ್ಚಿಯಿಂದ ಎದ್ದು ನಿಲ್ಲುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.": {
+      "en": "A person sitting on a chair leans forward, stands up without using their hands, then slowly sits down again.",
+      "text": "ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತಿರುವ ಒಬ್ಬರು ಮುಂದಕ್ಕೆ ಬಾಗಿ, ಕೈ ಊರದೆ ಎದ್ದು ನಿಂತು, ನಂತರ ನಿಧಾನವಾಗಿ ಮತ್ತೆ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Sit near the front of the chair, feet hip-width apart.": {
+      "en": "Sit near the front of the chair, feet hip-width apart.",
+      "text": "ಕುರ್ಚಿಯ ಮೇಲೆ ಸ್ವಲ್ಪ ಮುಂದೆ ಸರಿದು ಕುಳಿತುಕೊಳ್ಳಿ, ಪಾದಗಳ ನಡುವೆ ಸೊಂಟದ ಅಗಲದಷ್ಟು ಅಂತರ ಇರಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lean forward a little.": {
+      "en": "Lean forward a little.",
+      "text": "ಸ್ವಲ್ಪ ಮುಂದಕ್ಕೆ ಬಾಗಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand up slowly, using your legs, not your arms.": {
+      "en": "Stand up slowly, using your legs, not your arms.",
+      "text": "ಕೈ ಊರದೆ, ಕಾಲಿನ ಬಲದಿಂದ ನಿಧಾನವಾಗಿ ಎದ್ದು ನಿಲ್ಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand tall, then sit down slowly.": {
+      "en": "Stand tall, then sit down slowly.",
+      "text": "ನೇರವಾಗಿ ನಿಲ್ಲಿ, ನಂತರ ನಿಧಾನವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Sit to stand, with the hands": {
+      "en": "Sit to stand, with the hands",
+      "text": "ಕೈ ಊರಿ ಕುರ್ಚಿಯಿಂದ ಎದ್ದು ನಿಲ್ಲುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person sitting on a raised chair with arm rests leans forward, pushes up with their hands and stands, then reaches back for the arm rests and slowly sits down again.": {
+      "en": "A person sitting on a raised chair with arm rests leans forward, pushes up with their hands and stands, then reaches back for the arm rests and slowly sits down again.",
+      "text": "ಹಿಡಿಕೆ ಇರುವ, ಎತ್ತರ ಮಾಡಿದ ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತಿರುವ ಒಬ್ಬರು ಮುಂದಕ್ಕೆ ಬಾಗಿ, ಕೈ ಊರಿ ಎದ್ದು ನಿಲ್ಲುತ್ತಾರೆ. ನಂತರ ಕೈಗಳನ್ನು ಹಿಂದಕ್ಕೆ ಚಾಚಿ ಕುರ್ಚಿಯ ಹಿಡಿಕೆಗಳನ್ನು ಹಿಡಿದು, ನಿಧಾನವಾಗಿ ಮತ್ತೆ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Use a firm chair with arm rests, its back against a wall. A firm, flat cushion or a folded blanket raises the seat.": {
+      "en": "Use a firm chair with arm rests, its back against a wall. A firm, flat cushion or a folded blanket raises the seat.",
+      "text": "ಕೈ ಇಡಲು ಹಿಡಿಕೆ ಇರುವ ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿ ಬಳಸಿ, ಅದರ ಬೆನ್ನು ಗೋಡೆಗೆ ತಾಗಿರಲಿ. ಕೂರುವ ಜಾಗ ಎತ್ತರವಾಗಲು ಗಟ್ಟಿಯಾದ, ಸಮತಟ್ಟಾದ ಕುಶನ್ ಅಥವಾ ಮಡಚಿದ ಕಂಬಳಿ ಹಾಕಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hands on the front of the arm rests, lean forward until the nose is over the toes.": {
+      "en": "Hands on the front of the arm rests, lean forward until the nose is over the toes.",
+      "text": "ಕುರ್ಚಿಯ ಹಿಡಿಕೆಗಳ ಮುಂಭಾಗದಲ್ಲಿ ಕೈಗಳನ್ನು ಇಟ್ಟು, ಮೂಗು ಕಾಲ್ಬೆರಳುಗಳ ನೇರಕ್ಕೆ ಬರುವವರೆಗೆ ಮುಂದಕ್ಕೆ ಬಾಗಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Push up, hands on the arm rests until nearly upright, and stand tall.": {
+      "en": "Push up, hands on the arm rests until nearly upright, and stand tall.",
+      "text": "ಹಿಡಿಕೆಗಳನ್ನು ಕೈಗಳಿಂದ ಒತ್ತಿ ಮೇಲೇಳಿ. ಬಹುತೇಕ ನೇರವಾಗುವವರೆಗೆ ಕೈಗಳು ಹಿಡಿಕೆಗಳ ಮೇಲಿರಲಿ, ನಂತರ ನೇರವಾಗಿ ನಿಲ್ಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Reach back for the arm rests with both hands.": {
+      "en": "Reach back for the arm rests with both hands.",
+      "text": "ಎರಡೂ ಕೈಗಳನ್ನು ಹಿಂದಕ್ಕೆ ಚಾಚಿ ಕುರ್ಚಿಯ ಹಿಡಿಕೆಗಳನ್ನು ಹಿಡಿಯಿರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Lower slowly, hands pressing all the way, until seated.": {
+      "en": "Lower slowly, hands pressing all the way, until seated.",
+      "text": "ಪೂರ್ತಿ ಕುಳಿತುಕೊಳ್ಳುವವರೆಗೆ ಹಿಡಿಕೆಗಳನ್ನು ಕೈಗಳಿಂದ ಒತ್ತುತ್ತಲೇ, ನಿಧಾನವಾಗಿ ಕೆಳಗಿಳಿಯಿರಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.name.Heel raises, holding on": {
+      "en": "Heel raises, holding on",
+      "text": "ಆಸರೆ ಹಿಡಿದು ಹಿಮ್ಮಡಿ ಎತ್ತುವುದು",
+      "blind": "2026-12-23"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter rises onto the balls of both feet, holds, then lowers slowly.": {
+      "en": "A person standing with both hands on a kitchen counter rises onto the balls of both feet, holds, then lowers slowly.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ಎರಡೂ ಹಿಮ್ಮಡಿಗಳನ್ನು ಎತ್ತಿ, ಪಾದಗಳ ಮುಂಭಾಗದ ಮೇಲೆ ನಿಲ್ಲುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Stand with both hands on a counter or a heavy table.": {
+      "en": "Stand with both hands on a counter or a heavy table.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆ ಅಥವಾ ಭಾರವಾದ ಮೇಜಿನ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಲ್ಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Rise slowly onto the balls of both feet.": {
+      "en": "Rise slowly onto the balls of both feet.",
+      "text": "ಎರಡೂ ಹಿಮ್ಮಡಿಗಳನ್ನು ನಿಧಾನವಾಗಿ ಎತ್ತಿ, ಪಾದಗಳ ಮುಂಭಾಗದ ಮೇಲೆ ನಿಲ್ಲಿ.",
+      "blind": "2026-12-23"
+    },
+    "exercise.step.Hold for 2.": {
+      "en": "Hold for 2.",
+      "text": "2 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.",
+      "blind": "2026-12-23"
     }
   }
 }

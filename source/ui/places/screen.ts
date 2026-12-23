@@ -4,6 +4,7 @@
  * failure. Every screen is registered once (`registry.ts`) and loaded only when first opened.
  */
 
+import type { ProgrammeReading } from '../../app/programme.ts';
 import type { Command } from '../../domain/store.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { ProfileEntry } from '../../domain/profile.ts';
@@ -27,6 +28,10 @@ export interface ScreenView {
   readonly settings: SettingValues;
   readonly profile: ProfileEntry;
   readonly study: StudyReading;
+  /** The programme they are on, and what they said of it this week. */
+  readonly programme: ProgrammeReading;
+  /** Whether this copy of the app is for trying out, where a plan nobody has checked can be given (`npm run trial`). */
+  readonly trial: boolean;
   /** The day it is for this person (PLAN §9: from 04:00). */
   readonly today: IsoDay;
   /** Whether the person's data may be changed here: a newer version's database is only read. */
@@ -37,8 +42,8 @@ export interface ScreenView {
   readonly go: (screen: ScreenId) => void;
   /** Opens the door to the settings, until the person is back on Today. */
   readonly openDoor: () => void;
-  /** Runs a command; `label` names it on the undo line. */
-  readonly act: (label: TextKey, command: Command<void>, preview?: PreviewFrom) => Promise<void>;
+  /** Runs a command, and says whether it was saved. `label` names it on the undo line; without one the screen has its own way back. */
+  readonly act: (label: TextKey | null, command: Command<void>, preview?: PreviewFrom) => Promise<boolean>;
 }
 
 export interface Screen {

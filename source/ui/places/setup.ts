@@ -2,7 +2,7 @@
  * Set up for someone else (PLAN §5; STATUS, package S.1), behind the For family door: the study's own
  * fields on a patient's phone (RESEARCH §2). The study code, the operation date if the exercises are
  * timed to it, and which optional logs are on. The language and the text size are in settings, one step
- * back; the plan and the reminders join with the packages that bring them (S.2a and S.2b).
+ * back; above them the exercise programme, which patients and the owner's mother share. Reminders join with S.2b.
  *
  * Once saved it is shown to be read over, with one big way on: hand over the phone, which closes the door. Before
  * that it asks two things encryption cannot give (SECURITY §3): that the phone has a screen lock, and that the app
@@ -12,16 +12,21 @@
  * a failed save) never loses it. It goes when the setup it began from has changed, or on Back.
  */
 
+import { exerciseOf, latestPlans } from '../../app/library.ts';
+import { changeLevel, markSupervised, removeProgramme, saveProgramme } from '../../app/programme.ts';
 import { OPTIONAL_LOGS, removeStudySetup, saveStudySetup } from '../../app/study.ts';
+import { mayBeGiven } from '../../core/programme.ts';
 import { checkStudyDraft, operationBounds, type StudyDraft, type StudyField } from '../../core/study.ts';
+import type { Plan } from '../../domain/plan.ts';
 import type { StudySetupEntry } from '../../domain/study-setup.ts';
 import type { IsoDay } from '../../domain/time.ts';
-import { action, field, toggle } from '../kit/controls.ts';
+import { action, field, stepper, toggle } from '../kit/controls.ts';
 import { button, el, focusHeading, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { fullDate } from '../kit/locale.ts';
 import { card, line, list, row } from '../kit/surfaces.ts';
 import type { TextKey } from '../kit/words/words.ts';
+import { inWords, nowOf, type Now } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** Each optional log's name; a log `content/` adds without one does not compile. */
@@ -35,6 +40,70 @@ interface Editing {
 }
 
 let editing: Editing | null = null;
+
+/** The latest version of each plan that may be given to someone; in a copy only for trying out, any. */
+const givable = (view: ScreenView): readonly Plan[] => latestPlans().filter((plan) => view.trial || mayBeGiven(plan, exerciseOf));
+
+/** Whether today's exercises were supervised, which can be said once one is answered. */
+function supervision(view: ScreenView, { due }: Now): HTMLElement {
+  const { words } = view;
+  const answers = due.flatMap(({ answer }) => (answer === null ? [] : [answer]));
+  const none = answers.length === 0;
+  return el('div', { class: 'field' }, [
+    toggle({
+      id: 'supervised',
+      label: words['setup.programme.with'],
+      on: !none && answers.every(({ supervised }) => supervised === true),
+      disabled: none,
+      onChange: (on) => {
+        void view.act(null, markSupervised(view.today, on));
+      },
+    }),
+    ...(none ? [el('p', { class: 'hint' }, [words['setup.programme.with.line']])] : []),
+  ]);
+}
+
+/** The programme: giving one, moving it on a level, and taking it away. */
+function programmeCard(view: ScreenView): HTMLElement {
+  const { words, lang, canWrite, programme: { programme } } = view;
+  const now = nowOf(view);
+  const title = words['setup.programme'];
+  if (now === 'unknown') return card('programme', title, [line(words['day.held'], 'caution')]);
+  if (now === null || programme === null) {
+    const plans = givable(view);
+    if (plans.length === 0) return card('programme', title, [el('p', { class: 'muted' }, [words['setup.programme.none']])]);
+    return card('programme', title, plans.flatMap(({ id, version, name }) => [
+      el('p', {}, [inWords(name, lang)]),
+      ...(canWrite ? [action('primary', [words['setup.programme.give']], () => {
+        void view.act('undo.programme', saveProgramme({ plan: { id, version }, level: 1, from: view.today }));
+      }, { id: `give-${id}` })] : []),
+    ]));
+  }
+  const { plan, level } = now;
+  const facts = list([row({ label: inWords(plan.name, lang) }), row({ label: words['setup.programme.from'], value: fullDate(programme.from, lang) })]);
+  facts.classList.add('facts');
+  return card('programme', title, [
+    facts,
+    stepper({
+      id: 'level',
+      label: words['setup.programme.level'],
+      value: level,
+      show: String,
+      less: Math.max(1, level - 1),
+      more: Math.min(plan.levels.length, level + 1),
+      lessLabel: words['kit.less'],
+      moreLabel: words['kit.more'],
+      disabled: !canWrite,
+      onStep: (direction) => {
+        void view.act('undo.level', changeLevel(direction, plan.levels.length));
+      },
+    }),
+    ...(canWrite && now.due.length > 0 ? [supervision(view, now)] : []),
+    ...(canWrite ? [action('quiet', [words['setup.programme.remove']], () => {
+      void view.act('undo.programme-removed', removeProgramme());
+    }, { id: 'programme-remove' })] : []),
+  ]);
+}
 
 /** What must be so before the phone is handed over, each asked with a switch. */
 const HANDOVER_CHECKS = ['lock', 'icon'] as const;
@@ -222,6 +291,7 @@ export const setup: Screen = {
         body.push(line(words['setup.held'], 'caution'));
       } else {
         if (!view.canWrite) body.push(line(words['settings.readOnly'], 'caution'));
+        if (editing === null || stored === null) body.push(programmeCard(view));
         if (stored !== null && editing === null) {
           body.push(
             ...saved(view, stored, () => {

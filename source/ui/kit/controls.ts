@@ -7,7 +7,7 @@
 import { button, el, type Child } from './dom.ts';
 import { icon } from './icons.ts';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'quiet' | 'big';
+export type ButtonVariant = 'primary' | 'primary big' | 'secondary' | 'quiet' | 'big';
 
 /** A button in one of the kit's variants. */
 export function action(variant: ButtonVariant, children: readonly Child[], run: () => void, attributes: Readonly<Record<string, string | boolean | undefined>> = {}): HTMLButtonElement {

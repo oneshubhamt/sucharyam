@@ -18,6 +18,7 @@ export const RULES = {
   textScaleStep: 0.125,
   simpleScale: 1.375,
   undoSeconds: 8,
+  settleSeconds: 0.7,
   dayStartHour: 4,
   operationMaxDaysAway: 365,
 } as const;
@@ -74,6 +75,13 @@ export const RULE_NOTES: { readonly [K in RuleId]: RuleNote } = {
       'Undo reverses the last thing done, from a line at the foot of the screen, for a few seconds (DATA §1). Long ' +
       'enough to notice a wrong tap and reach the line; after that the record itself can be corrected.',
     source: "DATA §1; eight seconds as in Practice Director's rules (§12)",
+  },
+  settleSeconds: {
+    unit: 'seconds',
+    reason:
+      'When an answer brings another question into the same place, taps are passed over for this long, so that a second tap of ' +
+      'a slow or shaky hand does not answer what nobody has read. Two taps of a double tap come within half a second.',
+    source: 'The design of the exercise day (23 Dec 2026), from its blind judging; to try with people over 60',
   },
   dayStartHour: {
     unit: 'hours after midnight, by the clock in the person’s time zone',

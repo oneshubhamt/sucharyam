@@ -14,7 +14,7 @@ import { figurePlayer, figureStills } from '../art/figure/player.ts';
 import { band, barChart, heatmap, lineChart, ring, sparkline, weekStrip, type StripDay } from './charts/charts.ts';
 import { choiceGroup } from './choice.ts';
 import { action, chip, field, stepper, toggle } from './controls.ts';
-import { dayList, dayStrip, dueCard, waitingCard, type DayItem } from './day.ts';
+import { bigAnswers, calmCard, dayList, dayMarks, markShape, saidCard, type DayMark } from './day.ts';
 import { el, type Child } from './dom.ts';
 import { icon, ICON_NAMES } from './icons.ts';
 import { localeOf } from './locale.ts';
@@ -327,6 +327,8 @@ function live<T>(initial: T, draw: (value: T, set: (next: T) => void) => HTMLEle
   return node;
 }
 
+const nothing = (): void => undefined;
+
 /** The exercise the gallery shows the figure doing. */
 function shownExercise(): Exercise {
   const exercise = exerciseOf('sit-to-stand');
@@ -475,26 +477,14 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     ]),
   ]);
 
-  const marks = { done: words['simple.done'], partly: words['simple.partly'], 'not-today': words['simple.not-today'], 'to-come': words['simple.to-come'] };
-  const plan: readonly DayItem[] = [
-    { id: 'walk', name: s.walk, icon: 'body', mark: 'done' },
-    { id: 'heel', name: s.heel, icon: 'body', mark: 'partly', dose: s.dose },
-    { id: 'breathing', name: s.breathing, icon: 'simple', mark: 'not-today' },
-    { id: 'sit', name: s.sitToStand, icon: 'training', mark: 'to-come', dose: s.dose },
-  ];
-  const due = (item: DayItem, numbers: 'none' | 'simple', id: string): HTMLElement =>
-    dueCard({
-      item: { ...item, id },
-      numbers,
-      picture: figureStills({ exercise: shown, person: 'female-older', description: s.figureDoes }).element,
-      done: { label: words['simple.done'], run: () => undefined },
-      notToday: { label: words['simple.not-today'], run: () => undefined },
-    });
+  const marks = { done: words['simple.done'], partly: words['simple.partly'], 'not-today': words['simple.not-today'], next: words['simple.day-cards'], 'to-come': words['simple.to-come'] };
+  const things: readonly (readonly [string, DayMark])[] = [[s.walk, 'done'], [s.heel, 'partly'], [s.breathing, 'not-today'], [s.sitToStand, 'next'], [s.steps, 'to-come']];
   const day = section('day', s.day, [
-    dayStrip(plan, words['simple.day-strip'], marks),
-    ...plan.slice(-1).flatMap((item) => [due(item, 'simple', 'with-dose'), due(item, 'none', 'no-dose')]),
-    dayList(plan, 'simple', marks),
-    waitingCard(words['simple.day-cards.line'], 'simple'),
+    dayMarks(things.map(([name, mark]) => ({ name, mark })), words['simple.day-strip'], marks),
+    dayList(things.map(([name, mark], index) => ({ id: `thing-${String(index)}`, name, mark, picture: figureStills({ exercise: shown, person: 'female-older', description: '' }, 'main').element, ...(index < 3 ? { change: words['simple.day.change'] } : {}), onSelect: nothing })), marks),
+    saidCard({ name: s.heel, what: marks.partly, shape: markShape('partly') }, { label: words['undo.button'], run: nothing }),
+    live<number | null>(null, (chosen, set) => bigAnswers(words['simple.pain.ask'], [0, 1, 2, 3, 10].map((value) => ({ id: `pain-${String(value)}`, label: String(value), ...(value === 0 ? { means: words['simple.pain.none'] } : {}), ...(value === 10 ? { means: words['simple.pain.worst'] } : {}), chosen: value === chosen, run: () => { set(value); } })), 'numbers')),
+    calmCard(words['simple.day.finished'], [words['simple.day.rest.line']], 'simple'),
   ]);
 
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);

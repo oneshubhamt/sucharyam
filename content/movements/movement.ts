@@ -59,6 +59,7 @@ export type LimbPatch =
   | 'hand.heel'
   | 'knuckles'
   | 'fingers'
+  | 'thumb'
   | 'palm';
 export type Patch = 'head.back' | 'head.left' | 'head.right' | 'blades' | 'seat' | `${Side}.${LimbPatch}`;
 
@@ -97,9 +98,10 @@ export type Contact =
   | { readonly do: 'arm'; readonly side: Side; readonly on: SupportId; readonly upper: Way; readonly fore: Way; readonly palm: 'down' | 'up'; readonly sink: number }
   /**
    * A flat hand is laid on a rail made for it, or on a surface `reach` from the shoulder, in lengths of the arm.
+   * One that `grips` closes its fingers round the rail's end, once it is there.
    * `swing` is where the elbow points round the line from shoulder to hand: 0 straight out to the side, 90 up.
    */
-  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId; readonly reach?: Way; readonly fingers: Way; readonly swing: number };
+  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId; readonly reach?: Way; readonly grips?: true; readonly fingers: Way; readonly swing: number };
 
 /** One key pose of a movement. */
 export interface KeyPose<Key extends string = string> {

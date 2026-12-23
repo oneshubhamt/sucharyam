@@ -123,6 +123,7 @@ async function showPerson(app: App, started: Ready): Promise<void> {
       profile: started.profile,
       notices: started.notices,
       updates: app.updates,
+      trial: document.querySelector('meta[name="trial"]') !== null,
       report: (where, error) => {
         report(app, where, error);
       },

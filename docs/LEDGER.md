@@ -8,8 +8,9 @@
 |---|---|---|---|---|
 | 1 | **Look over the exercise list** ([EXERCISES.md](EXERCISES.md)): cut, add, and mark the ones you and your friend really do | You, your friend | The whole proposed list, most common first | The gym (step 8) |
 | 2 | **Say which exercises to add** (she has said she will); the draft is there to correct: which stay, doses, order ([PREHAB_DRAFT.md](PREHAB_DRAFT.md), with eight questions at its end) | Your sister | The draft as written | Any patient; your mother |
-| 3 | **The daily pain scale, 0 to 10:** its exact question, when it is asked, from which number her message shows, what else changes that day ([RESEARCH §4](RESEARCH.md)) | Your sister | Once a day, 0 to 10, can be skipped; nothing else changes | The pilot |
+| 3 | **The daily pain scale, 0 to 10:** its exact question, when it is asked, from which number her message shows, what else changes that day ([RESEARCH §4](RESEARCH.md)); and are eleven buttons, laid out like a phone's keypad, right for this scale? | Your sister | Once a day, before the exercises, 0 to 10, can be skipped; the message from 7; nothing else changes | The pilot |
 | 4 | **Progression:** the levels, the rule for moving up or back, and who moves the patient on ([RESEARCH §4](RESEARCH.md)) | Your sister | The draft's three levels; she moves them on, never the app | The pilot |
+| 31 | **Four questions about the day of exercises:** is a patient told which leg? Are the exercises still offered after her message for bad pain? Do they stop on the day of the operation? Is "a hand span, about 20 cm" the right height for the straight leg raise? | Your sister | No leg is named; still offered; they stop; a hand span | The pilot |
 | 5 | **Choose your mother's first few,** with doses | Your sister | Four suggested ones | Your mother starts (step 6) |
 | 6 | **Read the Kannada words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Any patient, in Kannada |
 | 7 | **Read the Hindi words** (the PDF sent on 22 Dec) | A native reader | Words reviewed by AI only | Your mother; any patient, in Hindi |
@@ -26,10 +27,11 @@
 | | What | Who | When | Before |
 |---|---|---|---|---|
 | 16 | **The figure's look and smoothness** on your phone: all ten exercises, on each of the four people | You | **Now:** the private page was made anew on 23 Dec | Drawing exercises in quantity |
+| 32 | **Look at the day of exercises on your phone,** in the copy for trying out: is it right for your mother and for a patient? | You | **Now:** the private page of 23 Dec | Your mother starts; the pilot |
 | 17 | **Check each exercise as it moves:** position, range, what to avoid; above all sitting down with the hands, and how far the hips bend there | Your sister, in person | **Now, the first ten,** on the same page | A patient or your mother is given it |
 | 18 | **Check the anatomy.** Now, the man standing: is any muscle or tendon in the wrong place or the wrong shape? Later the woman, and the inside of the knee | Your sister | **Now:** you have the pictures (23 Dec), and will show her | Detailed is offered in the app |
 | 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter); not needed if we make the knee's ligaments ourselves ([ANATOMY §5](ANATOMY.md)) | You | Before the knee view goes in | The knee view ships |
-| 20 | **New words** in Hindi and Kannada, a package at a time. *Waiting now: the five lines the setup asks before the phone is handed over (`setup.before` to `setup.icon.why`)* | The native readers | At each package's end | As 6 and 7 |
+| 20 | **New words** in Hindi and Kannada, a package at a time. *Waiting now: the five lines the setup asks before the phone is handed over (`setup.before` to `setup.icon.why`), and the 123 lines of the day of exercises, the steps of eleven exercises among them* | The native readers | At each package's end | As 6 and 7 |
 | 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
 | 22 | **When patients are reminded:** the usual times | Your sister | With reminders (step 4) | The pilot |
 | 23 | **Any teaching** for patients about the surgery | Your sister | By about January 2027 | The pilot |

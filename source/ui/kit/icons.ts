@@ -37,6 +37,12 @@ const DRAWINGS = {
   play: ['M8 5l11 7-11 7z'],
   pause: ['M8 5v14M16 5v14'],
   chevron: ['M9 5l7 7-7 7'],
+  back: ['M15 5l-7 7 7 7'],
+  undo: ['M4 9h10a5 5 0 0 1 0 10h-3', 'M8 5 4 9l4 4'],
+  /** Pain: none, some, a lot. */
+  'pain-none': ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M8.8 9.5v.3M15.2 9.5v.3', 'M8 14c1 1.7 2.4 2.5 4 2.5s3-.8 4-2.5'],
+  'pain-some': ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M8.8 9.5v.3M15.2 9.5v.3', 'M8.5 15.5h7'],
+  'pain-lot': ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M7.2 9.4l2.4-1.3M16.8 9.4l-2.4-1.3M9 11.2v.3M15 11.2v.3', 'M8 17c1-1.8 2.4-2.6 4-2.6s3 .8 4 2.6'],
   info: ['M12 3a9 9 0 1 1 0 18 9 9 0 1 1 0-18z', 'M12 11v6M12 7.5v.5'],
 } as const satisfies Readonly<Record<string, readonly string[]>>;
 

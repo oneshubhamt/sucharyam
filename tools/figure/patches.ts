@@ -32,7 +32,7 @@ interface Where {
   /** At most so many points. */
   readonly count?: number;
   /** Skin and hair alone, not clothes; of a hand, only this much of it. */
-  readonly bare?: 'skin' | 'without the thumb' | 'the fingers';
+  readonly bare?: 'skin' | 'without the thumb' | 'the thumb' | 'the fingers';
 }
 const ANY = -2;
 /** A point belongs to a patch when its segments carry at least this much of it. */
@@ -74,6 +74,7 @@ const LIMB: Readonly<Record<LimbPatch, readonly [on: LimbSegment, also: LimbSegm
   'hand.heel': ['hand', null, { faces: ROUND, from: -0.4, to: 0.4, count: 30, nearly: ANY, bare: 'without the thumb' }],
   'knuckles': ['hand', null, { faces: ROUND, from: 0.55, to: 0.92, count: 30, nearly: ANY, bare: 'without the thumb' }],
   'fingers': ['hand', null, { faces: ROUND, count: 220, nearly: ANY, bare: 'the fingers' }],
+  'thumb': ['hand', null, { faces: ROUND, count: 80, nearly: ANY, bare: 'the thumb' }],
   'palm': ['hand', null, { faces: [IN], count: 14, nearly: 0.55, bare: 'skin' }],
 };
 const MIDDLE: Readonly<Record<Exclude<Patch, `${Side}.${string}`>, readonly [on: readonly [SegmentId, ...SegmentId[]], Where]>> = {
@@ -89,6 +90,7 @@ function may(point: BodyPoint, on: SegmentId, bare: Where['bare']): boolean {
   if (bare === undefined) return point.part !== 'shirt' || !/pelvis|thigh/u.test(on);
   if (point.part !== 'skin' && (point.part !== 'hair' || point.bun)) return false;
   if (bare === 'without the thumb') return point.thumb <= 0.1;
+  if (bare === 'the thumb') return point.thumb >= 0.6;
   return bare === 'skin' || point.fingers >= 0.6;
 }
 

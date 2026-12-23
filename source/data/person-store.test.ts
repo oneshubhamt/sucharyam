@@ -271,7 +271,7 @@ describe('data this version cannot read', () => {
     assert.equal(await snapshot(browser, profile), before, 'nothing held was changed');
 
     const census = await person.census();
-    assert.deepEqual(census.counts, { profile: 1, setting: 4, 'test-note': 1 });
+    assert.deepEqual(census.counts, { profile: 1, setting: 5, 'test-note': 1 });
     assert.deepEqual(census.held.map((held) => `${held.kind ?? '?'}:${held.why}`).sort(), [
       '?:unknown-kind',
       'setting:newer-format',

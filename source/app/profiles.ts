@@ -12,7 +12,7 @@ import type { Language, PresentationId, Theme } from '../domain/choices.ts';
 import { latestOf } from '../domain/envelope.ts';
 import { PROFILE, type ProfileEntry } from '../domain/profile.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
-import type { SettingValues } from '../domain/settings.ts';
+import { FIRST_FIGURE, type SettingValues } from '../domain/settings.ts';
 import type { DeviceStore, PersonStore, ReadTx, StoragePort } from '../domain/store.ts';
 import { instantText, type TimeZoneId } from '../domain/time.ts';
 
@@ -51,6 +51,7 @@ export async function createProfile(
     scale: clampScale(input.scale ?? 1),
     presentation: input.presentation,
     timeZone: input.timeZone,
+    figure: FIRST_FIGURE,
   };
   const person = await storage.createPerson(id, device.device, { name: input.name, settings, at: instantText(made) });
   await device.addProfile(id, true);

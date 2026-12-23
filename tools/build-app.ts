@@ -299,9 +299,11 @@ export interface BuildOptions {
   readonly root?: string;
   /** Where to write, inside the repository: `dist`, or a folder in it, or a scratch directory under `.tmp/`. */
   readonly outDir: string;
+  /** For trying out: plans nobody has checked can be given, and the app says so. Never staged for anyone. */
+  readonly trial?: true;
 }
 
-export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<BuildResult> {
+export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Promise<BuildResult> {
   const out = path.resolve(root, outDir);
   const place = relativeTo(root, out);
   invariant(place === 'dist' || place.startsWith('dist/') || place.startsWith('.tmp/'), `Refusing to build into ${place}: use dist or .tmp/.`);
@@ -332,7 +334,7 @@ export async function buildApp({ root = ROOT, outDir }: BuildOptions): Promise<B
   const page = shell
     .replace(MARKERS.title, () => escapeHtml(en['app.name']))
     .replace(MARKERS.boot, () => `<script>${boot}</script>`)
-    .replace(MARKERS.install, () => installHead())
+    .replace(MARKERS.install, () => (trial === true ? `<meta name="trial" content="yes" />\n    ${installHead()}` : installHead()))
     .replace(MARKERS.styles, () => `<link rel="stylesheet" href="${stylesheet}" />`)
     .replace(MARKERS.entry, () => `<script type="module" src="${entry}"></script>`);
   validatePage(page, boot);

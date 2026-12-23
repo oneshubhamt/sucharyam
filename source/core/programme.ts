@@ -40,6 +40,13 @@ export function weekUpTo(day: IsoDay): readonly IsoDay[] {
   return Array.from({ length: date.dayOfWeek }, (_, index) => dayText(date.subtract({ days: date.dayOfWeek - 1 - index })));
 }
 
+/** The last whole week before `day`'s own, Monday to Sunday. */
+export function lastWeek(day: IsoDay): { readonly first: IsoDay; readonly last: IsoDay } {
+  const date = Temporal.PlainDate.from(day);
+  const last = date.subtract({ days: date.dayOfWeek });
+  return { first: dayText(last.subtract({ days: 6 })), last: dayText(last) };
+}
+
 /** The exercises of a level, or none for a level the plan does not have. */
 export const itemsAt = (plan: Plan, level: number): readonly PlanItem[] => plan.levels[level - 1] ?? [];
 
@@ -70,7 +77,7 @@ export function programmeDay<A extends Answer>(plan: Plan, { level, from }: Prog
  */
 export function mayBeGiven(plan: Plan, exerciseOf: (id: string, version: number) => Exercise | undefined): boolean {
   const shown = plan.levels.flat().map(({ exercise }) => exerciseOf(exercise.id, exercise.version));
-  return plan.badPain !== null && shown.every((exercise) => exercise !== undefined && mayBePrescribed(exercise));
+  return plan.badPain.written !== null && shown.every((exercise) => exercise !== undefined && mayBePrescribed(exercise));
 }
 
 /** How many sets "partly" can have been: fewer than were asked for. With one set there is nothing to count, so it is not asked. */

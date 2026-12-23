@@ -1,6 +1,6 @@
 import { SIDES, type LimbAngle } from '../../source/domain/figure.ts';
 import { movement, type PoseSpec } from './movement.ts';
-import { ARMS_HANG, FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
+import { ARMS_HANG, FLAT_FOOT, bear, onBothSides } from './shared.ts';
 
 type Arms = Readonly<Partial<Record<LimbAngle, number>>>;
 const OFF_THE_SEAT = ['rising', 'nearly up', 'standing', 'starting down', 'lowering'] as const;
@@ -24,7 +24,7 @@ function sitToStand(withHands: boolean) {
   const holding = withHands ? 1 : 0;
   const leaning = flatFooted(87, 15, 34, 9, arms);
   const rising = withHands ? flatFooted(54, 18, 34, 8, arms) : flatFooted(54, 20, 38, 8, arms);
-  const nearlyUp = (tilt: number): PoseSpec => (withHands ? flatFooted(32, 12, 28, 6, up) : flatFooted(16, 6, tilt, 4, up));
+  const nearlyUp = (tilt: number): PoseSpec => (withHands ? flatFooted(40, 15, 31, 6, up) : flatFooted(16, 6, tilt, 4, up));
 
   return movement({
     furniture: { is: 'chair', raised: true },
@@ -42,12 +42,12 @@ function sitToStand(withHands: boolean) {
       { do: 'feet' },
       { do: 'sit', on: 'seat', by: ['left.buttock', 'right.buttock'], sink: 2.6, also: ['left.thigh.back', 'right.thigh.back'], most: 2.8 },
       ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-      ...(withHands ? onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', fingers: [0, 0, 1], swing: -60 })) : []),
+      ...(withHands ? onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1], swing: -60 })) : []),
     ],
     bears: [
       ...bear('seat', SIDES, ['buttock', 'thigh'], OFF_THE_SEAT),
       ...bear('floor', SIDES, FLAT_FOOT),
-      ...(withHands ? bear('arm rests', SIDES, FLAT_HAND, ['standing']) : []),
+      ...(withHands ? bear('arm rests', SIDES, ['hand.heel'], ['standing']) : []),
     ],
     works: SIDES,
     view: { yaw: -82, pitch: 8 },

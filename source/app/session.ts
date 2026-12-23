@@ -11,6 +11,7 @@ import type { StudyReading } from '../domain/study-setup.ts';
 import type { IsoDay, TimeZoneId } from '../domain/time.ts';
 import { dayOf, nextDayStart } from '../core/day.ts';
 import type { ErrorLog } from './diagnostics.ts';
+import { readProgramme, type ProgrammeReading } from './programme.ts';
 import { readStudy } from './study.ts';
 import { revertCommand, UndoKeeper } from './undo.ts';
 
@@ -44,10 +45,12 @@ export class Session {
     return this.persistenceState;
   }
 
-  /** Runs a command; what it changed can be undone for a few seconds, under `label`. */
-  async run<R>(label: string, command: Command<R>): Promise<Written<R>> {
+  /** Runs a command; what it changed can be undone for a few seconds, under `label`, if it has one. */
+  async run<R>(label: string | null, command: Command<R>): Promise<Written<R>> {
     const written = await this.write(command);
-    this.undo.remember(label, written.changes, this.parts.now());
+    // Without a label its own screen has the way back, and an offer to undo what came before would reach past it.
+    if (label !== null) this.undo.remember(label, written.changes, this.parts.now());
+    else if (written.changes.length > 0) this.undo.forget();
     return written;
   }
 
@@ -81,6 +84,11 @@ export class Session {
   /** The study setup as stored now, if there is one. */
   async study(): Promise<StudyReading> {
     return this.parts.person.read(readStudy);
+  }
+
+  /** The programme and this week's answers, as stored now. */
+  async programme(today: IsoDay): Promise<ProgrammeReading> {
+    return this.parts.person.read(async (tx) => readProgramme(tx, today));
   }
 
   /** The day it is now in `timeZone` (PLAN §9). */

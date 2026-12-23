@@ -55,6 +55,7 @@ npm run figure:movements  # Works out the figure's movements on each person agai
 npm run launch      # The staged app on this computer, with the hosting's headers
 npm run icons       # Draws the icon files again after source/icons/app-icon.svg changes
 npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally
+npm run trial       # The app to try out on this computer, with exercises nobody has checked yet; never staged or deployed
 
 npm run legacy:build    # Today's gym tracker: legacy/source/ -> legacy/index.html
 npm run legacy:verify   # Its types, typed lint, byte check of legacy/index.html, smoke and unit tests

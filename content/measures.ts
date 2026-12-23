@@ -29,7 +29,7 @@ export const MEASURES = {
     optionalLog: true,
     source:
       'An optional log of the study (owner, 16 Dec 2026; RESEARCH §2). The bound is our own check for a slipped digit: ' +
-      '50,000 steps a day for seven days, far beyond anyone waiting for a knee replacement.',
+      '50,000 steps a day for seven days, far beyond anyone waiting for a knee replacement. A week is Monday to Sunday, recorded on the Sunday it ends on.',
   },
 } as const satisfies Readonly<Record<string, MeasureDeclaration>>;
 

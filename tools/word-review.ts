@@ -9,6 +9,9 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { EXERCISES } from '../content/exercises.ts';
+import { PLANS } from '../content/plans.ts';
+import type { Words } from '../source/domain/exercise.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { hi } from '../source/ui/kit/words/hi.ts';
 import { kn } from '../source/ui/kit/words/kn.ts';
@@ -28,6 +31,8 @@ export interface Line {
   readonly key: string;
   readonly en: string;
   readonly text: string;
+  /** Which exercise it is of, for a line of the library. */
+  readonly of?: string;
 }
 
 export type Entry = { readonly en: string; readonly text: string } & { readonly [K in Round]?: string };
@@ -67,7 +72,6 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'section.nutrients.line': 'A line under "Nutrients", not built yet: protein, vitamins and so on.',
   'simple.': 'In very large letters, for an older person who struggles with technology or a patient over 60 before a knee operation. AT MOST FOUR WORDS, no digits. The words they would say aloud.',
   'simple.today': 'Heading of the one screen they see, with the date under it.',
-  'simple.day-strip': "Name of the strip of the day's things: my day.",
   'simple.day-cards': 'Heading over the one thing to do now.',
   'simple.day-cards.line': 'In place of the exercises until they are built: they will be here before long. AT MOST FOUR WORDS.',
   'simple.done': 'Big button they press after doing an exercise, or after eating; then the mark beside that thing. AT MOST FOUR WORDS.',
@@ -109,6 +113,67 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'setup.none': 'In place of a value that was left empty (no date, nothing to record).',
   'setup.held': 'A line shown when an older copy of the app meets a setup saved by a newer one.',
   'log.weekly-steps': 'Label of a switch, and later of a number: how many steps the patient walked that week.',
+  'simple.day-strip': "Name of the list of the day's things, a link to it, and its heading: my day.",
+  'simple.day.': 'The screens of a day of exercises. AT MOST FOUR WORDS.',
+  'simple.day.how': 'Read aloud by a screen reader only: the name of the numbered steps of an exercise.',
+  'simple.day.did': 'A small question over three buttons (Done, Did some, Not today), under an exercise being shown. AT MOST FOUR WORDS.',
+  'simple.day.next': 'The big button that goes on to the next exercise, and the small heading over that exercise’s name. AT MOST FOUR WORDS.',
+  'simple.day.how-many': 'Asked after "Did some": how many sets of the exercise they did. Under it are numbers to press. A "set" is one round of repetitions; choose the word a physiotherapist would say to a patient. AT MOST FOUR WORDS.',
+  'simple.day.finished': 'Calm heading once everything of the day has been answered, some of it perhaps with "Not today". Never praise, never blame. AT MOST FOUR WORDS.',
+  'simple.day.rest': 'Heading on a day without exercises: rest is part of the programme. AT MOST FOUR WORDS.',
+  'simple.day.rest.line': 'A line under "Rest day". AT MOST FOUR WORDS.',
+  'simple.day.over': 'Heading once the time for these exercises has passed: the operation has been done. Not "you failed to finish", nor "used up". AT MOST FOUR WORDS.',
+  'simple.day.starts': 'Heading over a date: the day on which the exercises begin. AT MOST FOUR WORDS.',
+  'simple.day.change': 'A small word beside an exercise already answered: press here to change what you said. AT MOST FOUR WORDS.',
+  'simple.day.change.ask': 'Heading of the page where they change what they said of one exercise; under it the answers Done, Did some, Not today, Still to do. AT MOST FOUR WORDS.',
+  'simple.day.chosen': 'A small word beside the answer that is chosen now. AT MOST FOUR WORDS.',
+  'simple.day.open': 'One of those answers: they have not done it yet, but mean to, today. AT MOST FOUR WORDS.',
+  'simple.pain.': 'About pain, for a patient over 60 with a bad knee or an older person after an exercise. Plain and kind. AT MOST FOUR WORDS.',
+  'simple.pain.ask': 'The one question asked each day; under it the numbers 0 to 10 to press. AT MOST FOUR WORDS.',
+  'simple.pain.today': 'Label beside the number they gave today, and a heading. AT MOST FOUR WORDS.',
+  'simple.pain.none': 'Beside the number 0, and the button with a smiling face. AT MOST FOUR WORDS.',
+  'simple.pain.worst': 'Beside the number 10: the worst pain one can imagine, not the worst they have had. AT MOST FOUR WORDS.',
+  'simple.pain.any': 'Asked after an exercise, over three faces to press: no pain, some pain, a lot of pain. AT MOST FOUR WORDS.',
+  'simple.pain.some': 'Button with a plain face. AT MOST FOUR WORDS.',
+  'simple.pain.lot': 'Button with a face in pain. AT MOST FOUR WORDS.',
+  'simple.pain.skip': 'Quiet button under the pain question: go on without answering it. AT MOST FOUR WORDS.',
+  'simple.pain.read': 'Heading over the physiotherapist’s message, shown when the pain is bad: what to do now and whom to call. Serious, not frightening. AT MOST FOUR WORDS.',
+  'simple.steps.last': 'Label beside a number, and the heading of the page where they write it: how many steps they walked in the week that ended last Sunday. Walking, not the steps of an exercise. AT MOST FOUR WORDS.',
+  'simple.level.': 'The page that shows the levels of the exercises: the physiotherapist moves the patient on from one to the next, harder, one. AT MOST FOUR WORDS.',
+  'simple.level.title': 'Heading of that page. AT MOST FOUR WORDS.',
+  'simple.level.here': 'Under the level the patient is on now. AT MOST FOUR WORDS.',
+  'simple.level.next': 'Under the level that comes after it. AT MOST FOUR WORDS.',
+  'simple.level.before': 'Under a level already behind them. AT MOST FOUR WORDS.',
+  'day.': 'A line on the same large screens, for the same readers.',
+  'day.level': 'The name of a level, with its number: a link and a heading.',
+  'day.level.line': 'A line under the levels. "Physio" is their physiotherapist, spoken of with respect.',
+  'day.held': 'A line in place of the day, shown when an older copy of the app meets exercises saved by a newer one. "Sucharyam" is the app.',
+  'day.trial': 'A small line at the top of every such screen in a copy of the app that the makers use for trying things out: nobody has checked these exercises, so nobody should follow them.',
+  'day.steps.wrong': 'Under the field for the steps they walked last week, when what was written there is not a number.',
+  'dose.': 'How much of an exercise to do, in large type under its name; {…} is a number. As a physiotherapist would say it.',
+  'dose.reps': 'How many times to repeat the movement.',
+  'dose.sets': 'How many sets, after the repetitions: "10 times, 3 sets". Also after "Did some:". The same word for "set" as in "How many sets?".',
+  'figure.': 'About the moving picture of a person who shows the exercise.',
+  'figure.play': 'Read aloud by a screen reader only: the button that starts the moving picture.',
+  'figure.pause': 'Read aloud by a screen reader only: the button that stops the moving picture.',
+  'figure.female-older': 'One of four people to choose from in the settings, who shows the exercises. Respectful.',
+  'figure.male-older': 'One of four people to choose from in the settings, who shows the exercises. Respectful.',
+  'figure.female': 'One of four people to choose from in the settings, who shows the exercises.',
+  'figure.male': 'One of four people to choose from in the settings, who shows the exercises.',
+  'settings.figure': 'Label over a choice of four drawn people (an older woman, an older man, a younger woman, a younger man): which of them shows the exercises.',
+  'settings.credit': 'A small line at the foot of the settings, followed by the English name of a library of anatomy: where the shapes and places of the muscles were taken from.',
+  'setup.programme': 'Heading of a card: the set of exercises given to this person.',
+  'setup.programme.none': 'In that card, when no set of exercises may be given yet.',
+  'setup.programme.give': 'Button under the name of a set of exercises: this person begins it today.',
+  'setup.programme.level': 'Label over a number with minus and plus buttons: which level of the exercises this person is on.',
+  'setup.programme.from': 'Label beside a date: the day this person began.',
+  'setup.programme.with': 'Label of a switch: the physiotherapist (or family member) speaks. They were present while this person did today’s exercises, and supervised them.',
+  'setup.programme.with.line': 'Under that switch while it cannot be used, since no exercise of today has been answered yet.',
+  'setup.programme.remove': 'Quiet button: this person no longer has this set of exercises. What they recorded stays.',
+  'plan.name.': 'The name of a set of exercises, for patients waiting for a knee operation. Read by the physiotherapist who gives it.',
+  'exercise.name.': 'The name of an exercise, in very large letters over a moving picture of it, and in a list. For an older person or a patient over 60: short, saying what the body does, in words they would say. Not the medical name, and not the English one unless people really say it.',
+  'exercise.description.': 'Read aloud by a screen reader in place of the moving picture: what the person in it is doing. Not an instruction.',
+  'exercise.step.': 'One of the numbered steps under the moving picture: an instruction to an older person or a patient over 60, who reads it at home, alone, before doing it. It must say exactly the same movement and be impossible to misread, as a wrong movement could hurt. "Hold for 3" means count to three while staying still.',
   'undo.': 'A line at the foot of the screen just after a change, beside the Undo button.',
   'undo.button': 'The button that takes back the last change.',
   'undo.failed': 'Shown when a change could not be taken back, because the same thing was changed again meanwhile.',
@@ -135,9 +200,9 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'unsupported.missing': 'Under that heading. {…} is one or more technical names in English.',
 };
 
-/** The same in every language: the app's name, and each language's name in its own script. */
+/** The same in every language: the app's name, a library's, and each language's name in its own script. */
 function isName(key: string): boolean {
-  return key === 'app.name' || key.startsWith('language.');
+  return key === 'app.name' || key === 'figure.credit' || key.startsWith('language.');
 }
 
 /** What a reviewer is told about a line, or undefined where nobody has written it yet. */
@@ -154,13 +219,37 @@ function shown(word: string | ((value: string) => string)): string {
   return typeof word === 'string' ? word : word('{…}');
 }
 
+/**
+ * What people read of the library: the latest version of each exercise and plan. A line is known by its English, so that
+ * "Hold for 3." is one line however many exercises say it, and has one translation.
+ */
+function libraryLines(lang: ReviewedLanguage): Line[] {
+  const lines = new Map<string, Line>();
+  const add = (family: string, words: Words, of?: string): void => {
+    const text = words[lang];
+    if (text === undefined) return;
+    const key = `${family}.${words.en}`;
+    const before = lines.get(key);
+    if (before !== undefined && before.text !== text) throw new Error(`"${words.en}" is said in two ways in ${lang}.`);
+    if (before === undefined) lines.set(key, { key, en: words.en, text, ...(of === undefined ? {} : { of }) });
+  };
+  for (const { name } of PLANS.flatMap((versions) => versions.slice(-1))) add('plan.name', name);
+  for (const { name, description, steps } of EXERCISES.flatMap((versions) => versions.slice(-1))) {
+    add('exercise.name', name);
+    add('exercise.description', description, name.en);
+    for (const step of steps) add('exercise.step', step, name.en);
+  }
+  return [...lines.values()];
+}
+
 /** Every line of a language that is reviewed, as the app has it now. */
 export function currentLines(lang: ReviewedLanguage): Line[] {
   const translated = new Map(Object.entries({ hi, kn }[lang]));
-  return Object.entries(en).flatMap(([key, english]) => {
+  const listed = Object.entries(en).flatMap(([key, english]) => {
     const word = translated.get(key);
     return isName(key) || word === undefined ? [] : [{ key, en: shown(english), text: shown(word) }];
   });
+  return [...listed, ...libraryLines(lang)];
 }
 
 /** The lines whose present wording a round has not seen. */
@@ -224,7 +313,7 @@ function englishOnly(text: string): string {
 }
 
 function described(line: Line): string {
-  return `## ${line.key}\nEnglish: ${englishOnly(line.en)}\nWhere and who: ${contextOf(line.key) ?? ''}\n`;
+  return `## ${line.key}\nEnglish: ${englishOnly(line.en)}\nWhere and who: ${contextOf(line.key) ?? ''}${line.of === undefined ? '' : ` The exercise: "${line.of}".`}\n`;
 }
 
 /** What a blind writer is given: the English, where it shows and who reads it. Never our translation. */

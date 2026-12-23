@@ -59,6 +59,18 @@ export const SCREENS: { readonly [K in ScreenId]: ScreenEntry } = {
     needs: ['settings', 'records'],
     load: async () => (await import('./settings.ts')).settings,
   },
+  day: {
+    label: 'simple.day-strip',
+    icon: 'today',
+    needs: ['settings', 'records', 'facts'],
+    load: async () => (await import('./day.ts')).day,
+  },
+  level: {
+    label: 'simple.level.title',
+    icon: 'today',
+    needs: ['settings', 'records'],
+    load: async () => (await import('./level.ts')).level,
+  },
   family: {
     // The presentation's own name for its door, where it has one (`labelOf`).
     label: 'simple.family',

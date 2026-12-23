@@ -43,7 +43,7 @@ describe('the plans', () => {
     const exercise = exerciseOf('sit-to-stand');
     assert.ok(plan !== undefined && exercise !== undefined);
     const checked = (): Exercise => ({ ...exercise, checked: { by: 'A physiotherapist', on: '2027-01-10' } });
-    const worded: Plan = { ...plan, badPain: { from: 7, message: { en: 'Words' } } };
+    const worded: Plan = { ...plan, badPain: { ...plan.badPain, written: { by: 'A physiotherapist', on: '2027-01-10' } } };
     assert.equal(mayBeGiven(worded, checked), true);
     assert.equal(mayBeGiven(plan, checked), false, 'no words for bad pain');
     assert.equal(mayBeGiven(worded, () => exercise), false, 'an unchecked exercise');

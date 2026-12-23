@@ -169,12 +169,10 @@ describe('the kit gallery', () => {
     }
   });
 
-  it('shows a dose only where the presentation shows numbers, and one main thing to do on each card of the day', async () => {
+  it('says aloud what became of each thing of the day, which its mark says to the eye', async () => {
     const { page } = await open({ theme: 'light', lang: 'en', scale: RULES.simpleScale });
     try {
-      const cards = await page.$$eval('.due', (all) => all.map((card) => [card.querySelectorAll('.dose').length, card.querySelectorAll('.button.primary').length]));
-      assert.deepEqual(cards, [[1, 1], [0, 1]], 'with numbers, then without');
-      assert.deepEqual(await page.$$eval('.day-strip .spoken', (all) => all.map((item) => item.textContent)), ['Morning walk: Done', 'Heel slides: Did some', 'Breathing: Not today', 'Sit to stand: Still to come'], 'what the strip says aloud');
+      assert.deepEqual(await page.$$eval('.day-marks .spoken', (all) => all.map((item) => item.textContent)), ['Morning walk: Done', 'Heel slides: Did some', 'Breathing: Not today', 'Sit to stand: Now', 'Steps: Still to come']);
     } finally {
       await page.close();
     }

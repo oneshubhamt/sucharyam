@@ -52,5 +52,10 @@ export interface Plan extends LibraryVersion {
    * What to do when the pain is bad, in the words of the owner's sister, and the number of the 0 to 10 scale it shows
    * from (after the worst of the three faces it always shows). The app never makes one up (PLAN §10).
    */
-  readonly badPain: { readonly from: number; readonly message: Words } | null;
+  readonly badPain: {
+    readonly from: number;
+    readonly message: Words;
+    /** Who wrote it and when, or null while it is a stand-in: then nobody can be given the plan (`mayBeGiven`). */
+    readonly written: { readonly by: string; readonly on: string } | null;
+  };
 }

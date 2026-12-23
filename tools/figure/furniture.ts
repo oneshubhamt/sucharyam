@@ -1,6 +1,6 @@
 /** The things an exercise uses, as the app draws them: neutral, and paler than the person, every edge rounded. */
 
-import { aboutX, add, apply, type Vec } from '../../source/core/motion/space.ts';
+import { aboutX, add, apply, subtract, type Vec } from '../../source/core/motion/space.ts';
 import type { FurniturePiece, Shape } from '../../source/domain/figure-showing.ts';
 
 /** A piece, and whether it gives: an arm may lie a little way in a mattress, not in a table. */
@@ -17,8 +17,22 @@ const box = (at: Vec, size: Vec, round: number): Extract<Shape, { is: 'box' }> =
 const rod = (from: Vec, to: Vec, radius: number, end = radius): Shape => ({ is: 'rod', from, to, radius, end });
 const ENDS = [-1, 1] as const;
 
-/** An arm rest: half its width, and its thickness. */
-export const ARM_REST = { half: 4.2, thick: 3.4 } as const;
+/** A rail with rounded edges: half its width, its thickness, and how round it is. */
+export interface Rail {
+  readonly half: number;
+  readonly thick: number;
+  readonly round: number;
+}
+/** An arm rest for a forearm to lie on; and one narrow enough for a hand to close round its end. */
+export const ARM_REST: Rail = { half: 4.2, thick: 3.4, round: 1.6 };
+export const HELD_REST: Rail = { half: 3, thick: 4.2, round: 1.5 };
+
+/** How far (cm) a point is from a box with rounded edges; less than nothing inside it. */
+export function outsideBox({ at, size, round, tipped = 0 }: Omit<Extract<Shape, { is: 'box' }>, 'is'>, point: Vec): number {
+  const from = apply(aboutX(-tipped), subtract(point, at));
+  const [x, y, z] = [Math.abs(from[0]) - size[0] / 2 + round, Math.abs(from[1]) - size[1] / 2 + round, Math.abs(from[2]) - size[2] / 2 + round];
+  return Math.hypot(Math.max(0, x), Math.max(0, y), Math.max(0, z)) + Math.min(0, Math.max(x, y, z)) - round;
+}
 
 export interface ChairSize {
   /** The front edge of the seat (z), how high it is, and how wide and deep. */
@@ -26,6 +40,7 @@ export interface ChairSize {
   readonly seat: number;
   readonly wide: number;
   readonly deep: number;
+  readonly rest: Rail;
   /** How far out the middle of each arm rest is, and how high its top. */
   readonly restOut: number;
   readonly restHigh: number;
@@ -42,22 +57,22 @@ export const BACK_LEANS = 5;
 
 /** A firm chair with a back and arm rests, facing forward. */
 export function chair(size: ChairSize): readonly Piece[] {
-  const { front, seat, wide, deep, restOut, restHigh, restFront, grip } = size;
+  const { front, seat, wide, deep, rest, restOut, restHigh, restFront, grip } = size;
   const half = wide / 2;
   const behind = (by: number): number => front - by;
   const top = seat + 45;
   const leg = (x: number, foot: number, high: number, head = foot): Piece => ({ shape: rod([x, 0, behind(foot)], [x, high, behind(head)], 1.6, 1.9), ...WOOD });
   const slat = (high: number, back: number, plank: Vec, round: number): Piece => ({ shape: box([0, high, behind(deep + back)], plank, round), ...WOOD });
   /** A length of arm rest, from here to there along its own slope from where it is highest. */
-  const rest = (x: number, slope: number, from: number, to: number): Piece => {
-    const middle = apply(aboutX(slope), [0, -ARM_REST.thick / 2, (from + to) / 2]);
-    const shape = box(add([x * restOut, restHigh, restFront], middle), [ARM_REST.half * 2, ARM_REST.thick, to - from], 1.6);
+  const restFrom = (x: number, slope: number, from: number, to: number): Piece => {
+    const middle = apply(aboutX(slope), [0, -rest.thick / 2, (from + to) / 2]);
+    const shape = box(add([x * restOut, restHigh, restFront], middle), [rest.half * 2, rest.thick, to - from], rest.round);
     return { shape: slope === 0 ? shape : { ...shape, tipped: slope }, ...SEAT };
   };
   const restLong = restFront - behind(deep + 4);
   return [
-    ...ENDS.flatMap((x) => [rest(x, 0, -restLong, 0), ...(grip === undefined ? [] : [rest(x, GRIP_SLOPES, -0.6, grip)])]),
-    ...ENDS.map((x) => leg(x * (half - 3), front - frontLegAt(size), restHigh - ARM_REST.thick + 0.8)),
+    ...ENDS.flatMap((x) => [restFrom(x, 0, -restLong, 0), ...(grip === undefined ? [] : [restFrom(x, GRIP_SLOPES, -0.6, grip)])]),
+    ...ENDS.map((x) => leg(x * (half - 3), front - frontLegAt(size), restHigh - rest.thick + 0.8)),
     ...ENDS.map((x) => leg(x * (half - 3), deep - 1, top - 3, deep + BACK_LEANS)),
     { shape: box([0, seat - 5.5, behind(deep / 2)], [wide - 4, 5, deep - 5], 1.2), ...WOOD },
     // From the front legs to the back ones, one rail holding the seat and one below it.

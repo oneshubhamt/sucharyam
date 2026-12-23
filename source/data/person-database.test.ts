@@ -49,7 +49,7 @@ describe("creating a person's database", () => {
     const sealer = await sealerOf(browser, profile);
     const settings = await Promise.all((await rawAll(browser, profile, 'settings')).map(async (raw) => sealer.openEntry('settings', raw)));
     const ids = settings.map((entry): unknown => (typeof entry === 'object' && entry !== null ? Reflect.get(entry, 'id') : null));
-    assert.deepEqual(ids.map(String).sort((a, b) => a.localeCompare(b)), ['lang', 'presentation', 'scale', 'theme', 'timeZone']);
+    assert.deepEqual(ids.map(String).sort((a, b) => a.localeCompare(b)), ['figure', 'lang', 'presentation', 'scale', 'theme', 'timeZone']);
     for (const entry of settings) {
       assert.ok(typeof entry === 'object' && entry !== null);
       assert.deepEqual(Reflect.get(entry, 'rev'), { [device.device]: 1 }, 'creation is the first save batch');
