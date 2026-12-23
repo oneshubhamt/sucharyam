@@ -3,7 +3,7 @@
 import type { Contact, LimbPatch } from '../../content/movements/movement.ts';
 import type { Small } from '../../source/core/motion/person.ts';
 import { outward, type Arm, type Frame } from '../../source/core/motion/skeleton.ts';
-import { add, axis, clamp, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
+import { aboutX, add, apply, axis, clamp, compose, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { Side } from '../../source/domain/figure.ts';
 import { flatHand } from './flat-hand.ts';
 import { armThrough, armTo, elbowSwung, partWay, withArm } from './limbs.ts';
@@ -24,8 +24,8 @@ const HAND_OF_ARM_SINKS = 0.3;
 const HAND_SINKS = 0.15;
 /** The middle of the palm, along the hand from the wrist. */
 const PALM = 0.45;
-/** Between holding and hanging free, a hand goes over the edge of what it held: this high (cm, about 20 at most as it leaves), its turn trailing behind its place. */
-const GOES_OVER = 27;
+/** Between holding and hanging free, a hand is lifted clear of the edge of what it held: about 9 cm at most, its turn trailing behind its place. */
+const GOES_OVER = 12;
 const TURN_TRAILS = 2.2;
 
 /** A way written for the left hand, seen from above. */
@@ -51,7 +51,7 @@ export function armLaid(skin: Skin, { top, handAt }: Support, { frame, small: lo
     if (handAt !== undefined) {
       // On a rail, the elbow too is over it.
       x = clamp(handAt(side)[0] - shoulder[0], -out, out);
-      z = Math.sqrt(Math.max(0, out ** 2 - x ** 2));
+      z = Math.sign(z) * Math.sqrt(Math.max(0, out ** 2 - x ** 2));
     }
     const elbow: Vec = [shoulder[0] + x, elbowHigh, shoulder[2] + z];
     wristHigh ??= (top(elbow[0], elbow[2]) ?? elbowHigh) + hand.high;
@@ -71,10 +71,11 @@ export function armLaid(skin: Skin, { top, handAt }: Support, { frame, small: lo
 }
 
 /** Lays a hand flat, as far (`held`, 0 to 1) as it is on what it holds; the rest of the way it is where the pose has it. */
-export function handLaid(skin: Skin, { top, handAt }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], fingers, swing }: HandContact, held: number): Laid {
+export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], fingers, swing }: HandContact, held: number): Laid {
   const { body } = skin;
-  const hand = flatHand(skin, side, 'down', forSide(side, fingers));
-  const small = gripping(loose, side, hand.grip * held);
+  const flat = flatHand(skin, side, 'down', forSide(side, fingers));
+  const turn = compose(aboutX(slope), flat.turn);
+  const small = gripping(loose, side, flat.grip * held);
   const free = frame.arms[side];
   let shift = skin.shoulderShift(frame, side);
   const reached = (): Vec => {
@@ -83,21 +84,23 @@ export function handLaid(skin: Skin, { top, handAt }: Support, { frame, small: l
     return [x, top(x, z) ?? y, z];
   };
   const spot = handAt?.(side) ?? reached();
-  const toPalm = scale(axis(hand.turn, 1), -body.hand * PALM);
+  /** The wrist, from the spot under the middle of the palm. */
+  const [x, , z] = scale(axis(flat.turn, 1), body.hand * PALM);
+  const toWrist = apply(aboutX(slope), [x, flat.high - HAND_SINKS, z]);
   const armOnTheWay = (wrist: Vec): Arm => {
     const place = add(mixVec(free.at.wrist, subtract(wrist, shift), held), [0, GOES_OVER * held * (1 - held ** 10), 0]);
-    return elbowSwung(armTo(body, free, place, partWay(free.turn.hand, hand.turn, held ** TURN_TRAILS)), side, swing, held);
+    return elbowSwung(armTo(body, free, place, partWay(free.turn.hand, turn, held ** TURN_TRAILS)), side, swing, held);
   };
   let laid = frame;
-  let wristHigh = spot[1] + hand.high - HAND_SINKS;
+  let wrist = add(spot, toWrist);
   for (let i = 0; i < 3; i += 1) {
-    laid = withArm(frame, side, armOnTheWay([spot[0] - toPalm[0], wristHigh, spot[2] - toPalm[2]]));
+    laid = withArm(frame, side, armOnTheWay(wrist));
     shift = skin.shoulderShift(laid, side);
     if (held < 1) continue;
     const now = laid;
-    const lowest = Math.min(...(['hand.heel', 'knuckles'] as const).flatMap((patch) => skin.points(now, `${side}.${patch}`, small)).map(([, y]) => y));
-    const gap = lowest - (spot[1] - HAND_SINKS);
-    wristHigh -= gap;
+    const gap = clearance((['hand.heel', 'knuckles'] as const).flatMap((patch) => skin.points(now, `${side}.${patch}`, small)), top) + HAND_SINKS;
+    if (!Number.isFinite(gap)) break;
+    wrist = subtract(wrist, [0, gap, 0]);
     if (Math.abs(gap) < NEAR_ENOUGH) break;
   }
   return { frame: laid, small };

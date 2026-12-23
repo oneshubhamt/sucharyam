@@ -11,7 +11,7 @@ const lifted = (up: number): PoseSpec => ({
 export const SIDE_LEG_LIFT = movement({
   furniture: { is: 'bed', lying: 'on the right side' },
   keys: [
-    { name: 'resting', travel: 2.2, hold: 1, effort: 0, pose: lifted(-9) },
+    { name: 'resting', travel: 2.2, hold: 1, effort: 0, pose: lifted(-12) },
     { name: 'lifted', travel: 1.9, hold: 3, effort: 1, pose: lifted(26) },
   ],
   contacts: [
@@ -20,13 +20,17 @@ export const SIDE_LEG_LIFT = movement({
     { do: 'turn', angle: 'neck.bend', on: 'pillow', by: ['head.right'], sink: 2, until: 'touches' },
     { do: 'turn', angle: 'right.hip.abduct', on: 'bed', by: ['right.knee.side'], sink: 0.7, until: 'touches' },
     { do: 'turn', angle: 'right.hip.rotate', on: 'bed', by: ['right.ankle.side'], sink: 0.4, until: 'touches' },
-    { do: 'arm', side: 'right', on: 'bed', upper: [0.35, 0, 0.9], fore: [0.95, 0, 0.3], palm: 'up', sink: 1 },
-    { do: 'hand', side: 'left', on: 'bed', reach: [0.18, 0, 0.7], fingers: [0.3, 0, 0.95], swing: 106 },
+    { do: 'turn', angle: 'left.hip.abduct', on: 'right leg', by: ['left.thigh.inner', 'left.shank.inner', 'left.foot.inner'], sink: 0.5, until: 'is above' },
+    { do: 'arm', side: 'right', on: 'bed', upper: [0, 0, 1], fore: [0.95, 0, 0.3], palm: 'up', sink: 1 },
+    { do: 'hand', side: 'left', on: 'bed', reach: [0.18, 0, 0.86], fingers: [0.3, 0, 0.95], swing: 106 },
   ],
   bears: [{ part: 'head', on: 'pillow' }, ...bear('bed', ['right'], ['shoulder', 'hip', 'knee', 'ankle', 'elbow', 'forearm', 'hand']), ...bear('bed', ['left'], FLAT_HAND)],
   works: ['left'],
-  view: { yaw: 2, pitch: 65 },
-  turns: { yaw: [-55, 45], pitch: [32, 74] },
-  arrows: [{ to: 'lifted', at: 'left.ankle', from: [6, 6, -16], way: [-3, 13, -7] }],
+  view: { yaw: 2, pitch: 28 },
+  turns: { yaw: [-40, 30], pitch: [18, 60] },
+  arrows: [
+    { to: 'lifted', at: 'left.ankle', from: [13, 6, 0], way: [0, 14, 0] },
+    { to: 'resting', at: 'left.ankle', from: [13, 20, 0], way: [0, -14, 0] },
+  ],
   stills: ['resting', 'lifted'],
 });

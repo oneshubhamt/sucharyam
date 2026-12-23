@@ -4,17 +4,17 @@
  * body's own surface meets what holds it. Pure: a moment settles the same way whatever was asked before.
  */
 
-import type { AngleId, Contact, KeyPose, Patch, SupportId } from '../../content/movements/movement.ts';
+import type { AngleId, Contact, KeyPose, LegId, Patch, SupportId } from '../../content/movements/movement.ts';
 import { RELAXED, type Small } from '../../source/core/motion/person.ts';
 import type { Frame, Leg } from '../../source/core/motion/skeleton.ts';
-import { NONE, aboutY, add, axis, clamp, degrees, mix, mixVec, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
+import { NONE, aboutY, add, axis, clamp, degrees, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
 import { SIDES, type Body, type Side } from '../../source/domain/figure.ts';
 import { armLaid, handLaid } from './arms.ts';
-import { legTo, partWay, withLeg, type Foothold } from './limbs.ts';
+import { legBetween, legTo, withLeg, type Foothold } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { placeFigure, type Pose } from './pose.ts';
 import { solve } from './solve.ts';
-import { clearance, supportOf, type Supports } from './supports.ts';
+import { clearance, over, supportOf, type Supports, type Surface } from './supports.ts';
 
 /** A body, what is about it, and what of the one rests on the other. */
 export interface Setting {
@@ -24,8 +24,8 @@ export interface Setting {
 }
 
 /** How far each hold has been taken up, 0 to 1, at a key pose or between two. */
-export type Holds = Readonly<Required<Pick<KeyPose, 'hands' | 'seated' | 'legDown' | 'press'>>>;
-export const holdsOf = ({ hands = 1, seated = 1, legDown = 1, press = 0 }: Partial<Holds>): Holds => ({ hands, seated, legDown, press });
+export type Holds = Readonly<Required<Pick<KeyPose, 'hands' | 'seated' | 'legDown'>>>;
+export const holdsOf = ({ hands = 1, seated = 1, legDown = 1 }: Partial<Holds>): Holds => ({ hands, seated, legDown });
 
 /** What stays where it was in the first key pose. */
 export interface Anchors {
@@ -57,7 +57,7 @@ export interface Settled extends Now {
 /** A knee that lies down may bend this many degrees more than its pose says, so that the calf does not sink. */
 const KNEE_GIVES = 3;
 
-type Laid = { readonly on: SupportId; readonly by: readonly Patch[]; readonly sink: number };
+type Laid = { readonly on: SupportId | LegId; readonly by: readonly Patch[]; readonly sink: number };
 type Drop = Extract<Contact, { do: 'drop' }>;
 const isDrop = (contact: Contact): contact is Drop => contact.do === 'drop';
 
@@ -66,10 +66,17 @@ const frameOf = (skin: Skin, { pose, root }: Now): Frame => placeFigure(skin.bod
 const withAngle = (now: Now, angle: AngleId, value: number): Now => ({ ...now, pose: { ...now.pose, [angle]: value } });
 const lowered = (now: Now, by: number): Now => (Number.isFinite(by) ? { ...now, root: subtract(now.root, [0, by, 0]) } : now);
 
+/** The upward side of a leg that lies under the other. */
+const legUnder = (skin: Skin, frame: Frame, leg: LegId, small: Small): Surface => {
+  const side = leg === 'left leg' ? 'left' : 'right';
+  return over((['thigh.inner', 'shank.inner', 'foot.inner'] as const).flatMap((patch) => skin.points(frame, `${side}.${patch}`, small)));
+};
+
 /** How far these parts are above where they should lie. */
 function gapOf({ skin, supports }: Setting, now: Now, { on, by, sink }: Laid): number {
   const frame = frameOf(skin, now);
-  return clearance(by.flatMap((patch) => skin.points(frame, patch, now.small)), supportOf(supports, on).top) + sink;
+  const top = on === 'left leg' || on === 'right leg' ? legUnder(skin, frame, on, now.small) : supportOf(supports, on).top;
+  return clearance(by.flatMap((patch) => skin.points(frame, patch, now.small)), top) + sink;
 }
 const dropped = (setting: Setting, now: Now, drop: Drop): Now => lowered(now, gapOf(setting, now, drop));
 
@@ -109,7 +116,7 @@ function footholdOf({ ankleHeight }: Body, { at: { ankle }, turn }: Leg, ground:
 }
 
 /** The contacts that move the whole body or turn a joint; those of the feet and hands come after. */
-function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legDown, press }: Holds, isKey: boolean): Now {
+function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legDown }: Holds, isKey: boolean): Now {
   const { skin } = setting;
   switch (contact.do) {
     case 'drop':
@@ -121,12 +128,6 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
     }
     case 'turn':
       return turned(setting, now, contact);
-    case 'press': {
-      if (press === 0) return now;
-      const written = now.pose[contact.angle];
-      const pressed = solve((angle) => gapOf(setting, withAngle(now, contact.angle, angle), contact), written);
-      return withAngle(now, contact.angle, mix(written, pressed, press));
-    }
     case 'leg':
       return legLaid(setting, now, contact, legDown, isKey);
     case 'stay': {
@@ -159,9 +160,8 @@ function planted({ skin, supports }: Setting, now: Settled, { side, on, lifts }:
   const leg = now.frame.legs[side];
   const { ankle } = leg.at;
   const hold = now.anchors.feet[side] ?? footholdOf(skin.body, leg, supportOf(supports, on).top(ankle[0], ankle[2]) ?? 0);
-  const down = lifts === true ? legDown : 1;
-  const place = { ankle: mixVec(ankle, hold.ankle, down), foot: partWay(leg.turn.foot, hold.foot, down) };
-  return { ...now, frame: withLeg(now.frame, side, legTo(skin.body, leg, side, place)), anchors: { ...now.anchors, feet: { ...now.anchors.feet, [side]: hold } } };
+  const down = legTo(skin.body, leg, side, hold);
+  return { ...now, frame: withLeg(now.frame, side, lifts === true ? legBetween(skin.body, side, leg, down, legDown) : down), anchors: { ...now.anchors, feet: { ...now.anchors.feet, [side]: hold } } };
 }
 
 export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, isKey = true }: Unsettled): Settled {

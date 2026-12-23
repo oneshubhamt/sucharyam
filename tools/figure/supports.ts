@@ -19,10 +19,21 @@ export function clearance(points: readonly Vec[], surface: Surface): number {
   return least;
 }
 
+/** How near (cm), seen from above, a point has to be to one below it to rest on it. */
+const NEAR = 2.5;
+/** A surface known only by points of it: as high as the highest close by. */
+export const over = (points: readonly Vec[]): Surface => (x, z) => {
+  let highest = -Infinity;
+  for (const [px, y, pz] of points) if (y > highest && (px - x) ** 2 + (pz - z) ** 2 < NEAR ** 2) highest = y;
+  return highest === -Infinity ? null : highest;
+};
+
 export interface Support {
   readonly top: Surface;
   /** Where each hand goes, on something made to be held. */
   readonly handAt?: (side: Side) => Vec;
+  /** How many degrees it slopes down forward there. */
+  readonly slope?: number;
 }
 export type Supports = Readonly<Partial<Record<SupportId, Support>>>;
 

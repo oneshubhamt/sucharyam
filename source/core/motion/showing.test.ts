@@ -46,6 +46,7 @@ describe('a stored movement', () => {
 describe("the furniture's shapes", () => {
   const shapes: readonly Shape[] = [
     { is: 'box', at: [0, 5, 0], size: [20, 10, 30], round: 2 },
+    { is: 'box', at: [0, 5, 0], size: [20, 10, 30], round: 2, tipped: 30 },
     { is: 'rod', from: [0, 0, 0], to: [0, 40, 3], radius: 2, end: 1.5 },
     { is: 'pillow', at: [0, 50, 0], half: [30, 5, 20], dent: [0, 0, 1.5, 12] },
     { is: 'seam', at: [0, 50, 0], half: [30, 5, 20] },
@@ -53,7 +54,7 @@ describe("the furniture's shapes", () => {
     { is: 'spiral', at: [0, 5, 0], half: 20, radius: 5, end: -1 },
   ];
   for (const shape of shapes) {
-    it(`faces outward everywhere: a ${shape.is}`, () => {
+    it(`faces outward everywhere: a ${shape.is}${'tipped' in shape ? ', tipped' : ''}`, () => {
       const { positions, normals, triangles } = meshOf(shape);
       for (let index = 0; index < positions.length / 3; index += 1) assert.ok(Math.abs(length(pointAt(normals, index)) - 1) < 1e-4, 'a direction of length one');
       let volume = 0;

@@ -5,7 +5,7 @@
 
 import type { Shape } from '../../domain/figure-showing.ts';
 import type { Mesh } from './person.ts';
-import { add, clamp, cross, length, mix, mixVec, reversed, scale, subtract, unit, type Vec } from './space.ts';
+import { aboutX, add, apply, clamp, cross, length, mix, mixVec, reversed, scale, subtract, unit, type Vec } from './space.ts';
 
 interface Building {
   readonly positions: number[];
@@ -68,6 +68,15 @@ function box(at: Vec, size: Vec, round: number): Mesh {
     }
   }
   return finished(made);
+}
+
+const eachPoint = (list: Float32Array, to: (point: Vec) => Vec): Float32Array =>
+  new Float32Array(Array.from({ length: list.length / 3 }, (_, index) => to([list[index * 3] ?? 0, list[index * 3 + 1] ?? 0, list[index * 3 + 2] ?? 0])).flat());
+
+/** The same, turned about its middle so that its front goes down by so many degrees, and moved to its place. */
+function tipped({ positions, normals, triangles }: Mesh, at: Vec, by: number): Mesh {
+  const turn = aboutX(by);
+  return { positions: eachPoint(positions, (from) => add(at, apply(turn, from))), normals: eachPoint(normals, (from) => apply(turn, from)), triangles };
 }
 
 /** A tube along a line, its radius given at each point: small ones at its ends close it. */
@@ -191,7 +200,7 @@ function spiral(at: Vec, half: number, radius: number, end: -1 | 1): Mesh {
 }
 
 export function meshOf(shape: Shape): Mesh {
-  if (shape.is === 'box') return box(shape.at, shape.size, shape.round);
+  if (shape.is === 'box') return shape.tipped === undefined ? box(shape.at, shape.size, shape.round) : tipped(box([0, 0, 0], shape.size, shape.round), shape.at, shape.tipped);
   if (shape.is === 'rod') return rod(shape.from, shape.to, shape.radius, shape.end);
   if (shape.is === 'pillow') return pillow(shape.at, shape.half, shape.dent);
   if (shape.is === 'seam') return seam(shape.at, shape.half);

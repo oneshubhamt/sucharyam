@@ -10,7 +10,8 @@ type Point = readonly [number, number, number];
 
 /** The furniture's simple shapes. Lengths are centimetres. */
 export type Shape =
-  | { readonly is: 'box'; readonly at: Point; readonly size: Point; readonly round: number }
+  /** Its front (z) tipped down by `tipped` degrees about its middle. */
+  | { readonly is: 'box'; readonly at: Point; readonly size: Point; readonly round: number; readonly tipped?: number }
   | { readonly is: 'rod'; readonly from: Point; readonly to: Point; readonly radius: number; readonly end: number }
   /** Plump, and dented where a head lies (`x`, `z`, how deep, how wide). */
   | { readonly is: 'pillow'; readonly at: Point; readonly half: Point; readonly dent: readonly [number, number, number, number] }

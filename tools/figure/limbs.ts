@@ -1,7 +1,7 @@
 /** Arms and legs closed on to a place, their bones keeping their length. */
 
 import { outward, type Arm, type Frame, type Leg } from '../../source/core/motion/skeleton.ts';
-import { about, aboutX, aboutY, add, apply, axis, back, carry, clamp, compose, cross, degrees, dot, length, mixVec, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
+import { about, aboutX, aboutY, add, apply, axis, back, between, carry, clamp, compose, cross, degrees, dot, length, mixVec, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
 import type { Body, Side } from '../../source/domain/figure.ts';
 
 /** Where a planted foot stays. */
@@ -31,6 +31,15 @@ export function legTo(body: Body, leg: Leg, side: Side, { ankle, foot }: Foothol
   const { turn: thigh, bend, hinge: knee } = closed(leg.at.hip, leg.turn.thigh, [-body.kneeInward * outward(side), -body.thigh, 0], body.shank, ankle, 1);
   const shank = compose(thigh, aboutX(bend));
   return { at: { hip: leg.at.hip, knee, ankle: add(knee, apply(shank, [0, -body.shank, 0])) }, turn: { thigh, shank, foot } };
+}
+
+/** A leg part of the way between two that start at the same hip: each joint goes its share, so the foot goes round and not straight. */
+export function legBetween(body: Body, side: Side, from: Leg, to: Leg, part: number): Leg {
+  const { hip } = from.at;
+  const thigh = between(from.turn.thigh, to.turn.thigh, part);
+  const shank = between(from.turn.shank, to.turn.shank, part);
+  const knee = add(hip, apply(thigh, [-body.kneeInward * outward(side), -body.thigh, 0]));
+  return { at: { hip, knee, ankle: add(knee, apply(shank, [0, -body.shank, 0])) }, turn: { thigh, shank, foot: between(from.turn.foot, to.turn.foot, part) } };
 }
 
 /** The forearm turned so that its thumb side follows the hand's, as far as it can. */

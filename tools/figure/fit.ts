@@ -3,11 +3,11 @@
 import type { Contact, Furniture, Patch } from '../../content/movements/movement.ts';
 import { RELAXED, posePerson, type Person } from '../../source/core/motion/person.ts';
 import { outward } from '../../source/core/motion/skeleton.ts';
-import { NONE, add, clamp, type Vec } from '../../source/core/motion/space.ts';
+import { NONE, add, clamp, radians, type Vec } from '../../source/core/motion/space.ts';
 import type { Shades } from '../../source/domain/figure-showing.ts';
 import type { Side } from '../../source/domain/figure.ts';
-import { bodyPoints } from './body-points.ts';
-import { ARM_REST, BACK_LEANS, bed, blanket, chair, cloth, counter, pillow, towel, wall, type Piece } from './furniture.ts';
+import { ARMS, armsShare, bodyPoints } from './body-points.ts';
+import { ARM_REST, BACK_LEANS, GRIP_SLOPES, bed, chair, cloth, counter, cushion, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
 import { placeFigure } from './pose.ts';
 import { holdsOf, settle, type Settled } from './settle.ts';
@@ -29,16 +29,22 @@ export interface Fitted {
 export interface Fitting {
   readonly person: Person;
   readonly contacts: readonly Contact[];
-  readonly keys: readonly [WholeKey, ...WholeKey[]];
+  readonly keys: readonly WholeKey[];
 }
 
 const without = (contacts: readonly Contact[], ...left: readonly string[]): readonly Contact[] => contacts.filter((contact) => !left.includes(contact.do) && !('on' in contact && left.includes(contact.on)));
 
+function firstOf([first]: readonly WholeKey[]): WholeKey {
+  if (first === undefined) throw new Error('A movement needs key poses.');
+  return first;
+}
+
 /** How high beds are, in centimetres. */
 const BED = 42;
 
-function fitBed({ person, contacts, keys: [first] }: Fitting, { lying, towelUnder, clothUnder }: Extract<Furniture, { is: 'bed' }>): Fitted {
+function fitBed({ person, contacts, keys }: Fitting, { lying, towelUnder, clothUnder }: Extract<Furniture, { is: 'bed' }>): Fitted {
   const skin = skinOf(person);
+  const first = firstOf(keys);
   const sideways = lying === 'on the right side';
   const start: Vec = [0, BED + 10, 0];
   const settled = (supports: Supports, held: readonly Contact[]): Settled => settle({ skin, supports, contacts: held }, { pose: first.pose, root: start, holds: holdsOf({}) });
@@ -54,7 +60,7 @@ function fitBed({ person, contacts, keys: [first] }: Fitting, { lying, towelUnde
   const middle: Vec = sideways ? [12 - person.body.height * 0.04, BED, 2] : [0, BED, 14 + person.body.height * 0.02];
   const pieces = [
     ...bed(middle, long, wide, sideways),
-    ...(sideways ? pillow([x - 11, BED + half - 0.6, z - 10], [20, half, 24], [x, z, 1.6, 13]) : pillow([0, BED + half - 0.6, z - 1], [31, half, 20], [0, z, 1.6, 12])),
+    ...(sideways ? pillow([x - 2, BED + half - 0.6, z - 5], [19, half, 21], [x, z, 1.6, 13]) : pillow([0, BED + half - 0.6, z - 1], [31, half, 20], [0, z, 1.6, 12])),
   ];
   const shades: Shades = {
     sticks: [],
@@ -88,10 +94,34 @@ function fitTowel(side: Side, about: number, settled: (towel: Support) => Settle
 const FLOOR: Support = { top: level(0) };
 const FEET_FLAT: readonly Contact[] = [{ do: 'feet' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor' }];
 
+/** Arm rests, as they hold and as they are made. */
+interface Rests {
+  readonly support: Support;
+  readonly size: Pick<ChairSize, 'restOut' | 'restHigh' | 'restFront' | 'grip'>;
+}
+type Over = Pick<ChairSize, 'restOut' | 'restHigh'>;
+const overRest = ({ restOut }: Over, y: number, z: number) => (side: Side): Vec => [outward(side) * restOut, y, z];
+
+/** Level all the way, as far forward as the fingertips. */
+const levelRests = (over: Over, restFront: number): Rests => ({ support: { top: level(over.restHigh), handAt: overRest(over, over.restHigh, restFront) }, size: { ...over, restFront } });
+
+/** To push up from: they reach forward of the seat, as on many armchairs, and curve down at the end, where the palms go, so that the wrists need not fold back as the body comes over them. */
+function gripRests({ restOut, restHigh: palmHigh }: Over, hand: number, palmAt: number): Rests {
+  const slope = radians(GRIP_SLOPES);
+  // The heel of the hand is at the top of the slope.
+  const along = hand * 0.45 - 1;
+  const restHigh = palmHigh + along * Math.sin(slope);
+  const restFront = palmAt - along * Math.cos(slope);
+  const grip = hand + 2;
+  const end = restFront + grip * Math.cos(slope);
+  const top = (_: number, z: number): number | null => (z > end ? null : restHigh - Math.max(0, z - restFront) * Math.tan(slope));
+  return { support: { top, handAt: overRest({ restOut, restHigh }, palmHigh, palmAt), slope: GRIP_SLOPES }, size: { restOut, restHigh, restFront, grip } };
+}
+
 function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furniture, { is: 'chair' }>): Fitted {
   const skin = skinOf(person);
   const { body } = person;
-  const [first] = keys;
+  const first = firstOf(keys);
 
   // The seat is where the thighs are with the feet on the floor.
   const seated = settle({ skin, supports: { floor: FLOOR }, contacts: [{ do: 'feet' }] }, { pose: first.pose, root: NONE, holds: holdsOf({}) });
@@ -114,24 +144,33 @@ function fitChair({ person, contacts, keys }: Fitting, { raised }: Extract<Furni
   const sat = settle({ skin, supports: { floor: FLOOR, seat: seatTop }, contacts: without(contacts, 'arm', 'hand') }, { pose: first.pose, root: start, holds: holdsOf(first) });
   const sitting = posePerson(person, sat.frame);
   const hips = bodyPoints(person)
+    .filter((point) => armsShare(point) < ARMS)
     .map(({ of, index }) => sitting.point(of, index))
     .filter(([, y, z]) => y > seat - 2 && y < sat.frame.trunk.at.ribs[1] + 6 && z < front);
   const shoulder = add(sat.frame.arms.left.at.shoulder, skin.shoulderShift(sat.frame, 'left'));
   const restOut = Math.max(Math.max(...hips.map(([x]) => Math.abs(x))) + 1 + ARM_REST.half, shoulder[0] + 4);
   const [, forearm] = widthsAt(person, 'left.forearm', 0.2);
   const restHigh = shoulder[1] - Math.sqrt(body.upperArm ** 2 - (restOut - shoulder[0]) ** 2) * 0.985 - forearm / 2;
-  const armRests: Support = { top: level(restHigh), handAt: (side) => [outward(side) * restOut, restHigh, front - 8] };
+  const over = { restOut, restHigh };
+  const supports = { floor: FLOOR, seat: seatTop };
+  const does = (what: Contact['do']): boolean => contacts.some((contact) => contact.do === what);
+  let rests = levelRests(over, front + 2);
+  if (does('hand')) rests = gripRests({ restOut, restHigh: restHigh - 1 }, body.hand, knee - 5);
+  if (does('arm')) {
+    const lying = settle({ skin, supports: { ...supports, 'arm rests': levelRests(over, 0).support }, contacts }, { pose: first.pose, root: start, holds: holdsOf(first) });
+    rests = levelRests(over, Math.max(...skin.points(lying.frame, 'left.fingers', lying.small).map(([, , z]) => z)) + 1);
+  }
 
   const wide = (restOut + ARM_REST.half) * 2 - 3;
-  const legs = ([-1, 1] as const).flatMap((x) => [4, deep + 1].map((back) => {
-    const at = (y: number): Vec => [x * restOut, y, front - back];
+  const legs = ([-1, 1] as const).flatMap((x) => [rests.size.restFront - 5, front - deep - 1].map((z) => {
+    const at = (y: number): Vec => [x * restOut, y, z];
     return [at(1), 1.7, at(9), 1.7] as const;
   }));
   return {
-    supports: { 'floor': FLOOR, 'seat': seatTop, 'arm rests': armRests },
+    supports: { ...supports, 'arm rests': rests.support },
     pieces: [
-      ...chair({ front, seat: seat - lift, wide, deep, restOut, restHigh }),
-      ...(raised === true ? [...blanket([0, seat, front - deep / 2 + 1], restOut - ARM_REST.half - 0.5, lift, deep / 2 - 1), ...wall(front - deep - BACK_LEANS - 3)] : []),
+      ...chair({ front, seat: seat - lift, wide, deep, ...rests.size }),
+      ...(raised === true ? [cushion([0, seat, front - deep / 2 + 0.5], (restOut - ARM_REST.half) * 2 - 1, lift, deep - 1), ...wall(front - deep - BACK_LEANS - 3)] : []),
     ],
     shades: { sticks: legs, pad: { middle: [0, front - deep / 2], half: [restOut + 3, deep / 2], height: seat - 5, blur: 13 } },
     start,

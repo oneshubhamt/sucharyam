@@ -11,6 +11,8 @@ const WHOLE = [-Infinity, Infinity] as const;
 const STRETCHES: Readonly<Record<SidePart, readonly (readonly [on: string, from: number, to: number])[]>> = {
   'buttock': [['pelvis', ...WHOLE], ['thigh', -1, 0.2]],
   'thigh': [['thigh', 0.2, 0.9]],
+  // The part near the knee, still on the seat: a thigh that lifts goes up there first.
+  'thigh.end': [['thigh', 0.45, 0.72]],
   'calf': [['shank', 0.12, 0.7]],
   'heel': [['foot', -1, 0.06]],
   'ball': [['foot', 0.45, 0.75]],
@@ -66,7 +68,7 @@ export function bearingPart(person: Person, part: BearingPart): readonly BodyPoi
   const name = part.slice(its.length + 1);
   if (!isPart(name)) throw new Error(`${part} is not a part of the body.`);
   // The loose hem of a shirt bears no weight.
-  const loose = name === 'buttock' || name === 'thigh' || name === 'hip';
+  const loose = name === 'buttock' || name.startsWith('thigh') || name === 'hip';
   return found(({ side, on, at, point }) => side === its && !(loose && point.part === 'shirt') && STRETCHES[name].some(([segment, from, to]) => on === segment && at >= from && at <= to));
 }
 

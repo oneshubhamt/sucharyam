@@ -28,12 +28,15 @@ export const BRIDGE = movement({
     { do: 'turn', angle: 'neck.flex', on: 'pillow', by: ['head.back'], sink: 2.6, until: 'touches' },
     ...onBothSides((side) => ({ do: 'plant', side, on: 'bed' })),
     // Well out, for balance; the far hand is then behind the waist.
-    ...armsDown(3.4, -0.33),
+    ...armsDown(3.4, 0.25),
   ],
   bears: [...BACK_BEARS, ...bear('bed', SIDES, ['buttock'], ['lifted']), ...bear('bed', SIDES, FLAT_FOOT)],
   works: SIDES,
   view: { yaw: -82, pitch: 21 },
   turns: { yaw: [-295, -65], pitch: [8, 60] },
-  arrows: [{ to: 'lifted', at: 'right.hip', from: [0, 21, 2], way: [0, 14, 0] }],
+  arrows: [
+    { to: 'lifted', at: 'right.hip', from: [0, 21, 2], way: [0, 14, 0] },
+    { to: 'down', at: 'right.hip', from: [0, 35, 2], way: [0, -14, 0] },
+  ],
   stills: ['down', 'lifted'],
 });

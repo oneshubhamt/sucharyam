@@ -23,6 +23,9 @@ export const HEEL_RAISE = movement({
   works: SIDES,
   view: { yaw: -110, pitch: 9 },
   nearer: { at: 'right.ankle', shift: [6, 6, 2], tall: 44, view: { yaw: -112, pitch: 8 } },
-  arrows: [{ to: 'raised', at: 'right.ankle', from: [0, -2, -21], way: [0, 12, 0], near: true }],
+  arrows: [
+    { to: 'raised', at: 'right.ankle', from: [0, -2, -21], way: [0, 12, 0], near: true },
+    { to: 'flat', at: 'right.ankle', from: [0, 10, -21], way: [0, -12, 0], near: true },
+  ],
   stills: ['flat', 'raised'],
 });

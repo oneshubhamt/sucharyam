@@ -19,6 +19,9 @@ export const STRAIGHT_LEG_RAISE = movement({
   works: ['right'],
   view: { yaw: -76, pitch: 16 },
   turns: LYING_TURNS,
-  arrows: [{ to: 'raised', at: 'right.ankle', from: [0, 13, -13], way: [0, 15, -3] }],
+  arrows: [
+    { to: 'raised', at: 'right.ankle', from: [0, 13, -13], way: [0, 15, -3] },
+    { to: 'lowered', at: 'right.ankle', from: [0, 28, -16], way: [0, -15, 3] },
+  ],
   stills: ['resting', 'raised'],
 });

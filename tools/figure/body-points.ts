@@ -73,6 +73,10 @@ export function bodyPoints(person: Person): readonly BodyPoint[] {
   return points;
 }
 
+/** A point the arms carry this much of (0 to 1) is theirs. */
+export const ARMS = 0.35;
+export const armsShare = ({ carriedBy }: BodyPoint): number => [...carriedBy].reduce((sum, [segment, share]) => sum + (/upperArm|forearm|hand/u.test(segment) ? share : 0), 0);
+
 /** The segment that carries most of a point. */
 export function mostlyOn({ carriedBy }: BodyPoint): SegmentId {
   let [segment, most]: [SegmentId, number] = ['pelvis', 0];

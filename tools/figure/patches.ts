@@ -47,15 +47,21 @@ const BACK: Vec = [0, 0, -1];
 const FRONT: Vec = [0, 0, 1];
 const ROUND: readonly Vec[] = [OUT, IN, FRONT, BACK, [-1, -0.4, 0], [1, -0.4, 0]];
 
+/** As close as it takes to feel one leg on the other wherever they cross. */
+const LEG_LENGTH = { count: 60, nearly: 0.5 } as const;
+
 /** Each patch of a limb: the segment it is on, any other it may reach on to, and where. */
 const LIMB: Readonly<Record<LimbPatch, readonly [on: LimbSegment, also: LimbSegment | 'pelvis' | 'chest' | null, Where]>> = {
   'buttock': ['thigh', 'pelvis', { faces: [BACK, [0, -0.4, -1], [0, 0.4, -1], [0, 0.8, -1], [0, -0.2, -1], FRONT], from: -0.4, to: 0.22, count: 46, nearly: 0.1 }],
   'thigh.back': ['thigh', null, { faces: [BACK, [0, 0.4, -1]], from: 0.1, to: 0.85 }],
+  'thigh.inner': ['thigh', null, { faces: [IN], from: 0.2, to: 1, ...LEG_LENGTH }],
   'thigh.front': ['thigh', null, { faces: [FRONT], from: 0.35, to: 0.95, count: 24, nearly: 0.8 }],
   'knee.back': ['thigh', 'shank', { faces: [BACK], from: 0.82, to: 1.12 }],
   'knee.front': ['thigh', 'shank', { faces: [FRONT], from: 0.9, to: 1.08 }],
   'knee.side': ['thigh', 'shank', { faces: [OUT], from: 0.8, to: 1.2 }],
   'calf': ['shank', null, { faces: [BACK, [0.4, 0, -1], [-0.4, 0, -1]], from: 0.1, to: 0.95, count: 40, nearly: 0.75 }],
+  'shank.inner': ['shank', null, { faces: [IN], from: 0, to: 1, ...LEG_LENGTH }],
+  'foot.inner': ['foot', 'toes', { faces: [IN], ...LEG_LENGTH }],
   'ankle.side': ['shank', 'foot', { faces: [OUT], from: 0.6, to: 1.3 }],
   'heel': ['foot', null, { faces: [BACK, [0, -0.5, -1], [0, -1, -1], [0, -1, -0.5], [0, 0.4, -1]], nearly: 0.75 }],
   'sole': ['foot', null, { faces: [DOWN], count: 16, nearly: 0.8 }],

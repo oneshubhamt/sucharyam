@@ -1,13 +1,15 @@
 /** One movement on one person: the furniture fitted to the body, the key poses fitted to both, and the body settled. */
 
 import type { KeyPose, Movement } from '../../content/movements/movement.ts';
-import { RELAXED, posePerson, type Person, type PosedPerson } from '../../source/core/motion/person.ts';
+import { posePerson, type Person, type PosedPerson } from '../../source/core/motion/person.ts';
 import { degrees } from '../../source/core/motion/space.ts';
-import { bodyPoints } from './body-points.ts';
+import { ARMS, armsShare, bodyPoints } from './body-points.ts';
 import { fit, type Fitted } from './fit.ts';
 import { skinOf } from './patches.ts';
+import { LIMITS } from './limits.ts';
+import { bareArms } from './parts.ts';
 import { planOf, settledAt, type Plan } from './plan.ts';
-import { fullPose, placeFigure } from './pose.ts';
+import { fullPose, placeFigure, type Pose } from './pose.ts';
 import { stopAt, type WholeKey } from './timeline.ts';
 
 export interface Stage {
@@ -18,30 +20,37 @@ export interface Stage {
 }
 
 const hangsFree = ({ hands = 1, pose }: WholeKey): boolean => hands < 1 && pose['left.shoulder.flex'] < 45;
-/** A height by the 3 cm it is in. */
-const slabOf = (y: number): number => Math.round(y / 3);
+/** A pose with its arms this far out. */
+const abducted = ({ pose }: WholeKey, out: number): Pose => ({ ...pose, 'left.shoulder.abduct': out, 'right.shoulder.abduct': out });
+/** A place on the body's side, by the 3 cm squares it is in. */
+const squareOf = (y: number, z: number): string => `${String(Math.round(y / 3))} ${String(Math.round(z / 3))}`;
 
 /**
  * Arms that hang free hang clear of the body and whatever is worn, by as much as this one needs: beyond the
- * widest that a standing body is at each height, its arms straight down included.
+ * widest that the standing body, without its arms, is beside each point of them.
  */
 function armsHungClear(person: Person, keys: readonly WholeKey[]): readonly WholeKey[] {
   if (!keys.some(hangsFree)) return keys;
-  const skin = skinOf(person);
-  const widest = new Map<number, number>();
+  const widest = new Map<string, number>();
   const standing = posePerson(person, placeFigure(person.body, fullPose({})));
-  for (const { of, index } of bodyPoints(person)) {
-    const [x, y] = standing.point(of, index);
-    widest.set(slabOf(y), Math.max(widest.get(slabOf(y)) ?? 0, Math.abs(x)));
+  for (const { of, index } of bodyPoints(person).filter((point) => armsShare(point) < ARMS)) {
+    const [x, y, z] = standing.point(of, index);
+    const square = squareOf(y, z);
+    widest.set(square, Math.max(widest.get(square) ?? 0, Math.abs(x)));
   }
-  const clear = (out: number): boolean => {
-    const frame = placeFigure(person.body, fullPose({ both: { 'shoulder.abduct': out, 'elbow.flex': 10 } }));
-    const arm = (['left.elbow', 'left.forearm', 'left.palm'] as const).flatMap((patch) => skin.points(frame, patch, RELAXED));
-    return arm.every(([x, y]) => x > (widest.get(slabOf(y)) ?? 0) + 0.6);
+  const arm = bareArms(person).filter(([name]) => name.startsWith('left')).flatMap(([, points]) => points);
+  const clear = (key: WholeKey, out: number): boolean => {
+    const frame = placeFigure(person.body, abducted(key, out));
+    const hung = posePerson(person, frame);
+    // The shirt gives, by a little less than the check allows.
+    return arm.map(({ of, index }) => hung.point(of, index)).every(([x, y, z]) => x > (widest.get(squareOf(y, z)) ?? 0) - LIMITS.shirt * 0.8);
   };
-  let out = 6;
-  while (out < 26 && !clear(out)) out += 1;
-  return keys.map((key) => (hangsFree(key) ? { ...key, pose: { ...key.pose, 'left.shoulder.abduct': out, 'right.shoulder.abduct': out } } : key));
+  return keys.map((key) => {
+    if (!hangsFree(key)) return key;
+    let out = 6;
+    while (out < 26 && !clear(key, out)) out += 1;
+    return { ...key, pose: abducted(key, out) };
+  });
 }
 
 /** The upper back is kept as it lay in the first key pose, but for a degree. */
@@ -78,11 +87,11 @@ function legLifted(plan: (keys: readonly WholeKey[]) => Plan, person: Person, wr
 
 export function stageOf(person: Person, movement: Movement): Stage {
   const { contacts } = movement;
-  const [first, ...others] = movement.keys.map((key: KeyPose): WholeKey => ({ ...key, pose: fullPose(key.pose) }));
-  if (first === undefined) throw new Error('A movement needs key poses.');
-  const fitted = fit(movement.furniture, { person, contacts, keys: [first, ...others] });
+  const written = movement.keys.map((key: KeyPose): WholeKey => ({ ...key, pose: fullPose(key.pose) }));
+  const hung = armsHungClear(person, written);
+  const fitted = fit(movement.furniture, { person, contacts, keys: hung });
   const plan = (keys: readonly WholeKey[]): Plan => planOf({ skin: skinOf(person), supports: fitted.supports, contacts }, keys, fitted.start);
-  const keys = legLifted(plan, person, backKept(plan, armsHungClear(person, [first, ...others])));
+  const keys = legLifted(plan, person, backKept(plan, hung));
   return { person, movement, fitted, plan: plan(keys) };
 }
 

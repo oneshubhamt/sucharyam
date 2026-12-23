@@ -19,6 +19,9 @@ export const SHORT_ARC_QUAD = movement({
   view: BED_VIEW,
   turns: LYING_TURNS,
   nearer: { at: 'right.knee', shift: [0, 1, 15], tall: 74, view: { yaw: -82, pitch: 7 } },
-  arrows: [{ to: 'straight', at: 'right.ankle', from: [0, -2, 24], way: [0, 12, -5], near: true }],
+  arrows: [
+    { to: 'straight', at: 'right.ankle', from: [0, -2, 24], way: [0, 12, -5], near: true },
+    { to: 'heel down', at: 'right.ankle', from: [0, 10, 19], way: [0, -12, 5], near: true },
+  ],
   stills: ['heel down', 'straight'],
 });

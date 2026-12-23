@@ -7,10 +7,10 @@
 import type { Bearing } from '../../content/movements/movement.ts';
 import type { Person, PosedPerson } from '../../source/core/motion/person.ts';
 import { jointAt } from '../../source/core/motion/skeleton.ts';
-import { NONE, add, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
+import { NONE, aboutX, add, apply, axis, clamp, degrees, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { Shape } from '../../source/domain/figure-showing.ts';
 import { SIDES } from '../../source/domain/figure.ts';
-import { bodyPoints, type BodyPoint } from './body-points.ts';
+import { ARMS, armsShare, bodyPoints, mostlyOn, type BodyPoint } from './body-points.ts';
 import type { Piece } from './furniture.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
@@ -18,7 +18,7 @@ import { bareArms, bearingPart } from './parts.ts';
 import { moments, posedAt, type Stage } from './stage.ts';
 import { clearance, supportOf } from './supports.ts';
 import { stopAt, whereAt } from './timeline.ts';
-import { ringAt, widthsAt, widthsOf } from './widths.ts';
+import { ringAt, ringWhere, widthsAt, widthsOf } from './widths.ts';
 
 /** Every part that bears weight meets what holds it: never off it while it is down, nor deep in it where a pose is held. */
 export function restFaults(stage: Stage, count: number): Faults {
@@ -46,10 +46,10 @@ export function restFaults(stage: Stage, count: number): Faults {
   return [...held, ...passing];
 }
 
-const armsShare = ({ carriedBy }: BodyPoint): number => [...carriedBy].reduce((sum, [segment, share]) => sum + (/upperArm|forearm|hand/u.test(segment) ? share : 0), 0);
-/** The body and its clothes without the arms, as triangles. */
-function withoutArms(person: Person): readonly (readonly [BodyPoint, BodyPoint, BodyPoint])[] {
-  const points = bodyPoints(person).filter((point) => armsShare(point) < 0.35);
+type Corners = readonly [BodyPoint, BodyPoint, BodyPoint];
+/** Some of the body and its clothes, as triangles. */
+function surfaceOf(person: Person, keep: (point: BodyPoint) => boolean): readonly Corners[] {
+  const points = bodyPoints(person).filter(keep);
   return [...new Set(points.map(({ of }) => of))].flatMap((part) => {
     const { triangles } = part;
     const others = new Map(points.filter(({ of }) => of === part).map((point) => [point.index, point]));
@@ -70,7 +70,7 @@ function isIn(shape: Shape, point: Vec): boolean {
     const part = dot(subtract(point, shape.from), line) / dot(line, line);
     return part >= 0 && part <= 1 && length(subtract(point, mixVec(shape.from, shape.to, part))) < mix(shape.radius, shape.end, part);
   }
-  const from = subtract(point, shape.at);
+  const from = apply(aboutX(shape.is === 'box' ? -(shape.tipped ?? 0) : 0), subtract(point, shape.at));
   const [x, y, z] = [Math.abs(from[0]), Math.abs(from[1]), Math.abs(from[2])];
   if (shape.is === 'roll' || shape.is === 'spiral') return x < shape.half && Math.hypot(y, z) < shape.radius;
   if (shape.is === 'box') return x < shape.size[0] / 2 && y < shape.size[1] / 2 && z < shape.size[2] / 2;
@@ -84,7 +84,8 @@ export function buriedFaults(stage: Stage, count: number): Faults {
   const { person, fitted } = stage;
   // Seams and handles, drawn bare, hold nothing.
   const things = fitted.pieces.filter(({ line }) => line !== undefined);
-  const body = withoutArms(person);
+  // The body without its arms.
+  const body = surfaceOf(person, (point) => armsShare(point) < ARMS);
   const bodyCorners = [...new Set(body.flat())];
   // Every other point is plenty.
   const arms = bareArms(person).map(([name, points]) => ({ name, points: points.filter((_, index) => index % 2 === 0) }));
@@ -115,6 +116,49 @@ export function buriedFaults(stage: Stage, count: number): Faults {
   });
 }
 
+/** Whether a point is in the smallest upright box about some others. */
+function within(points: readonly Vec[]): (point: Vec) => boolean {
+  const sides = ([0, 1, 2] as const).map((way) => {
+    const along = points.map((point) => point[way]);
+    return { way, least: Math.min(...along), most: Math.max(...along) };
+  });
+  return (point) => sides.every(({ way, least, most }) => point[way] > least && point[way] < most);
+}
+
+/** No foot is in the other leg, or shows through its trousers. */
+export function crossedFaults(stage: Stage, count: number): Faults {
+  const { person } = stage;
+  const legs = SIDES.map((side) => ({
+    side,
+    foot: bodyPoints(person).filter((point) => point.part === 'skin' && mostlyOn(point) === `${side}.foot`),
+    other: surfaceOf(person, (point) => mostlyOn(point).startsWith(side === 'left' ? 'right' : 'left') && armsShare(point) < ARMS),
+  }));
+  return moments(stage, count).flatMap((seconds) => {
+    const posed = posedAt(stage, seconds);
+    const at = ({ of, index }: BodyPoint): Vec => posed.point(of, index);
+    return legs.flatMap(({ side, foot, other }) => {
+      // Feet are mostly nowhere near the other leg, which is quickly seen.
+      const near = foot.map(at).filter(within([...new Set(other.flat())].map(at)));
+      if (near.length === 0) return [];
+      const share = insideOf(other.map(([a, b, c]): Triangle => [at(a), at(b), at(c)]), near).filter(Boolean).length / foot.length;
+      return share > LIMITS.buried ? [`${(share * 100).toFixed(0)}% of the ${side} foot is in the other leg, ${inSeconds(seconds)}`] : [];
+    });
+  });
+}
+
+/** No wrist is folded sharply. */
+export function wristFaults(stage: Stage, count: number): Faults {
+  const { timeline } = stage.plan;
+  return [...timeline.stops.map(({ from }) => from), ...moments(stage, count)].flatMap((seconds) => {
+    const { arms } = posedAt(stage, seconds).frame;
+    return SIDES.flatMap((side) => {
+      const { hand, forearm } = arms[side].turn;
+      const bend = degrees(Math.acos(clamp(dot(axis(hand, 1), axis(forearm, 1)), -1, 1)));
+      return bend > LIMITS.wristBend ? [`${side} wrist is bent ${bend.toFixed(0)} degrees, ${inSeconds(seconds)}`] : [];
+    });
+  });
+}
+
 /** Where the limbs' widths are watched: each segment, the joints it runs between, and how far along it. */
 const RINGS = [
   ['upperArm', 'shoulder', 'elbow', [0.45, 0.6, 0.75]],
@@ -130,14 +174,14 @@ export function widthFaults(stage: Stage, count: number): Faults {
     RINGS.flatMap(([name, from, to, places]) =>
       places.map((along) => {
         const segment = `${side}.${name}` as const;
-        return { segment, along, from: `${side}.${from}` as const, to: `${side}.${to}` as const, points: ringAt(person, segment, along), was: widthsAt(person, segment, along) };
+        return { segment, along, from: `${side}.${from}` as const, to: `${side}.${to}` as const, ring: ringAt(person, segment, along), was: widthsAt(person, segment, along) };
       }),
     ),
   );
   return moments(stage, count).flatMap((seconds) => {
     const posed = posedAt(stage, seconds);
-    return rings.flatMap(({ segment, along, from, to, points, was }) => {
-      const now = widthsOf(points.map(({ of, index }) => posed.point(of, index)), subtract(jointAt(posed.frame, to), jointAt(posed.frame, from)));
+    return rings.flatMap(({ segment, along, from, to, ring, was }) => {
+      const now = widthsOf(ringWhere(ring, ({ of, index }) => posed.point(of, index)), subtract(jointAt(posed.frame, to), jointAt(posed.frame, from)));
       const change = Math.max(Math.abs(now[0] / was[0] - 1), Math.abs(now[1] / was[1] - 1));
       return change <= (along === 0.95 ? LIMITS.wrist : LIMITS.width) ? [] : [`${segment} at ${String(along)} is ${(change * 100).toFixed(0)}% wider or thinner than at rest, ${inSeconds(seconds)}`];
     });

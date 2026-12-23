@@ -26,22 +26,27 @@ export interface PoseSpec {
 export type Furniture =
   /** A bed and a pillow; a rolled towel under a knee, or a cloth that slides with a heel. */
   | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side'; readonly towelUnder?: Side; readonly clothUnder?: Side }
-  /** A chair with arm rests; `raised` by a folded blanket for standing up, with a wall behind it. */
+  /** A chair with arm rests; `raised` by a firm cushion for standing up, with a wall behind it. */
   | { readonly is: 'chair'; readonly raised?: true }
   | { readonly is: 'counter' };
 
 /** What can hold a part of the body. */
 export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter';
+/** Lying on one side, the top leg rests on the lower one. */
+export type LegId = `${Side} leg`;
 
 /** The parts of the body's surface that are laid on things. */
 export type LimbPatch =
   | 'buttock'
   | 'thigh.back'
+  | 'thigh.inner'
   | 'thigh.front'
   | 'knee.back'
   | 'knee.front'
   | 'knee.side'
   | 'calf'
+  | 'shank.inner'
+  | 'foot.inner'
   | 'ankle.side'
   | 'heel'
   | 'sole'
@@ -58,8 +63,8 @@ export type LimbPatch =
 export type Patch = 'head.back' | 'head.left' | 'head.right' | 'blades' | 'seat' | `${Side}.${LimbPatch}`;
 
 /** Lets some of the body down on what holds it, until its lowest point is `sink` centimetres in. */
-interface Laid {
-  readonly on: SupportId;
+interface Laid<On = SupportId> {
+  readonly on: On;
   readonly by: readonly Patch[];
   readonly sink: number;
 }
@@ -77,9 +82,7 @@ export type Contact =
   /** A seated body goes down until the buttocks touch, as far as the key pose is `seated`; the thighs, `also`, go no deeper than `most`. */
   | ({ readonly do: 'sit'; readonly also: readonly Patch[]; readonly most: number } & Laid)
   /** One joint turns: until it touches, or only as far as keeps it above. */
-  | ({ readonly do: 'turn'; readonly angle: AngleId; readonly until: 'touches' | 'is above' } & Laid)
-  /** One joint pushes a limb into what it lies on, as hard as the key pose says. */
-  | ({ readonly do: 'press'; readonly angle: AngleId } & Laid)
+  | ({ readonly do: 'turn'; readonly angle: AngleId; readonly until: 'touches' | 'is above' } & Laid<SupportId | LegId>)
   /** A straight leg lies down by its heel; the knee bends a little if the calf would go deeper than `most`, unless the pose `keepsKnee`. */
   | { readonly do: 'leg'; readonly side: Side; readonly on: SupportId; readonly sink: number; readonly most: number; readonly keepsKnee?: true }
   /** The whole body slides along so that this part stays where it was in the first key pose. */
@@ -113,8 +116,6 @@ export interface KeyPose<Key extends string = string> {
   readonly hands?: number;
   readonly seated?: number;
   readonly legDown?: number;
-  /** How hard (0 to 1) a limb is pressed down. */
-  readonly press?: number;
   /** The upper back lies as in the first key pose, so that the neck need not bend when the hips lift. */
   readonly backAsFirst?: true;
   /** The hip is bent, on each body, by as much as lifts this part so many centimetres from where it lay. */
@@ -134,7 +135,7 @@ interface Arrow<Key extends string> {
 }
 
 /** The parts of either side that can bear weight. */
-export type SidePart = 'buttock' | 'thigh' | 'calf' | 'heel' | 'ball' | 'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'forearm' | 'hand' | 'hand.heel' | 'fingers';
+export type SidePart = 'buttock' | 'thigh' | 'thigh.end' | 'calf' | 'heel' | 'ball' | 'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'forearm' | 'hand' | 'hand.heel' | 'fingers';
 export type BearingPart = 'head' | 'upper back' | `${Side}.${SidePart}`;
 /** A part of the body that bears weight, checked on every person: it rests all through, but where it is `lifted`. */
 export interface Bearing<Key extends string = string> {

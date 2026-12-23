@@ -5,7 +5,7 @@
 export const LIMITS = {
   /** How far (cm) a part that bears weight may be above what holds it, before it is seen to float. */
   off: 1,
-  /** How far it may sink in where a pose is held: the back into a bed, the seat and thighs into a folded blanket. */
+  /** How far it may sink in where a pose is held: the back into a bed, the seat and thighs into a cushion. */
   in: 3,
   /** How much further a calf may: a wide trouser leg squashes flat under it. */
   trouser: 1.7,
@@ -18,6 +18,8 @@ export const LIMITS = {
   /** What share of its own width a limb may gain or lose as it bends; and at the wrist itself, where a hand bent well back folds it. */
   width: 0.15,
   wrist: 0.25,
+  /** The furthest (degrees) a hand is bent on its forearm: a wrist that bears weight folds back about 70 at most in comfort. */
+  wristBend: 70,
   /** The fastest (cm a second) that a joint moves in slow exercises: a jump between two moments shows as hundreds. */
   speed: 80,
   /** How far (cm) inside both ends of the feet the weight stays while the hips are off the seat. */

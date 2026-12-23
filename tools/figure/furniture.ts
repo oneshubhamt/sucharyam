@@ -1,6 +1,6 @@
 /** The things an exercise uses, as the app draws them: neutral, and paler than the person, every edge rounded. */
 
-import type { Vec } from '../../source/core/motion/space.ts';
+import { aboutX, add, apply, type Vec } from '../../source/core/motion/space.ts';
 import type { FurniturePiece, Shape } from '../../source/domain/figure-showing.ts';
 
 /** A piece, and whether it gives: an arm may lie a little way in a mattress, not in a table. */
@@ -13,7 +13,7 @@ const WOOD = { light: '#d9c9b1', line: LINE } as const;
 const DARK_WOOD = { light: '#cbb89d', line: LINE } as const;
 const SEAT = { light: '#e3d9ca', line: LINE } as const;
 
-const box = (at: Vec, size: Vec, round: number): Shape => ({ is: 'box', at, size, round });
+const box = (at: Vec, size: Vec, round: number): Extract<Shape, { is: 'box' }> => ({ is: 'box', at, size, round });
 const rod = (from: Vec, to: Vec, radius: number, end = radius): Shape => ({ is: 'rod', from, to, radius, end });
 const ENDS = [-1, 1] as const;
 
@@ -29,20 +29,32 @@ export interface ChairSize {
   /** How far out the middle of each arm rest is, and how high its top. */
   readonly restOut: number;
   readonly restHigh: number;
+  /** Where the level part of the arm rests ends in front (z). On those made to push up from, the end to be held slopes down from there, so long. */
+  readonly restFront: number;
+  readonly grip?: number;
 }
+/** How many degrees the end to be held slopes down, so that a hand that pushes on it need not fold back. */
+export const GRIP_SLOPES = 40;
 /** How far behind the seat the top of a chair's back leans. */
 export const BACK_LEANS = 5;
 
 /** A firm chair with a back and arm rests, facing forward. */
-export function chair({ front, seat, wide, deep, restOut, restHigh }: ChairSize): readonly Piece[] {
+export function chair({ front, seat, wide, deep, restOut, restHigh, restFront, grip }: ChairSize): readonly Piece[] {
   const half = wide / 2;
   const behind = (by: number): number => front - by;
   const top = seat + 45;
   const leg = (x: number, foot: number, high: number, head = foot): Piece => ({ shape: rod([x, 0, behind(foot)], [x, high, behind(head)], 1.6, 1.9), ...WOOD });
   const slat = (high: number, back: number, size: Vec, round: number): Piece => ({ shape: box([0, high, behind(deep + back)], size, round), ...WOOD });
+  /** A length of arm rest, from here to there along its own slope from where it is highest. */
+  const rest = (x: number, slope: number, from: number, to: number): Piece => {
+    const middle = apply(aboutX(slope), [0, -ARM_REST.thick / 2, (from + to) / 2]);
+    const shape = box(add([x * restOut, restHigh, restFront], middle), [ARM_REST.half * 2, ARM_REST.thick, to - from], 1.6);
+    return { shape: slope === 0 ? shape : { ...shape, tipped: slope }, ...SEAT };
+  };
+  const restLong = restFront - behind(deep + 4);
   return [
-    ...ENDS.map((x): Piece => ({ shape: box([x * restOut, restHigh - ARM_REST.thick / 2, behind(deep / 2 + 1)], [ARM_REST.half * 2, ARM_REST.thick, deep + 6], 1.6), ...SEAT })),
-    ...ENDS.map((x) => leg(x * (half - 3), 4, restHigh - ARM_REST.thick + 0.8)),
+    ...ENDS.flatMap((x) => [rest(x, 0, -restLong, 0), ...(grip === undefined ? [] : [rest(x, GRIP_SLOPES, -0.6, grip)])]),
+    ...ENDS.map((x) => leg(x * (half - 3), front - restFront + 5, restHigh - ARM_REST.thick + 0.8)),
     ...ENDS.map((x) => leg(x * (half - 3), deep - 1, top - 3, deep + BACK_LEANS)),
     { shape: box([0, seat - 5.5, behind(deep / 2)], [wide - 4, 5, deep - 5], 1.2), ...WOOD },
     ...ENDS.map((x): Piece => ({ shape: rod([x * (half - 4), seat * 0.38, behind(5)], [x * (half - 4), seat * 0.38, behind(deep - 2)], 1.1), ...WOOD })),
@@ -53,15 +65,13 @@ export function chair({ front, seat, wide, deep, restOut, restHigh }: ChairSize)
   ];
 }
 
-/** A blanket folded in three on a seat; `at` is the middle of its top. */
-export const blanket = (at: Vec, halfWide: number, thick: number, halfDeep: number): readonly Piece[] =>
-  // Each fold lies a little differently: how far it is set in at the sides, at the front and back, and along.
-  ([[0, 0, 0], [0.8, 0.9, -0.6], [0.4, 0.3, 0.3]] as const).map(([side, end, along], fold) => ({
-    shape: box([at[0], at[1] - thick + (thick / 3) * (fold + 0.5), at[2] + along], [(halfWide - side) * 2, (thick / 3) * 1.06, (halfDeep - end) * 2], (thick / 3) * 0.52),
-    light: '#b9a7a0',
-    line: LINE,
-    soft: true,
-  }));
+/** A firm, flat cushion that raises a seat; `at` is the middle of its top. */
+export const cushion = ([x, top, z]: Vec, wide: number, thick: number, deep: number): Piece => ({
+  shape: box([x, top - thick / 2, z], [wide, thick, deep], 2.2),
+  light: '#b9a7a0',
+  line: LINE,
+  soft: true,
+});
 
 /** A wall and its skirting, seen only from the side the person is on. */
 export const wall = (z: number): readonly Piece[] => [

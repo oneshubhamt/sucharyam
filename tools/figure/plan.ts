@@ -35,6 +35,6 @@ export function between(timeline: Timeline, seconds: number, value: (key: WholeK
 /** The body at a moment, resting on what holds it; the movement repeats. */
 export function settledAt({ setting, timeline, anchors, root }: Plan, seconds: number): Settled {
   const now = (hold: keyof Holds): number => between(timeline, seconds, (key) => holdsOf(key)[hold]);
-  const holds = { hands: now('hands'), seated: now('seated'), legDown: now('legDown'), press: now('press') };
+  const holds = { hands: now('hands'), seated: now('seated'), legDown: now('legDown') };
   return settle(setting, { pose: poseAt(timeline, seconds), root, holds, anchors, isKey: false });
 }
