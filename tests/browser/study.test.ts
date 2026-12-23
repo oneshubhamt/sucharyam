@@ -41,6 +41,13 @@ async function firstRun(context: BrowserContext, lang: Language): Promise<Page> 
   return page;
 }
 
+/** Answers what is asked before the phone is handed over, and hands it over. */
+async function handOver(page: Page, still: readonly string[] = ['lock', 'icon']): Promise<void> {
+  for (const check of still) await page.tap(`#handover-${check}`);
+  await page.tap('#setup-handover');
+  await screen(page, 'today');
+}
+
 /** From the day, through the door, to the study setup. */
 async function toSetup(page: Page): Promise<void> {
   await page.tap('#family-door');
@@ -96,8 +103,15 @@ describe("setting up a patient's phone", () => {
         await passes(page, 'the setup, saved');
         assert.equal(await page.locator('[data-notice="notice.persistence"]').count(), 1, 'she is told the browser may clear the data');
 
+        // Handing over asks about the screen lock and the icon first (SECURITY §3), and says why for each still off.
         await page.tap('#setup-handover');
-        await screen(page, 'today');
+        await screen(page, 'setup');
+        assert.equal(await page.evaluate(() => document.activeElement?.id), 'handover-lock');
+        assert.deepEqual(await page.locator('#handover .wrong').allTextContents(), [words['setup.lock.why'], words['setup.icon.why']]);
+        await passes(page, 'what to check before handing over');
+        await page.tap('#handover-lock');
+        assert.deepEqual(await page.locator('#handover .wrong').allTextContents(), [words['setup.icon.why']]);
+        await handOver(page, ['icon']);
         assert.equal(await page.textContent('#family-door'), words['simple.study-door'], 'the door now names who it is for');
         assert.equal(await page.locator('.notices .line').count(), 0, 'nor a line only whoever keeps the phone can act on');
         assert.equal(await page.locator('#undo').count(), 0, 'nothing of the setup is left for the patient to undo');
@@ -168,8 +182,7 @@ describe('the door', () => {
       await toSetup(page);
       await page.fill('#study-code', 'TKR-012');
       await page.tap('#setup-save');
-      await page.tap('#setup-handover');
-      await screen(page, 'today');
+      await handOver(page);
       await page.goBack();
       await screen(page, 'family');
       assert.equal(new URL(page.url()).hash, '#/family');
@@ -206,6 +219,20 @@ describe('the door', () => {
 });
 
 describe('the study setup', () => {
+  it('knows by itself when it was opened from its icon, and asks only about the lock', async () => {
+    await journey(async (context) => {
+      await context.addInitScript(() => {
+        Reflect.set(navigator, 'standalone', true);
+      });
+      const page = await firstRun(context, 'en');
+      await toSetup(page);
+      await page.fill('#study-code', 'TKR-012');
+      await page.tap('#setup-save');
+      assert.equal(await page.getAttribute('#handover-icon', 'aria-checked'), 'true');
+      await handOver(page, ['lock']);
+    }, PHONE);
+  });
+
   it('says what is wrong beside its field, goes there, and saves nothing', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');

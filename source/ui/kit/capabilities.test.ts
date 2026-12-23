@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { BROWSER_FEATURE_IDS, BROWSER_FEATURE_NOTES, BROWSER_FEATURES } from '../../../contracts/browser-features.ts';
 import { browserFeatures, missingFeatures } from './capabilities.ts';
 
-const ALL = { indexedDB: true, temporal: true, randomUUID: true, randomValues: true, segmenter: true } as const;
+const ALL = { indexedDB: true, temporal: true, randomUUID: true, randomValues: true, subtle: true, segmenter: true } as const;
 
 describe('the capability check', () => {
   it('names nothing when everything is there, and each missing feature in order', () => {

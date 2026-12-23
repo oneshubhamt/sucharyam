@@ -153,6 +153,8 @@ describe('opening offline', () => {
       await page.click('#settings-setup');
       await page.fill('#study-code', 'TKR-012');
       await page.click('#setup-save');
+      await page.click('#handover-lock');
+      await page.click('#handover-icon');
       await page.click('#setup-handover');
       await page.waitForSelector('main[data-screen="today"]');
       assert.equal(await page.textContent('#family-door'), wordsFor('kn')['simple.study-door']);
