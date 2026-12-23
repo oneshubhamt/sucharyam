@@ -15,6 +15,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page } from 'playwright';
+import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { makeProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
 import { decodeStartupMirror, encodeStartupMirror, STARTUP_MIRROR_FORMAT } from '../../source/domain/startup-mirror.ts';
 import { decodeStorageHealth } from '../../source/domain/storage-health.ts';
@@ -22,6 +23,7 @@ import type { NewPerson, Notes, Outcome, Step } from './harness.ts';
 import {
   counter,
   journey,
+  makeNewer,
   makePerson as makePersonAs,
   notes,
   openApp,
@@ -45,8 +47,15 @@ function texts(listed: Notes): string[] {
   return listed.entries.map((entry) => entry.text).sort((a, b) => a.localeCompare(b));
 }
 
+/** One entry's own text in a snapshot, from its id to the end of what is sealed. */
+function entryText(whole: string, id: string): string {
+  const from = whole.indexOf(`{\\"id\\":\\"${id}\\"`);
+  assert.notEqual(from, -1, id);
+  return whole.slice(from, whole.indexOf('}', from));
+}
+
 /** A profile id no database holds, for a mirror to lie with. */
-const STRANGER = makeProfileId('Stranger', Temporal.Instant.from('2026-12-07T05:30:00Z'), 'deadbeef');
+const STRANGER = makeProfileId('deadbeef'.repeat(4));
 
 const LYING_MIRROR = encodeStartupMirror({ v: STARTUP_MIRROR_FORMAT, theme: 'light', lang: 'en', scale: 2, presentation: 'gym', profile: STRANGER });
 
@@ -79,9 +88,7 @@ describe('a write in the browser', () => {
       const failures: readonly (readonly [readonly Step[], Outcome])[] = [
         [[{ op: 'add', text: 'one' }, { op: 'theme', theme: 'light' }, { op: 'throw' }], { status: 'failed', name: 'Error' }],
         [[{ op: 'add', text: 'one' }, { op: 'add', text: '' }], { status: 'refused', reason: 'invalid' }],
-        // The browser commits a transaction left idle, so by the end of the wait it has finished (with
-        // nothing in it), and the gathered writes cannot join it: IndexedDB refuses the finished transaction.
-        [[{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'add', text: 'two' }], { status: 'failed', name: 'InvalidStateError' }],
+        [[{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'theme', theme: 'light' }, { op: 'throw' }], { status: 'failed', name: 'Error' }],
       ];
       for (const [steps, expected] of failures) {
         assert.deepEqual(await run(page, profile, steps), expected);
@@ -89,6 +96,17 @@ describe('a write in the browser', () => {
         assert.equal(await readHealth(page), health, 'no good write is noted');
       }
       assert.deepEqual(texts(await notes(page, profile)), ['already there']);
+    });
+  });
+
+  it('waits for a command that waits on something else, and writes it whole', async () => {
+    await journey(async (context) => {
+      const page = await openHarness(context);
+      const profile = await makePerson(page);
+      const first = await counter(page, profile);
+      const outcome = await run(page, profile, [{ op: 'add', text: 'one' }, { op: 'wait' }, { op: 'add', text: 'two' }]);
+      assert.deepEqual(outcome, { status: 'written', changes: 2, counter: first + 1 });
+      assert.deepEqual(texts(await notes(page, profile)), ['one', 'two']);
     });
   });
 
@@ -164,15 +182,16 @@ describe('newer-format data', () => {
     await journey(async (context) => {
       const page = await openHarness(context);
       const profile = await makePerson(page);
-      const id = '6f1d7a52-3c84-4b9e-a0d2-8e5f4c3b2a19';
-      const newer = { id, kind: 'test-note', v: 2, at: '2027-03-01T05:30:00.000Z', rev: {}, text: 'from a newer version', colour: 'teal' };
-      await page.evaluate(async (input) => window.harness.putRaw(input.profile, 'records', [input.newer]), { profile, newer });
+      await run(page, profile, [{ op: 'add', text: 'from a newer version' }]);
+      const id = (await notes(page, profile)).entries[0]?.id;
+      assert.ok(id !== undefined);
+      await makeNewer(page, profile, 'records', id);
+      const held = entryText(await snapshot(page, profile, ['records']), id);
 
       assert.deepEqual(await notes(page, profile), { entries: [], held: 1 });
       assert.deepEqual(await run(page, profile, [{ op: 'get', id }]), { status: 'refused', reason: 'held' });
       assert.equal((await run(page, profile, [{ op: 'add', text: 'beside it' }])).status, 'written');
-      const records: unknown = JSON.parse(await snapshot(page, profile, ['records']));
-      assert.ok(JSON.stringify(records).includes(JSON.stringify(newer)), 'the held note is stored exactly as it was');
+      assert.equal(entryText(await snapshot(page, profile, ['records']), id), held, 'the held note is stored exactly as it was');
     });
   });
 
@@ -181,7 +200,7 @@ describe('newer-format data', () => {
       const page = await openHarness(context);
       const profile = await makePerson(page);
       const layout = await page.evaluate(async (id) => window.harness.raiseLayout(id), profile);
-      assert.equal(layout, 2);
+      assert.equal(layout, FORMAT_LEDGER.layouts.person.current + 1);
       const before = await snapshot(page, profile);
       const tried = await page.evaluate(async (input) => window.harness.runFresh(input.profile, input.steps), {
         profile,
@@ -196,8 +215,7 @@ describe('newer-format data', () => {
     await journey(async (context) => {
       const harness = await openHarness(context);
       const profile = await makePerson(harness);
-      const newer = { id: 'theme', kind: 'setting', v: 2, at: '2027-03-01T05:30:00.000Z', rev: {}, value: { colour: 'sepia' } };
-      await harness.evaluate(async (input) => window.harness.putRaw(input.profile, 'settings', [input.newer]), { profile, newer });
+      await makeNewer(harness, profile, 'settings', 'theme');
       const settings = await snapshot(harness, profile, ['settings']);
       const mirror = await readMirror(harness);
 

@@ -1,5 +1,5 @@
 /**
- * The small values kept beside the data: the databases' markers, the profile list's entries, the
+ * The small values kept beside the data: the databases' markers, the lines of the device's list of people, the
  * storage-health marker, the device-only choices and the notice to other tabs. Each round-trips, is used
  * whole or not at all, and one from a newer version is held.
  */
@@ -9,8 +9,7 @@ import { describe, it } from 'node:test';
 import { readChangeNotice } from './change-notice.ts';
 import { decodeDeviceOnly, encodeDeviceOnly } from './device-only.ts';
 import { makeDeviceId } from './device-id.ts';
-import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker } from './markers.ts';
-import { readProfile } from './profile.ts';
+import { readActiveMarker, readCounterMarker, readDeviceMarker, readLibraryMarker, readListedProfile } from './markers.ts';
 import { makeProfileId } from './profile-id.ts';
 import { decodeStorageHealth, encodeStorageHealth, recordGoodWrite } from './storage-health.ts';
 import { instantText } from './time.ts';
@@ -18,17 +17,17 @@ import { instantText } from './time.ts';
 const AT = Temporal.Instant.from('2026-12-07T05:30:00Z');
 const MOMENT = instantText(AT);
 const DEVICE = makeDeviceId({ type: 'iphone', browser: 'safari' }, AT, '3f9c2b1e');
-const MAA = makeProfileId('Maa', AT, '3f9c2b1e');
-const PAPA = makeProfileId('Papa', AT, '0a1b2c3d');
+const MAA = makeProfileId('3f9c2b1e7a604d1c8e5b2f90a1c3d4e6');
+const PAPA = makeProfileId('0a1b2c3d4e5f60718293a4b5c6d7e8f9');
 
-describe('markers and profile entries', () => {
+describe('markers and the list of people', () => {
   it('round-trip, and refuse a wrong field', () => {
     const cases = [
       [readDeviceMarker, { key: 'device', v: 1, id: DEVICE, at: MOMENT }],
       [readActiveMarker, { key: 'active', v: 1, profile: MAA, at: MOMENT }],
       [readLibraryMarker, { key: 'library', v: 1, library: MAA, at: MOMENT }],
       [readCounterMarker, { key: 'counter', v: 1, device: DEVICE, value: 0 }],
-      [readProfile, { id: MAA, kind: 'profile', v: 1, at: MOMENT, name: 'माँ' }],
+      [readListedProfile, { id: MAA, v: 1 }],
     ] as const;
     for (const [read, raw] of cases) {
       const reading = read(raw);
@@ -38,7 +37,7 @@ describe('markers and profile entries', () => {
       assert.equal(read({ ...raw, extra: 1 }).status, 'held');
     }
     assert.equal(readCounterMarker({ key: 'counter', v: 1, device: DEVICE, value: -1 }).status, 'held');
-    assert.equal(readProfile({ id: MAA, kind: 'profile', v: 1, at: MOMENT, name: '' }).status, 'held');
+    assert.equal(readListedProfile({ id: MAA, v: 1, name: 'माँ' }).status, 'held', 'a line that names anyone is not one');
   });
 });
 

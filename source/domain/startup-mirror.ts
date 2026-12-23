@@ -8,7 +8,7 @@
  */
 
 import { STARTUP_MIRROR_FORMAT_ENTRY } from '../../contracts/format-ledger.ts';
-import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
+import { STARTUP_MIRROR_MAX_CHARS } from '../../contracts/production-limits.ts';
 import {
   LANGUAGES,
   PRESENTATION_IDS,
@@ -65,7 +65,7 @@ function unreadable(why: string): MirrorReading {
 /** Decodes the mirror's stored text. `null` means nothing is stored. */
 export function decodeStartupMirror(raw: string | null): MirrorReading {
   if (raw === null) return { status: 'absent' };
-  if (raw.length > PRODUCTION_LIMITS.startupMirrorMaxChars) return unreadable('too long');
+  if (raw.length > STARTUP_MIRROR_MAX_CHARS) return unreadable('too long');
 
   let parsed: unknown;
   try {

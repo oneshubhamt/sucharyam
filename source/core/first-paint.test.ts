@@ -18,7 +18,7 @@ const MIRROR: StartupMirror = {
   lang: 'hi',
   scale: 1.375,
   presentation: 'simple',
-  profile: profileId('prof_maa_miw2k7c0_3f9c2b1e'),
+  profile: profileId('prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6'),
 };
 
 describe('the first paint', () => {
@@ -28,7 +28,7 @@ describe('the first paint', () => {
       theme: 'dark',
       scale: 1.375,
       presentation: 'simple',
-      profileScope: 'prof_maa_miw2k7c0_3f9c2b1e',
+      profileScope: 'prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6',
       mirror: 'read',
     });
   });

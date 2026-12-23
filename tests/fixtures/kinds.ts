@@ -1,10 +1,11 @@
 /**
- * Kinds of record and fact that exist only for tests: the table of kinds ships empty in package 1.2
- * (each kind arrives with the package that uses it), and the write path is proven on these.
+ * Kinds of record and fact that exist only for tests: the write path is proven on these, beside the person's
+ * name, which every database is made with.
  */
 
 import { guarded, optional, text, wholeNumber } from '../../source/domain/codec.ts';
 import { declareFact, declareRecord, type AnyKind } from '../../source/domain/kinds.ts';
+import { PROFILE } from '../../source/domain/profile.ts';
 
 const BOOLEAN = guarded((value): value is boolean => typeof value === 'boolean', 'is not true or false');
 
@@ -24,4 +25,4 @@ export const TALLY = declareFact({
   sync: { key: 'id', fingerprint: 'fields-and-time', shard: 'month', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });
 
-export const TEST_KINDS: readonly AnyKind[] = [NOTE, TALLY];
+export const TEST_KINDS: readonly AnyKind[] = [PROFILE, NOTE, TALLY];

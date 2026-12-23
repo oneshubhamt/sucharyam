@@ -14,7 +14,7 @@ import { buildBoot } from '../tools/build-app.ts';
 
 const boot = await buildBoot();
 
-const PROFILE = 'prof_maa_miw2k7c0_3f9c2b1e';
+const PROFILE = 'prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6';
 
 /** The parts of `<html>` the boot script may touch, as the shell leaves them. */
 class FakeRoot {
@@ -100,7 +100,7 @@ describe('the early boot script, as shipped', () => {
     for (const raw of [
       '{"v":1,"theme":',
       JSON.stringify({ ...MIRROR, theme: 'sepia' }),
-      JSON.stringify({ ...MIRROR, profile: 'prof_maa_1765100000000_k3x9' }),
+      JSON.stringify({ ...MIRROR, profile: 'prof_maa_miw2k7c0_3f9c2b1e' }),
       JSON.stringify({ ...MIRROR, extra: true }),
     ]) {
       assertDefaults(runBoot(() => raw).root, 'unreadable');

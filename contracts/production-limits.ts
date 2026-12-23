@@ -8,8 +8,11 @@
  * type has every key, so a cap without its reason is a compile error.
  */
 
+/** The startup mirror's cap, a constant of its own so the early boot script carries only this one. */
+export const STARTUP_MIRROR_MAX_CHARS = 1024;
+
 export const PRODUCTION_LIMITS = {
-  startupMirrorMaxChars: 1024,
+  startupMirrorMaxChars: STARTUP_MIRROR_MAX_CHARS,
   bootScriptMaxBytes: 3000,
   diagnosticsErrors: 200,
   profileNameMaxChars: 40,
@@ -24,6 +27,11 @@ export const PRODUCTION_LIMITS = {
   studyLogsMax: 20,
   localMarkerMaxChars: 8192,
   storageHealthMaxProfiles: 32,
+  sealedStepBytes: 256,
+  sealedNonceBytes: 12,
+  sealedTagBytes: 16,
+  codeBytes: 12,
+  keyBits: 256,
   databaseOpenTimeoutMs: 2500,
   databaseOpenAttempts: 2,
   workerKeepMaxPaths: 500,
@@ -33,7 +41,7 @@ export const PRODUCTION_LIMITS = {
 export type LimitId = keyof typeof PRODUCTION_LIMITS;
 
 export interface LimitNote {
-  readonly unit: 'chars' | 'digits' | 'bytes' | 'entries' | 'count' | 'milliseconds' | 'attempts';
+  readonly unit: 'chars' | 'digits' | 'bits' | 'bytes' | 'entries' | 'count' | 'milliseconds' | 'attempts';
   readonly reason: string;
 }
 
@@ -58,7 +66,7 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
     unit: 'chars',
     reason:
       'A profile name is a first name or a word like "Maa", shown in a list. Forty characters fit any real name ' +
-      'and keep a mistaken paste out of the device database.',
+      'and keep a mistaken paste out of their database.',
   },
   versionVectorMaxDevices: {
     unit: 'entries',
@@ -115,6 +123,33 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   storageHealthMaxProfiles: {
     unit: 'entries',
     reason: 'The storage-health marker keeps one line per profile on the device; a family has a handful.',
+  },
+  sealedStepBytes: {
+    unit: 'bytes',
+    reason:
+      'An encrypted content is padded to a multiple of this, so its length does not tell what is in it (SECURITY §3). A fact ' +
+      "that keeps an occurrence fits in one step; twice the step would take a heavy year past the budget for a person's data.",
+  },
+  sealedNonceBytes: {
+    unit: 'bytes',
+    reason:
+      'The length of nonce AES-GCM is made for (NIST SP 800-38D, §8.2.2). It is random and new for every write; at that ' +
+      'length one key is good for four thousand million writes, more than any person makes.',
+  },
+  sealedTagBytes: {
+    unit: 'bytes',
+    reason: "AES-GCM's full tag, 128 bits: what shows that a content, or anything bound to it, was changed.",
+  },
+  codeBytes: {
+    unit: 'bytes',
+    reason:
+      'A keyed code stands in for a kind, a day or an occurrence: HMAC-SHA-256 cut to 96 bits. The chance that any two of a ' +
+      'million codes are the same is under one in 10^17. Each is stored twice, in the entry and in its index, so a byte more ' +
+      "costs a heavy year 66 KB of the budget for a person's data.",
+  },
+  keyBits: {
+    unit: 'bits',
+    reason: 'AES-256 (owner, 22 Dec 2026: strong encryption at rest).',
   },
   databaseOpenTimeoutMs: {
     unit: 'milliseconds',

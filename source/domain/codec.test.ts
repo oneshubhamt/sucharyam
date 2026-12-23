@@ -63,6 +63,9 @@ describe('codecs', () => {
     assert.equal(characterCount('शुभम'), 3);
     assert.equal(characterCount('👨‍👩‍👧'), 1);
     assert.equal(characterCount('abc'), 3);
+    assert.equal(characterCount('a\r\nb'), 3, 'a line end is one');
+    const plain = Array.from({ length: 95 }, (_unused, at) => String.fromCharCode(32 + at)).join('');
+    assert.equal(characterCount(plain), characterCount(`${plain}é`) - 1, 'plain text is counted as any other');
     assert.equal(characterCount(''), 0);
   });
 });

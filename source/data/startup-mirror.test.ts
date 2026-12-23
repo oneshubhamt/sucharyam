@@ -24,7 +24,7 @@ describe('reading the startup mirror from storage', () => {
   });
 
   it('decodes what it finds', () => {
-    const profile = 'prof_friend_mivq3k2a_0a1b2c3d';
+    const profile = 'prof_0a1b2c3d4e5f60718293a4b5c6d7e8f9';
     assert.ok(isProfileId(profile));
     const stored = encodeStartupMirror({
       v: 1,
@@ -41,7 +41,7 @@ describe('reading the startup mirror from storage', () => {
 });
 
 describe('repairing the startup mirror from the truth', () => {
-  const profile = 'prof_maa_miw2k7c0_3f9c2b1e';
+  const profile = 'prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6';
   assert.ok(isProfileId(profile));
   const truth = { v: 1, theme: 'dark', lang: 'hi', scale: 1.375, presentation: 'simple', profile } as const;
 

@@ -4,6 +4,7 @@
  */
 
 import { MEASURE_IDS, measureOf, type MeasureId } from '../../content/measures.ts';
+import { latestOf } from '../domain/envelope.ts';
 import { canonicalJson } from '../domain/kinds.ts';
 import { StorageRefused, type Command, type ReadTx } from '../domain/store.ts';
 import { STUDY_SETUP, type StudyReading, type StudySetup } from '../domain/study-setup.ts';
@@ -14,9 +15,8 @@ export const OPTIONAL_LOGS: readonly MeasureId[] = MEASURE_IDS.filter((id) => me
 export const NO_STUDY: StudyReading = { setup: null, held: false };
 
 export async function readStudy(tx: ReadTx): Promise<StudyReading> {
-  const listing = await tx.list(STUDY_SETUP);
-  const [latest] = [...listing.entries].sort((a, b) => (a.at === b.at ? (a.id < b.id ? 1 : -1) : a.at < b.at ? 1 : -1));
-  return { setup: latest ?? null, held: listing.held > 0 };
+  const { entries, held } = await tx.list(STUDY_SETUP);
+  return { setup: latestOf(entries), held: held > 0 };
 }
 
 /** Refuses to decide over a setup this version cannot read (data rules 1 and 4). */

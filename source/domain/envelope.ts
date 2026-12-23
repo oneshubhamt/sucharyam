@@ -75,6 +75,12 @@ export function sameRev(a: Rev, b: Rev): boolean {
   return keys.length === Object.keys(b).length && keys.every((key) => Object.hasOwn(b, key) && a[key] === b[key]);
 }
 
+/** The one of these that changed last, or `null` if there are none: of a kind meant to have one record, the one that holds. */
+export function latestOf<E extends Envelope>(entries: readonly E[]): E | null {
+  const [latest] = [...entries].sort((a, b) => (a.at === b.at ? (a.id < b.id ? 1 : -1) : a.at < b.at ? 1 : -1));
+  return latest ?? null;
+}
+
 /** The fields every record and fact has. */
 export interface Envelope {
   readonly id: string;

@@ -27,7 +27,7 @@ export function createStorage(environment: StorageEnvironment, kinds: readonly A
   return {
     openDevice: () => openDeviceDatabase(environment, notices),
     openPerson: (profile, device) => openPersonDatabase(context, profile, device),
-    createPerson: (profile, device, settings) => createPersonDatabase(context, profile, device, settings),
+    createPerson: (profile, device, first) => createPersonDatabase(context, profile, device, first),
     readHealth: () => readStorageHealth(environment),
     repairMirror: (mirror) => repairStartupMirror(mirror, environment.localStorage),
     readDeviceOnly: () => readDeviceOnly(environment),

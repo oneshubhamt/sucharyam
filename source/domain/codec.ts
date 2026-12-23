@@ -112,6 +112,8 @@ let graphemes: Intl.Segmenter | null = null;
 
 /** How many characters the text has, as a person sees them (a Devanagari syllable or an emoji is one). */
 export function characterCount(value: string): number {
+  // Plain letters, digits and signs are one each. Ids and occurrences are only these, and a year of facts has thousands.
+  if (/^[ -~]*$/u.test(value)) return value.length;
   graphemes ??= new Intl.Segmenter('en', { granularity: 'grapheme' });
   let count = 0;
   for (const segment of graphemes.segment(value)) if (segment.segment !== '') count += 1;

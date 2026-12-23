@@ -40,5 +40,12 @@ export const EXERCISE_SESSION = declareFact({
     /** The three faces: 0 none, 1 some, 2 a lot. */
     pain: optional(wholeNumber(0, 2)),
   },
+  // Which state it was, whether an amount or a pain face was given, and which: none of it may show in the length.
+  longest: {
+    state: 'not-today',
+    did: { sets: PRODUCTION_LIMITS.sessionSetsMax, each: PRODUCTION_LIMITS.sessionEachMax },
+    supervised: true,
+    pain: 2,
+  },
   sync: { key: 'id', fingerprint: 'fields-and-time', shard: 'month', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });

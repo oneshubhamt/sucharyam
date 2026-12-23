@@ -41,7 +41,7 @@ export const DATA_ARCHITECTURE = {
   profiles: {
     class: 'canonical',
     home: { in: 'indexeddb', database: 'device', store: 'profiles' },
-    holds: 'The list of profiles on this device',
+    holds: 'Which people are on this device, by their random ids; their names are in their own databases',
   },
   device: {
     class: 'device-only',
@@ -51,22 +51,22 @@ export const DATA_ARCHITECTURE = {
   records: {
     class: 'canonical',
     home: { in: 'indexeddb', database: 'person', store: 'records' },
-    holds: 'Records: slots, plan items, own foods and exercises, targets, profile details, notes',
+    holds: "Records, encrypted: the person's name, slots, plan items, own foods and exercises, targets, notes",
   },
   facts: {
     class: 'canonical',
     home: { in: 'indexeddb', database: 'person', store: 'facts' },
-    holds: 'Facts: eaten, done, partly, not today, sets, activities, measurements',
+    holds: 'Facts, encrypted: eaten, done, partly, not today, sets, activities, measurements',
   },
   settings: {
     class: 'canonical',
     home: { in: 'indexeddb', database: 'person', store: 'settings' },
-    holds: 'One entry per setting',
+    holds: 'One entry per setting, its value encrypted',
   },
   meta: {
     class: 'operational',
     home: { in: 'indexeddb', database: 'person', store: 'meta' },
-    holds: "The database format and this device's markers, including the change counter",
+    holds: "The person's key, which the browser uses but hands to no script, whose database this is, and this device's change counter",
   },
   startupMirror: {
     class: 'device-only',

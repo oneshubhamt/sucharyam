@@ -9,9 +9,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { PERFORMANCE_BUDGETS, type Budget, type BudgetId } from '../contracts/performance-budgets.ts';
+import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { makeDeviceId } from '../source/domain/device-id.ts';
 import { stampRev } from '../source/domain/envelope.ts';
 import { readKind, type AnyKind } from '../source/domain/kinds.ts';
+import { codeTexts, paddedLength } from '../source/domain/sealed.ts';
 import { dayText, instantText } from '../source/domain/time.ts';
 import { NOTE, TALLY } from '../tests/fixtures/kinds.ts';
 import { Seeded } from '../tests/fixtures/random.ts';
@@ -57,18 +59,26 @@ function uuidFrom(random: Seeded): string {
   return `${hex(8)}-${hex(4)}-4${hex(3)}-${random.pick(['8', '9', 'a', 'b'])}${hex(3)}-${hex(12)}`;
 }
 
-/** The bytes one stored entry costs: its value as JSON, and the keys of the indexes that hold it. */
-function storedBytes(kind: AnyKind, raw: Readonly<Record<string, unknown>>, indexKeys: readonly string[]): number {
+/**
+ * The bytes one stored entry costs (`source/domain/sealed.ts`): what is readable as JSON, with each code and the
+ * sealed content at its length in bytes, and the codes once more as the keys of the indexes that hold it.
+ */
+export function storedBytes(kind: AnyKind, raw: Readonly<Record<string, unknown>>): number {
   const reading = readKind(kind, raw);
-  if (reading.status !== 'read') throw new Error(`The stand-in ${kind.kind} does not pass its codec.`);
-  const keys = indexKeys.reduce((sum, key) => sum + Buffer.byteLength(key, 'utf8'), 0);
-  return Buffer.byteLength(JSON.stringify(reading.entry), 'utf8') + keys;
+  if (reading.status !== 'read') throw new Error(`The ${kind.kind} does not pass its codec.`);
+  const { id, v, ...content } = reading.entry;
+  const codes = Object.keys(codeTexts(kind.store, reading.entry));
+  const names = { id, v, ...Object.fromEntries([...codes, 'sealed'].map((name) => [name, 0])) };
+  // Each of the zeros that stand for bytes is one byte itself.
+  const readable = Buffer.byteLength(JSON.stringify(names), 'utf8') - codes.length - 1;
+  const { codeBytes, sealedNonceBytes, sealedTagBytes } = PRODUCTION_LIMITS;
+  return readable + 2 * codes.length * codeBytes + sealedNonceBytes + paddedLength(content, kind.longest) + sealedTagBytes;
 }
 
 /**
  * One person's data after a heavy year, as the write path stores it: every entry built with its full
- * envelope (a version 4 id, a moment, a version vector keyed by a real-length device id, a fact's day)
- * and checked by its kind's codec, measured as JSON, with the keys of the indexes that hold it. The
+ * envelope (a version 4 id, a moment, a version vector keyed by a real-length device id, a fact's day),
+ * checked by its kind's codec, padded and sealed, with the keys of the indexes that hold it. The
  * kinds are stand-ins (the real ones arrive with packages 1.5–1.6 and phase 2), sized like them: each
  * fact keeps an occurrence (`<item id>:<day>:<slot>`), each record has a hundred characters of text.
  */
@@ -81,16 +91,14 @@ export function measurePersonYear(): Promise<number> {
   for (let index = 0; index < HEAVY_YEAR.records; index += 1) {
     counter += 1;
     const at = start.add({ minutes: index * 7 });
-    const raw = { id: uuidFrom(random), kind: NOTE.kind, v: 1, at: instantText(at), rev: stampRev(null, device, counter), text: random.text(100, 100) };
-    bytes += storedBytes(NOTE, raw, [NOTE.kind]);
+    bytes += storedBytes(NOTE, { id: uuidFrom(random), kind: NOTE.kind, v: 1, at: instantText(at), rev: stampRev(null, device, counter), text: random.text(100, 100) });
   }
   for (let day = 0; day < HEAVY_YEAR.days; day += 1) {
     counter += 1;
     for (let fact = 0; fact < HEAVY_YEAR.factsPerDay; fact += 1) {
       const at = start.add({ hours: day * 24, minutes: fact * 20 });
       const dayKey = dayText(at.toZonedDateTimeISO('Asia/Kolkata').toPlainDate());
-      const occ = `${uuidFrom(random)}:${dayKey}:dinner`;
-      const raw = {
+      bytes += storedBytes(TALLY, {
         id: uuidFrom(random),
         kind: TALLY.kind,
         v: 1,
@@ -98,12 +106,12 @@ export function measurePersonYear(): Promise<number> {
         rev: stampRev(null, device, counter),
         day: dayKey,
         count: random.int(0, 1000),
-        occ,
-      };
-      bytes += storedBytes(TALLY, raw, [dayKey, `${TALLY.kind}${dayKey}`, occ]);
+        occ: `${uuidFrom(random)}:${dayKey}:dinner`,
+      });
     }
   }
-  bytes += HEAVY_YEAR.settings * 200;
+  // Each setting is one step of the padding and a little beside it.
+  bytes += HEAVY_YEAR.settings * 320;
   return Promise.resolve(bytes);
 }
 
@@ -147,7 +155,7 @@ export const MEASUREMENTS: { readonly [K in BudgetId]: Measurement } = {
     status: 'measured',
     how:
       `A heavy year: ${String(HEAVY_YEAR.factsPerDay)} facts a day for ${String(HEAVY_YEAR.days)} days, each keeping an occurrence, and ` +
-      `${String(HEAVY_YEAR.records)} records, built with the full envelope and checked by their kinds' codecs, as JSON with their index keys. ` +
+      `${String(HEAVY_YEAR.records)} records, built with the full envelope and checked by their kinds' codecs, padded and encrypted, with their codes and index keys. ` +
       'Stand-in kinds until the real ones arrive (1.5–1.6, phase 2), which re-measure it.',
     measure: measurePersonYear,
   },

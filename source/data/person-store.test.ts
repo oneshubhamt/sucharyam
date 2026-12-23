@@ -8,15 +8,15 @@ import { describe, it } from 'node:test';
 import { IDBDatabase as FakeIDBDatabase } from 'fake-indexeddb';
 import { LOCAL_STORAGE_KEYS, LOCKS } from '../../contracts/canonical-identities.ts';
 import { decodeStorageHealth } from '../domain/storage-health.ts';
-import { StorageRefused, type Command, type WriteTx } from '../domain/store.ts';
+import { StorageRefused, type Command, type PersonStore, type WriteTx } from '../domain/store.ts';
 import type { ChangeNotice } from '../domain/change-notice.ts';
 import { dayText, instantText } from '../domain/time.ts';
 import { createStorage } from './storage.ts';
 import { IdbPersonStore } from './person-store.ts';
 import { forge } from '../../tests/fixtures/forge.ts';
 import { NOTE, TALLY, TEST_KINDS } from '../../tests/fixtures/kinds.ts';
-import { settle } from '../../tests/browser/fake-browser.ts';
-import { openDevice, rawAll, rawPut, snapshot, withPerson } from '../../tests/browser/setup.ts';
+import { FakeBrowser, settle } from '../../tests/browser/fake-browser.ts';
+import { keyMarkerOf, openDevice, plant, rawAll, rawPut, snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
 
 const DAY = dayText(Temporal.PlainDate.from('2026-12-07'));
 
@@ -115,26 +115,20 @@ describe('the one write path', () => {
     );
   });
 
-  it('leaves nothing written when the command waits on anything but its own transaction', async () => {
+  it('is whole when the command waits on something else: nothing is written until it finishes, then all of it', async () => {
     const { browser, person, profile } = await withPerson();
     const before = await snapshot(browser, profile);
-    await assert.rejects(
-      person.write(
-        command('waits', async (tx) => {
-          tx.create(NOTE, { text: 'before the wait' });
-          // Turns of the event loop, not a length of time: on a busy computer one timer can fire before the
-          // database has had the turn in which it commits.
-          for (let turn = 0; turn < 20; turn += 1) {
-            await new Promise((resolve) => {
-              setTimeout(resolve, 1);
-            });
-          }
-          tx.create(NOTE, { text: 'after the wait' });
-        }),
-      ),
+    const written = await person.write(
+      command('waits', async (tx) => {
+        tx.create(NOTE, { text: 'before the wait' });
+        await settle();
+        assert.equal(await snapshot(browser, profile), before);
+        tx.create(NOTE, { text: 'after the wait' });
+      }),
     );
-    assert.equal(await snapshot(browser, profile), before);
-    assert.equal(await person.counter(), 1);
+    assert.equal(written.counter, 2);
+    const listed = await person.read((tx) => tx.list(NOTE));
+    assert.deepEqual(listed.entries.map((entry) => entry.text).sort(), ['after the wait', 'before the wait']);
   });
 
   it("lets an observer join the transaction: its write commits with the command's, and its failure undoes both", async () => {
@@ -177,9 +171,9 @@ describe('the one write path', () => {
     await assert.rejects(person.write(edit), refused('stale'));
   });
 
-  it('asks for strict durability on every write', async () => {
+  it('makes all its writes in one transaction, and asks for strict durability', async () => {
     const { person } = await withPerson();
-    const asked: unknown[] = [];
+    const asked: { mode: unknown; options: unknown }[] = [];
     const original: unknown = Reflect.get(FakeIDBDatabase.prototype, 'transaction');
     assert.ok(typeof original === 'function');
     Reflect.set(FakeIDBDatabase.prototype, 'transaction', function patched(this: unknown, ...args: unknown[]): unknown {
@@ -192,7 +186,7 @@ describe('the one write path', () => {
     } finally {
       Reflect.set(FakeIDBDatabase.prototype, 'transaction', original);
     }
-    assert.deepEqual(asked, [{ mode: 'readwrite', options: { durability: 'strict' } }]);
+    assert.deepEqual(asked.filter(({ mode }) => mode !== 'readonly'), [{ mode: 'readwrite', options: { durability: 'strict' } }]);
   });
 
   it('raises the counter only for a batch that changed something', async () => {
@@ -241,9 +235,9 @@ describe('data this version cannot read', () => {
     const newer = { ...note, id: '00000000-0000-4000-8000-0000000000aa', v: 2, text: 'from a newer version', added: [1, 2] };
     const unknownKind = { ...note, id: '00000000-0000-4000-8000-0000000000bb', kind: 'test-future' };
     const damaged = { ...note, id: '00000000-0000-4000-8000-0000000000cc', text: 7 };
-    await rawPut(browser, profile, 'records', [newer, unknownKind, damaged]);
+    await plant(browser, profile, 'records', [newer, unknownKind, damaged]);
     const newerSetting = { id: 'theme', kind: 'setting', v: 2, at: note.at, rev: note.rev, value: { mode: 'sepia' } };
-    await rawPut(browser, profile, 'settings', [newerSetting]);
+    await plant(browser, profile, 'settings', [newerSetting]);
     const before = await snapshot(browser, profile);
 
     const listing = await person.read((tx) => tx.list(NOTE));
@@ -260,10 +254,10 @@ describe('data this version cannot read', () => {
     assert.equal(await snapshot(browser, profile), before, 'nothing held was changed');
 
     const census = await person.census();
-    assert.deepEqual(census.counts, { setting: 4, 'test-note': 1 });
+    assert.deepEqual(census.counts, { profile: 1, setting: 4, 'test-note': 1 });
     assert.deepEqual(census.held.map((held) => `${held.kind ?? '?'}:${held.why}`).sort(), [
+      '?:unknown-kind',
       'setting:newer-format',
-      'test-future:unknown-kind',
       'test-note:newer-format',
       'test-note:unreadable',
     ]);
@@ -305,7 +299,200 @@ describe('reverting', () => {
   });
 });
 
+/** Two tabs of a browser without Web Locks, on one person's database: nothing makes them take turns. */
+async function twoLooseTabs(): Promise<{ readonly opened: Opened; readonly other: PersonStore }> {
+  const opened = await withPerson(undefined, new FakeBrowser({ withoutWebLocks: true }));
+  const opening = await createStorage(opened.browser.tab(), TEST_KINDS).openPerson(opened.profile, opened.device.device);
+  assert.ok(opening.status === 'open');
+  return { opened, other: opening.store };
+}
+
+const add = (text: string): Command<string> => command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text }).id));
+
+describe('a database that moves on while a command runs', () => {
+  it('has the command run once more from the start, on what is there now, and its first run leaves nothing', async () => {
+    const { opened, other } = await twoLooseTabs();
+    const { person } = opened;
+    const seen: number[] = [];
+    const written = await person.write(
+      command('count, then add', async (tx) => {
+        const { entries } = await tx.list(NOTE);
+        seen.push(entries.length);
+        if (seen.length === 1) await other.write(add('from the other tab'));
+        tx.create(NOTE, { text: `note number ${String(entries.length + 1)}` });
+      }),
+    );
+    assert.deepEqual(seen, [0, 1]);
+    assert.equal(written.counter, 3);
+    const notes = (await person.read((tx) => tx.list(NOTE))).entries.map(({ text }) => text);
+    assert.deepEqual(notes.sort(), ['from the other tab', 'note number 2']);
+  });
+
+  it('is found by the very next read, so a command never decides on two moments', async () => {
+    const { opened, other } = await twoLooseTabs();
+    const moments: number[][] = [];
+    await opened.person.write(
+      command('look twice', async (tx) => {
+        const first = (await tx.list(NOTE)).entries.length;
+        if (moments.length === 0) {
+          moments.push([]);
+          await other.write(add('between two looks'));
+        }
+        const second = (await tx.list(NOTE)).entries.length;
+        moments.push([first, second]);
+      }),
+    );
+    assert.deepEqual(moments, [[], [1, 1]], 'the first run never got its second answer');
+  });
+
+  it('refuses the command as stale if it moves on again, with nothing of it written', async () => {
+    const { opened, other } = await twoLooseTabs();
+    const { person, browser, profile } = opened;
+    let runs = 0;
+    let before = '';
+    await assert.rejects(
+      person.write(
+        command('never first', async (tx) => {
+          runs += 1;
+          tx.create(NOTE, { text: 'late' });
+          await other.write(add(`first ${String(runs)}`));
+          before = await snapshot(browser, profile);
+        }),
+      ),
+      refused('stale'),
+    );
+    assert.equal(runs, 2);
+    assert.equal(await snapshot(browser, profile), before);
+    assert.equal(healthCounter(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.storageHealth), profile), 3, "only the other tab's writes are noted");
+  });
+
+  it('is not hidden by a command that keeps an error to itself, or fails for another reason', async () => {
+    const { opened, other } = await twoLooseTabs();
+    let runs = 0;
+    const swallowed = await opened.person.write(
+      command('swallows', async (tx) => {
+        runs += 1;
+        await tx.setting('theme');
+        if (runs === 1) await other.write(add('meanwhile'));
+        const theme = await tx.setting('theme').catch(() => null);
+        tx.create(NOTE, { text: theme === null ? 'decided on nothing' : 'decided on the theme' });
+        return theme?.value;
+      }),
+    );
+    assert.deepEqual([runs, swallowed.result], [2, 'auto']);
+
+    runs = 0;
+    const onlyLooks = await opened.person.write(
+      command('swallows, and writes nothing', async (tx) => {
+        runs += 1;
+        await tx.setting('theme');
+        if (runs === 1) await other.write(add('meanwhile'));
+        return (await tx.setting('theme').catch(() => null))?.value ?? 'made up';
+      }),
+    );
+    assert.deepEqual([runs, onlyLooks.result], [2, 'auto']);
+
+    runs = 0;
+    const later = await opened.person.write(
+      command('gives up', async (tx) => {
+        runs += 1;
+        if (runs === 1) await other.write(add('meanwhile again'));
+        const theme = await tx.setting('theme').catch(() => null);
+        if (theme === null) throw new Error('No theme.');
+        return theme.value;
+      }),
+    );
+    assert.deepEqual([runs, later.result, later.counter], [2, 'auto', null]);
+    const notes = (await opened.person.read((tx) => tx.list(NOTE))).entries.map(({ text }) => text);
+    assert.deepEqual(notes.sort(), ['decided on the theme', 'meanwhile', 'meanwhile', 'meanwhile again']);
+  });
+
+  it('is noticed under the Web Lock too: a write that went round it is not written over', async () => {
+    const opened = await withPerson();
+    const { person, browser, profile } = opened;
+    const round = async (): Promise<void> => {
+      const counter = await person.counter();
+      await rawPut(browser, profile, 'meta', [{ key: 'counter', v: 1, device: opened.device.device, value: counter + 1 }]);
+    };
+    let runs = 0;
+    const written = await person.write(
+      command('once', async (tx) => {
+        runs += 1;
+        if (runs === 1) await round();
+        return tx.create(NOTE, { text: 'after all' }).id;
+      }),
+    );
+    assert.deepEqual([runs, written.counter], [2, 3]);
+    await assert.rejects(person.write(command('always', async (tx) => { tx.create(NOTE, { text: 'never' }); await round(); })), refused('stale'));
+    assert.deepEqual((await person.read((tx) => tx.list(NOTE))).entries.map(({ text }) => text), ['after all']);
+  });
+
+  it('is closed to a key it is no longer sealed with: nothing is read or written under the old one', async () => {
+    for (const withoutWebLocks of [false, true]) {
+      const { browser, person, profile } = await withPerson(undefined, new FakeBrowser({ withoutWebLocks }));
+      const marker = await keyMarkerOf({ browser, profile });
+      const change = async (): Promise<void> => rawPut(browser, profile, 'meta', [{ ...marker, id: 'f'.repeat(32) }]);
+      let before = '';
+      await assert.rejects(
+        person.write(
+          command('mid-way', async (tx) => {
+            tx.create(NOTE, { text: 'under the old key' });
+            await change();
+            before = await snapshot(browser, profile);
+          }),
+        ),
+        refused('stale'),
+      );
+      await assert.rejects(person.write(add('later')), refused('stale'));
+      await assert.rejects(person.read((tx) => tx.settings()), refused('stale'));
+      await assert.rejects(person.counter(), refused('stale'));
+      assert.equal(await snapshot(browser, profile), before);
+    }
+  });
+
+  it('is read at one moment: a reader that looks twice starts again', async () => {
+    const { opened, other } = await twoLooseTabs();
+    let runs = 0;
+    const read = async (always: boolean): Promise<readonly number[]> =>
+      opened.person.read(async (tx) => {
+        runs += 1;
+        const first = (await tx.list(NOTE)).entries.length;
+        if (always || runs === 1) await other.write(add(`meanwhile ${String(runs)}`));
+        return [first, (await tx.list(NOTE)).entries.length];
+      });
+    assert.deepEqual(await read(false), [1, 1]);
+    assert.equal(runs, 2);
+    await assert.rejects(read(true), refused('stale'), 'without Web Locks nothing can hold the other tab off');
+  });
+});
+
 describe('two tabs', () => {
+  it('lose nothing without Web Locks: every save that was reported is there, and every other one was refused', async () => {
+    const { opened, other } = await twoLooseTabs();
+    const writes = Array.from({ length: 24 }, async (_unused, at) => {
+      const text = `note ${String(at)}`;
+      try {
+        return { text, counter: (await (at % 2 === 0 ? opened.person : other).write(add(text))).counter };
+      } catch (error) {
+        assert.ok(refused('stale')(error), String(error));
+        return { text, counter: null };
+      }
+    });
+    const saved = (await Promise.all(writes)).filter(({ counter }) => counter !== null);
+    const notes = (await opened.person.read((tx) => tx.list(NOTE))).entries.map(({ text }) => text);
+    assert.deepEqual(notes.sort(), saved.map(({ text }) => text).sort());
+    assert.deepEqual(saved.map(({ counter }) => Number(counter)).sort((a, b) => a - b), saved.map((_saved, at) => at + 2), 'each its own counter');
+  });
+
+  it('are not needed for turns: one tab without Web Locks still makes all its own writes, in order', async () => {
+    const { person } = await withPerson(undefined, new FakeBrowser({ withoutWebLocks: true }));
+    const written = await Promise.all(Array.from({ length: 12 }, async (_unused, at) => person.write(add(`note ${String(at)}`))));
+    assert.deepEqual(written.map(({ counter }) => counter), written.map((_written, at) => at + 2));
+    await assert.rejects(person.write(command('fails', async () => Promise.reject(new Error('one fails')))), /one fails/u);
+    assert.equal((await person.write(add('the next goes on'))).counter, 14);
+  });
+
+
   it('serialise their writes under the Web Lock and tell each other what changed', async () => {
     const { browser, profile, device } = await withPerson();
     const tabA = createStorage(browser.tab(), TEST_KINDS);

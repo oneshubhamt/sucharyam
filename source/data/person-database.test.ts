@@ -6,33 +6,54 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
+import { IDBObjectStore as FakeIDBObjectStore } from 'fake-indexeddb';
 import { DATABASES, LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
+import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { readCounterMarker, readLibraryMarker } from '../domain/markers.ts';
+import { PROFILE } from '../domain/profile.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
 import { decodeStorageHealth } from '../domain/storage-health.ts';
 import { StorageRefused } from '../domain/store.ts';
+import { instantText } from '../domain/time.ts';
 import { TEST_KINDS } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
-import { SETTINGS, rawAll, rawDelete, rawOpen, rawPut, snapshot, withPerson } from '../../tests/browser/setup.ts';
+import {
+  SETTINGS,
+  keyMarkerOf,
+  rawAll,
+  rawDelete,
+  rawOpen,
+  rawPut,
+  sealerOf,
+  snapshot,
+  snapshotAll,
+  watchedSubtle,
+  withPerson,
+} from '../../tests/browser/setup.ts';
 import { openDatabase } from './idb.ts';
 import { personDatabaseName } from './person-database.ts';
 import { createStorage } from './storage.ts';
 
+const NEWER_LAYOUT = FORMAT_LEDGER.layouts.person.current + 1;
+
 describe("creating a person's database", () => {
-  it('makes its stores, markers and every setting in the one upgrade transaction', async () => {
-    const { browser, profile, device } = await withPerson();
+  it('makes its stores, markers, name and every setting in the one upgrade transaction', async () => {
+    const { browser, profile, device, person } = await withPerson();
     const meta = await rawAll(browser, profile, 'meta');
     const library = meta.map(readLibraryMarker).find((reading) => reading.status === 'read');
     const counter = meta.map(readCounterMarker).find((reading) => reading.status === 'read');
     assert.equal(library?.status === 'read' ? library.entry.library : null, profile);
     assert.deepEqual(counter?.status === 'read' ? counter.entry : null, { key: 'counter', v: 1, device: device.device, value: 1 });
-    const settings = await rawAll(browser, profile, 'settings');
+    const sealer = await sealerOf(browser, profile);
+    const settings = await Promise.all((await rawAll(browser, profile, 'settings')).map(async (raw) => sealer.openEntry('settings', raw)));
     const ids = settings.map((entry): unknown => (typeof entry === 'object' && entry !== null ? Reflect.get(entry, 'id') : null));
     assert.deepEqual(ids.map(String).sort((a, b) => a.localeCompare(b)), ['lang', 'presentation', 'scale', 'theme', 'timeZone']);
     for (const entry of settings) {
       assert.ok(typeof entry === 'object' && entry !== null);
       assert.deepEqual(Reflect.get(entry, 'rev'), { [device.device]: 1 }, 'creation is the first save batch');
     }
+    const names = await person.read((tx) => tx.list(PROFILE));
+    assert.deepEqual(names.entries.map((entry) => [entry.name, entry.rev]), [['Maa', { [device.device]: 1 }]]);
     const health = decodeStorageHealth(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.storageHealth));
     assert.ok(health.status === 'read');
     assert.equal(health.value.device, device.device);
@@ -41,8 +62,27 @@ describe("creating a person's database", () => {
   it('refuses to create over a database that is there, and leaves it as it was', async () => {
     const { browser, storage, device, profile } = await withPerson();
     const before = await snapshot(browser, profile);
-    await assert.rejects(storage.createPerson(profile, device.device, { ...SETTINGS, theme: 'dark' }), /already there/u);
+    await assert.rejects(storage.createPerson(profile, device.device, { name: 'Other', settings: SETTINGS, at: instantText(browser.clock.now) }), /already there/u);
     assert.equal(await snapshot(browser, profile), before);
+  });
+});
+
+describe("a new person's key and name", () => {
+  it('are made before the database is, with keys no script can take out, and a name that is not one makes nothing', async () => {
+    const opened = await withPerson();
+    const { browser, storage, device } = opened;
+    const marker = await keyMarkerOf(opened);
+    for (const field of ['sealing', 'coding']) {
+      const key = marker[field];
+      assert.ok(key instanceof CryptoKey && !key.extractable, field);
+      await assert.rejects(crypto.subtle.exportKey('raw', key), field);
+    }
+    const before = await snapshotAll(browser);
+    await assert.rejects(
+      storage.createPerson(makeProfileId('d'.repeat(32)), device.device, { name: ' Maa', settings: SETTINGS, at: instantText(browser.clock.now) }),
+      (error: unknown) => error instanceof StorageRefused && error.reason === 'invalid',
+    );
+    assert.equal(await snapshotAll(browser), before);
   });
 });
 
@@ -52,7 +92,7 @@ describe("opening a person's database", () => {
     const storage = createStorage(browser.tab(), TEST_KINDS);
     const deviceOpening = await storage.openDevice();
     assert.ok(deviceOpening.status === 'open');
-    const profile = makeProfileId('Papa', browser.clock.now, 'aaaaaaaa');
+    const profile = makeProfileId('a'.repeat(32));
     const opening = await storage.openPerson(profile, deviceOpening.store.device);
     assert.equal(opening.status, 'missing');
     const names = (await browser.indexedDB.databases()).map((database) => database.name);
@@ -63,7 +103,7 @@ describe("opening a person's database", () => {
     for (const damage of ['library', 'counter', 'wrong-owner'] as const) {
       const { browser, storage, device, profile } = await withPerson();
       if (damage === 'wrong-owner') {
-        await rawPut(browser, profile, 'meta', [{ key: 'library', v: 1, library: makeProfileId('Other', browser.clock.now, 'bbbbbbbb'), at: '2026-12-07T05:30:00.000Z' }]);
+        await rawPut(browser, profile, 'meta', [{ key: 'library', v: 1, library: makeProfileId('b'.repeat(32)), at: '2026-12-07T05:30:00.000Z' }]);
       } else {
         await rawDelete(browser, profile, 'meta', damage);
       }
@@ -72,17 +112,86 @@ describe("opening a person's database", () => {
     }
   });
 
+  it('stops plainly, changes nothing and makes no key when the key is gone, spoilt, of the wrong type or not theirs', async () => {
+    const other = await withPerson();
+    const theirs = await keyMarkerOf(other);
+    const wrong: unknown = await crypto.subtle.generateKey({ name: 'AES-CTR', length: 256 }, false, ['encrypt', 'decrypt']);
+    const cases: readonly (readonly [string, (mine: Readonly<Record<string, unknown>>) => unknown])[] = [
+      ['gone', () => null],
+      ['empty', () => ({ key: 'key' })],
+      ['in a newer format', (mine) => ({ ...mine, v: 2 })],
+      ['another id', (mine) => ({ ...mine, id: 'f'.repeat(32) })],
+      ['another person’s, whole', () => theirs],
+      ['another person’s for sealing', (mine) => ({ ...mine, sealing: theirs['sealing'] })],
+      ['another person’s for coding', (mine) => ({ ...mine, coding: theirs['coding'] })],
+      ['the two exchanged', (mine) => ({ ...mine, sealing: mine['coding'], coding: mine['sealing'] })],
+      ['of the wrong type', (mine) => ({ ...mine, sealing: wrong })],
+      ['no key but text', (mine) => ({ ...mine, sealing: 'a key' })],
+      ['its own, but another’s proof', (mine) => ({ ...mine, proof: theirs['proof'] })],
+      ['its own, without proof', (mine) => ({ ...mine, proof: {} })],
+    ];
+    for (const [what, damage] of cases) {
+      const opened = await withPerson();
+      const { browser, profile, device } = opened;
+      const replaced = damage(await keyMarkerOf(opened));
+      if (replaced === null) await rawDelete(browser, profile, 'meta', 'key');
+      else await rawPut(browser, profile, 'meta', [replaced]);
+      const before = await snapshotAll(browser);
+      const made: string[] = [];
+      const subtle = watchedSubtle((method) => {
+        made.push(method);
+        return undefined;
+      });
+      const opening = await createStorage({ ...browser.tab(), subtle }, TEST_KINDS).openPerson(profile, device.device);
+      assert.ok(opening.status === 'damaged', what);
+      assert.match(opening.why, /key/u, what);
+      assert.ok(!made.includes('generateKey') && !made.includes('encrypt'), `${what}: no key is made`);
+      assert.equal(await snapshotAll(browser), before, `${what}: nothing is changed`);
+    }
+  });
+
+  it('stops plainly when the browser cannot give the key back, as after an iPhone is restored from a backup', async () => {
+    const { browser, profile, device } = await withPerson();
+    const original: unknown = Reflect.get(FakeIDBObjectStore.prototype, 'get');
+    assert.ok(typeof original === 'function');
+    Reflect.set(FakeIDBObjectStore.prototype, 'get', function patched(this: unknown, ...args: unknown[]): unknown {
+      if (args[0] === 'key') throw new DOMException('The key could not be read.', 'DataError');
+      const request: unknown = Reflect.apply(original, this, args);
+      return request;
+    });
+    try {
+      const opening = await createStorage(browser.tab(), TEST_KINDS).openPerson(profile, device.device);
+      assert.equal(opening.status, 'damaged');
+    } finally {
+      Reflect.set(FakeIDBObjectStore.prototype, 'get', original);
+    }
+    assert.equal((await createStorage(browser.tab(), TEST_KINDS).openPerson(profile, device.device)).status, 'open', 'and nothing was lost by it');
+  });
+
+  it('leaves a database from before encryption exactly as it was, and says it is an older layout', async () => {
+    const { browser, storage, device } = await withPerson();
+    const profile = makeProfileId('c'.repeat(32));
+    const old = await rawOpen(browser, personDatabaseName(profile), 1, (database) => {
+      database.createObjectStore('records', { keyPath: 'id' }).add({ id: 'a', text: 'readable' });
+    });
+    old.close();
+    const before = await snapshotAll(browser);
+    assert.deepEqual(await storage.openPerson(profile, device.device), { status: 'old-layout', layout: 1 });
+    await assert.rejects(storage.createPerson(profile, device.device, { name: 'Maa', settings: SETTINGS, at: instantText(browser.clock.now) }));
+    assert.equal(await snapshotAll(browser), before);
+  });
+
   it('reads a database a newer version laid out, and never writes to it', async () => {
     const { browser, storage, device, profile, person } = await withPerson();
     person.close();
-    const newer = await rawOpen(browser, personDatabaseName(profile), 2, (database) => {
+    const newer = await rawOpen(browser, personDatabaseName(profile), NEWER_LAYOUT, (database) => {
       database.createObjectStore('future', { keyPath: 'id' });
     });
     newer.close();
     const before = await snapshot(browser, profile);
     const opening = await storage.openPerson(profile, device.device);
     assert.ok(opening.status === 'read-only', opening.status);
-    assert.equal(opening.layout, 2);
+    assert.equal(opening.layout, NEWER_LAYOUT);
     assert.equal((await opening.store.read((tx) => tx.setting('lang')))?.value, 'hi');
     await assert.rejects(
       opening.store.write({ name: 'try', run: async (tx) => tx.setSetting('lang', 'en', await tx.setting('lang')) }),
@@ -93,7 +202,7 @@ describe("opening a person's database", () => {
 
   it('closes its connection when another tab upgrades the database', async () => {
     const { browser, profile, person } = await withPerson();
-    const newer = await rawOpen(browser, personDatabaseName(profile), 2, () => undefined);
+    const newer = await rawOpen(browser, personDatabaseName(profile), NEWER_LAYOUT, () => undefined);
     newer.close();
     await assert.rejects(person.counter(), /closed/u);
   });

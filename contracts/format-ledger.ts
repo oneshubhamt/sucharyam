@@ -17,9 +17,12 @@ export interface FormatEntry {
 }
 
 export interface FormatLedger {
-  /** IndexedDB layout versions, per database: its stores and indexes (`STORE_LAYOUTS`). */
+  /**
+   * IndexedDB layout versions, per database: its stores and indexes (`STORE_LAYOUTS`), and the form its entries
+   * are stored in (`source/domain/sealed.ts`). Layout 1 was not encrypted; no real record was kept in it.
+   */
   readonly layouts: Readonly<Record<string, FormatEntry>>;
-  /** Format numbers per kind of record, fact, setting and profile (DATA §1, the table of kinds). */
+  /** Format numbers per kind of record and fact, and of a setting (DATA §1, the table of kinds). */
   readonly kinds: Readonly<Record<string, FormatEntry>>;
   /** Format numbers of the operational markers in the device and meta stores. */
   readonly markers: Readonly<Record<string, FormatEntry>>;
@@ -38,8 +41,8 @@ export const STARTUP_MIRROR_FORMAT_ENTRY = { current: 1, readable: [1] } as cons
 
 export const FORMAT_LEDGER = {
   layouts: {
-    device: { current: 1, readable: [1] },
-    person: { current: 1, readable: [1] },
+    device: { current: 2, readable: [2] },
+    person: { current: 2, readable: [2] },
   },
   kinds: {
     profile: { current: 1, readable: [1] },
@@ -53,6 +56,8 @@ export const FORMAT_LEDGER = {
     active: { current: 1, readable: [1] },
     library: { current: 1, readable: [1] },
     counter: { current: 1, readable: [1] },
+    key: { current: 1, readable: [1] },
+    listed: { current: 1, readable: [1] },
   },
   startupMirror: STARTUP_MIRROR_FORMAT_ENTRY,
   storageHealth: { current: 1, readable: [1] },

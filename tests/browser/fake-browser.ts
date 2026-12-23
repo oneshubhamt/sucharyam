@@ -3,11 +3,11 @@
  * `FakeBrowser` has its own in-memory IndexedDB (`fake-indexeddb`, which follows the browser's rules),
  * its own localStorage stand-in, a pinned clock and seeded ids. Its tabs share all of that, as a real
  * browser's do, and talk over Node's own `BroadcastChannel` and Web Locks, under names that only this
- * browser's tabs use.
+ * browser's tabs use. Its encryption is real: Node's own Web Crypto, with real chance.
  */
 
-import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
-import type { LocalStore, PersistenceManager, StorageEnvironment, Timers } from '../../source/data/environment.ts';
+import { IDBFactory } from 'fake-indexeddb';
+import { tabLocks, type LocalStore, type PersistenceManager, type StorageEnvironment, type Timers } from '../../source/data/environment.ts';
 import type { DeviceSelfDescription } from '../../source/domain/device-id.ts';
 
 /** localStorage, in memory; it can be made to refuse reads or writes, as a blocked or full one does. */
@@ -106,6 +106,8 @@ export interface FakeBrowserOptions {
   readonly persistence?: FakePersistence | null;
   /** Time-outs run out the moment they are set, so a test of a slow database does not wait. */
   readonly immediateTimeouts?: boolean;
+  /** A browser without Web Locks: nothing keeps two of its tabs from writing at once. */
+  readonly withoutWebLocks?: boolean;
 }
 
 /** One browser: its storage, clock and ids. `tab()` gives an environment for one of its tabs. */
@@ -117,23 +119,26 @@ export class FakeBrowser {
   private readonly prefix: string;
   private readonly self: DeviceSelfDescription;
   private readonly timers: Timers;
+  private readonly webLocks: boolean;
   private readonly channels: BroadcastChannel[] = [];
-  private ids = 0;
+  private ids: number;
 
   constructor(options: FakeBrowserOptions = {}) {
     browsers += 1;
     this.prefix = `browser-${String(browsers)}:`;
+    // Two browsers never make the same id, as two real ones do not.
+    this.ids = browsers * 0x1000;
     this.self = options.self ?? IPHONE;
     this.persistence = options.persistence === undefined ? new FakePersistence(true) : options.persistence;
     this.timers = fakeTimers(options.immediateTimeouts === true);
+    this.webLocks = options.withoutWebLocks !== true;
   }
 
   /** The environment one tab of this browser sees. */
   tab(): StorageEnvironment {
     return {
       indexedDB: this.indexedDB,
-      keyRanges: IDBKeyRange,
-      locks: navigator.locks,
+      locks: this.webLocks ? { request: async (name, work) => navigator.locks.request(name, work) } : tabLocks(),
       openChannel: (name) => {
         const channel = new BroadcastChannel(`${this.prefix}${name}`);
         // Node keeps its process alive while a channel is open; a test's channels must not.
@@ -144,8 +149,10 @@ export class FakeBrowser {
       },
       localStorage: this.localStorage,
       persistence: this.persistence,
+      subtle: crypto.subtle,
       now: () => this.clock.now,
       randomUUID: () => this.nextUuid(),
+      randomBytes: (count) => crypto.getRandomValues(new Uint8Array(count)),
       randomHex: (bytes) => this.nextHex(bytes),
       self: this.self,
       timers: this.timers,

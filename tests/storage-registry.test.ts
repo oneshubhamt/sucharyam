@@ -49,7 +49,7 @@ describe('the registry of storage names', () => {
   it('finds a name spelt out in place, and passes one taken from the registry', () => {
     for (const fault of [
       "transaction.objectStore('meta')",
-      "store.index('kind-day')",
+      "store.index('occ')",
       "database.transaction(['profiles', 'device'], 'readonly')",
       "localStorage.getItem('sucharyam.device-only')",
       "new BroadcastChannel('changes')",
@@ -64,7 +64,7 @@ describe('the registry of storage names', () => {
       '/** The device database, `sucharyam`. */',
       "// Opens 'sucharyam~' databases.",
       'transaction.objectStore(STORES.meta)',
-      'store.index(INDEXES.kindDay)',
+      'store.index(INDEXES.occurrence)',
       "database.transaction([STORES.profiles, STORES.device], 'readonly')",
       'storage.getItem(LOCAL_STORAGE_KEYS.deviceOnly)',
       "'app.name': 'Sucharyam',",

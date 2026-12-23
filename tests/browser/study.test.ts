@@ -15,10 +15,10 @@ import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
-import { isPlainObject } from '../../source/domain/codec.ts';
+import { SETTING_KEYS } from '../../source/domain/settings.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
-import { journey, openApp, openHarness, rootOf, snapshot } from './pages.ts';
+import { journey, makeNewer, openApp, openedEntries, openHarness, rootOf } from './pages.ts';
 
 const PHONE = { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } as const;
 
@@ -56,14 +56,15 @@ async function dayFrom(page: Page, days: number): Promise<string> {
   return page.evaluate((ahead) => Temporal.Now.plainDateISO().add({ days: ahead }).toString(), days);
 }
 
-/** The records in the person's database, whole. */
-async function records(context: BrowserContext, profile: string): Promise<readonly Readonly<Record<string, unknown>>[]> {
+type Entries = readonly Readonly<Record<string, unknown>>[];
+
+/** Everything the person's database holds: how many entries of each kind, their names and their study setups, opened. */
+async function stored(context: BrowserContext, profile: string): Promise<{ counts: Readonly<Record<string, number>>; names: Entries; setups: Entries }> {
   const harness = await openHarness(context);
-  const parsed: unknown = JSON.parse(await snapshot(harness, profile, ['records']));
+  const counts = await harness.evaluate(async (id) => window.harness.counts(id), profile);
+  const [names, setups] = [await openedEntries(harness, profile, 'profile'), await openedEntries(harness, profile, 'study-setup')];
   await harness.close();
-  const stored: unknown = Array.isArray(parsed) && Array.isArray(parsed[0]) ? parsed[0][1] : null;
-  assert.ok(Array.isArray(stored));
-  return stored.filter(isPlainObject);
+  return { counts, names, setups };
 }
 
 describe("setting up a patient's phone", () => {
@@ -104,8 +105,11 @@ describe("setting up a patient's phone", () => {
 
         const { profile } = await rootOf(page);
         assert.ok(profile !== null);
-        const [setup, ...others] = await records(context, profile);
-        assert.deepEqual(others, []);
+        const { counts, names, setups } = await stored(context, profile);
+        assert.deepEqual(counts, { profile: 1, setting: SETTING_KEYS.length, 'study-setup': 1 }, 'nothing else is there');
+        assert.deepEqual(names.map((entry) => entry['name']), [words['profile.defaultName']], 'the name says no more than "me"');
+        assert.deepEqual(Object.keys(names[0] ?? {}).sort(), ['at', 'id', 'kind', 'name', 'rev', 'v']);
+        const [setup] = setups;
         assert.deepEqual(Object.keys(setup ?? {}).sort(), ['at', 'code', 'id', 'kind', 'logs', 'operationDay', 'rev', 'v']);
         assert.deepEqual([setup?.['code'], setup?.['operationDay'], setup?.['logs']], ['TKR-012', operation, ['weekly-steps']]);
       }, PHONE);
@@ -215,7 +219,7 @@ describe('the study setup', () => {
       assert.equal(await page.getAttribute('#study-code', 'aria-invalid'), 'true');
       assert.equal(await page.inputValue('#study-code'), 'Sunita', 'what was typed is still there');
       const { profile } = await rootOf(page);
-      assert.deepEqual(await records(context, profile ?? ''), []);
+      assert.deepEqual((await stored(context, profile ?? '')).setups, []);
     }, PHONE);
   });
 
@@ -304,9 +308,9 @@ describe('the study setup', () => {
       await page.tap('#setup-save');
       await page.waitForSelector('#study-saved');
       const { profile } = await rootOf(page);
-      const [stored] = await records(context, profile ?? '');
+      const [setup] = (await stored(context, profile ?? '')).setups;
       const harness = await openHarness(context);
-      await harness.evaluate(async (input) => window.harness.putRaw(input.profile, 'records', [input.value]), { profile: profile ?? '', value: { ...stored, v: 2 } });
+      await makeNewer(harness, profile ?? '', 'records', String(setup?.['id']));
       const later = await openApp(context);
       await toSetup(later);
       assert.match((await later.textContent('.line.caution')) ?? '', /newer version/u);

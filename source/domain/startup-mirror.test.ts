@@ -22,7 +22,7 @@ const MIRROR: StartupMirror = {
   lang: 'hi',
   scale: 1.375,
   presentation: 'simple',
-  profile: profileId('prof_maa_miw2k7c0_3f9c2b1e'),
+  profile: profileId('prof_3f9c2b1e7a604d1c8e5b2f90a1c3d4e6'),
 };
 
 /** The mirror's JSON with one field replaced. */
@@ -73,7 +73,7 @@ describe('the startup mirror codec', () => {
       ['profile', 'maa'],
       ['profile', 'prof_'],
       ['profile', 'prof_has space'],
-      ['profile', 'prof_maa_1765100000000_k3x9'],
+      ['profile', 'prof_maa_miw2k7c0_3f9c2b1e'],
       ['profile', 'prof_Maa_miw2k7c0_3f9c2b1e'],
       ['profile', 42],
     ];

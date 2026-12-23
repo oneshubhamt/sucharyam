@@ -9,9 +9,7 @@ import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { RULES } from '../core/rules.ts';
 import { decodeStartupMirror } from '../domain/startup-mirror.ts';
-import { PROFILE_FORMAT, type ProfileEntry } from '../domain/profile.ts';
 import { StorageRefused, type Command } from '../domain/store.ts';
-import { instantText } from '../domain/time.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser, FakePersistence } from '../../tests/browser/fake-browser.ts';
 import { snapshot, withPerson, type Opened } from '../../tests/browser/setup.ts';
@@ -20,13 +18,7 @@ import { ErrorLog } from './diagnostics.ts';
 import { Session } from './session.ts';
 
 function sessionFor(opened: Opened, errors = new ErrorLog()): Session {
-  const profile: ProfileEntry = {
-    id: opened.profile,
-    kind: 'profile',
-    v: PROFILE_FORMAT.current,
-    at: instantText(opened.browser.clock.now),
-    name: 'Maa',
-  };
+  const profile = { id: opened.profile, name: 'Maa' };
   return new Session({ storage: opened.storage, person: opened.person, profile, now: () => opened.browser.clock.now, errors });
 }
 

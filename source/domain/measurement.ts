@@ -14,6 +14,9 @@ import { guarded, oneOf, optional } from './codec.ts';
 import { declareFact } from './kinds.ts';
 import { isLibraryId } from './library-id.ts';
 
+/** As long a name as the library takes. */
+const LONGEST_NAME = 'x'.repeat(PRODUCTION_LIMITS.libraryIdMaxChars);
+
 const SITE = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?::(?:left|right))?$/u;
 
 /** The form of a measure's id: lowercase words joined by hyphens, such as `weekly-steps`. */
@@ -41,6 +44,8 @@ export const MEASUREMENT = declareFact({
     site: optional(guarded(isSite, 'is not a place on the body')),
     how: oneOf(MEASURED_HOW),
   },
+  // Which measure it is and where on the body tell as much as the value does. The number is one that JSON writes at its longest.
+  longest: { measure: LONGEST_NAME, value: -1.2345678901234567e-6, site: LONGEST_NAME, how: 'questionnaire' },
   sync: { key: 'id', fingerprint: 'fields-and-time', shard: 'month', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });
 

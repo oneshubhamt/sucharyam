@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 import { after } from 'node:test';
 import type { BrowserContext, BrowserContextOptions, Page } from 'playwright';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
+import { isPlainObject } from '../../source/domain/codec.ts';
 import { isProfileId, type ProfileId } from '../../source/domain/profile-id.ts';
 import { openAddress } from './engine.ts';
 import { serveSite } from './site.ts';
@@ -165,6 +166,17 @@ export async function notes(page: Page, profile: string): Promise<Notes> {
 
 export async function counter(page: Page, profile: string): Promise<number> {
   return page.evaluate(async (id) => window.harness.counter(id), profile);
+}
+
+/** Every entry of a kind in the person's database, opened. */
+export async function openedEntries(page: Page, profile: string, kind: string): Promise<readonly Readonly<Record<string, unknown>>[]> {
+  const entries = await page.evaluate(async (input) => window.harness.opened(input.profile, input.kind), { profile, kind });
+  return entries.filter(isPlainObject);
+}
+
+/** Makes a stored entry one of a newer format, as a newer version of the app would leave it. */
+export async function makeNewer(page: Page, profile: string, store: string, id: string): Promise<void> {
+  await page.evaluate(async (input) => window.harness.makeNewer(input.profile, input.store, input.id), { profile, store, id });
 }
 
 export const EVERY_STORE = ['records', 'facts', 'settings', 'meta'] as const;

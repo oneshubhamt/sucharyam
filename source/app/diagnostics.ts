@@ -2,7 +2,7 @@
  * Copy diagnostics (BUILD §2; Study Director, Practice Director): plain text for whoever is helping,
  * copied by one button in More (package 1.6). It holds the app's release, the storage's health, whether
  * the browser keeps the data, the change counter, counts per kind and the last errors, and never any
- * content: no names, foods, notes or profile ids (a profile id carries part of a name).
+ * content: no names, foods, notes or profile ids.
  */
 
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
