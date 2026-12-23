@@ -1,10 +1,15 @@
-/** What the screens may ask of the library (`content/`): an exercise by its id and version. */
+/** What the screens may ask of the library (`content/`): an exercise or a plan by its id and version. */
 
 import { EXERCISES } from '../../content/exercises.ts';
+import { PLANS } from '../../content/plans.ts';
 import type { Exercise } from '../domain/exercise.ts';
+import type { LibraryVersion, Plan } from '../domain/plan.ts';
 
-/** An exercise as a plan pinned it, or its latest version; undefined where the library has none. */
-export function exerciseOf(id: string, version?: number): Exercise | undefined {
-  const versions = EXERCISES.find((all) => all[0]?.id === id);
-  return version === undefined ? versions?.at(-1) : versions?.find((exercise) => exercise.version === version);
+/** The version asked for, or the latest; undefined where the library has none. */
+function versionOf<T extends LibraryVersion>(all: readonly (readonly T[])[], id: string, version: number | undefined): T | undefined {
+  const versions = all.find((one) => one[0]?.id === id);
+  return version === undefined ? versions?.at(-1) : versions?.find((one) => one.version === version);
 }
+
+export const exerciseOf = (id: string, version?: number): Exercise | undefined => versionOf(EXERCISES, id, version);
+export const planOf = (id: string, version?: number): Plan | undefined => versionOf(PLANS, id, version);

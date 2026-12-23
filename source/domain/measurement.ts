@@ -5,7 +5,7 @@
  * `content/measures.ts`; the codec checks only the form, so a measure a newer version declares is read
  * here too. A command checks the value against the measure before it writes.
  *
- * Declared in package S.1; the first that is recorded is weekly steps, in package S.2a.
+ * Declared in package S.1; the first that are recorded, the daily pain and weekly steps, in package S.2a.
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
@@ -44,6 +44,7 @@ export const MEASUREMENT = declareFact({
     site: optional(guarded(isSite, 'is not a place on the body')),
     how: oneOf(MEASURED_HOW),
   },
+  onePer: ['day', 'measure', 'site'],
   // Which measure it is and where on the body tell as much as the value does. The number is one that JSON writes at its longest.
   longest: { measure: LONGEST_NAME, value: -1.2345678901234567e-6, site: LONGEST_NAME, how: 'questionnaire' },
   sync: { key: 'id', fingerprint: 'fields-and-time', shard: 'month', conflict: 'laterWins', tombstones: true, send: 'settle' },
@@ -51,9 +52,9 @@ export const MEASUREMENT = declareFact({
 
 /** What `content/` says of a measure. */
 export interface MeasureDeclaration {
-  readonly unit: 'steps';
-  /** What one value covers: the week that ends on the measurement's day. */
-  readonly covers: 'week';
+  readonly unit: 'steps' | 'points';
+  /** What one value covers: the measurement's day, or the week that ends on it. */
+  readonly covers: 'day' | 'week';
   /** The bounds of a value; one outside them is a slip of the finger, not a measurement. */
   readonly min: number;
   readonly max: number;

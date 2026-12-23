@@ -17,6 +17,7 @@ export const PRODUCTION_LIMITS = {
   occurrenceKeyMaxChars: 120,
   libraryIdMaxChars: 64,
   libraryVersionMax: 9999,
+  planLevelsMax: 20,
   sessionSetsMax: 100,
   sessionEachMax: 100_000,
   studyCodeMaxChars: 12,
@@ -84,6 +85,10 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   libraryVersionMax: {
     unit: 'count',
     reason: 'A checked exercise or plan gets a new version when it changes, a handful of times in its life. A larger number was not written by this app.',
+  },
+  planLevelsMax: {
+    unit: 'count',
+    reason: 'A programme moves on through a handful of levels (RESEARCH §2). A higher one was not written by this app.',
   },
   sessionSetsMax: {
     unit: 'count',

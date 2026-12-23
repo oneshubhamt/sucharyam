@@ -41,6 +41,7 @@ export const FORMAT_LEDGER = {
     profile: { current: 1, readable: [1] },
     setting: { current: 1, readable: [1] },
     'study-setup': { current: 1, readable: [1] },
+    programme: { current: 1, readable: [1] },
     session: { current: 1, readable: [1] },
     measurement: { current: 1, readable: [1] },
   },

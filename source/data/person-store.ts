@@ -319,9 +319,11 @@ class Writer extends Reader implements WriteTx {
         continue;
       }
       const kind = current === null ? this.owner.declared(change.store, change.kind) : undefined;
-      if (kind?.single === true) {
+      if (kind !== undefined && kind.onePer !== null) {
+        const { before } = change;
+        const same = (entry: Envelope): boolean => kind.onePer?.every((field) => Reflect.get(entry, field) === Reflect.get(before, field)) ?? false;
         const { entries, held } = await this.list(kind);
-        if (held > 0 || entries.some((entry) => !reverted.has(entry.id))) {
+        if (held > 0 || entries.some((entry) => !reverted.has(entry.id) && same(entry))) {
           throw new StorageRefused('stale', `There is another ${change.kind} since, so the one removed was not brought back.`);
         }
       }

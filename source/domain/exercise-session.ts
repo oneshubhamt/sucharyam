@@ -7,7 +7,7 @@
  * It names the versions of the plan and of the exercise that were shown, so what a patient was asked to do can
  * be looked up later, whatever has changed since; and how much was done, when that was said (owner, 22 Dec 2026).
  *
- * Declared in package S.1; recorded from package S.2a, which brings the plan it keeps.
+ * Declared in package S.1; recorded from package S.2a (`source/app/programme.ts`).
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
@@ -23,7 +23,7 @@ export const EXERCISE_SESSION = declareFact({
   kind: 'session',
   format: FORMAT_LEDGER.kinds.session,
   fields: {
-    /** The occurrence it keeps. */
+    /** The occurrence it keeps (`occurrence.ts`). */
     occ: text(1, PRODUCTION_LIMITS.occurrenceKeyMaxChars),
     state: oneOf(SESSION_STATES),
     /** The plan it was part of, and the exercise as it was shown. */
@@ -40,6 +40,7 @@ export const EXERCISE_SESSION = declareFact({
     /** The three faces: 0 none, 1 some, 2 a lot. */
     pain: optional(wholeNumber(0, 2)),
   },
+  onePer: ['day', 'occ'],
   // Which state it was, whether an amount or a pain face was given, and which: none of it may show in the length.
   longest: {
     state: 'not-today',
