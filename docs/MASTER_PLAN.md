@@ -28,6 +28,7 @@
 | [STATUS.md](STATUS.md) | Where the building stands now, the order of work and the work packages |
 | [LEDGER.md](LEDGER.md) | What people still have to do or check, what the app has meanwhile, and what each must come before |
 | [EXERCISES.md](EXERCISES.md) | The exercises the app comes with, and the order they are built in |
+| [ANATOMY.md](ANATOMY.md) | The figure's anatomy: what is there, what is missing, and where it departs from the library and why |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, for the owner's sister to correct |

@@ -20,6 +20,8 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **A tr
 - His kneecap sits 1.7 cm higher, so that the tendon below it has the length healthy adults have on average (4.45 cm; the atlas man's is 2.7).
 - Sartorius and gracilis run behind the hinge, and a plain joint capsule is added, which is not the atlas's.
 
+**What is anatomically right, missing or changed on purpose,** and what replaces the three shapes from Z-Anatomy: [ANATOMY.md](../ANATOMY.md).
+
 **Left out, to be fetched again:** the knee's finished files, until its licence is settled (below), and the sources: MakeHuman's base mesh, targets, rig and textures (from MPFB; CC0 by the project's own licence page), BodyParts3D (CC BY 4.0) and Open Knee(s), specimen oks003 (CC BY 4.0 in its archive; an older file on the same site says share-alike, so its authors are asked before it ships). Paths in the scripts point at the machine they were made on.
 
 **One trap:** the hair pack's bun, `rehmanpolanski_hair_bun_brown`, is CC0 in its index and AGPL in its own file. It is not used; the hair is drawn from the skull's shape. Read each file's own header, not only the index.

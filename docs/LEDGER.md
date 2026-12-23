@@ -29,7 +29,7 @@
 | 16 | **The figure's look and smoothness** on your phone | You | When the new bodies are on the page | Drawing exercises in quantity |
 | 17 | **Check each exercise as it moves:** position, range, what to avoid | Your sister, in person | In batches of about ten | A patient or your mother is given it |
 | 18 | **Check the anatomy:** muscles, tendons, the inside of the knee | Your sister | After 15, then the woman | Detailed is offered in the app |
-| 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter) | You | Before the knee view goes in | The knee view ships |
+| 19 | **Ask Open Knee's makers** which licence holds (Claude drafts the letter); not needed if we make the knee's ligaments ourselves ([ANATOMY §5](ANATOMY.md)) | You | Before the knee view goes in | The knee view ships |
 | 20 | **New words** in Hindi and Kannada, a package at a time | The native readers | At each package's end | As 6 and 7 |
 | 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
 | 22 | **When patients are reminded:** the usual times | Your sister | With reminders (step 4) | The pilot |
@@ -38,8 +38,7 @@
 | 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
-| 28 | **Ask Z-Anatomy's makers** whether three of their muscles may be used in this app (Claude drafts the letter). Their licence asks that what is made from their shapes is shared on the same terms; a page of theirs, which only one of two readers could open, is said to ask the same of an app's code | You | Now, if the man is approved | Detailed is offered in the app |
-| 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? | You, then your sister | **Now:** the pictures were sent on 23 Dec | Sitting is built on it; her answers before Detailed is offered |
+| 29 | **The bending knee, and the man as he now is:** is the movement right? Is the kneecap better 1.7 cm higher than in the library? Where does the flesh of the outer thigh muscle (vastus lateralis) turn to tendon? With [ANATOMY §4](ANATOMY.md), which lists every change from the library | You, then your sister | When convenient: the figure's anatomy rests while the app is built | Sitting is built on it; her answers before Detailed is offered |
 
 ## Done
 
@@ -47,3 +46,4 @@
 |---|---|---|
 | 22 Dec 2026 | The road's order | Goes ahead, with checks alongside |
 | 22 Dec 2026 | The man standing still, beside the library's own | You said yes; bending one knee is next. *But he lacked eight muscles, found on 23 Dec; the corrected man is item 29* |
+| 23 Dec 2026 | Asking Z-Anatomy's makers (was item 28) | Not needed: nothing of theirs goes into the app ([ANATOMY §3, §5](ANATOMY.md)) |

@@ -136,6 +136,9 @@ Newest last. Reversals are marked.
 | 22 Dec 2026 | **Claude proposes and draws the starting library itself** (owner): the gym's, the mother's, and the relevant physiotherapy; the sister adds hers. The list is in [EXERCISES](EXERCISES.md). |
 | 22 Dec 2026 | **Her patients' pain is recorded every day on the 0 to 10 scale, and the exercises can progress** (the owner's sister, by the owner). The scale replaces the three faces for them; the owner's mother keeps the faces (session). Stand-ins until she gives the details are in [RESEARCH §2](RESEARCH.md): asked once a day, can be skipped; levels moved on by the physiotherapist, never by the app itself. |
 | 22 Dec 2026 | **The figure goes on, a step at a time** (session, from the owner's word to keep building): first only the man, standing still, from the atlas's own shapes. |
+| 23 Dec 2026 | **The figure's anatomy rests; the app goes on** (owner): no more is spent on the man alone than the app needs. He was checked on paper; the corrections in [ANATOMY §7](ANATOMY.md) wait until the figure is taken up again. |
+| 23 Dec 2026 | **Right anatomy comes before the library** (owner): where good sources disagree with it, the figure follows them, and every departure is written in [ANATOMY §4](ANATOMY.md). |
+| 23 Dec 2026 | **Nothing of Z-Anatomy's in the app** (owner asked for a way without permissions; session): BodyParts3D 3.0 has the muscles 4.0 lacks, for credit alone; the rest is made from published anatomy, never traced. This replaces its use set on 16 Dec. |
 
 ### Open
 
