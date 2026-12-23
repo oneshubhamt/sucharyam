@@ -21,7 +21,7 @@ import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
-import { ENGINE, chromiumOnly, goOffline, openAddress } from './engine.ts';
+import { ENGINE, chromiumOnly, goOffline, keptForOffline, openAddress, untilKept } from './engine.ts';
 import { serveVersions } from './versions.ts';
 
 const versions = await serveVersions();
@@ -68,28 +68,6 @@ async function open(context: BrowserContext, hash = ''): Promise<Page> {
   await openAddress(page, `${versions.origin}/${hash}`);
   await started(page);
   return page;
-}
-
-/** Waits until every address is in the app's caches. (`waitForFunction` does not wait for a promise's answer.) */
-async function untilKept(page: Page, addresses: () => Promise<readonly string[]>): Promise<void> {
-  for (let tries = 0; tries < 100; tries += 1) {
-    const wanted = await addresses();
-    const all = await page.evaluate(async (urls) => (await Promise.all(urls.map(async (url) => caches.match(url)))).every((held) => held !== undefined), wanted);
-    if (all && wanted.length > 0) return;
-    await page.waitForTimeout(50);
-  }
-  assert.fail(`Not kept in five seconds: ${(await addresses()).join(', ')}`);
-}
-
-/** Waits until the worker is in charge and has kept what the page fetched before that: a moment after the app shows. */
-async function keptForOffline(page: Page): Promise<void> {
-  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
-  await untilKept(page, async () =>
-    page.evaluate(async () => {
-      await document.fonts.ready;
-      return performance.getEntriesByType('resource').flatMap((entry) => (entry.name.includes('/assets/') ? [entry.name] : []));
-    }),
-  );
 }
 
 /** First run by touch or mouse, then waits until the worker has the app's files. */
