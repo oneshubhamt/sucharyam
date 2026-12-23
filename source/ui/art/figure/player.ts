@@ -198,14 +198,21 @@ export function figureStills(options: FigureOptions): FigurePlayer {
   void ready(options).then((made) => {
     if (closing.signal.aborted) return;
     const pictures = made.showing.stills.map((seconds) => ({ seconds, canvas: el('canvas', { class: 'figure-picture' }) }));
-    const measured = new ResizeObserver(() => {
+    let request = 0;
+    const draw = (): void => {
+      request = 0;
       for (const { seconds, canvas } of pictures) drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, homeOf(made.showing.view), aspect), 'all');
+    };
+    // Drawn on the next frame: a size may not change while sizes are being told.
+    const measured = new ResizeObserver(() => {
+      if (request === 0) request = requestAnimationFrame(draw);
     });
     element.setAttribute('role', 'img');
     element.setAttribute('aria-label', options.description);
     element.replaceChildren(...pictures.map(({ canvas }) => canvas));
     measured.observe(element);
     closing.signal.addEventListener('abort', () => {
+      cancelAnimationFrame(request);
       measured.disconnect();
     });
   }, () => undefined);

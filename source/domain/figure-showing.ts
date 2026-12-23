@@ -1,7 +1,7 @@
 /**
  * An exercise as one of the figure's people does it (PLAN §10): worked out beforehand, with every hand,
  * foot and back on what holds it, so that a phone only has to play it. One module a person and exercise,
- * in `content/figure/showings/`, written by the figure's own tools and never by hand.
+ * in `content/figure/showings/`, written by `npm run figure:movements` and never by hand.
  */
 
 import type { JointId, Side, View } from './figure.ts';

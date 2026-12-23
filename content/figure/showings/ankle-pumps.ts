@@ -1,4 +1,4 @@
-/** Ankle pumps, worked out on each person by the figure's own tools (docs/figure-trial/), never by hand. */
+/** The movement ankle-pumps as each person does it: written by `npm run figure:movements`, never by hand. */
 
 import type { Showings } from '../showings.ts';
 

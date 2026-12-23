@@ -19,7 +19,7 @@ source/
     nutrition/   composition, dishes, targets, intake, coverage, averages, bands
     checks/      the plan-check registry
     training/    today's metrics (agg, target, sug, streak, e1, standards, DOTS, plates, quick log)
-    motion/      the figure's motion: blending poses, planted feet, joint ranges, the camera's path (1.4b-1)
+    motion/      the figure's motion: a person posed, a finished movement played, the furniture's shapes, the camera's path
     search/      food search: spelling and sound keys
     derive/      what each screen shows, worked out from records, facts and the library
   data/          IndexedDB and localStorage: the only code that touches storage; the one write path
@@ -39,10 +39,12 @@ source/
   gallery.ts     the kit gallery's entry, bundled only by the gallery's build, never into the app
 content/         the library: nutrients, foods, dishes, supplements, exercises, plans, reference tables, art
 contracts/       the executable contracts (§2)
-build/           what `npm run` runs: toolchain, typecheck, lint, test, build, check, gallery, stage, launch
+build/           what `npm run` runs: toolchain, typecheck, lint, test, build, check, gallery, stage, launch,
+                 figure:movements
 release.config.ts  the release identity, and the only place it is written (§2)
 tools/           what the build and the tests share: projects, layers, the app and gallery builds, the local server,
-                 budgets, hosting headers, staging, icons
+                 budgets, hosting headers, staging, icons; figure/ settles each written movement on each person
+                 (`npm run figure:movements`)
 tests/           tests of the whole repository: dependency direction, contracts, budgets, build, negative probes,
                  the storage registry; browser/ holds the fake browser for data tests, the site the journeys share,
                  the journeys and the tap timing in Chromium, and the accessibility audit the gallery and the

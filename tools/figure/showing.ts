@@ -1,0 +1,152 @@
+/** Writes a movement down as the app plays it (`domain/figure-showing.ts`). */
+
+import type { Movement } from '../../content/movements/movement.ts';
+import { FINE, MOMENT_SIZE, WHOLE } from '../../source/core/motion/showing.ts';
+import { add, axis, dot, scale, type Turn, type Vec } from '../../source/core/motion/space.ts';
+import type { Cue, FurniturePiece, Showing } from '../../source/domain/figure-showing.ts';
+import { SIDES } from '../../source/domain/figure.ts';
+import { restOf } from './body-points.ts';
+import type { Piece } from './furniture.ts';
+import { skinOf } from './patches.ts';
+import { between, settledAt } from './plan.ts';
+import type { Settled } from './settle.ts';
+import type { Stage } from './stage.ts';
+import { stopAt, type WholeKey } from './timeline.ts';
+
+/** About how many moments a second are written: enough that, played, no point of the body is over 0.2 cm from where it was settled. */
+const RATE = 15;
+
+/** A turn as a quaternion (x, y, z, w), worked out from its largest part, which keeps it exact. */
+function quaternionOf([[a, b, c], [d, e, f], [g, h, i]]: Turn): readonly number[] {
+  const whole = a + e + i;
+  if (whole > 0) {
+    const s = Math.sqrt(whole + 1) * 2;
+    return [(h - f) / s, (c - g) / s, (d - b) / s, s / 4];
+  }
+  if (a > e && a > i) {
+    const s = Math.sqrt(1 + a - e - i) * 2;
+    return [s / 4, (b + d) / s, (c + g) / s, (h - f) / s];
+  }
+  if (e > i) {
+    const s = Math.sqrt(1 + e - a - i) * 2;
+    return [(b + d) / s, s / 4, (f + h) / s, (c - g) / s];
+  }
+  const s = Math.sqrt(1 + i - a - e) * 2;
+  return [(c + g) / s, (f + h) / s, s / 4, (d - b) / s];
+}
+
+/** Every turn of a moment, in the order `core/motion/showing.ts` reads them. */
+const turnsOf = ({ frame: { trunk, legs, arms } }: Settled): readonly Turn[] => [
+  ...(['pelvis', 'waist', 'chest', 'neck', 'head'] as const).map((name) => trunk.turn[name]),
+  ...SIDES.flatMap((side) => (['thigh', 'shank', 'foot'] as const).map((name) => legs[side].turn[name])),
+  ...SIDES.flatMap((side) => (['upperArm', 'forearm', 'hand'] as const).map((name) => arms[side].turn[name])),
+];
+
+const warmthOf = ({ effort }: WholeKey): readonly [most: number, helping: number] => (typeof effort === 'number' ? [effort, effort] : effort);
+
+/** Where what is carried has got to: under the middle of its part of the body, a little ahead. */
+function carriedTo({ person, fitted: { carried } }: Stage, { frame, small }: Settled): readonly [x: number, z: number] {
+  if (carried === undefined) return [0, 0];
+  const points = skinOf(person).points(frame, carried.under, small);
+  const [x, , z] = scale(points.reduce(add), 1 / points.length);
+  return [x, z + 5];
+}
+
+/** A track's moments, `count` of them, number by number: each as its change from the moment before, which packs small. */
+function trackOf(stage: Stage, count: number): string {
+  const { timeline } = stage.plan;
+  let was: readonly (readonly number[])[] = [];
+  const moments = Array.from({ length: count }, (_, index) => {
+    const seconds = (index * timeline.seconds) / count;
+    const settled = settledAt(stage.plan, seconds);
+    const { frame, small } = settled;
+    // A turn can be written two ways; the one nearer the moment before leaves the smaller change.
+    was = turnsOf(settled).map((turn, which) => {
+      const now = quaternionOf(turn);
+      const near = (was[which] ?? now).reduce((sum, value, part) => sum + value * (now[part] ?? 0), 0);
+      return near < 0 ? now.map((value) => -value) : now;
+    });
+    return [
+      ...was.flat().map((value) => value * WHOLE),
+      ...frame.trunk.at.pelvis.map((value) => value * FINE),
+      ...SIDES.map((side) => (small.grip[side] * WHOLE) / 2),
+      ...SIDES.map((side) => small.toes[side] * FINE),
+      ...([0, 1] as const).map((which) => between(timeline, seconds, (key) => warmthOf(key)[which]) * WHOLE),
+      ...carriedTo(stage, settled).map((value) => value * FINE),
+    ].map(Math.round);
+  });
+  if (moments.some((moment) => moment.length !== MOMENT_SIZE || moment.some((value) => Math.abs(value) > 32767))) throw new Error('A moment does not fit in the track.');
+  return Array.from({ length: MOMENT_SIZE }, (_, which) => moments.map((moment, index) => (moment[which] ?? 0) - (moments[index - 1]?.[which] ?? 0)))
+    .flat()
+    .join(' ');
+}
+
+/** Of these points only the outermost, for a picture of them all from any side: the furthest each of many ways. */
+function outermost(points: readonly Vec[]): readonly Vec[] {
+  const found = new Set<Vec>();
+  for (let step = 0; step < 48; step += 1) {
+    const turn = (step * Math.PI) / 24;
+    for (const up of [-0.9, -0.5, 0, 0.5, 0.9]) {
+      const level = Math.sqrt(1 - up * up);
+      const way: Vec = [Math.cos(turn) * level, up, Math.sin(turn) * level];
+      let [furthest, most]: [Vec | undefined, number] = [undefined, -Infinity];
+      for (const point of points) {
+        // A hair's breadth further is not worth another point.
+        if (dot(point, way) > most + 0.05) [furthest, most] = [point, dot(point, way)];
+      }
+      if (furthest !== undefined) found.add(furthest);
+    }
+  }
+  return [...found];
+}
+
+const EDGES = ['palm', 'arm', 'heel', 'ball', 'sole', 'knee.front', 'thigh.front', 'shoulder.side'] as const;
+/** The outside of the body at every key pose. */
+function boundsOf({ person, plan }: Stage): readonly Vec[] {
+  const skin = skinOf(person);
+  const points = plan.timeline.stops.flatMap(({ from }) => {
+    const { frame, small } = settledAt(plan, from);
+    const { at, turn } = frame.trunk;
+    const patches = [...(['head.back', 'head.left', 'head.right', 'blades', 'seat'] as const), ...SIDES.flatMap((side) => EDGES.map((edge) => `${side}.${edge}` as const))];
+    return [at.skull, ...patches.flatMap((patch) => skin.points(frame, patch, small)), add(at.skull, scale(axis(turn.head, 1), person.body.head))];
+  });
+  return outermost(points);
+}
+
+/** An arrow shows on the way to its key pose; one that stays, through the hold too. */
+function cueOf({ plan: { timeline }, movement: { keys } }: Stage, { to: name, at, from, way, stays, near }: Movement['arrows'][number]): Cue {
+  const index = keys.findIndex((key) => key.name === name);
+  const to = stopAt(timeline, index);
+  const reached = index === 0 ? timeline.seconds : to.from;
+  return { at, from, way, during: [stopAt(timeline, index - 1).until, reached], ...(stays && { until: to.until }), ...(near && { near }) };
+}
+
+/** A long top ends at the hip on a body that stays sitting or lying, where it would otherwise ride up or spread. */
+function hemOf({ person, movement: { furniture, keys } }: Stage): number | null {
+  if (furniture.is === 'counter' || keys.some(({ seated = 1 }) => seated < 1)) return null;
+  return restOf(person, 'left.thigh').at[1] + (furniture.is === 'chair' ? 2 : -1);
+}
+
+const drawn = ({ shape, light, dark, line, faces }: Piece): FurniturePiece => ({ shape, light, ...(dark !== undefined && { dark }), ...(line !== undefined && { line }), ...(faces && { faces }) });
+
+export function showingOf(stage: Stage): Showing {
+  const { movement, plan: { timeline }, fitted } = stage;
+  const { works, view, turns, nearer, arrows, stills, keys } = movement;
+  const count = Math.round(timeline.seconds * RATE);
+  return {
+    seconds: timeline.seconds,
+    rate: count / timeline.seconds,
+    track: trackOf(stage, count),
+    works,
+    view,
+    ...(turns && { turns }),
+    ...(nearer && { nearer }),
+    cues: arrows.map((arrow) => cueOf(stage, arrow)),
+    // A moment inside the hold.
+    stills: stills.map((name) => stopAt(timeline, keys.findIndex((key) => key.name === name)).from + 0.01),
+    furniture: [...fitted.pieces.map(drawn), ...(fitted.carried ? [{ ...drawn(fitted.carried.piece), carried: true as const }] : [])],
+    shades: fitted.shades,
+    bounds: boundsOf(stage),
+    hem: hemOf(stage),
+  };
+}

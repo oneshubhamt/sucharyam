@@ -1,0 +1,163 @@
+/**
+ * How a movement is written (PLAN §10): by hand, once, for everybody. Key poses say what the joints do;
+ * contacts say what of the body rests on what, because how high the hips are above a mattress depends on the
+ * flesh between them. The figure's tools (`tools/figure/`) then settle each person on what holds them, and
+ * write the finished movement to `content/figure/showings/`, which is all the app reads.
+ *
+ * The working leg is written as the right one, or the left where that one is on top.
+ */
+
+import type { Freedom, Nearer } from '../../source/domain/figure-showing.ts';
+import type { JointId, LimbAngle, MiddleAngle, Side, View } from '../../source/domain/figure.ts';
+
+type Point = readonly [number, number, number];
+
+export type AngleId = MiddleAngle | `${Side}.${LimbAngle}`;
+
+/** A pose as it is written: only what differs from standing, `both` sides first, then a side by itself. */
+export interface PoseSpec {
+  readonly middle?: Readonly<Partial<Record<MiddleAngle, number>>>;
+  readonly both?: Readonly<Partial<Record<LimbAngle, number>>>;
+  readonly left?: Readonly<Partial<Record<LimbAngle, number>>>;
+  readonly right?: Readonly<Partial<Record<LimbAngle, number>>>;
+}
+
+/** What stands about the person, fitted to each body by the tools. */
+export type Furniture =
+  /** A bed and a pillow; a rolled towel under a knee, or a cloth that slides with a heel. */
+  | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side'; readonly towelUnder?: Side; readonly clothUnder?: Side }
+  /** A chair with arm rests; `raised` by a folded blanket for standing up, with a wall behind it. */
+  | { readonly is: 'chair'; readonly raised?: true }
+  | { readonly is: 'counter' };
+
+/** What can hold a part of the body. */
+export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter';
+
+/** The parts of the body's surface that are laid on things. */
+export type LimbPatch =
+  | 'buttock'
+  | 'thigh.back'
+  | 'thigh.front'
+  | 'knee.back'
+  | 'knee.front'
+  | 'knee.side'
+  | 'calf'
+  | 'ankle.side'
+  | 'heel'
+  | 'sole'
+  | 'ball'
+  | 'hip.side'
+  | 'shoulder.side'
+  | 'arm'
+  | 'elbow'
+  | 'forearm'
+  | 'hand.heel'
+  | 'knuckles'
+  | 'fingers'
+  | 'palm';
+export type Patch = 'head.back' | 'head.left' | 'head.right' | 'blades' | 'seat' | `${Side}.${LimbPatch}`;
+
+/** Lets some of the body down on what holds it, until its lowest point is `sink` centimetres in. */
+interface Laid {
+  readonly on: SupportId;
+  readonly by: readonly Patch[];
+  readonly sink: number;
+}
+/** A hand's directions are seen from above, for the left hand; the right is its mirror image. */
+type Way = Point;
+
+/**
+ * One thing that holds the body. Each changes one thing until the body meets what holds it. They are done in
+ * the order written: first those that move the whole body or turn a joint, then the feet and hands, closed
+ * on to their places by `plant`, `arm` and `hand`.
+ */
+export type Contact =
+  /** The whole body moves up or down. */
+  | ({ readonly do: 'drop' } & Laid)
+  /** A seated body goes down until the buttocks touch, as far as the key pose is `seated`; the thighs, `also`, go no deeper than `most`. */
+  | ({ readonly do: 'sit'; readonly also: readonly Patch[]; readonly most: number } & Laid)
+  /** One joint turns: until it touches, or only as far as keeps it above. */
+  | ({ readonly do: 'turn'; readonly angle: AngleId; readonly until: 'touches' | 'is above' } & Laid)
+  /** One joint pushes a limb into what it lies on, as hard as the key pose says. */
+  | ({ readonly do: 'press'; readonly angle: AngleId } & Laid)
+  /** A straight leg lies down by its heel; the knee bends a little if the calf would go deeper than `most`, unless the pose `keepsKnee`. */
+  | { readonly do: 'leg'; readonly side: Side; readonly on: SupportId; readonly sink: number; readonly most: number; readonly keepsKnee?: true }
+  /** The whole body slides along so that this part stays where it was in the first key pose. */
+  | { readonly do: 'stay'; readonly by: Patch }
+  /** The whole body goes with its feet, which stay where they stood in the first key pose. */
+  | { readonly do: 'feet' }
+  /** The toes stay flat while the heel lifts. */
+  | { readonly do: 'toes'; readonly side: Side }
+  /** A foot stays flat where it stood in the first key pose: hip, knee and ankle close on to it. One that `lifts` leaves as far as the key pose's `legDown` says. */
+  | { readonly do: 'plant'; readonly side: Side; readonly on: SupportId; readonly lifts?: true }
+  /** A whole arm lies down, elbow first, then the flat hand; the upper arm and the forearm point these ways. */
+  | { readonly do: 'arm'; readonly side: Side; readonly on: SupportId; readonly upper: Way; readonly fore: Way; readonly palm: 'down' | 'up'; readonly sink: number }
+  /**
+   * A flat hand is laid on a rail made for it, or on a surface `reach` from the shoulder, in lengths of the arm.
+   * `swing` is where the elbow points round the line from shoulder to hand: 0 straight out to the side, 90 up.
+   */
+  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId; readonly reach?: Way; readonly fingers: Way; readonly swing: number };
+
+/** One key pose of a movement. */
+export interface KeyPose<Key extends string = string> {
+  /** What the body is doing here: `seated`, `standing`. */
+  readonly name: Key;
+  readonly pose: PoseSpec;
+  /** Seconds to reach it from the pose before; for the first, from the last. */
+  readonly travel: number;
+  /** Seconds it is held. 0 passes through it without stopping. */
+  readonly hold: number;
+  /** How hard the muscles work, 0 to 1: all of them, or those that work hardest and those that help. */
+  readonly effort: number | readonly [number, number];
+  /** How far (0 to 1) the hands are on what they hold, the weight is on the seat, and a leg that lifts is down: 1 unless given. */
+  readonly hands?: number;
+  readonly seated?: number;
+  readonly legDown?: number;
+  /** How hard (0 to 1) a limb is pressed down. */
+  readonly press?: number;
+  /** The upper back lies as in the first key pose, so that the neck need not bend when the hips lift. */
+  readonly backAsFirst?: true;
+  /** The hip is bent, on each body, by as much as lifts this part so many centimetres from where it lay. */
+  readonly lifts?: { readonly side: Side; readonly by: Patch; readonly up: number };
+}
+
+/** An arrow beside a part that moves, on the way to a key pose; or `stays` through its hold too. */
+interface Arrow<Key extends string> {
+  readonly to: Key;
+  readonly at: JointId;
+  /** Where it starts, from that joint, and where it points. */
+  readonly from: Point;
+  readonly way: Point;
+  readonly stays?: true;
+  /** Drawn on the nearer picture. */
+  readonly near?: true;
+}
+
+/** The parts of either side that can bear weight. */
+export type SidePart = 'buttock' | 'thigh' | 'calf' | 'heel' | 'ball' | 'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'forearm' | 'hand' | 'hand.heel' | 'fingers';
+export type BearingPart = 'head' | 'upper back' | `${Side}.${SidePart}`;
+/** A part of the body that bears weight, checked on every person: it rests all through, but where it is `lifted`. */
+export interface Bearing<Key extends string = string> {
+  readonly part: BearingPart;
+  readonly on: SupportId;
+  readonly lifted?: readonly Key[];
+}
+
+export interface Movement<Key extends string = string> {
+  readonly furniture: Furniture;
+  /** After the last key pose the movement returns to the first. */
+  readonly keys: readonly KeyPose<Key>[];
+  readonly contacts: readonly Contact[];
+  readonly bears: readonly Bearing<NoInfer<Key>>[];
+  /** The legs whose muscles warm. */
+  readonly works: readonly Side[];
+  readonly view: View;
+  readonly turns?: Freedom;
+  readonly nearer?: Nearer;
+  readonly arrows: readonly Arrow<NoInfer<Key>>[];
+  /** The key poses that explain the movement as still pictures, in order (reduced motion, thumbnails). */
+  readonly stills: readonly NoInfer<Key>[];
+}
+
+/** Lets the compiler hold every key pose that is named to those that are written. */
+export const movement = <const Key extends string>(written: Movement<Key>): Movement<Key> => written;

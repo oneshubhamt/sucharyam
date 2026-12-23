@@ -51,6 +51,7 @@ npm run test:safari # The browser journeys again, in Safari's engine (needs: npx
 npm run build       # The new app into dist/ (never committed)
 npm run stage       # A release for Firebase, into dist/firebase/ (needs everything committed, and the network); deploys nothing. "-- study" for the study's address
 npm run words       # What the Hindi and Kannada lines still need (docs/LANGUAGE.md)
+npm run figure:movements  # Works out the figure's movements on each person again after content/movements/ changes ("-- bridge" for one)
 npm run launch      # The staged app on this computer, with the hosting's headers
 npm run icons       # Draws the icon files again after source/icons/app-icon.svg changes
 npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally

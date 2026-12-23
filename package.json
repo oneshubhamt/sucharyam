@@ -32,6 +32,7 @@
     "stage": "node build/stage-firebase.mts",
     "launch": "node build/launch.mts",
     "words": "node build/words.mts",
+    "figure:movements": "node build/figure-movements.mts",
     "legacy:build": "node legacy/build/build.mjs",
     "legacy:verify": "node legacy/build/verify.mjs",
     "legacy:test": "node legacy/tests/smoke.cjs && node --test legacy/tests/core.test.mjs"

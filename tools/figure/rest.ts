@@ -1,0 +1,145 @@
+/**
+ * The resting check: does the figure lie, sit and lean on things as a person does, and are its limbs seen
+ * whole? It asks the finished surfaces themselves, not the contacts the movement was settled by. Each
+ * question answers with what breaks a limit (`limits.ts`), in words.
+ */
+
+import type { Bearing } from '../../content/movements/movement.ts';
+import type { Person, PosedPerson } from '../../source/core/motion/person.ts';
+import { jointAt } from '../../source/core/motion/skeleton.ts';
+import { NONE, add, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
+import type { Shape } from '../../source/domain/figure-showing.ts';
+import { SIDES } from '../../source/domain/figure.ts';
+import { bodyPoints, type BodyPoint } from './body-points.ts';
+import type { Piece } from './furniture.ts';
+import { insideOf, type Triangle } from './inside.ts';
+import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
+import { bareArms, bearingPart } from './parts.ts';
+import { moments, posedAt, type Stage } from './stage.ts';
+import { clearance, supportOf } from './supports.ts';
+import { stopAt, whereAt } from './timeline.ts';
+import { ringAt, widthsAt, widthsOf } from './widths.ts';
+
+/** Every part that bears weight meets what holds it: never off it while it is down, nor deep in it where a pose is held. */
+export function restFaults(stage: Stage, count: number): Faults {
+  const { person, movement, fitted, plan: { timeline } } = stage;
+  const bearings = movement.bears.map((bearing) => ({ ...bearing, points: bearingPart(person, bearing.part), top: supportOf(fitted.supports, bearing.on).top }));
+  /** How far each part that is down at these key poses is above what holds it. */
+  const gaps = (posed: PosedPerson, keys: readonly number[]): readonly { readonly part: Bearing['part']; readonly on: Bearing['on']; readonly gap: number }[] =>
+    bearings
+      .filter(({ lifted = [] }) => !keys.some((key) => lifted.includes(stopAt(timeline, key).name)))
+      .map(({ part, on, points, top }) => ({ part, on, gap: clearance(points.map(({ of, index }) => posed.point(of, index)), top) }));
+  const floats = (posed: PosedPerson, keys: readonly number[], when: string): Faults =>
+    gaps(posed, keys).filter(({ gap }) => gap > LIMITS.off).map(({ part, on, gap }) => `${part} is ${cm(gap)} off the ${on}, ${when}`);
+  const sinks = (posed: PosedPerson, key: number, when: string): Faults =>
+    gaps(posed, [key])
+      .filter(({ part, gap }) => -gap > LIMITS.in + (part.endsWith('calf') ? LIMITS.trouser : 0))
+      .map(({ part, on, gap }) => `${part} is ${cm(-gap)} in the ${on}, ${when}`);
+  const held = timeline.stops.flatMap(({ from, name }, key) => {
+    const posed = posedAt(stage, from);
+    return [...floats(posed, [key], name), ...sinks(posed, key, name)];
+  });
+  const passing = moments(stage, count).flatMap((seconds) => {
+    const { from, gone } = whereAt(timeline, seconds);
+    return floats(posedAt(stage, seconds), gone === 0 ? [from] : [from, from + 1], inSeconds(seconds));
+  });
+  return [...held, ...passing];
+}
+
+const armsShare = ({ carriedBy }: BodyPoint): number => [...carriedBy].reduce((sum, [segment, share]) => sum + (/upperArm|forearm|hand/u.test(segment) ? share : 0), 0);
+/** The body and its clothes without the arms, as triangles. */
+function withoutArms(person: Person): readonly (readonly [BodyPoint, BodyPoint, BodyPoint])[] {
+  const points = bodyPoints(person).filter((point) => armsShare(point) < 0.35);
+  return [...new Set(points.map(({ of }) => of))].flatMap((part) => {
+    const { triangles } = part;
+    const others = new Map(points.filter(({ of }) => of === part).map((point) => [point.index, point]));
+    const corner = (at: number): BodyPoint | undefined => others.get(triangles[at] ?? -1);
+    return Array.from({ length: triangles.length / 3 }, (_, index) => index * 3).flatMap((at) => {
+      const [a, b, c] = [corner(at), corner(at + 1), corner(at + 2)];
+      return a === undefined || b === undefined || c === undefined ? [] : [[a, b, c] as const];
+    });
+  });
+}
+
+/** How thick a pillow is on the way (0 to 1) from its middle to an edge. */
+const plump = (part: number): number => Math.sqrt(Math.max(0, 1 - part ** 4));
+/** Whether a point is in a thing: its rounded edges and a pillow's dent are too slight to matter here. */
+function isIn(shape: Shape, point: Vec): boolean {
+  if (shape.is === 'rod') {
+    const line = subtract(shape.to, shape.from);
+    const part = dot(subtract(point, shape.from), line) / dot(line, line);
+    return part >= 0 && part <= 1 && length(subtract(point, mixVec(shape.from, shape.to, part))) < mix(shape.radius, shape.end, part);
+  }
+  const from = subtract(point, shape.at);
+  const [x, y, z] = [Math.abs(from[0]), Math.abs(from[1]), Math.abs(from[2])];
+  if (shape.is === 'roll' || shape.is === 'spiral') return x < shape.half && Math.hypot(y, z) < shape.radius;
+  if (shape.is === 'box') return x < shape.size[0] / 2 && y < shape.size[1] / 2 && z < shape.size[2] / 2;
+  return y < shape.half[1] * plump(x / shape.half[0]) * plump(z / shape.half[2]);
+}
+/** Deep enough in it to count. */
+const isDeepIn = ({ shape, soft }: Piece, point: Vec): boolean => isIn(shape, point) && isIn(shape, add(point, [0, soft === true ? LIMITS.soft : LIMITS.hard, 0]));
+
+/** The arms are seen whole: not inside the body, its clothes, or a thing. */
+export function buriedFaults(stage: Stage, count: number): Faults {
+  const { person, fitted } = stage;
+  // Seams and handles, drawn bare, hold nothing.
+  const things = fitted.pieces.filter(({ line }) => line !== undefined);
+  const body = withoutArms(person);
+  const bodyCorners = [...new Set(body.flat())];
+  // Every other point is plenty.
+  const arms = bareArms(person).map(([name, points]) => ({ name, points: points.filter((_, index) => index % 2 === 0) }));
+  const skin = arms.flatMap(({ points }) => points);
+  return moments(stage, count).flatMap((seconds) => {
+    const posed = posedAt(stage, seconds);
+    const now = new Map(bodyCorners.map((point) => [point, posed.point(point.of, point.index)]));
+    const at = (point: BodyPoint): Vec => now.get(point) ?? NONE;
+    const surface = body.map(([a, b, c]): Triangle => [at(a), at(b), at(c)]);
+    const { pelvis, neck } = posed.frame.trunk.at;
+    const spine = unit(subtract(neck, pelvis));
+    /** A little further out from the spine: the shirt gives by so much. */
+    const pressed = (point: Vec): Vec => {
+      const from = subtract(point, pelvis);
+      return add(point, scale(unit(subtract(from, scale(spine, dot(from, spine)))), LIMITS.shirt));
+    };
+    const skinAt = skin.map(({ of, index }) => posed.point(of, index));
+    const inside = [
+      { what: 'the body or its clothes', is: insideOf(surface, skinAt.map(pressed)) },
+      { what: 'a thing', is: skinAt.map((point) => things.some((thing) => isDeepIn(thing, point))) },
+    ].map(({ what, is }) => ({ what, points: new Set(skin.filter((_, index) => is[index] === true)) }));
+    return arms.flatMap(({ name, points }) =>
+      inside.flatMap(({ what, points: hidden }) => {
+        const share = points.filter((point) => hidden.has(point)).length / points.length;
+        return share > LIMITS.buried ? [`${(share * 100).toFixed(0)}% of the ${name} is in ${what}, ${inSeconds(seconds)}`] : [];
+      }),
+    );
+  });
+}
+
+/** Where the limbs' widths are watched: each segment, the joints it runs between, and how far along it. */
+const RINGS = [
+  ['upperArm', 'shoulder', 'elbow', [0.45, 0.6, 0.75]],
+  ['forearm', 'elbow', 'wrist', [0.2, 0.35, 0.5, 0.7, 0.88, 0.95]],
+  ['thigh', 'hip', 'knee', [0.4, 0.6, 0.8]],
+  ['shank', 'knee', 'ankle', [0.25, 0.45, 0.7]],
+] as const;
+
+/** No limb is pinched thin or swollen by the way it is bent and turned. */
+export function widthFaults(stage: Stage, count: number): Faults {
+  const { person } = stage;
+  const rings = SIDES.flatMap((side) =>
+    RINGS.flatMap(([name, from, to, places]) =>
+      places.map((along) => {
+        const segment = `${side}.${name}` as const;
+        return { segment, along, from: `${side}.${from}` as const, to: `${side}.${to}` as const, points: ringAt(person, segment, along), was: widthsAt(person, segment, along) };
+      }),
+    ),
+  );
+  return moments(stage, count).flatMap((seconds) => {
+    const posed = posedAt(stage, seconds);
+    return rings.flatMap(({ segment, along, from, to, points, was }) => {
+      const now = widthsOf(points.map(({ of, index }) => posed.point(of, index)), subtract(jointAt(posed.frame, to), jointAt(posed.frame, from)));
+      const change = Math.max(Math.abs(now[0] / was[0] - 1), Math.abs(now[1] / was[1] - 1));
+      return change <= (along === 0.95 ? LIMITS.wrist : LIMITS.width) ? [] : [`${segment} at ${String(along)} is ${(change * 100).toFixed(0)}% wider or thinner than at rest, ${inSeconds(seconds)}`];
+    });
+  });
+}

@@ -15,8 +15,9 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **A tr
 | Folder | What |
 |---|---|
 | `bodies/` | The four people's bodies, faces and clothes: healthy proportions, closer sleeves, straight trousers. `NOTES.md` says what changed and what is still a little wrong |
+| `glow/` | Where the clothes glow, taken from the flesh of the man's own muscles (BodyParts3D). `GLOW.md` says how, what was held back on purpose, and what is still wrong |
 | `one/` | The ten movements, written as key poses, and what settles each body on what holds it, with its checks: gaps, sinking, joint speed, and weight over the feet. Read `NOTES.md` first |
-| `bake/` | `pack-app.mts` writes the people, and `bake.mts` the movements, into `content/figure/`. **Both must come from the same `ship/`:** `tests/exercises.test.ts` fails when they do not |
+| `bake/` | `pack-app.mts` writes the people into `content/figure/`. What wrote the movements, and the movements in `one/`, are now `content/movements/` and `tools/figure/` (`npm run figure:movements`). **After new people, run that too:** `tools/figure/write.test.ts` fails until it is |
 
 `man.tar.gz` holds the man standing as he is now (23 Dec 2026), all of him from BodyParts3D 4.0 and 3.0 or made by us; `check.py` fails on anything from elsewhere. Read `OWN.md` first: what was changed and why, and the first job for next time. It replaces the first standing man, which borrowed three shapes from Z-Anatomy.
 

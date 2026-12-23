@@ -1,0 +1,124 @@
+/** The things an exercise uses, as the app draws them: neutral, and paler than the person, every edge rounded. */
+
+import type { Vec } from '../../source/core/motion/space.ts';
+import type { FurniturePiece, Shape } from '../../source/domain/figure-showing.ts';
+
+/** A piece, and whether it gives: an arm may lie a little way in a mattress, not in a table. */
+export interface Piece extends Omit<FurniturePiece, 'carried'> {
+  readonly soft?: true;
+}
+
+const LINE = '#94867a';
+const WOOD = { light: '#d9c9b1', line: LINE } as const;
+const DARK_WOOD = { light: '#cbb89d', line: LINE } as const;
+const SEAT = { light: '#e3d9ca', line: LINE } as const;
+
+const box = (at: Vec, size: Vec, round: number): Shape => ({ is: 'box', at, size, round });
+const rod = (from: Vec, to: Vec, radius: number, end = radius): Shape => ({ is: 'rod', from, to, radius, end });
+const ENDS = [-1, 1] as const;
+
+/** An arm rest: half its width, and its thickness. */
+export const ARM_REST = { half: 4.2, thick: 3.4 } as const;
+
+export interface ChairSize {
+  /** The front edge of the seat (z), how high it is, and how wide and deep. */
+  readonly front: number;
+  readonly seat: number;
+  readonly wide: number;
+  readonly deep: number;
+  /** How far out the middle of each arm rest is, and how high its top. */
+  readonly restOut: number;
+  readonly restHigh: number;
+}
+/** How far behind the seat the top of a chair's back leans. */
+export const BACK_LEANS = 5;
+
+/** A firm chair with a back and arm rests, facing forward. */
+export function chair({ front, seat, wide, deep, restOut, restHigh }: ChairSize): readonly Piece[] {
+  const half = wide / 2;
+  const behind = (by: number): number => front - by;
+  const top = seat + 45;
+  const leg = (x: number, foot: number, high: number, head = foot): Piece => ({ shape: rod([x, 0, behind(foot)], [x, high, behind(head)], 1.6, 1.9), ...WOOD });
+  const slat = (high: number, back: number, size: Vec, round: number): Piece => ({ shape: box([0, high, behind(deep + back)], size, round), ...WOOD });
+  return [
+    ...ENDS.map((x): Piece => ({ shape: box([x * restOut, restHigh - ARM_REST.thick / 2, behind(deep / 2 + 1)], [ARM_REST.half * 2, ARM_REST.thick, deep + 6], 1.6), ...SEAT })),
+    ...ENDS.map((x) => leg(x * (half - 3), 4, restHigh - ARM_REST.thick + 0.8)),
+    ...ENDS.map((x) => leg(x * (half - 3), deep - 1, top - 3, deep + BACK_LEANS)),
+    { shape: box([0, seat - 5.5, behind(deep / 2)], [wide - 4, 5, deep - 5], 1.2), ...WOOD },
+    ...ENDS.map((x): Piece => ({ shape: rod([x * (half - 4), seat * 0.38, behind(5)], [x * (half - 4), seat * 0.38, behind(deep - 2)], 1.1), ...WOOD })),
+    { shape: box([0, seat - 1.8, behind(deep / 2)], [wide, 4.4, deep], 2), ...SEAT },
+    slat(top, BACK_LEANS, [wide + 1, 6.5, 3], 1.4),
+    slat(seat + 26, 2.8, [wide - 7, 4.5, 2], 0.9),
+    slat(seat + 13, 1.4, [wide - 7, 4.5, 2], 0.9),
+  ];
+}
+
+/** A blanket folded in three on a seat; `at` is the middle of its top. */
+export const blanket = (at: Vec, halfWide: number, thick: number, halfDeep: number): readonly Piece[] =>
+  // Each fold lies a little differently: how far it is set in at the sides, at the front and back, and along.
+  ([[0, 0, 0], [0.8, 0.9, -0.6], [0.4, 0.3, 0.3]] as const).map(([side, end, along], fold) => ({
+    shape: box([at[0], at[1] - thick + (thick / 3) * (fold + 0.5), at[2] + along], [(halfWide - side) * 2, (thick / 3) * 1.06, (halfDeep - end) * 2], (thick / 3) * 0.52),
+    light: '#b9a7a0',
+    line: LINE,
+    soft: true,
+  }));
+
+/** A wall and its skirting, seen only from the side the person is on. */
+export const wall = (z: number): readonly Piece[] => [
+  { shape: box([0, 74, z - 1.5], [120, 148, 3], 0.4), light: '#e9e2d6', dark: '#e4dccf', line: '#d8cfc1', faces: [0, 0, 1] },
+  { shape: box([0, 4, z + 0.4], [120, 8, 1.2], 0.3), light: '#ddd4c6', dark: '#d8cebf', line: '#d0c6b7', faces: [0, 0, 1] },
+];
+
+/** A firm bed, its head behind (or, `sideways`, to the right); `middle` is the middle of its top, `long` and `wide` its size. */
+export function bed([x, top, z]: Vec, long: number, wide: number, sideways: boolean): readonly Piece[] {
+  const lengthwise = (along: number, y: number, across: number): Vec => (sideways ? [along, y, across] : [across, y, along]);
+  const place = (along: number, y: number, across: number): Vec => {
+    const [dx, , dz] = lengthwise(along, y, across);
+    return [x + dx, y, z + dz];
+  };
+  const thick = 14;
+  const leg = (end: number, side: number): Piece => {
+    const [along, across] = [end * (long / 2 - 7), side * (wide / 2 - 6)];
+    return { shape: rod(place(along, 0, across), place(along, top - thick - 5, across), 2.4, 2.8), ...DARK_WOOD };
+  };
+  return [
+    ...ENDS.flatMap((end) => ENDS.map((side) => leg(end, side))),
+    { shape: box(place(0, top - thick - 4, 0), lengthwise(long + 2, 7, wide + 1), 1.8), ...DARK_WOOD },
+    { shape: box(place(-(long / 2 + 2.4), top - 8, 0), lengthwise(3.6, 54, wide + 1), 1.7), ...DARK_WOOD },
+    { shape: box(place(0, top - thick / 2, 0), lengthwise(long, thick, wide), 4.5), light: '#c3cec4', line: '#8b998f', soft: true },
+  ];
+}
+
+/** A plump pillow, dented where the head lies, and the stitched line that shows it is a pillow from above too. */
+export const pillow = (at: Vec, half: Vec, dent: Extract<Shape, { is: 'pillow' }>['dent']): readonly Piece[] => [
+  { shape: { is: 'pillow', at, half, dent }, light: '#f4f0e8', line: LINE, soft: true },
+  { shape: { is: 'seam', at, half }, light: '#c9bfae' },
+];
+
+/** A towel rolled up across the bed, its spiral showing at each end. */
+export const towel = (at: Vec, half: number, radius: number): readonly Piece[] => [
+  { shape: { is: 'roll', at, half, radius }, light: '#b79bab', line: '#75606c', soft: true },
+  ...ENDS.map((end): Piece => ({ shape: { is: 'spiral', at, half, radius, end }, light: '#8d7381' })),
+];
+
+/** A smooth cloth, to slide under a heel. */
+export const cloth = (at: Vec): Piece => ({ shape: box(at, [24, 0.9, 26], 0.44), light: '#b7c4d6', line: '#7f8da0' });
+
+/** A kitchen counter the person faces, its front edge at `front`. */
+export function counter(front: number, top: number): readonly Piece[] {
+  const [wide, deep] = [124, 48];
+  const door = (side: -1 | 1): readonly Piece[] => {
+    const x = side * (wide / 4 - 0.5);
+    const handle = x - side * (wide / 4 - 6);
+    return [
+      { shape: box([x, top / 2 + 1, front + 3.2], [wide / 2 - 5, top - 20, 1.4], 0.6), light: '#e0d6c6', line: '#b9ab99' },
+      { shape: rod([handle, top - 26, front + 1.7], [handle, top - 14, front + 1.7], 0.7), light: '#a4968a' },
+    ];
+  };
+  return [
+    { shape: box([0, (top - 4) / 2 + 3.5, front + deep / 2 + 3], [wide - 4, top - 11, deep - 4], 1), light: '#d8cdbb', line: LINE },
+    { shape: box([0, 4, front + deep / 2 + 7], [wide - 8, 8, deep - 10], 0.5), light: '#b7aa98', line: LINE },
+    ...ENDS.flatMap(door),
+    { shape: box([0, top - 2, front + deep / 2], [wide, 4, deep + 2], 1.4), light: '#c3b49c', line: LINE },
+  ];
+}

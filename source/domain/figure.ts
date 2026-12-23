@@ -1,7 +1,6 @@
 /**
- * The figure's vocabulary (PLAN §10, "The figure"): the joints every body shares, the angles a pose sets
- * at them, a body's proportions and the camera. A pose is a set of joint angles, so one movement can be
- * worked out for every body.
+ * The figure's vocabulary (PLAN §10, "The figure"): the joints every body shares, the angles at them, a
+ * body's proportions and the camera.
  *
  * Space: x to the figure's own left, y up, z forward. Lengths are centimetres, angles degrees. With every
  * angle at 0 the figure stands upright, arms by its sides, palms in.
@@ -9,10 +8,6 @@
 
 export const SIDES = ['left', 'right'] as const;
 export type Side = (typeof SIDES)[number];
-
-/** The named joints, each side of a pair by itself where the skeleton is worked out. */
-export const JOINT_NAMES = ['neck', 'shoulder', 'elbow', 'wrist', 'spine', 'hip', 'knee', 'ankle'] as const;
-export type JointName = (typeof JOINT_NAMES)[number];
 
 /** One joint of the figure: the head, or a limb's joint on its side. */
 export type JointId = 'head' | `${Side}.${'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'wrist'}`;
@@ -54,43 +49,11 @@ export const LIMB_ANGLES = [
 export type LimbAngle = (typeof LIMB_ANGLES)[number];
 
 export type JointAngle = MiddleAngle | LimbAngle;
-export type AngleId = MiddleAngle | `${Side}.${LimbAngle}`;
-
-/** Every angle of the figure, worked out in full. */
-export type Pose = Readonly<Record<AngleId, number>>;
-
-/** A pose as it is written: only what differs from standing, `both` sides first, then a side by itself. */
-export interface PoseSpec {
-  readonly middle?: Readonly<Partial<Record<MiddleAngle, number>>>;
-  readonly both?: Readonly<Partial<Record<LimbAngle, number>>>;
-  readonly left?: Readonly<Partial<Record<LimbAngle, number>>>;
-  readonly right?: Readonly<Partial<Record<LimbAngle, number>>>;
-}
-
-/** One key pose of a movement. */
-export interface KeyPose {
-  /** What the body is doing here, for whoever reads the data: `seated`, `standing`. */
-  readonly name: string;
-  readonly pose: PoseSpec;
-  /** Seconds to reach it from the pose before; for the first, from the last. */
-  readonly travel: number;
-  /** Seconds it is held. 0 passes through it without stopping. */
-  readonly hold: number;
-}
 
 /** Where the camera stands: round the figure (0 in front, 90 at its left side) and how far above level. */
 export interface View {
   readonly yaw: number;
   readonly pitch: number;
-}
-
-/** A movement as it is written, before the figure's tools settle each body on what holds it. */
-export interface Motion {
-  /** The key poses; after the last the movement returns to the first. */
-  readonly keys: readonly KeyPose[];
-  readonly view: View;
-  /** The key poses that explain the movement as still pictures, in order (reduced motion, thumbnails). */
-  readonly stills: readonly number[];
 }
 
 export const BODY_IDS = ['female', 'male'] as const;
@@ -122,7 +85,3 @@ export interface Body {
   readonly forearm: number;
   readonly hand: number;
 }
-
-/** How hard a muscle works in an exercise. */
-export const EFFORTS = ['primary', 'secondary', 'tertiary'] as const;
-export type Effort = (typeof EFFORTS)[number];
