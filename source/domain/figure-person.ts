@@ -9,10 +9,6 @@ import type { Side } from './figure.ts';
 export const PERSON_IDS = ['female', 'male', 'female-older', 'male-older'] as const;
 export type PersonId = (typeof PERSON_IDS)[number];
 
-/** The two ways to show a person: clothed, or as muscles, tendons and bone. */
-export const FIGURE_LOOKS = ['simple', 'detailed'] as const;
-export type FigureLook = (typeof FIGURE_LOOKS)[number];
-
 export type MiddleSegment = 'pelvis' | 'waist' | 'chest' | 'neck' | 'head';
 export type LimbSegment =
   | 'thigh'
@@ -66,18 +62,17 @@ export interface PackedPart {
   readonly boneIds: Column;
   readonly boneWeights: Column;
   readonly triangles: Column;
-  readonly map?: Column;
   /** Normals smoothed for shading, where the surface's own are too busy. */
   readonly shading?: Column;
   /** How far inside a garment's edge a point is; for hair, which strand. */
   readonly trim?: Column;
-  /** How far inside the top and shorts of the detailed look a point is, less than nothing outside them. */
-  readonly worn?: Column;
+  /** For hair: how thick it is at a point, thinning to nothing at the hairline. */
+  readonly full?: Column;
   /** For each muscle, how much of it lies beneath a point of the cloth. */
   readonly beneath?: Readonly<Record<string, Column>>;
 }
 
-export const PART_IDS = ['skin', 'eyes', 'shirt', 'trousers', 'hair', 'body'] as const;
+export const PART_IDS = ['skin', 'eyes', 'shirt', 'trousers', 'hair'] as const;
 export type PartId = (typeof PART_IDS)[number];
 
 export interface PersonShape {
@@ -88,16 +83,5 @@ export interface PersonShape {
   readonly ear: readonly [number, number, number, number, number, number];
   /** Where the hair is parted, from the middle. */
   readonly parting: number;
-  readonly waist: number;
-  readonly parts: Readonly<Partial<Record<PartId, PackedPart>>>;
-  /** The parts in the second file, fetched only for the detailed look. */
-  readonly detail: Readonly<Partial<Record<PartId, PackedPart>>>;
-}
-
-/** One drawn structure of the detailed look's map: the map names each by its place in the list. */
-export interface MapPart {
-  readonly id: string;
-  /** The muscle it lights with, or null. */
-  readonly muscle: string | null;
-  readonly kind: 'muscle' | 'tendon' | 'fascia' | 'bone' | 'plain' | 'hair';
+  readonly parts: Readonly<Record<PartId, PackedPart>>;
 }

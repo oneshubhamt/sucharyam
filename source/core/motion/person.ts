@@ -19,10 +19,9 @@ export interface BodyPart extends Mesh {
   /** Four bones a point, and how much each carries it (of 255). */
   readonly boneIds: Uint8Array;
   readonly boneWeights: Uint8Array;
-  readonly map?: Float32Array;
   readonly shading?: Float32Array;
   readonly trim?: Float32Array;
-  readonly worn?: Float32Array;
+  readonly full?: Float32Array;
   readonly beneath?: Readonly<Record<string, Uint8Array>>;
 }
 
@@ -45,7 +44,7 @@ export interface Person {
   readonly shape: PersonShape;
   /** The person's own proportions, for the skeleton. */
   readonly body: Body;
-  readonly parts: Readonly<Partial<Record<PartId, BodyPart>>>;
+  readonly parts: Readonly<Record<PartId, BodyPart>>;
   readonly bones: readonly Bone[];
   /** How each segment stood when the body was modelled. */
   readonly rest: ReadonlyMap<SegmentId, Rest>;
@@ -79,23 +78,23 @@ function pointsOf<Values extends Float32Array | Uint8Array | Uint32Array>(file: 
 export function readPart(file: ArrayBuffer, packed: PackedPart): BodyPart {
   const decimals = (column: Column): Float32Array => pointsOf(file, column, new Float32Array(column[1]));
   const bytes = (column: Column): Uint8Array => pointsOf(file, column, new Uint8Array(column[1]));
-  const { map, shading, trim, worn, beneath } = packed;
+  const { shading, trim, full, beneath } = packed;
   return {
     positions: decimals(packed.positions),
     normals: decimals(packed.normals),
     boneIds: bytes(packed.boneIds),
     boneWeights: bytes(packed.boneWeights),
     triangles: pointsOf(file, packed.triangles, new Uint32Array(packed.triangles[1])),
-    ...(map && { map: decimals(map) }),
     ...(shading && { shading: decimals(shading) }),
     ...(trim && { trim: decimals(trim) }),
-    ...(worn && { worn: decimals(worn) }),
+    ...(full && { full: decimals(full) }),
     ...(beneath && { beneath: Object.fromEntries(Object.entries(beneath).map(([muscle, column]) => [muscle, bytes(column)])) }),
   };
 }
 
 export function readParts(file: ArrayBuffer, packed: PersonShape['parts']): Person['parts'] {
-  return Object.fromEntries(Object.entries(packed).map(([id, part]) => [id, readPart(file, part)]));
+  const read = (id: PartId): BodyPart => readPart(file, packed[id]);
+  return { skin: read('skin'), eyes: read('eyes'), shirt: read('shirt'), trousers: read('trousers'), hair: read('hair') };
 }
 
 /** The turn whose y points along `along` and whose z is as near `forward` as that allows. */
