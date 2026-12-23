@@ -32,10 +32,12 @@ describe('the version vector', () => {
     assert.deepEqual(Object.keys(decoded.value), [LAPTOP, PHONE].sort());
   });
 
-  it('never repeats a key it refuses, which could carry a name', () => {
-    const decoded = REV_CODEC.decode({ prof_maa: 1 }, 'rev');
-    assert.ok(!decoded.ok);
-    assert.ok(!decoded.problem.path.includes('maa'));
+  it('never repeats a key in saying what is wrong: a stray one could carry a name, and a true one says which device', () => {
+    for (const wrong of [{ prof_maa: 1 }, { [PHONE]: 0 }]) {
+      const decoded = REV_CODEC.decode(wrong, 'rev');
+      assert.ok(!decoded.ok);
+      assert.equal(decoded.problem.path, 'rev.?');
+    }
   });
 });
 

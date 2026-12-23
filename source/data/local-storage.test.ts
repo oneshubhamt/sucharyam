@@ -7,7 +7,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { decodeStorageHealth } from '../domain/storage-health.ts';
-import { instantText } from '../domain/time.ts';
 import { NOTE } from '../../tests/fixtures/kinds.ts';
 import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
 import { withPerson } from '../../tests/browser/setup.ts';
@@ -20,7 +19,7 @@ describe('the storage-health marker', () => {
     const reading = decodeStorageHealth(browser.localStorage.getItem(LOCAL_STORAGE_KEYS.storageHealth));
     assert.ok(reading.status === 'read');
     assert.equal(reading.value.device, device.device);
-    assert.deepEqual(Object.entries(reading.value.profiles), [[profile, { counter: 2, at: instantText(browser.clock.now) }]]);
+    assert.deepEqual(Object.entries(reading.value.profiles), [[profile, { counter: 2 }]]);
   });
 
   it("leaves a newer version's marker untouched, and a write still succeeds without it", async () => {

@@ -7,20 +7,35 @@ import assert from 'node:assert/strict';
 import { createDecipheriv, createHmac, KeyObject } from 'node:crypto';
 import { describe, it } from 'node:test';
 import { IDBDatabase as FakeIDBDatabase } from 'fake-indexeddb';
+import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { isPlainObject } from '../domain/codec.ts';
+import type { Envelope } from '../domain/envelope.ts';
+import { EXERCISE_SESSION } from '../domain/exercise-session.ts';
+import type { KindDeclaration } from '../domain/kinds.ts';
+import { KINDS } from '../domain/kinds-table.ts';
+import { MEASUREMENT } from '../domain/measurement.ts';
+import { makeProfileId } from '../domain/profile-id.ts';
+import { isStudyCode, STUDY_SETUP, type StudyCode } from '../domain/study-setup.ts';
 import { StorageRefused, type PersonStore } from '../domain/store.ts';
 import { dayText, instantText, type IsoDay } from '../domain/time.ts';
 import { storedBytes } from '../../tools/budgets.ts';
 import { NOTE, TALLY } from '../../tests/fixtures/kinds.ts';
 import { asText } from '../../tests/browser/as-text.ts';
 import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
-import { keyMarkerOf, plant, rawAll, rawPut, snapshot, watchedSubtle, withPerson, type Opened } from '../../tests/browser/setup.ts';
+import { commit } from './commit.ts';
+import { personDatabaseName } from './person-database.ts';
+import { SETTINGS, keyMarkerOf, plant, rawAll, rawOpen, rawPut, snapshot, watchedSubtle, withPerson, type Opened } from '../../tests/browser/setup.ts';
 
 type Raw = Readonly<Record<string, unknown>>;
 
 const DAY = dayText(Temporal.PlainDate.from('2026-12-07'));
 const NEXT_DAY = dayText(Temporal.PlainDate.from('2026-12-08'));
 const OCC = 'sit-to-stand:2026-12-07:morning';
+
+function studyCode(text: string): StudyCode {
+  assert.ok(isStudyCode(text), text);
+  return text;
+}
 
 /** Whether these are bytes with a plain buffer, as everything stored is. */
 function isWhole(value: Uint8Array): value is Uint8Array<ArrayBuffer> {
@@ -127,14 +142,67 @@ describe('what is stored', () => {
     assert.equal(storedBytes(TALLY, { ...entry }), names + bytes);
   });
 
+  it('is never anything else: one entry that is not sealed as it should be, and nothing of the write is stored', async () => {
+    const opened = await withPerson();
+    const { browser, profile, device } = opened;
+    const before = await snapshot(browser, profile);
+    const { id: keyId } = await keyMarkerOf(opened);
+    const database = await rawOpen(browser, personDatabaseName(profile));
+    const changed = { store: 'records', kind: 'test-note', id: 'x' } as const;
+    const marker = { key: 'counter', v: 1, device: device.device, value: 2 } as const;
+    const plain = { id: 'x', v: 1, kind: new Uint8Array(12), sealed: new TextEncoder().encode('{"pain":2}') };
+    await assert.rejects(commit(database, String(keyId), [{ changed, isNew: true, sealed: plain }], marker, []), /is not a sealed content/u);
+    database.close();
+    assert.equal(await snapshot(browser, profile), before);
+  });
+
+  it('is of one length for every answer to a question, however short or long', async () => {
+    const opened = await withPerson(KINDS);
+    const at = instantText(opened.browser.clock.now);
+    const lengthsOf = async <E extends Envelope, C>(kind: KindDeclaration<E, C>, contents: readonly C[]): Promise<number[]> => {
+      const { result } = await opened.person.write({ name: 'add', run: async (tx) => Promise.resolve(contents.map((content) => tx.create(kind, content).id)) });
+      const raws = new Map((await rawAll(opened.browser, opened.profile, kind.store)).filter(isPlainObject).map((raw) => [raw['id'], raw]));
+      return result.map((id) => bytesOf(raws.get(id) ?? {}, 'sealed').length);
+    };
+    const { libraryIdMaxChars: ID, occurrenceKeyMaxChars: OCCURRENCE } = PRODUCTION_LIMITS;
+    // Whatever the length of what is around the answer, so that a step's edge falls at every place in it.
+    const sessions = Array.from({ length: OCCURRENCE }, (_unused, index) => index + 1).map((length) => ({
+      at, day: DAY, occ: 'o'.repeat(length), plan: { id: 'p'.repeat(ID), version: 1 }, exercise: { id: 'x'.repeat(ID), version: 1 },
+    }));
+    const short = await lengthsOf(EXERCISE_SESSION, sessions.map((session) => ({ ...session, state: 'done' })));
+    const long = await lengthsOf(EXERCISE_SESSION, sessions.map((session) => ({ ...session, state: 'not-today', did: { sets: 12, each: 90_000 }, supervised: true, pain: 2 })));
+    assert.deepEqual(short, long);
+    const measured = await lengthsOf(MEASUREMENT, [
+      { at, day: DAY, measure: 'pain', value: 0, how: 'entered' },
+      { at, day: DAY, measure: 'm'.repeat(ID), value: 123_456.789, site: 's'.repeat(ID), how: 'questionnaire' },
+    ]);
+    assert.equal(new Set(measured).size, 1);
+    const setUp = await lengthsOf(STUDY_SETUP, [
+      { code: studyCode('P7'), logs: [] },
+      { code: studyCode('TKR-26-0001'), operationDay: DAY, logs: ['weekly-steps', 'l'.repeat(ID)] },
+    ]);
+    assert.equal(new Set(setUp).size, 1);
+    // A name is sealed as its person is made, not by the write path.
+    const names = ['A', 'श्री'.repeat(PRODUCTION_LIMITS.profileNameMaxChars)].map(async (name) => {
+      const profile = makeProfileId(opened.browser.tab().randomHex(16));
+      await opened.storage.createPerson(profile, opened.device.device, { name, settings: SETTINGS, at });
+      const [record] = (await rawAll(opened.browser, profile, 'records')).filter(isPlainObject);
+      assert.ok(record !== undefined);
+      return bytesOf(record, 'sealed').length;
+    });
+    assert.equal(new Set(await Promise.all(names)).size, 1);
+  });
+
   it('has a fresh nonce for every write, also when the same content is written again', async () => {
     const opened = await withPerson();
     const id = await addNote(opened.person, 'the same');
     const seen = new Set<string>();
+    const places = Array.from({ length: 12 }, () => new Set<number>());
     const contents = new Set<string>();
     for (let round = 0; round < 25; round += 1) {
       const sealed = Buffer.from(bytesOf(await stored(opened, 'records', id), 'sealed'));
       seen.add(sealed.subarray(0, 12).toString('hex'));
+      for (const [place, values] of places.entries()) values.add(sealed[place] ?? 0);
       contents.add(sealed.subarray(12, 28).toString('hex'));
       await opened.person.write({
         name: 'again',
@@ -150,6 +218,7 @@ describe('what is stored', () => {
     }
     assert.equal(seen.size, 25 + 1 + 5, 'the note each time, the name and every setting');
     assert.equal(contents.size, 25);
+    assert.ok(places.every((values) => values.size > 12), 'every byte of it is random');
   });
 
   it('codes the same thing the same, and shows nothing else that two entries, two kinds or two people share', async () => {

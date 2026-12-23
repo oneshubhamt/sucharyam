@@ -12,6 +12,7 @@ import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { readCounterMarker, readLibraryMarker } from '../domain/markers.ts';
 import { PROFILE } from '../domain/profile.ts';
 import { makeProfileId } from '../domain/profile-id.ts';
+import { codeText } from '../domain/sealed.ts';
 import { decodeStorageHealth } from '../domain/storage-health.ts';
 import { StorageRefused } from '../domain/store.ts';
 import { instantText } from '../domain/time.ts';
@@ -32,6 +33,7 @@ import {
 } from '../../tests/browser/setup.ts';
 import { openDatabase } from './idb.ts';
 import { personDatabaseName } from './person-database.ts';
+import { Sealer } from './sealing.ts';
 import { createStorage } from './storage.ts';
 
 const NEWER_LAYOUT = FORMAT_LEDGER.layouts.person.current + 1;
@@ -85,6 +87,14 @@ describe("a new person's key and name", () => {
     assert.equal(await snapshotAll(browser), before);
   });
 });
+
+async function aes(length: number, extractable: boolean): Promise<CryptoKey> {
+  return crypto.subtle.generateKey({ name: 'AES-GCM', length }, extractable, ['encrypt', 'decrypt']);
+}
+
+async function hmac(hash: string, length: number, extractable: boolean): Promise<CryptoKey> {
+  return crypto.subtle.generateKey({ name: 'HMAC', hash, length }, extractable, ['sign']);
+}
 
 describe("opening a person's database", () => {
   it('reports a database that is not there as missing, and does not create it', async () => {
@@ -147,6 +157,29 @@ describe("opening a person's database", () => {
       assert.match(opening.why, /key/u, what);
       assert.ok(!made.includes('generateKey') && !made.includes('encrypt'), `${what}: no key is made`);
       assert.equal(await snapshotAll(browser), before, `${what}: nothing is changed`);
+    }
+  });
+
+  it('takes no key that works but is weaker than the app makes, or could be taken out', async () => {
+    const cases: readonly (readonly [string, CryptoKey, CryptoKey, string])[] = [
+      ['as the app makes them', await aes(256, false), await hmac('SHA-256', 256, false), 'open'],
+      ['a sealing key that can be taken out', await aes(256, true), await hmac('SHA-256', 256, false), 'damaged'],
+      ['a short sealing key', await aes(128, false), await hmac('SHA-256', 256, false), 'damaged'],
+      ['a coding key that can be taken out', await aes(256, false), await hmac('SHA-256', 256, true), 'damaged'],
+      ['a short coding key', await aes(256, false), await hmac('SHA-256', 8, false), 'damaged'],
+      ['an old hash', await aes(256, false), await hmac('SHA-1', 256, false), 'damaged'],
+    ];
+    for (const [what, sealing, coding, expected] of cases) {
+      const opened = await withPerson();
+      const { browser, profile, device } = opened;
+      const { id } = await keyMarkerOf(opened);
+      assert.ok(typeof id === 'string');
+      // Its proof is made with it, so only what the key is tells it apart.
+      const sealer = new Sealer(browser.tab(), id, { sealing, coding });
+      const kind = await sealer.code(codeText('kind', 'key'));
+      const sealed = await sealer.seal('meta', { id: profile, v: 1, kind }, { id }, {});
+      await rawPut(browser, profile, 'meta', [{ key: 'key', v: 1, id, sealing, coding, proof: { kind, sealed } }]);
+      assert.equal((await createStorage(browser.tab(), TEST_KINDS).openPerson(profile, device.device)).status, expected, what);
     }
   });
 

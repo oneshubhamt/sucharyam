@@ -117,7 +117,7 @@ Sync is later ([PLAN §14](PLAN.md)), but [Study Director's new engine](REFERENC
 1. **Each kind declares its sync shape** in the table of kinds: key, fingerprint, shard (`hash`, `month` or `single`), conflict rule (`laterWins` or `review`), whether it keeps tombstones, and `immediate` or `settle` sending. This is metadata only, unused until sync.
 2. **A change counter per device** (the change clock above becomes exactly this), raised once per committed save batch.
 3. **A version vector `rev: { [deviceId]: counter }` on every record and fact,** from format 1. It costs a few bytes, and avoids a format change on real data later. This is not the dropped Ayana machinery: there is no merging, change history or compaction now, only the stamp the engine needs.
-4. **The write path accepts observers that join its transaction** (the engine's `changes.record(tx, kind, key)`), so a to-send list can be added later without touching any command.
+4. **The write path accepts observers that join its transaction** (the engine's `changes.record(tx, kind, key)`; it is told which entry changed, never what is in it), so a to-send list can be added later without touching any command.
 5. **The storage-health marker becomes the engine's recovery marker:** data existed, the profile's library id, the device id, and the counter at the last good write.
 6. **The profile id doubles as the library id** that a person's second device adopts when it joins.
 
@@ -138,7 +138,7 @@ Deletion records and the to-send list themselves come with sync. Until then, dat
 | Use | Key | Holds |
 |---|---|---|
 | **Light or dark** | `sucharyam.theme` | One word, only if the person chose light or dark. The early boot script ([BUILD §2](BUILD.md)) reads it so that the page opens without a flash, which IndexedDB is too late for (owner, 23 Dec 2026). It is never the truth: every start writes it again from the person's settings, and a test fails if anything else reads it. |
-| **Storage health** | `sucharyam.storage-health` | When data was last saved here, and how many saves there have been, for each person's random id. It must sit outside IndexedDB: if that is later found empty while this says data existed, the app says plainly that the browser cleared it. Until save and restore exists (package S.2b; [PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
+| **Storage health** | `sucharyam.storage-health` | How many saves there have been here, for each person's random id, and this device's id; not when. It must sit outside IndexedDB: if that is later found empty while this says data existed, the app says plainly that the browser cleared it. Until save and restore exists (package S.2b; [PLAN §14](PLAN.md)), there is nothing to restore from, and plans written by family come back from the app itself. |
 
 If a copy of an unfinished save is ever kept here for emergencies, it is encrypted like the rest.
 

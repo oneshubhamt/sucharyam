@@ -37,7 +37,7 @@ const STEPS: readonly Step[] = [
 /** What was saved, a piece at a time: names, codes, days, moments, answers, and the words that say what they are. */
 const SAVED = [
   'Shakuntala', 'माँ', 'TKR-012', '2027-02-10', 'weekly-steps', AT, DAY, 'sit-to-stand', ':morning', 'partly', 'not-today', 'before-surgery',
-  'chair-rise', '"sets":2', 'supervised', '"pain"', '21507', 'knee:left', 'questionnaire', 'study-setup', 'session', 'measurement', 'Asia/Kolkata',
+  'chair-rise', '"sets":2', 'supervised', '"pain"', '"value":21507', 'knee:left', 'questionnaire', 'study-setup', 'session', 'measurement', 'Asia/Kolkata',
 ] as const;
 
 /** Where in `texts` a piece can be read: in the text itself, or in bytes as UTF-8 or as UTF-16 either way round. */

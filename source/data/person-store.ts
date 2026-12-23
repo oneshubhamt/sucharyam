@@ -472,7 +472,7 @@ export class IdbPersonStore implements PersonStore {
         const { id, kind: code }: Readonly<Record<string, unknown>> = isPlainObject(raw) ? raw : {};
         const kind = code instanceof Uint8Array ? names.get(hex(code)) : undefined;
         const reads = this.readsOf(store, kind ?? '', String(id));
-        return reads === null ? { status: 'held' as const, held: heldAs(raw, 'unknown-kind', null) } : this.open(reads, raw);
+        return reads === null ? { status: 'held' as const, held: { ...heldAs(raw, 'unknown-kind', null), kind: null } } : this.open(reads, raw);
       }),
     );
     const counts: Record<string, number> = {};
@@ -527,14 +527,14 @@ export class IdbPersonStore implements PersonStore {
     return { result: run.result, changes, counter: batch.counter };
   }
 
-  private async seal(change: Change): Promise<SealedChange> {
-    if (change.after === null) return { change, sealed: null };
-    const longest = this.kinds.find(({ kind }) => kind === change.kind)?.longest ?? {};
-    return { change, sealed: await this.sealer.sealEntry(change.store, change.after, longest) };
+  private async seal({ store, kind, id, before, after }: Change): Promise<SealedChange> {
+    const longest = this.kinds.find((declared) => declared.kind === kind)?.longest ?? {};
+    const sealed = after === null ? null : await this.sealer.sealEntry(store, after, longest);
+    return { changed: { store, kind, id }, isNew: before === null, sealed };
   }
 
   private afterCommit(counter: number, changes: readonly Change[]): void {
-    noteGoodWrite(this.environment, this.device, this.profile, counter, instantText(this.environment.now()));
+    noteGoodWrite(this.environment, this.device, this.profile, counter);
     const stores = [...new Set(changes.map((change) => change.store))].sort();
     this.notices.post({ v: FORMAT_LEDGER.changeNotice.current, database: 'person', profile: this.profile, counter, stores });
   }

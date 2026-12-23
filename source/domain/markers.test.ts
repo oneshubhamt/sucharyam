@@ -42,19 +42,19 @@ describe('markers and the list of people', () => {
 
 describe('the storage-health marker', () => {
   it('round-trips, and records each good write against its profile', () => {
-    const first = recordGoodWrite(null, DEVICE, MAA, 3, MOMENT);
-    const both = recordGoodWrite(first, DEVICE, PAPA, 1, MOMENT);
-    const again = recordGoodWrite(both, DEVICE, MAA, 4, MOMENT);
+    const first = recordGoodWrite(null, DEVICE, MAA, 3);
+    const both = recordGoodWrite(first, DEVICE, PAPA, 1);
+    const again = recordGoodWrite(both, DEVICE, MAA, 4);
     const reading = decodeStorageHealth(encodeStorageHealth(again));
     assert.ok(reading.status === 'read');
-    assert.deepEqual(reading.value, { v: 1, device: DEVICE, profiles: { [MAA]: { counter: 4, at: MOMENT }, [PAPA]: { counter: 1, at: MOMENT } } });
+    assert.deepEqual(reading.value, { v: 1, device: DEVICE, profiles: { [MAA]: { counter: 4 }, [PAPA]: { counter: 1 } } });
   });
 
   it('is held when newer, and unreadable when damaged or too long', () => {
     assert.deepEqual(decodeStorageHealth(null), { status: 'absent' });
     assert.deepEqual(decodeStorageHealth('{"v":2}'), { status: 'newer', v: 2 });
     assert.equal(decodeStorageHealth('{"v":1,').status, 'unreadable');
-    assert.equal(decodeStorageHealth(JSON.stringify({ v: 1, device: DEVICE, profiles: { someone: { counter: 1, at: MOMENT } } })).status, 'unreadable');
+    assert.equal(decodeStorageHealth(JSON.stringify({ v: 1, device: DEVICE, profiles: { someone: { counter: 1 } } })).status, 'unreadable');
     assert.equal(decodeStorageHealth(`{"v":1,"pad":"${'x'.repeat(9000)}"}`).status, 'unreadable');
   });
 });

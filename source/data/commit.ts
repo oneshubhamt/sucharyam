@@ -1,28 +1,35 @@
 /**
  * Where a person's database stands, and the one transaction that writes to it (DATA §2, SECURITY §3).
  *
- * `commit` is given finished bytes, never the key nor anything that can seal, so nothing can be encrypted while
- * its transaction is open. (Safari ends a transaction as soon as anything else is waited for; Chromium forgives it
- * for Web Crypto, so its tests would not show the mistake.)
+ * `commit` is given finished bytes, never the key, an entry's content nor anything that can seal, so nothing can be
+ * encrypted while its transaction is open, and nothing can be stored readable. (Safari ends a transaction as soon
+ * as anything else is waited for; Chromium forgives it for Web Crypto, so its tests would not show the mistake.)
  */
 
 import { DATABASES, STORES } from '../../contracts/canonical-identities.ts';
 import { isPlainObject } from '../domain/codec.ts';
 import { readCounterMarker, type CounterMarker } from '../domain/markers.ts';
-import type { SealedEntry } from '../domain/sealed.ts';
-import type { Change } from '../domain/store.ts';
+import { SEALED_SHAPES, type SealedEntry, type SealedStore } from '../domain/sealed.ts';
 import { abortQuietly, readOne, transactionDone } from './idb.ts';
+
+/** Which entry a write changes: never what is in it. */
+export interface ChangedEntry {
+  readonly store: SealedStore;
+  readonly kind: string;
+  readonly id: string;
+}
 
 /**
  * Something that joins the write path's transaction: the sync engine's `changes.record(tx, kind, key)`
  * (DATA §2). It is called for each change, after the command's writes are made and before the
  * transaction can commit; anything it writes commits with them, and if it throws nothing commits.
  */
-export type WriteObserver = (transaction: IDBTransaction, change: Change) => void;
+export type WriteObserver = (transaction: IDBTransaction, changed: ChangedEntry) => void;
 
-/** One change, with the entry as it will be stored (`null`: it is removed). */
+/** One write: the entry as it will be stored (`null`: it is removed), and whether it is a new one. */
 export interface SealedChange {
-  readonly change: Change;
+  readonly changed: ChangedEntry;
+  readonly isNew: boolean;
   readonly sealed: SealedEntry | null;
 }
 
@@ -59,14 +66,19 @@ export async function commit(
       transaction.abort();
       return false;
     }
-    for (const { change, sealed } of writes) {
-      const store = transaction.objectStore(change.store);
-      if (sealed === null) store.delete(change.id);
-      else if (change.before === null) store.add(sealed);
-      else store.put(sealed);
+    for (const { changed, isNew, sealed } of writes) {
+      const store = transaction.objectStore(changed.store);
+      if (sealed === null) {
+        store.delete(changed.id);
+        continue;
+      }
+      const checked = SEALED_SHAPES[changed.store].decode(sealed, changed.store);
+      if (!checked.ok) throw new Error(`An entry that is not sealed is never stored: ${checked.problem.path} ${checked.problem.says}.`);
+      if (isNew) store.add(checked.value);
+      else store.put(checked.value);
     }
-    for (const { change } of writes) {
-      for (const observer of observers) observer(transaction, change);
+    for (const { changed } of writes) {
+      for (const observer of observers) observer(transaction, changed);
     }
     transaction.objectStore(STORES.meta).put(marker);
   } catch (error) {

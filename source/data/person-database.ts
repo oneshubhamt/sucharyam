@@ -143,6 +143,6 @@ export async function createPersonDatabase(
     outcome.database.close();
     throw new Error('A database for this profile is already there, so it was not created again.');
   }
-  noteGoodWrite(environment, device, profile, FIRST_BATCH, at);
+  noteGoodWrite(environment, device, profile, FIRST_BATCH);
   return new IdbPersonStore({ database: outcome.database, profile, device, access: 'read-write', sealer, ...context });
 }

@@ -44,8 +44,22 @@ const SPACE = 0x20;
 const ENCODER = new TextEncoder();
 const DECODER = new TextDecoder();
 
-function cryptoKey(algorithm: string): (value: unknown) => value is CryptoKey {
-  return (value): value is CryptoKey => value instanceof CryptoKey && value.algorithm.name === algorithm;
+const CIPHER_KEY = { algorithm: { name: CIPHER, length: KEY_BITS }, usages: ['encrypt', 'decrypt'] } as const;
+const CODER_KEY = { algorithm: { name: CODER, hash: { name: 'SHA-256' }, length: KEY_BITS }, usages: ['sign'] } as const;
+type KeySpec = typeof CIPHER_KEY | typeof CODER_KEY;
+
+/** Makes a key the browser will use, but not hand to a script. */
+async function newKey(subtle: SubtleCrypto, { algorithm, usages }: KeySpec): Promise<CryptoKey> {
+  return subtle.generateKey(algorithm, false, usages);
+}
+
+/** Whether a key is one that `newKey` makes: of that strength, for that use, and never to be taken out. */
+function madeAs({ algorithm, usages }: KeySpec): (value: unknown) => value is CryptoKey {
+  return (value): value is CryptoKey =>
+    value instanceof CryptoKey &&
+    !value.extractable &&
+    canonicalJson([...value.usages].sort()) === canonicalJson([...usages].sort()) &&
+    canonicalJson({ ...value.algorithm }) === canonicalJson(algorithm);
 }
 
 /**
@@ -57,8 +71,8 @@ const KEY_CODEC = object({
   key: literal(KEY),
   v: literal(KEY_FORMAT.current),
   id: guarded((value): value is string => typeof value === 'string' && /^[0-9a-f]{32}$/u.test(value), 'is not the id of a key'),
-  sealing: guarded(cryptoKey(CIPHER), 'is not a key that encrypts'),
-  coding: guarded(cryptoKey(CODER), 'is not a key that codes'),
+  sealing: guarded(madeAs(CIPHER_KEY), 'is not a key that encrypts'),
+  coding: guarded(madeAs(CODER_KEY), 'is not a key that codes'),
   proof: object({ kind: CODE_CODEC, sealed: SEALED_CODEC }),
 });
 
@@ -150,8 +164,8 @@ export async function makeKey(environment: StorageEnvironment, profile: ProfileI
   const { subtle } = environment;
   const id = hex(environment.randomBytes(16));
   const [sealing, coding] = await Promise.all([
-    subtle.generateKey({ name: CIPHER, length: KEY_BITS }, false, ['encrypt', 'decrypt']),
-    subtle.generateKey({ name: CODER, hash: 'SHA-256', length: KEY_BITS }, false, ['sign']),
+    newKey(subtle, CIPHER_KEY),
+    newKey(subtle, CODER_KEY),
   ]);
   const sealer = new Sealer(environment, id, { sealing, coding });
   const kind = await sealer.code(proofText);

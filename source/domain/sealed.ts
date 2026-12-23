@@ -15,7 +15,7 @@
  */
 
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
-import { guarded, object, optional, wholeNumber } from './codec.ts';
+import { guarded, object, optional, utf8Length, wholeNumber } from './codec.ts';
 import type { Envelope } from './envelope.ts';
 import { canonicalJson } from './kinds.ts';
 
@@ -96,15 +96,6 @@ const inHex = (code: Bytes | undefined): string | null => (code === undefined ? 
  */
 export function bindingText(store: string, { id, v, kind, day, occ }: Readable): string {
   return canonicalJson([store, id, v, inHex(kind), inHex(day), inHex(occ)]);
-}
-
-function utf8Length(text: string): number {
-  let length = 0;
-  for (const character of text) {
-    const point = character.codePointAt(0) ?? 0;
-    length += point < 0x80 ? 1 : point < 0x800 ? 2 : point < 0x10000 ? 3 : 4;
-  }
-  return length;
 }
 
 /**

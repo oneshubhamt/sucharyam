@@ -39,18 +39,18 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 
 | Readable | What it gives away |
 |---|---|
-| random ids, format numbers, and codes in place of the kind, the day and the occurrence (the first 12 bytes of an HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day; not which kind or day |
+| random ids, format numbers, and codes in place of the kind, the day and the occurrence (the first 12 bytes of an HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day; never which day. **Which kind can be guessed:** a session has an occurrence and a measurement has none, and a study setup is longer than the rest. So it can be seen that a phone is a study's and how many sessions each unnamed day had, not what was answered |
 | how long each stored content is, in steps of 256 bytes | that a long note is a long note |
 | the names of settings, and how many people use the app here | harmless |
-| when the databases were made, when data was last saved here, and how many saves there have been | that the app is used, and how much |
+| when the databases were made, and how many saves there have been | that the app is used, and how much |
 | this device's id | the type of phone and browser, and when the app was first opened |
 | `light` or `dark` in `localStorage`, if the person chose one | that choice |
 
 **The profile id is random.** It held the person's name and the moment it was made, and it is also the name of their database.
 
-**How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library (`source/domain/sealed.ts`, `source/data/sealing.ts`). A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry, store or day unnoticed. An entry that is changed, moved or not encrypted is held: never shown, never written over. Putting back a whole older entry, or removing one, is **not** detected: whoever could do that could read everything already.
+**How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library (`source/domain/sealed.ts`, `source/data/sealing.ts`). A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry, store or day unnoticed. An entry that is changed, moved or not encrypted is held: never shown, never written over. Putting back a whole older entry, or removing one, is **not** detected, and an entry whose code is changed counts as removed (Copy diagnostics still counts it as held): whoever could do that could read everything already.
 
-**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written.
+**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written. A key that is weaker, or that could be taken out, is refused like a wrong one.
 
 - **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says the records are damaged. It never makes a new key for a database that exists. Saying which it is, and offering to restore a saved file, come with the saved file (S.2b). This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
 
@@ -61,7 +61,7 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 3. encrypts what it will write, and works out the codes;
 4. opens one transaction, checks that the counter and the key are as in step 1, and makes every write at once.
 
-If the check fails, or a read finds that something moved, it starts again once, then refuses. It is still whole or not at all, and never over newer work. A command may therefore run twice, so it must keep nothing outside itself. The part that opens the write transaction (`source/data/commit.ts`) is handed finished bytes and never the key, so the order cannot be got wrong.
+If the check fails, or a read finds that something moved, it starts again once, then refuses. It is still whole or not at all, and never over newer work. A command may therefore run twice, so it must keep nothing outside itself. The part that opens the write transaction (`source/data/commit.ts`) is handed finished bytes, never the key or a readable entry, so the order cannot be got wrong; and it refuses to store anything that is not sealed.
 
 **Tested in Safari's engine above all:** Chromium forgives crypto inside a transaction, so its tests cannot show this mistake.
 

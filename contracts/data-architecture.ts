@@ -76,7 +76,7 @@ export const DATA_ARCHITECTURE = {
   storageHealth: {
     class: 'operational',
     home: { in: 'localStorage', key: 'storageHealth' },
-    holds: 'When data was last saved here, so a cleared database is noticed (the recovery marker)',
+    holds: 'That data was saved here, and how many times, so a cleared database is noticed (the recovery marker)',
   },
   workedOut: {
     class: 'derived',

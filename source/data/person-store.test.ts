@@ -134,13 +134,13 @@ describe('the one write path', () => {
   it("lets an observer join the transaction: its write commits with the command's, and its failure undoes both", async () => {
     const { browser, person, profile } = await withPerson();
     assert.ok(person instanceof IdbPersonStore);
-    const seen: string[] = [];
-    const stop = person.observe((transaction, change) => {
-      seen.push(`${change.kind}:${change.after === null ? 'gone' : 'there'}`);
-      transaction.objectStore('meta').put({ key: 'observed', id: change.id });
+    const seen: unknown[] = [];
+    const stop = person.observe((transaction, changed) => {
+      seen.push(changed);
+      transaction.objectStore('meta').put({ key: 'observed', id: changed.id });
     });
-    await person.write(command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text: 'seen' }))));
-    assert.deepEqual(seen, ['test-note:there']);
+    const { result: note } = await person.write(command('add', async (tx) => Promise.resolve(tx.create(NOTE, { text: 'seen' }))));
+    assert.deepEqual(seen, [{ store: 'records', kind: 'test-note', id: note.id }], 'which entry it is, and nothing of what is in it');
     const meta = await rawAll(browser, profile, 'meta');
     assert.ok(meta.some((entry) => typeof entry === 'object' && entry !== null && Reflect.get(entry, 'key') === 'observed'));
     stop();

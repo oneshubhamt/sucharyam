@@ -87,7 +87,7 @@ export const CACHES = {
 export const LOCAL_STORAGE_KEYS = {
   /** `light` or `dark`, if the person chose one: a page can read nothing else before its first paint. */
   theme: 'sucharyam.theme',
-  /** When data was last saved here: the engine's recovery marker (DATA §2). */
+  /** That data was saved here, and how many times: the engine's recovery marker (DATA §2). */
   storageHealth: 'sucharyam.storage-health',
 } as const satisfies Readonly<Record<string, string>>;
 

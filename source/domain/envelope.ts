@@ -52,7 +52,7 @@ export const REV_CODEC: Codec<Rev> = {
     for (const device of devices.sort()) {
       if (!isDeviceId(device)) return fail(within(path, '?'), 'is keyed by something that is not a device id');
       const counter = value[device];
-      if (!isCounterValue(counter)) return fail(within(path, device), 'is not a whole number from 1');
+      if (!isCounterValue(counter)) return fail(within(path, '?'), 'is not a whole number from 1');
       out[device] = counter;
     }
     return succeed(out);

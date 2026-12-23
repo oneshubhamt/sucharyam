@@ -12,6 +12,7 @@ export const PRODUCTION_LIMITS = {
   bootScriptMaxBytes: 1000,
   diagnosticsErrors: 200,
   profileNameMaxChars: 40,
+  profileNameMaxBytes: 480,
   versionVectorMaxDevices: 32,
   occurrenceKeyMaxChars: 120,
   libraryIdMaxChars: 64,
@@ -57,6 +58,12 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
     reason:
       'A profile name is a first name or a word like "Maa", shown in a list. Forty characters fit any real name ' +
       'and keep a mistaken paste out of their database.',
+  },
+  profileNameMaxBytes: {
+    unit: 'bytes',
+    reason:
+      'Accents can be piled on one letter without end, so counting characters alone caps nothing. Forty full Devanagari ' +
+      'syllables of twelve bytes fit, and every name is stored at the length of the longest (SECURITY §3).',
   },
   versionVectorMaxDevices: {
     unit: 'entries',
@@ -117,8 +124,8 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   sealedStepBytes: {
     unit: 'bytes',
     reason:
-      'An encrypted content is padded to a multiple of this, so its length does not tell what is in it (SECURITY §3). A fact ' +
-      "that keeps an occurrence fits in one step; twice the step would take a heavy year past the budget for a person's data.",
+      'An encrypted content is padded to a multiple of this, so its length does not tell what is in it (SECURITY §3). A ' +
+      'measurement and a session fit in two steps; a larger step would take a heavy year past the budget for a person\'s data.',
   },
   sealedNonceBytes: {
     unit: 'bytes',
