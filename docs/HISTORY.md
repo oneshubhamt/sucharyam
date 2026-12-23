@@ -16,7 +16,7 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 *How it was made (several agents, BUILD §3):* one built the encryption, the session read all of it and made the rest; then two fresh ones, one of them a different model, set out to break it, each in its own copy.
 
-*What the attack on the encryption found.* Nothing was read without the key, and no changed entry was taken for true, in some 40,000 tries. Put right:
+*What the attack on the encryption found.* Nothing was read without the key, and no changed entry was taken for true, in some 23,000 tries. Put right:
 
 - The page said nobody could tell which kind an entry is; it can be guessed, and SECURITY now says so.
 - The safety marker held the moment of the last save, which nothing used; it is gone.
@@ -49,7 +49,7 @@ Reading a year of 6,000 facts takes about 0.75 second in Chromium slowed four ti
 
 *The tests, too:* two that failed by chance are mended. One closed the first visit before its fonts were kept (about one run in five, also before this package); one looked for a number that random bytes can spell.
 
-*Anyone who opened a test version before today* sees that its data is from an older version: clear the site's data in the browser.
+*Anyone who opened a test version before today* is told that its saved data is laid out in a way this version cannot read: clear the site's data in the browser.
 
 **The audit's faults are fixed (22 Dec 2026).** The owner asked for the plans, documents and app to be audited, then for its faults and documents to be put right:
 
