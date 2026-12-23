@@ -7,7 +7,7 @@
 import { ease, eyeAt } from '../../../core/motion/camera.ts';
 import { shoulderShift, type BodyPart, type Mesh, type Person, type PosedPerson } from '../../../core/motion/person.ts';
 import { outward } from '../../../core/motion/skeleton.ts';
-import { add, apply, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
+import { add, apply, axis, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
 import type { Shades } from '../../../domain/figure-showing.ts';
@@ -276,7 +276,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const up = 2 / scene.tall;
       const across = ((up * height) / width) * mirror;
       const { center } = scene;
-      const camera = [0, 1, 2].flatMap((axis) => [(right[axis] ?? 0) * across, (top[axis] ?? 0) * up, -(toward[axis] ?? 0) / DEPTH, 0]);
+      const camera = [0, 1, 2].flatMap((along) => [(right[along] ?? 0) * across, (top[along] ?? 0) * up, -(toward[along] ?? 0) / DEPTH, 0]);
       gl.uniformMatrix4fv(place('camera'), false, [...camera, -dot(right, center) * across, -dot(top, center) * up, dot(toward, center) / DEPTH, 1]);
       vector('pixel', [2 / width, 2 / height]);
       vector('sun', unit(add(add(scale(right, -0.45 * mirror), [0, 0.7, 0]), scale(toward, 0.75))));
@@ -289,6 +289,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       number('help', working.help);
       number('brow', features.joints['left.eye'][1]);
       number('faceDepth', features.face[4]);
+      number('aside', ease(Math.abs(dot(toward, axis(posed.frame.trunk.turn.head, 0)))));
       vector('heat', [...scene.heat.left, ...scene.heat.right]);
       vector('only', [0, 0]);
       vector('lineColour', line);
@@ -386,12 +387,14 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const { began } = scene;
       if (began !== undefined) {
         boned(began.posed.rows());
-        vector('only', [began.side === 'left' ? 2 : 1, 0]);
+        const which = began.side === 'left' ? 2 : 1;
+        vector('only', [which, 0]);
         gl.disable(gl.DEPTH_TEST);
         gl.clear(gl.STENCIL_BUFFER_BIT);
         gl.stencilOp(gl.KEEP, gl.KEEP, gl.INCR);
         const leg = drawn.filter(({ id }) => id === 'trousers' || id === 'skin');
         for (const { id, part } of leg) pass(send(part), [0, 0, 0, 0], around(id), 0, 0);
+        vector('only', [which, 1]);
         for (const { id, part } of leg) pass(send(part), BEGAN, around(id), unitWidth * 1.3, 0);
         gl.enable(gl.DEPTH_TEST);
       }

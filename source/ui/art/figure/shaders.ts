@@ -71,7 +71,7 @@ uniform vec4 band, placket;
 uniform float warmed;
 uniform float strands, brow;
 uniform vec4 grey, parting;
-uniform float faced, faceDepth;
+uniform float faced, faceDepth, aside;
 uniform vec4 faceBox, ear;
 uniform vec2 earLean;
 uniform sampler2D face;
@@ -136,7 +136,9 @@ void drawHair() {
 }
 
 void drawFace() {
-  vec2 u = (vModel.xy - faceBox.xy) / faceBox.zw;
+  // Seen from the side, an eye looks a little toward the viewer, or only its white would show.
+  float glance = faced > 1.5 ? sign(vModel.x) * aside * .6 : 0.;
+  vec2 u = (vModel.xy - vec2(glance, 0.) - faceBox.xy) / faceBox.zw;
   if (u.x > 0. && u.x < 1. && u.y > 0. && u.y < 1. && vModel.z > faceDepth) {
     vec4 q = texture(face, u);
     if (q.a > 0.) both(q.rgb / q.a, q.rgb / q.a * .9, q.a * smoothstep(-.05, .25, faced > 1.5 ? 1. : vModelNormal.z));
@@ -153,7 +155,7 @@ void drawFace() {
 }
 
 void main() {
-  if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5)) discard; // the line of where one leg began
+  if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5 || only.y * .45 > fract(vModel.y / 4.))) discard; // where one leg began, its line in dashes
   if (ground == 1) {
     float a = shadowAt(vPlace) * .36 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));
     if (a < .004) discard;
