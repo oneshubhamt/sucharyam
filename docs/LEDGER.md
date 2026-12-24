@@ -22,6 +22,7 @@
 | 33 | **After the first deployment, tell Claude the address:** it looks once whether Firebase compresses the figure's files, as expected | You | Files as they are; about 0.5 MB for a person without compression, 0.3 with | — |
 | 13 | **The app's icon:** a person moving inside a ring. Is it right? | You | That icon | The first real use |
 | 14 | **Send NIN the letter** for Indian food values ([NUTRITION §6](NUTRITION.md)); has it gone? | You | A private data pack, kept out of the app | Food (step 9) |
+| 34 | **The study's app, SwasthOS:** do patients see the name SwasthOS, or Sucharyam? And should its repository be made private before anything is put in it? It is public now | You, your sister | The name Sucharyam everywhere; nothing is in that repository | The pilot (step 7) |
 
 ## These come up when a piece is ready
 
