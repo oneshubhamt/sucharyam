@@ -87,9 +87,16 @@ export async function trying(context: BrowserContext): Promise<void> {
 /** Milliseconds between pictures on a phone that draws the moving figure with ease. */
 export const KEEPS_UP = 33;
 
-/** Makes the page's pictures come this many milliseconds apart, as it sees it, however quick the machine is: the figure goes by that. */
-export async function pictureEvery(page: Page, milliseconds: number): Promise<void> {
-  await page.addInitScript((apart) => {
+/**
+ * Makes the page's pictures come this many milliseconds apart, as it sees it, however quick the machine is: the figure
+ * goes by that. Gives what changes it on the open page.
+ */
+export async function pictureEvery(page: Page, milliseconds: number): Promise<(milliseconds: number) => Promise<void>> {
+  await page.addInitScript((first) => {
+    let apart = first;
+    window.addEventListener('pictures-apart', (event) => {
+      if (event instanceof CustomEvent) apart = Number(event.detail);
+    });
     const ask = window.requestAnimationFrame.bind(window);
     let now = 0;
     let at = 0;
@@ -100,4 +107,5 @@ export async function pictureEvery(page: Page, milliseconds: number): Promise<vo
         draw(now);
       });
   }, milliseconds);
+  return (apart) => page.evaluate((detail) => void window.dispatchEvent(new CustomEvent('pictures-apart', { detail })), apart);
 }

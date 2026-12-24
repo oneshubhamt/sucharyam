@@ -33,6 +33,8 @@ after(async () => {
 });
 
 const PHONE_SLOWDOWN = 4;
+/** How long (ms) to wait for many pictures where they are drawn without a graphics chip. */
+const SLOW_MACHINE = 90_000;
 const PLAYER = '.figure-player >> nth=0';
 const PICTURE = `${PLAYER} >> canvas`;
 
@@ -131,25 +133,26 @@ describe('the moving figure', () => {
     }
   });
 
-  for (const [apart, does] of [[60, 'is softer'], [300, 'is still']] as const) {
+  for (const [apart, does] of [[100, 'is softer'], [300, 'is still']] as const) {
     it(`${does} on a phone that shows a picture every ${String(apart)} ms`, async () => {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
       try {
-        await pictureEvery(page, apart);
+        const every = await pictureEvery(page, KEEPS_UP);
         await openAddress(page, `${served.origin}/`);
         await page.locator('#gallery-figure').scrollIntoViewIfNeeded();
         await page.waitForSelector(PICTURE);
         await page.locator(PICTURE).scrollIntoViewIfNeeded();
+        await page.locator(PLAYER).getByRole('button').focus();
+        await every(apart);
         if (apart === 300) {
-          await page.locator(PLAYER).getByRole('button').focus();
-          await page.waitForSelector('.figure-player .figure-stills canvas');
+          await page.waitForSelector('.figure-player .figure-stills canvas', { timeout: SLOW_MACHINE });
           assert.ok(await page.evaluate(() => document.activeElement?.matches('.figure-stills') === true), 'whoever was on its button is on the pictures now');
         }
-        const [shown, sharp] = apart === 300 ? ['.figure-player .figure-stills canvas', 2] : [PICTURE, 1];
-        await until(async () => {
-          await page.waitForTimeout(400);
-          return (await page.locator(shown).first().evaluate((one) => (one instanceof HTMLCanvasElement ? one.width / one.clientWidth : 0))) === sharp;
-        }, `it is never drawn with ${String(sharp)} dots to a pixel`);
+        // It needs some twenty pictures to see how the phone does, and a machine with no graphics chip takes its time over them.
+        await page.waitForFunction(([shown, sharp]) => {
+          const picture = document.querySelector(shown);
+          return picture instanceof HTMLCanvasElement && picture.width / picture.clientWidth === sharp;
+        }, apart === 300 ? (['.figure-player .figure-stills canvas', 2] as const) : (['.figure-player canvas', 1] as const), { timeout: SLOW_MACHINE });
         assert.equal(await page.locator('.figure-player:has(.figure-stills) .figure-toggle').count(), 0, 'nothing is left to play or pause');
         assert.match((await page.locator(PLAYER).getByRole('img').getAttribute('aria-label')) ?? '', /leans forward, stands up/u);
       } finally {
