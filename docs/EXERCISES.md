@@ -1,6 +1,6 @@
 # The exercises the app comes with
 
-**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. Built so far, none checked yet: ten of set A (ankle pumps, thigh squeeze, heel slide, straight leg raise, knee straightening over a roll, bridge, side-lying leg lift, sitting knee straightening, sit to stand from a high seat with the hands, heel raises holding on), and sit to stand without the hands.
+**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Eighteen movements are built so far, none checked yet;** they are 15 of set A, listed there.
 
 | Set | For | How many | Built |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 **How they are built** (owner, 22 Dec 2026: ahead of the checks, and put right as answers come):
 
 - Nothing waits for the figure's muscles: the movements are data, and play on whichever figure is ready. Drawing in quantity starts once the owner has approved the first figure and one exercise on it ([BUILD §3](BUILD.md), "One first piece").
-- In batches of about ten. Each is drafted from named sources, checked by a second agent, played through on both bodies, and looked at.
+- In batches of about ten. Each is drafted from named sources, checked by a second agent, played through on all four people, and looked at.
 - **Until the owner's sister has checked one, it says so.** The owner and the friend may use it in their own app, marked as not yet checked; it is never in a plan given to a patient or to the owner's mother.
 - An exercise that belongs to two sets (heel raises, cat and cow) is made once and listed once. The gym list keeps today's names, so two pairs are one movement under two names, drawn once: Glute Bridge and Bridge, Barbell Shrug and Shrug.
 

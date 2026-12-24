@@ -76,7 +76,7 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 - **Copying a Z-Anatomy shape, or redrawing it by tracing, still falls under its terms,** credited or not; leaving the credit out breaks them. So neither is done.
 - **Anatomy itself belongs to nobody.** Where a muscle starts, ends and runs can be taken from textbooks and papers, and a shape made from that on BodyParts3D's bones is ours. Whoever makes it works from those. **Z-Anatomy may be looked at, as any atlas may, to check the finished shape** (owner, 23 Dec 2026): if ours is plainly wrong, it is put right from a book or a paper. Its points, outlines and labels go into no file, and ours is never adjusted until it matches. (This is a working rule, not a lawyer's opinion.)
 - **To be made this way:** the nuchal ligament, which closes a slit at the nape, and the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones (both done, 23 Dec 2026); later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
-- **What stays owed:** one credit line for BodyParts3D on the app's About screen. No permission.
+- **What stays owed:** one credit line for BodyParts3D at the foot of the app's settings (there since S.2a). No permission.
 
 ### How a shape of ours is shown to be right
 
@@ -101,7 +101,7 @@ Of 1 to 4 and 6, the abstracts were read, not the full papers. The knee's other 
 
 ## 7. What comes next, in this order
 
-The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's points put right. **The owner approved him standing on 23 Dec 2026,** and may still send corrections; the owner's sister has not seen him yet ([LEDGER](LEDGER.md), item 18). He rests while *Simple* goes into the app (owner).
+The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's points put right. **The owner approved him standing on 23 Dec 2026,** and may still send corrections; the owner's sister has not seen him yet ([LEDGER](LEDGER.md), item 18). He rests until the study's app is built (owner).
 
 **What each further step takes** (session's estimate, 23 Dec 2026, from the work so far):
 

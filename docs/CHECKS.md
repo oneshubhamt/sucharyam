@@ -1,6 +1,6 @@
 # Plan checks
 
-Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; until then, today's code is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so.
 
 ## 1. Plan checks
 
@@ -33,7 +33,7 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 | Activity guidelines | Weekly moderate activity, muscle strengthening, and balance work for older adults, against the WHO 2020 guidelines |
 | Plan structure | A slot with no choices; a repeat rule that never falls in the plan's dates |
 
-**Claude's part:** every hardwired plan is reviewed against its sources in the pull request that adds it, with the sources cited.
+**Claude's part:** every hardwired plan is reviewed against its sources before it is pushed, by an agent that did not write it, with the sources cited.
 
 
 ## 2. The first registry

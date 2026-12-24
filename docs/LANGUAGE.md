@@ -18,7 +18,7 @@ How every Hindi and Kannada line in the app is written, tested and changed (owne
 | 2. Reader | A native reader the owner arranges | Whether it is right | `reader` |
 | 3. Listeners | Three to five people over 60 who speak the language, on the real screens | Whether it is understood | `listeners` |
 
-Round 1 is the gate. Rounds 2 and 3 wait on people, so they do not hold up the building, but **no patient is given the app in Kannada before round 2** ([RESEARCH](RESEARCH.md)). An edit sends a line back through every round. `npm run words` says what each language still needs.
+Round 1 is the gate. Rounds 2 and 3 wait on people, so they do not hold up the building, but **no patient, and not the owner's mother, is given the app in Hindi or Kannada before round 2 of that language** ([RESEARCH §2](RESEARCH.md)). An edit sends a line back through every round. `npm run words` says what each language still needs.
 
 ## Round 1, step by step
 
@@ -106,4 +106,4 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 ## Exercises (from package S.2c)
 
-The names, steps, doses and precautions of exercises go through the same rounds (`npm run words` lists them by their English, one translation for each English line), with one addition: the back-reading of every instruction is checked by the owner's sister, because a misunderstood instruction can hurt someone.
+The names, steps, doses and precautions of exercises go through the same rounds (`npm run words` lists them by their English, one translation for each English line), with one addition: the back-reading of every instruction is checked by the owner's sister ([LEDGER](LEDGER.md), item 36), because a misunderstood instruction can hurt someone.

@@ -2,7 +2,7 @@
 
 These rules apply to every AI coding agent working in this repository. The repository owner's explicit instruction in the current conversation is the only thing that overrides them.
 
-**This repository was `Health-Director` until 23 Dec 2026** (owner); GitHub still forwards the old address. **Health Director is being redesigned, into Sucharyam.** Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next, and [docs/LEDGER.md](docs/LEDGER.md) for what waits on people. The redesign documents in `docs/` are the authority for what is being built. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
+**This repository was `Health-Director` until 23 Dec 2026** (owner); GitHub still forwards the old address. **Health Director is being redesigned, into Sucharyam,** the family's whole app. The research study's app, **SwasthOS**, is a part of it, built here and copied out at the pilot (owner, 24 Dec 2026; [docs/RESEARCH.md](docs/RESEARCH.md) §2). Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next, and [docs/LEDGER.md](docs/LEDGER.md) for what waits on people. The redesign documents in `docs/` are the authority for what is being built. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
 
 ## Branches and automatic sync
 

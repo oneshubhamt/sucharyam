@@ -21,8 +21,9 @@
 | 12 | **Put the app online and try it** on an Android phone and an iPhone: install, open, flight mode, open again ([BUILD §2](BUILD.md)) | You | Tested in browser engines only | Anyone's real use |
 | 33 | **After the first deployment, tell Claude the address:** it looks once whether Firebase compresses the figure's files, as expected | You | Files as they are; about 0.5 MB for a person without compression, 0.3 with | — |
 | 13 | **The app's icon:** a person moving inside a ring. Is it right? | You | That icon | The first real use |
-| 14 | **Send NIN the letter** for Indian food values ([NUTRITION §6](NUTRITION.md)); has it gone? | You | A private data pack, kept out of the app | Food (step 9) |
-| 34 | **The study's app, SwasthOS:** do patients see the name SwasthOS, or Sucharyam? And should its repository be made private before anything is put in it? It is public now | You, your sister | The name Sucharyam everywhere; nothing is in that repository | The pilot (step 7) |
+| 14 | **Send NIN the letter** for Indian food values ([NUTRITION §6](NUTRITION.md)); has it gone? *Put right on 24 Dec: your sister's study has an app of its own, without NIN's values.* Send that one | You | A private data pack, kept out of the app | Food (step 9) |
+| 34 | **Make the `swasthos` repository private** before anything is put in it? It is public now | You | Nothing is in that repository | The pilot (step 7) |
+| 35 | **Turn on two-step sign-in** for your Google account (Firebase) and for GitHub. Whoever gets into either could change what the app does on every phone ([SECURITY §2](SECURITY.md)) | You | — | Anyone's real use |
 
 ## These come up when a piece is ready
 
@@ -37,7 +38,9 @@
 | 21 | **Record the steps aloud** in each language, with the speaker's consent | Someone your sister chooses | Once a reader has passed the words | Steps can be heard |
 | 22 | **When patients are reminded:** the usual times | Your sister | With reminders (step 4) | The pilot |
 | 23 | **Any teaching** for patients about the surgery | Your sister | By about January 2027 | The pilot |
-| 24 | **Three to five people over 60** to try the screens; does even this need approval? | Your sister, you | When the exercise day works | The pilot |
+| 24 | **Three to five people over 60** to try the screens; does even this need approval? | Your sister, you | The exercise day works now. In Hindi or Kannada, once a native reader has passed the words | The pilot |
+| 36 | **Read what each translated instruction says:** a plain English back-reading of every exercise step in Hindi and Kannada, since a misunderstood step can hurt someone ([LANGUAGE](LANGUAGE.md)) | Your sister | Once her exercises are settled and a native reader has passed the words | Any patient; your mother |
+| 37 | **Practise opening the study's file:** one from a real phone, with her key and with the spare ([SECURITY §4](SECURITY.md)) | Your sister, you | Once the export is built (S.2b) and the app is online | The first patient |
 | 25 | **Ethics approval, consent wording and registration** ([RESEARCH §3](RESEARCH.md)) | Your sister | The committee sees the app in about mid-March 2027 | Any participant's data |
 | 26 | **Your mother's food:** her meal times, 2 to 4 foods at each, what to avoid; age, weight and conditions if targets are to be personal | You, your mother | Food (step 9) | Her food plan |
 | 27 | **Your own meals, foods and targets,** and the nutrient talk you mentioned | You | Food (step 9) | Your food screens |
@@ -48,6 +51,7 @@
 
 | Date | What | Outcome |
 |---|---|---|
+| 24 Dec 2026 | The name patients see (was part of item 34) | SwasthOS, everywhere in the study's app. Built with S.2b |
 | 23 Dec 2026 | What the study's programme is made of (your sister) | Five components: range of motion, stretching, strengthening, balance, aerobic ([RESEARCH §2](RESEARCH.md)). Which exercises in each is still item 2 |
 | 23 Dec 2026 | How far the anatomical figure should go (was item 31) | Later: the study's app comes first ([ANATOMY §7](ANATOMY.md)) |
 | 23 Dec 2026 | The corrected man standing still (was item 15) | You said he looks fine; any further corrections will come later. Your sister's check is item 18 |

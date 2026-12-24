@@ -1,6 +1,13 @@
-# Health Director: start here
+# Sucharyam: start here
 
-**The redesign of Health Director, planned on 1–7 Dec 2026. The app people see is named Sucharyam** (owner, 22 Dec 2026; before that, SwasthOS), at `sucharyam.web.app` (the study's at `swasthos.web.app`); "Health Director" remains the project's working name. It is being built in phases; [STATUS.md](STATUS.md) says where the building stands, and alone holds the order of work. Until package 1.8, today's code is the gym tracker described in [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+**Two apps from one plan** (owner, 24 Dec 2026):
+
+| App | What it is | Where |
+|---|---|---|
+| **Sucharyam** | The whole app, for the family: everything is built here, the study's part too until the pilot | This repository; `sucharyam.web.app` |
+| **SwasthOS** | The research study's app: a part of Sucharyam, with the same design, and its own name on every screen a patient sees | Copied once, at the pilot, into the repository `swasthos`; `swasthos.web.app` ([RESEARCH §2](RESEARCH.md)) |
+
+It is built in phases. [STATUS.md](STATUS.md) says where the building stands, and alone holds the order of work. The project began as Health Director, a gym tracker, which still works in `legacy/` until package 1.8 ([ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md)); older records keep the names of their time.
 
 **What it is:** a calm daily companion for food and movement, for each person in the family, organised around the slots of their day. Each person gets a presentation of their own:
 
@@ -18,7 +25,7 @@
 | Document | Read it for |
 |---|---|
 | [PLAN.md](PLAN.md) | What the app does, for whom, how it feels, and what is deliberately later |
-| [DECISIONS.md](DECISIONS.md) | Every decision with its date, what was reversed, what was taken from each reference repository and what was left, and how the plan was made |
+| [DECISIONS.md](DECISIONS.md) | Every decision with its date, what was reversed, and how the plan was made |
 | [DATA.md](DATA.md) | The kinds of data, the record envelope, IndexedDB and `localStorage`, the write path |
 | [NUTRITION.md](NUTRITION.md) | The nutrient model, the registry, sources and licences, targets, and the permission letter to NIN |
 | [CHECKS.md](CHECKS.md) | The plan checks, each with its source |
@@ -30,7 +37,7 @@
 | [EXERCISES.md](EXERCISES.md) | The exercises the app comes with, and the order they are built in |
 | [FIGURE.md](FIGURE.md) | The figure's rule book: how a body, its surroundings and an exercise are animated, the mistakes made and what each taught |
 | [ANATOMY.md](ANATOMY.md) | The figure's anatomy: what is there, what is missing, and where it departs from the library and why |
-| [HISTORY.md](HISTORY.md) | How each package went, with its proof; only when a package needs it |
+| [HISTORY.md](HISTORY.md) | How each package went, with its proof, back to the gym tracker it began as; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, under the owner's sister's five components, for her to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |

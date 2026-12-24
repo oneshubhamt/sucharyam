@@ -1,6 +1,6 @@
 # Build: the shape of the code, and how it is built and run
 
-Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; package 1.1 built the layout and the rules' checks (§1) and the toolchain, contracts, boot script and build (§2); package 1.2 added the composition root, the Temporal fallback, a fifth compiler project and the browser journeys; package 1.3 added the shell, the router, the screens' registries, the presets, first run, settings and the start-up capability check; package 1.4 added the design kit: tokens, fonts, components, charts, the gallery and the accessibility audit; package 1.7 added the manifest, icons, service worker, updates, hosting headers, staging and the launcher; package S.1 added Kannada and the study's setup; package 1.9 encrypted every record on the phone; and 1.4b-2, under way, has added the figure and the tools that work out its movements. Today's code, now in `legacy/`, is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). What is built, and by which package, is in [STATUS](STATUS.md) §2; where this page describes something not built yet, it says so.
 
 ## 1. The shape of the code
 
@@ -39,7 +39,7 @@ source/
 content/         the library: nutrients, foods, dishes, supplements, exercises, plans, reference tables, art
 contracts/       the executable contracts (§2)
 build/           what `npm run` runs: toolchain, typecheck, lint, test, build, check, gallery, stage, launch,
-                 figure:movements
+                 figure:movements, words, trial, safari
 release.config.ts  the release identity, and the only place it is written (§2)
 tools/           what the build and the tests share: projects, layers, the app and gallery builds, the local server,
                  budgets, hosting headers, staging, icons; figure/ settles each written movement on each person
@@ -144,7 +144,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
 - **Updates** (`source/app/updates.ts`): a new version is fetched whole, then waits. One calm line says it is ready, with Update and Close, also above a screen saying that a newer version is needed. Update waits for every write under way, lets the new version take over, and reloads. Closing the app and opening it again moves to it too. Other tabs are not reloaded: they keep working from the old version's files, one version being kept back, and have the line themselves. An app left open looks for a new version when the person comes back to it, at most once an hour.
 - **Output** goes to `dist/`, never committed.
 - **Release identity:** `release.config.ts` holds the release number, the Firebase project of each address, and is the only place either is written. (TypeScript, not the `.mjs` first planned: first-party code outside `legacy/` is TypeScript, so `JAVASCRIPT_ALLOWED` stays empty.) The build adds a fingerprint of every byte of the app and its worker (`0.1.0+3f9a…`), in the page's `release` meta line; a changed byte is a new version, whether or not the number was raised. Copy diagnostics (1.6) reads it from there.
-- **Hosting:** **two addresses, each a Firebase project of its own** (owner, 22 Dec 2026): the family's, `sucharyam.web.app`, and the study's, `swasthos.web.app`. They serve the same app but are staged and deployed one at a time, so neither deployment can touch the other, and each keeps its own data on a phone. Both projects exist (owner), so there is no site to create. The owner deploys by hand; nothing in the repository deploys, and a test holds that.
+- **Hosting:** **two addresses, each a Firebase project of its own** (owner, 22 Dec 2026): the family's, `sucharyam.web.app`, and the study's, `swasthos.web.app`. They are staged and deployed one at a time, so neither deployment can touch the other, and each keeps its own data on a phone. Both projects exist (owner), so there is no site to create. **The study's is SwasthOS** (owner, 24 Dec 2026), a part of this app under its own name. Until the pilot both are staged from here, and the name alone will differ (S.2b builds that; today both say Sucharyam). At the pilot (S.3) the study's app is copied once, from a tested commit, into the repository `swasthos`, and is staged from there; food and every value of NIN's stay out, and which other family parts do is settled then, and `-- study` goes from here. The owner deploys by hand; nothing in the repository deploys, and a test holds that.
   - `npm run trial` (`build/trial.mts`) builds and serves a copy only for trying out: a programme nobody has checked can be given in it, and every screen of it says so. It is never staged.
   - `npm run stage` (`build/stage-firebase.mts`, modelled on Study Director) refuses uncommitted changes, runs `npm audit`, and writes `dist/firebase/`: the app in `public/`, `firebase.json`, `.firebaserc`, and `release.json` with the release, the commit, the project and every file. `npm run stage` is for the family's address, `npm run stage -- study` for the study's. `npm run build` and `npm run check` clear `dist/`, so stage last.
   - `npm run launch` serves the staged app at `http://127.0.0.1:8766/` with the staged headers.
@@ -219,6 +219,8 @@ Word from the owner's sister, the owner's mother, a native reader or anyone else
 7. No secrets and nothing of the family's or the patients' goes into a brief. Agents never push, deploy or delete.
 8. `HISTORY.md` says which agents a package used, what they found, and what was turned down.
 
+**When two sessions share the branch,** each stages only its own files, and before pushing fetches and merges `origin/working`, never rebases or forces.
+
 **Evidence and honesty:**
 
 - `docs/HISTORY.md` records each package's result against the commit and the command that proved it, saying which checks ran.
@@ -284,7 +286,7 @@ Tests run with Node's runner (`npm test`), in the time zone `Asia/Kolkata`.
 
 ## 4. Appendix: what exists today
 
-Health Director at commit `b0d5269` (branch `working`). It began as **Plate Log**, written by the owner's friend. Since package 1.1 it lives in `legacy/`, and the paths below are relative to it.
+The gym tracker, Health Director, at commit `b0d5269`. It began as **Plate Log**, written by the owner's friend. Since package 1.1 it lives in `legacy/`, and the paths below are relative to it.
 
 - **What it is:** strict TypeScript 7 in `source/`, bundled by esbuild (`build/build.mjs`) into one self-contained `index.html`. Data is stored in `localStorage` under `platelog.v1`. Chart.js 4.4.1 and the Space Grotesk font come from CDNs.
 - **The data:**

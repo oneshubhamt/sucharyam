@@ -4,6 +4,15 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The documents brought into step (24 Dec 2026; the owner asked for a full reading),** on `working`. Documents only. Every document was read whole, then checked for dead links, missing sections and commands that do not exist.
+
+- *They disagreed about:* who gets the saved file (the family; not study patients), whether Hindi too waits for a native reader (it does), how patients give their pain (0 to 10), and what the study's app is (SwasthOS, a part of this one, under its own name).
+- *They were behind on:* how many movements are built, that the figure in Simple is, nine decisions filed under "Open", and the units energy is stored in.
+- *Added to the ledger:* two-step sign-in, a back-reading of every translated step, and practice in opening the study's file.
+- *Merged:* what was read in the owner's other repositories is only in REFERENCES; `CHANGELOG.md` is gone. What only it held is below: three small repairs of 22 Dec, and the time before the redesign.
+
+*Three small repairs of 22 Dec 2026, until now only in the changelog:* the line that says a change was saved could slide over a button while a finger was on it, and the tap did nothing: it waits for the finger to lift; a choice made with the space bar while the one before was being saved could be lost: the screen waits for the key too; every language's letters are fetched at first run, so that choosing Hindi or Kannada answers sooner and works later without a network.
+
 **Hands, stretches that can be seen, shoes, a floor, and a rule book (24 Dec 2026; the owner's notes after trying the page),** on `working`.
 
 - *Stretches.* The calf stretch went from 15.5 to 20 degrees at the ankle, so hardly anything moved; it now starts at 12.7, with both legs nearly straight, and the hips come forward over the front foot. The seated stretch leans a little further and is seen from the side. Every stretch now has one blue shape that spreads and a double arrow that grows with the pull. The rule is for all of them, with a check: [FIGURE §3](FIGURE.md). The arrow was then made half as heavy (owner).
@@ -434,6 +443,25 @@ The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will 
 - the nutrient registry is specified ([NUTRITION.md §3](NUTRITION.md)).
 
 Next was phase 1, starting with package 1.1.
+
+## Before the redesign
+
+Moved here from `CHANGELOG.md` when that page was retired (24 Dec 2026). The gym tracker, Health Director, now in `legacy/`; paths are as they were then.
+
+- **Strict TypeScript 7 conversion:** Modularized the application under `source/` (`app.html`, `styles.css`, `types.ts`, `main.ts`, `data/`, `core/`, `ui/`) with zero runtime npm dependencies while keeping generated single-file `index.html` output and `platelog.v1` compatibility.
+- **Tooling & build pipeline:** Added `package.json` (`typescript@7.0.2`, `esbuild@0.25.12`, `oxlint@1.89.0`, `oxlint-tsgolint@7.0.2005`), `tsconfig.json`, `.oxlintrc.json`, and `build/` (`build.mjs` with `absWorkingDir: rootDir` deterministic bundling, `typecheck.mjs`, `verify.mjs`) for strict TypeScript checking, `--type-aware` linting, single-file `index.html` bundling, and verification.
+- **Tests & documentation:** Expanded `tests/smoke.cjs` (42 bundle/HTML/source-parity checks), added `tests/core.test.mjs` (26 `node:test` unit, data-integrity, and behavioral parity tests wired into `npm test` and `build/verify.mjs`), and updated `README.md`, `AGENTS.md`, and `docs/` (`README.md`, `ARCHITECTURE.md`, `DATA_AND_STORAGE.md`, `PLAN.md`) to match the TypeScript 7 architecture and build workflow.
+
+- Set up the **Health Director** repository from `Plate Log_ Gym Exercise Tracker.html` (`index.html`), preserving the `platelog.v1` `localStorage` key and adding `AGENTS.md`, `CLAUDE.md`, `README.md`, `docs/`, and `tests/smoke.cjs`.
+- Updated `<title>` and main `<h1>` from `Plate Log` to `Health Director`.
+
+
+What came with Plate Log (1 Dec 2026):
+
+- **Strength standards & DOTS:** Added Strength Level standards (`Bench Press`, `Squat`, `Deadlift`, `Overhead Press`, `Pull-up`) and powerlifting Total / DOTS calculation on the Body tab (`#std`).
+- **Welcome splash & quotes:** Added first-launch name prompt and quote splash (`#wel`).
+- **Layout & Today workflow:** Consolidated navigation to 4 tabs (`Today`, `Lifts`, `Body`, `More`) with the weekly plan inline below Today, scrolling day strip, collapsible lift cards, Repeat last set button, and clickable 12-week heatmap day history (`openDay`).
+- **Core tracker:** Single-file workout planner, interactive front/back muscle map, stepper/quick/voice set logging, rest timer, plate calculator, lift/body Chart.js charts, insights, and JSON backup/restore.
 
 ## Settled questions
 

@@ -1,6 +1,6 @@
 # The exercises before knee replacement: a draft for the owner's sister to correct
 
-Part of the Health Director redesign ([RESEARCH.md](RESEARCH.md) §4). **A draft by Claude, 22 Dec 2026, asked for by the owner. No physiotherapist has checked it, and nothing in it reaches a patient until she has.** What she decides replaces it.
+For the study's app ([RESEARCH.md](RESEARCH.md) §4). **A draft by Claude, 22 Dec 2026, asked for by the owner. No physiotherapist has checked it, and nothing in it reaches a patient until she has.** What she decides replaces it.
 
 **Where it comes from.** 31 patient leaflets from hospitals in eight countries, each opened and its exercises counted (a few of the counted ones are web pages), and the research on exercise before knee replacement. Counts show what is common, not what works. No leaflet from an Indian public hospital, and none in Hindi or Kannada, was found.
 

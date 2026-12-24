@@ -1,6 +1,6 @@
 # How health data is protected
 
-Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). §3 is built; the files of §4 come with package S.2b.
+Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). §3 is built; the files of §4 come with package S.2b.
 
 ## 1. In short
 
@@ -23,7 +23,7 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 | copies the browser's storage from an open phone | **on Android they can read it:** the browser keeps the key in the same folder as the data. On an iPhone the key is itself locked away by the phone's Keychain |
 | picks up the phone open, or knows its code | they see what the person sees |
 | puts a harmful program on the phone | nothing in a web app can stop this |
-| changes what the web address serves (a stolen Firebase or GitHub login) | the next version could read everything. Both accounts need two-step sign-in; the study's address is deployed rarely and by hand |
+| changes what the web address serves (a stolen Firebase or GitHub login) | the next version could read everything. Both accounts need two-step sign-in ([LEDGER](LEDGER.md), item 35); the study's address is deployed rarely and by hand |
 
 **The honest sentence, for a consent form too:** files that leave the phone are strongly encrypted; on the phone, the records are protected by its screen lock, and anyone who can open the phone can read them.
 
@@ -52,7 +52,7 @@ Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md).
 
 **The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written. A key that is weaker, or that could be taken out, is refused like a wrong one.
 
-- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says the records are damaged. It never makes a new key for a database that exists. Saying which it is, and offering to restore a saved file, come with the saved file (S.2b). This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
+- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says the records are damaged. It never makes a new key for a database that exists. Saying which it is, and offering to restore a saved file, come with the saved file (S.2b), on the family's phones; a study phone has nothing to restore, and is set up again. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
 
 **The write path** ([DATA §2](DATA.md)). A database's transaction ends once anything else is waited for, and Web Crypto has to be waited for. So a command:
 
@@ -88,7 +88,7 @@ If the check fails, or a read finds that something moved, it starts again once, 
 - **She opens it on her computer,** with a copy of the reader kept there, not from the web address, so a stolen login cannot reach her key. The app makes the key's passphrase; the key is never stored by the browser, and never comes into this repository or any chat.
 - **The reader distrusts the file:** its contents pass the same checks as stored records, and no cell of the spreadsheet can start a formula.
 - **Mix-ups matter more than forgers.** Inside, beside the sessions themselves, are the study code, the phone's id, the export's number, the number of sessions and the first and last day. The phone and the reader both show an **eight-digit check number,** which she writes on the case record form. The reader warns when a code comes from another phone, a number goes back, or earlier sessions have changed.
-- **Rehearsed before the first patient:** a file from a real phone, opened with each of the two keys.
+- **Rehearsed before the first patient** ([LEDGER](LEDGER.md), item 37): a file from a real phone, opened with each of the two keys.
 - **The spreadsheet itself is then hers to protect,** and is the likeliest leak of all. Her protocol says where it is kept.
 - *Format:* a random key for the file, wrapped for each reader by HPKE's base mode (RFC 9180: P-256, HKDF-SHA-256, AES-256-GCM), written down so that another program can read it.
 

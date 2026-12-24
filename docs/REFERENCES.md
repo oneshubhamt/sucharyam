@@ -1,6 +1,6 @@
 # What was learned from the other repositories
 
-The owner's other apps are references for learning only. Each lesson is filtered through this app's own needs ([PLAN §1](PLAN.md)). This page records what each repository is, exactly what was read, and what Health Director takes or leaves, with where it now lives. Read the source repository itself only when a work package needs the detail.
+The owner's other apps are references for learning only. Each lesson is filtered through this app's own needs ([PLAN §1](PLAN.md)). This page records what each repository is, exactly what was read, and what Sucharyam takes or leaves, with where it now lives. Read the source repository itself only when a work package needs the detail.
 
 All repositories are the owner's, at `https://github.com/oneshubhamt/<name>`. Clone read-only, outside this project.
 
@@ -12,7 +12,7 @@ All repositories are the owner's, at `https://github.com/oneshubhamt/<name>`. Cl
 
 | Ref | Commit | Files |
 |---|---|---|
-| `main` | `3dc7787` | `docs/architecture.md`, `docs/areas/ui.md`, `docs/areas/data-and-storage.md`, `source/core/profiles.js`, `release.config.mjs` |
+| `main` | `3dc7787` | `docs/architecture.md`, `docs/areas/ui.md`, `docs/areas/data-and-storage.md`, `AGENTS.md`, `source/core/profiles.js`, `build/stage-firebase.mjs`, `release.config.mjs` |
 | `ts-exp` | `5805e62` (1 Dec 2026) | `AGENTS.md`, `docs/ARCHITECTURE.md`, `docs/TYPESCRIPT.md`, `docs/DATA-CONTRACTS.md`, `docs/typescript/DECISIONS.md`, `docs/VERIFICATION.md`, `docs/BACKUP-ENGINE.md` (shape, engine rules, sync through Drive), `contracts/` (`format-ledger`, `performance-budgets`), the `build/` file list |
 | `ts-exp`, code (7 Dec, package 1.2) | `5805e62` | `source/core/persistence.ts` (the installation identity: the device id's form, and reading the device's type and browser) |
 | `ts-exp`, code (7 Dec, package 1.1, owner's permission) | `5805e62` | `package.json`, every `tsconfig*.json`, `.oxlintrc.json`; all of `contracts/` (`canonical-identities`, `data-architecture` from the start, `dependency-inventory`, `format-ledger`, `performance-budgets`, `production-limits`); `build/typecheck.mts`, `build/typescript-projects.mts`; `source/host/profile-scope.ts` (its early script); the tests `typescript-gates`, `production-limits`, `format-ledger`, `performance-budgets`, `dependency-assurance` and `profile-scope` under `tests/helpers/verification/` |
@@ -51,7 +51,7 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 
 **Migration** is a clean cut: export one backup file, import it as the first version.
 
-**What it means for Health Director.** This app would be a third consumer of the engine, like Practice Director: mostly `laterWins` kinds, facts sharded by month, settings per item, with no session or note-merge modules. Some of its shape must be built into stored data from the start, or added later as a format change on real data ([DATA §2](DATA.md), "Ready for the sync engine").
+**What it means for Sucharyam.** This app would be a third consumer of the engine, like Practice Director: mostly `laterWins` kinds, facts sharded by month, settings per item, with no session or note-merge modules. Some of its shape must be built into stored data from the start, or added later as a format change on real data ([DATA §2](DATA.md), "Ready for the sync engine").
 
 **Architecture in brief:**
 
@@ -72,7 +72,7 @@ No file named `backup.md` exists in any branch of the owner's repositories that 
 
 | Lesson | Where it lives here |
 |---|---|
-| Profiles, each person's data kept apart | [PLAN §5](PLAN.md), [DATA §2](DATA.md) |
+| Profiles, each person's data kept apart; the idea of presentations | [PLAN §5](PLAN.md), [DATA §2](DATA.md) |
 | Theme picks colour roles; presentation picks appearance | [PLAN §12](PLAN.md) |
 | Format numbers; unreadable data held, not changed | [DATA §1–2](DATA.md) |
 | Data rules: unknown is not empty, newer work never overwritten, derived only from complete inputs, deletions explicit and journals before destructive work once sync or backups exist | [DATA §2](DATA.md) |
@@ -127,6 +127,7 @@ Left: its history-state positions, workspace reconciliation and host adapters, w
 
 **Left, and why:**
 
+- **Its several skins.** This app has one look, light and dark.
 - **Its private module registry and classic-script host composition.** These exist because it grew from one large host file. A new app uses ES modules with the dependency test.
 - **The Wordgard editor, OPFS attachments, notes, timer and Pomodoro.** This app has no such features.
 - **The backup engine, now.** It is large and comes when backups do.
@@ -153,7 +154,7 @@ Not read, because they are exam-specific: the memory schedule, papers, scoring a
 - **Simple undo,** for eight seconds (its `RULES.md` §12), in `core/rules.ts` from package 1.2.
 - **Reminders as events in the phone's own calendar,** because a closed web app cannot ring.
 - **Separate web addresses per app.**
-- **Its "considered and left out" discipline.**
+- **Its "considered and left out" discipline,** and the documents as the authority, a package to a session, and STATUS for continuity.
 - **Its parked note** that the phone keyboard's microphone already gives dictation in every text field at no cost. This matters for your mother's later voice idea.
 
 **Left:**
@@ -172,7 +173,8 @@ Not read, because they are exam-specific: the memory schedule, papers, scoring a
 - `README.md`, `ARCHITECTURE.md` (§1–6), `STYLE.md`;
 - `DATA.md` (§1–7), `PARSER.md` (Parts 1–3), `HERO.md` (§1–4, §7, §12–13, §16);
 - `qa/README.md`;
-- the prototype's reference pictures.
+- the prototype's reference pictures;
+- code: `src/domain/graph/recurrence.ts`, `src/application/astronomy.ts`, `src/presentation/hero/`.
 
 **Taken:**
 

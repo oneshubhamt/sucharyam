@@ -1,6 +1,6 @@
 # Decisions
 
-What was decided, reversed and left out, and why; how the plan was made; and the reference repositories. Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; until then, today's code is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+What was decided and reversed, and why; and how the plan was made. What was taken from the owner's other repositories is in [REFERENCES](REFERENCES.md). Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so.
 
 ## 1. Decisions
 
@@ -10,7 +10,7 @@ Newest last. Reversals are marked.
 
 | Date | Decision |
 |---|---|
-| 1 Dec 2026 | Plan from scratch. The uploaded planner HTML was only an illustration and is set aside (Appendix B). |
+| 1 Dec 2026 | Plan from scratch. The uploaded planner HTML was only an illustration and is set aside (§3). |
 | 1 Dec 2026 | One app for many people, each with a presentation of their own ([PLAN §5](PLAN.md)). |
 | 1 Dec 2026 | Your mother's experience comes first. Hindi only for her, never side by side with English. |
 | 1 Dec 2026 | Your friend keeps the **same layout in the new look**. |
@@ -144,10 +144,6 @@ Newest last. Reversals are marked.
 | 23 Dec 2026 | **How the encryption was built** (session; [SECURITY §3](SECURITY.md)): the version stamp and the time are encrypted too; the person's name moves into their own database; the codes are 12 bytes, not 32, and there is no index of kind and day together, so that a year stays within its 5 MB; a kind says its longest answer, since padding alone still gave some answers away. |
 | 23 Dec 2026 | **The anatomical man is approved standing still** (owner): "looks fine", with any further corrections to come later. The owner will show him to the owner's sister. |
 | 23 Dec 2026 | **The study's app comes first** (owner): finish the figure in Simple, then the exercise screens, then the rest of the study's app; the anatomical man, food and whatever else can wait come after it. |
-
-### Open
-
-What waits on the owner and others is in the [LEDGER](LEDGER.md).
 | 23 Dec 2026 | **The exercises come one at a time** ([PLAN §6](PLAN.md)): the app opens on the next exercise, moving, with three answers in reach, and the whole day is one tap away (session). Two designs were made apart, this one and "the day on one page"; a judge who did not know whose was whose chose it, about 80 % sure, and took the visible "Change" and the four-answer page from the other |
 | 23 Dec 2026 | **Until the owner's sister says otherwise** (session; [LEDGER](LEDGER.md), items 3, 9, 31): a patient's pain is asked first in the day, on eleven large buttons; her message shows from 7; exercises stop on the operation's day; the exercises are still offered after the message. After "Did some" only fewer sets than were asked for are offered, with "Did some" for whoever can't recall |
 | 23 Dec 2026 | **A copy for trying out** (session): `npm run trial` builds the app so that a programme nobody has checked can be given, and every screen of it says it is only for testing. The app that is staged cannot give one: `mayBeGiven` asks for every exercise's check and the words for bad pain |
@@ -156,18 +152,13 @@ What waits on the owner and others is in the [LEDGER](LEDGER.md).
 | 23 Dec 2026 | **The study's programme has five components:** range of motion, stretching, strengthening, balance and aerobic exercise (the owner's sister, by the owner; [RESEARCH §2](RESEARCH.md)). They are the library's own kinds of exercise, so nothing new is stored; every level of the study's plan is to hold all five, by a test, once they are drawn (session). Within a day the draft goes range, strength, balance, the walk, stretches (session; hers to confirm). The missing ones are drawn before the export (S.2b), since she corrects what she can see (session) |
 | 24 Dec 2026 | **How the figure reaches a phone** (owner): each phone downloads one person and its own programme's exercises, during setup, and then needs no internet for them. A slow phone gets softer pictures, then still ones; one that cannot draw 3D gets pictures drawn beforehand. **No compression of our own:** Firebase is expected to compress the files, which is looked at once after the first deployment. **Quality is not given up for size;** if the app grows very large, it is thought over then |
 | 24 Dec 2026 | **Any stretch is shown with care from the start** (owner), because stretches are subtle: easy to see, never cartoonish or exaggerated. How ([FIGURE §3](FIGURE.md), "Showing a stretch") is the session's: a slack start, one blue shape that spreads, and a double arrow beside the muscle that grows with the pull; the range stays a normal joint's. **Whoever walks wears shoes** (owner) |
-| 24 Dec 2026 | **This app is the super app, Sucharyam; the study's app is a subset of it, called SwasthOS** (owner), with the same branding and design, copied into a repository of its own, `swasthos`, which exists and is empty. Everything is built and corrected here. *Session:* the copy is made once, at the pilot (S.3), from a tested commit, never kept up by hand in two places. *Open:* whether patients see the name SwasthOS or Sucharyam, and whether that repository, now public, should be private first |
+| 24 Dec 2026 | **This app is the super app, Sucharyam; the study's app is a subset of it, called SwasthOS** (owner), with the same branding and design, copied into a repository of its own, `swasthos`, which exists and is empty. Everything is built and corrected here. *Session:* the copy is made once, at the pilot (S.3), from a tested commit, never kept up by hand in two places. *Open:* whether that repository, now public, should be private first |
+| 24 Dec 2026 | **Patients see the name SwasthOS** (owner), no longer Sucharyam, everywhere in the study's app. The app says its name in one word per address, made in S.2b, since reminders and files carry it (session) |
+| 24 Dec 2026 | **The documents are brought into step** (owner, after a full reading). *Settled where two disagreed:* the saved file is the family's, not the study patients', whose export is their copy; both Hindi and Kannada wait for a native reader before anyone is given them. `CHANGELOG.md` is gone, as it repeated HISTORY and this page; what only it held is in HISTORY |
 
-## 2. What is taken from each repository, and what is left
+What is still open is in the [LEDGER](LEDGER.md).
 
-| From | Taken | Left |
-|---|---|---|
-| **Practice Director** | **Feel:** the app offers and the person decides; recorded as it happens and fixable afterwards; one main thing per screen; plain words, a fact first and then the choice; no guilt; honest numbers. **Data:** the kinds (library, records, facts, worked out, never stored). **Code:** pure core, commands only, one table of kinds, one rules file, a dependency test, budgets, simple undo. **Process:** docs are the authority, packages per session, STATUS for continuity. | The memory schedule and everything exam-specific; the full 43-board design pass; strict no-streak austerity (this app allows tasteful celebration) |
-| **Study Director** | Profiles, each person's data kept apart; the idea of presentations; format numbers, and leaving newer data untouched; noticing a cleared database; the `localStorage` startup mirror; self-hosted fonts; Firebase staging and one release-identity file; tests matched to stakes; contrast checks; safe areas | Several skins; Drive sync (later, [PLAN §14](PLAN.md)); its notes, timer and planner |
-| **Calendar** | The shape of repeat rules (the calendar-standard subset), and its rule that a calendar shows the app's data and never keeps its own copy, for when its views are added | The library itself, for now ([PLAN §11](PLAN.md)) |
-| **Ayana** | Repeat rules with **quotas**; **occurrences keyed by plan item and day**; **whole-number quantities**; "instant, then true"; "tap, don't type; type, don't fill in forms"; how it draws SVG (pure views, layers, arrival in beats, seeded variation, a still frame under reduced motion), applied to exercise figures; its astronomy code, for the later fasting-days programme | The hero; the + bar reader; the links store, change stamps, merging, history, learning data, compaction; built-in `Temporal`; its screens, words and look |
-
-## 3. How this plan was made
+## 2. How this plan was made
 
 1. **1 Dec 2026, first pass (plan only).**
    - Read: Health Director (commit `b0d5269`) and the uploaded `daily_dinacharya_food_movement_planner.html`.
@@ -185,7 +176,7 @@ What waits on the owner and others is in the [LEDGER](LEDGER.md).
    - Every item was tested ([PLAN §1](PLAN.md)) and given a verdict.
    - The owner settled each verdict. This document is the result.
 
-## 4. Appendix: lessons from the illustration planner
+## 3. Appendix: lessons from the illustration planner
 
 The uploaded `daily_dinacharya_food_movement_planner.html` (about 2,500 lines of plain JavaScript) was an illustration only.
 
@@ -208,13 +199,3 @@ The uploaded `daily_dinacharya_food_movement_planner.html` (about 2,500 lines of
 5. Placeholder text saved as real data.
 6. Screen state saved inside the data.
 7. Hindi and English side by side on every label.
-
-## 5. Appendix: reference repositories and what was read
-
-| Repository | Commit read | Read | Still useful for |
-|---|---|---|---|
-| [Practice-Director](https://github.com/oneshubhamt/Practice-Director) (branch `claude/wonderful-newton-9tktim`) | `583b55b` | `README.md`, `CLAUDE.md`, `docs/PLAN.md`, `docs/RULES.md` (sections 1, 7, 12, 13, 15), `docs/DATA.md`, `docs/BUILD.md`, `docs/IMPLEMENTATION.md` (sections 3–5), `docs/ECOSYSTEM.md`, `docs/STUDY_DIRECTOR_IDEAS.md`, `design/README.md`, `design/reference/Design-system.png`, `Main.png`, `Phone-flow.png`, `Today-states.png`, `First-run.png` | Principles, the kinds of data, the rules of the code, the session routine |
-| [study-director](https://github.com/oneshubhamt/study-director) (`main`) | `3dc7787` | `AGENTS.md`, `docs/architecture.md`, `docs/areas/ui.md`, `docs/areas/data-and-storage.md`, `source/core/profiles.js`, `build/stage-firebase.mjs`, `release.config.mjs` | Profiles, format numbers, storage health, the startup mirror, Firebase staging, release identity |
-| [calendar](https://github.com/oneshubhamt/calendar) (`main`, `@director/calendar` 1.2.0) | `a60c31c` | `README.md`, `docs/ARCHITECTURE.md`, `docs/AYANA_INTEGRATION.md`, `src/core/types.ts`, `src/features/planning.ts`, `src/features/personal.ts`, `src/interoperability/ics.ts`, `src/integration/study-director.ts` | The repeat-rule shape; its views later, for Care |
-| `my-ayana` (private, branch `funny-shannon-2`) | `c9b385d` | `README.md`, `ARCHITECTURE.md` (§1–6), `STYLE.md`, `DATA.md` (§1–7), `PARSER.md` (Parts 1–3), `HERO.md` (§1–4, §7, §12–13, §16), `prototypes/`; code `src/domain/graph/recurrence.ts`, `src/application/astronomy.ts`, `src/presentation/hero/` | Repeat rules and quotas, how SVG is drawn, astronomy for the fasting-days programme |
-| Health-Director (this repo, `working`) | `b0d5269` | Appendix A | The training logic and muscle art to carry over |

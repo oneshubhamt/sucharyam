@@ -1,6 +1,6 @@
-# Health Director: the product plan
+# Sucharyam: the product plan
 
-What the app does, for whom, and how it feels. Part of the Health Director redesign. Start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so; until then, today's code is described by [ARCHITECTURE.md](ARCHITECTURE.md) and [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md).
+What the app does, for whom, and how it feels. Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing here is built until [STATUS.md](STATUS.md) says so.
 
 ## 1. What the app is for, and the test for everything in it
 
@@ -29,7 +29,7 @@ One app, many people. Each person sees only the parts that matter to them.
 |---|---|---|
 | The owner | A doctor. Builds and runs the app. | Everything: training, food, macros and micros, planning for family |
 | The owner's sister | A physiotherapist and researcher | Writing exercise plans for their mother and her patients, assessing them, running her research, and seeing how plans went (her study's app first; Care in phase 5) |
-| Her patients and research participants | From the study's app (packages S.1 to S.3, after 1.7); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's exercises before surgery), calm and easy; they never see Care (owner, 16 Dec 2026) |
+| Her patients and research participants | Through the study's app, SwasthOS (packages S.1 to S.3); any age; on their own phones, Android or iPhone; in English, Hindi or Kannada | The programme she prescribes (first, the study's exercises before surgery), calm and easy; they never see Care (owner, 16 Dec 2026) |
 | The owner's mother | Reads Hindi, plus very simple English of 3–4 words at most; struggles with technology | Food, gentle exercise, yoga, walking. **Ease of use for her is priority number one.** |
 | The owner's father | — | Whatever fits; picks a presentation |
 | The owner's friend | Wrote the original app (Plate Log) for gym tracking; has given permission; flexible | Gym only. **Must not be annoyed by new features.** |
@@ -61,7 +61,7 @@ Collected from the conversation, in the owner's terms.
   - Generic, extensible, well abstracted, well designed, in TypeScript and modular.
   - Polished and informative, not basic.
   - Functional as fast as possible.
-- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: the study's app needs one exception, an export file of each participant's adherence and task results; RESEARCH §2.)* *(22 Dec 2026: and a file to save and restore a person's records, for everyone; §14.)*
+- **What to leave out for now:** print, JSON export and import, and downloads. *(16 Dec 2026: the study's app needs one exception, an export file of each participant's adherence and task results; RESEARCH §2.)* *(22 Dec 2026: and a file to save and restore a person's records, for the family, not for study patients; §14.)*
 - Optional, but **not so optional that features become invisible**.
 - The public repo is fine. *(16 Dec 2026: the owner made the repository private.)*
 - Existing tests, fixtures and repo rules do not bind the redesign: app development wins. Always ask the owner first.
@@ -104,9 +104,9 @@ A presentation is plain data: which screens appear and in what order, what Today
 
 | Presentation | For | What they see |
 |---|---|---|
-| **Gym** | your friend | The same screens and flows as today's Health Director, in the new look (§7): Today, Lifts, Body, More |
+| **Gym** | your friend | The same screens and flows as today's gym tracker, in the new look (§7): Today, Lifts, Body, More |
 | **Everything** | you | Today (slots, the workout, a nutrient summary), Food, Training, Body, More (§8) |
-| **Simple · सरल** | your mother, and the owner's sister's patients (owner, 16 Dec 2026) | her language (Hindi for your mother; English, Hindi or Kannada for patients), very large text, one scrolling day of big cards, no tab bar, no numbers, no settings in sight (§6) |
+| **Simple · सरल** | your mother, and the owner's sister's patients (owner, 16 Dec 2026) | her language (Hindi for your mother; English, Hindi or Kannada for patients), very large text, one exercise at a time with the whole day a tap away, no tab bar, no numbers (patients see their doses and the 0 to 10 pain scale), no settings in sight (§6) |
 | **Care** (phase 5) | your sister, and you as doctor | The people you plan for, the libraries, a plan builder, how plans went, assessments, research, and the clinical aids on the figure (§10). It feels like a separate app for clinicians (owner, 16 Dec 2026) |
 
 Your father picks whichever fits. A profile stores its presentation plus any changes to it.
@@ -230,7 +230,7 @@ Which screen she is on is not stored: opening the app begins with what is still 
 
 **One catalogue for everyone (owner, 16 Dec 2026):** today's gym lifts (about 90) plus walking, yoga, physio movements and breathing. Gym, physio and yoga overlap a great deal (squat and sit-to-stand, step-ups, bridges, calf raises), so each exercise is made once, its art and words included, and plans pick from it; what anyone actually does lives in a plan, never in a copy of the library. Each exercise has:
 
-- names in Hindi and English, other names, and short steps in both;
+- names in English, Hindi and Kannada, other names, and short steps in each;
 - its kind: strength, cardio, yoga, mobility, balance, stretch or breathing (five of them are the components of the study's programme: mobility is its range of motion, cardio its aerobic exercise);
 - its **collections:** any combination of gym, physio and yoga, from a list in `content/` that can grow;
 - the muscles worked, primary and secondary, from a detailed list of muscles, each in a group (today's 12 groups refined; package 1.5);
@@ -253,7 +253,7 @@ For each exercise: the dose, a schedule or quota, the slot, start and end dates,
 
 ### Facts
 
-Done, partly or not today, with the optional pain faces, the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)). **After "partly", the app asks how many sets,** as large numbers to tap, never typed, with "did some" always beside them for whoever can't recall (owner, 22 Dec 2026). A dose of one set has nothing to count, so there it is not asked (session, for the owner's sister to confirm).
+Done, partly or not today, with the optional pain faces for the mother (patients give 0 to 10 once a day), the versions of the plan and exercise shown, and how much was done when that is said (owner, 22 Dec 2026; [DATA §1](DATA.md)). **After "partly", the app asks how many sets,** as large numbers to tap, never typed, with "did some" always beside them for whoever can't recall (owner, 22 Dec 2026). A dose of one set has nothing to count, so there it is not asked (session, for the owner's sister to confirm).
 
 **When the pain is bad** (owner, 22 Dec 2026): after the worst of the three faces, or from the number the owner's sister sets on her patients' 0 to 10 scale, the app shows a short message saying what to do, such as stopping and whom to call. The owner's sister writes it, for her patients and for the mother; the app never makes one up, and names no diagnosis. Nobody is given a programme before its message is written, and the ethics committee sees it with the app.
 
@@ -287,7 +287,7 @@ The flat SVG drawing of package 1.4b-1 is gone (23 Dec 2026): it was taken out w
 **In both:**
 
 - **A pose is a set of joint angles.** An exercise is data: 2–5 key poses with timings, the camera's path, props (bench, chair, mat, dumbbell), the muscles worked and a one-sentence description. Art is numbers, not drawing, so it scales to hundreds of exercises, and Claude can draft poses.
-- **A foot planted stays planted, and the body stays balanced:** the content tests play every exercise through on both bodies and refuse one that leaves its stated ranges, slides a planted foot, sinks into its chair or, off the seat, lets the body's weight pass outside the feet (package 1.4b-1).
+- **A foot planted stays planted, and the body stays balanced:** the content tests play every exercise through on all four people and refuse one that leaves its stated ranges, slides a planted foot, sinks into its chair or, off the seat, lets the body's weight pass outside the feet (package 1.4b-1).
 - **The muscle map** is the figure standing front and back, lit by what was trained. Stills for thumbnails and reduced motion come from the same data.
 - **Both hands are visible,** from any angle.
 
@@ -295,7 +295,7 @@ The flat SVG drawing of package 1.4b-1 is gone (23 Dec 2026): it was taken out w
 
 - **Two bodies, one skeleton.** Female and male, healthy and well proportioned, the older ones too (owner, 22 Dec 2026; before, an athletic, trained build), sharing the same named joints (neck, shoulders, elbows, wrists, spine, hips, knees, ankles), so every exercise plays on both. The bodies come from MakeHuman (CC0, confirmed 16 Dec 2026): one mesh for both, shaped by its female and male settings, prepared in Blender.
 - **The muscles are the atlas's own 3D shapes** (owner, 22 and 23 Dec 2026: "why draw those muscles if a library is already available?"). *In Detailed,* the anatomical figure is built from them: the man stands, and the owner has approved him standing (23 Dec 2026). *In Simple,* the glow in the clothes is worked out from the same muscles, laid on each person. *Reverses* the muscles outlined by hand on the skin, which the owner found wrong from many angles on 22 Dec. Each further step (bending, sitting, the woman) is approved before anything is built on it.
-- **The anatomy comes from an atlas (owner, 16 Dec 2026):** BodyParts3D (DBCLS; CC BY 4.0 since its 2025 release, so it asks only for credit), one adult male body built from a reference MRI scan and refined by medical illustrators. The app credits it at the foot of the settings (S.2a), since the glow is made from it. **Nothing of Z-Anatomy's goes into the app** (owner, 23 Dec 2026: no permission to ask for): what BodyParts3D 4.0 lacks comes from its own 3.0 release, or is made from published anatomy, never traced; what is missing and where the figure departs from the library, with the reasons, is in [ANATOMY](ANATOMY.md). *Found on 22 Dec 2026:* the atlas names no cruciate or collateral ligaments of the knee, no menisci and no patellar tendon. **They come from Open Knee(s)** (owner, 22 Dec 2026: "if Open Knee serves the function"): its third specimen, the left knee of a woman of 25, has all four ligaments, both menisci, the cartilages, and the patellar and quadriceps tendons, each a closed surface. Its model archive says CC BY 4.0, credit only; an older licence file on the same site says share-alike, so its authors are asked before it ships. Z-Anatomy's 2021 files were looked through and hold no knee ligaments. Release 4.0 also lacks the straight abdominal muscle, latissimus dorsi and the thoracolumbar fascia; release 3.0 has the two muscles, and the fascia is made by us and marked as such. Every structure has its Terminologia Anatomica name, so what the app shows maps onto research models such as OpenSim's, for the owner's sister's research too. Its level is a good teaching atlas: where each muscle lies and roughly where it attaches; it publishes no accuracy figures and covers no human variation.
+- **The anatomy comes from an atlas (owner, 16 Dec 2026):** BodyParts3D (DBCLS; CC BY 4.0 since its 2025 release, so it asks only for credit), one adult male body built from a reference MRI scan and refined by medical illustrators. The app credits it at the foot of the settings (S.2a), since the glow is made from it. **Nothing of Z-Anatomy's goes into the app** (owner, 23 Dec 2026: no permission to ask for): what BodyParts3D 4.0 lacks comes from its own 3.0 release, or is made from published anatomy, never traced; what is missing and where the figure departs from the library, with the reasons, is in [ANATOMY](ANATOMY.md). *Found on 22 Dec 2026:* the atlas names no cruciate or collateral ligaments of the knee, no menisci and no patellar tendon. **They come from Open Knee(s)** (owner, 22 Dec 2026: "if Open Knee serves the function"): its third specimen, the left knee of a woman of 25, has all four ligaments, both menisci, the cartilages, and the patellar and quadriceps tendons, each a closed surface. Its model archive says CC BY 4.0, credit only; an older licence file on the same site says share-alike, so its authors are asked before it ships. They may be made by us instead ([ANATOMY §5](ANATOMY.md)); decided when they are built. Z-Anatomy's 2021 files were looked through and hold no knee ligaments. Release 4.0 also lacks the straight abdominal muscle, latissimus dorsi and the thoracolumbar fascia; release 3.0 has the two muscles, and the fascia is made by us and marked as such. Every structure has its Terminologia Anatomica name, so what the app shows maps onto research models such as OpenSim's, for the owner's sister's research too. Its level is a good teaching atlas: where each muscle lies and roughly where it attaches; it publishes no accuracy figures and covers no human variation.
 - **The female figure (owner, 16 Dec 2026; asked again 22 Dec):** one body for both sexes is the right way here, because the two differ in shape and proportion far more than in which muscles there are or where they attach. No free female muscle atlas is known, so she is adapted from the same atlas, not taken from a female specimen. Her own anatomy is set by hand and checked by the owner's sister: the wider pelvis and its angle to the knee (the Q-angle), narrower shoulders, and how muscle mass is spread; the OpenSim model is scaled to her proportions too. A paid atlas with true female anatomy (Zygote's, for example) is the route if that ever matters enough to pay for.
 - **Everything a physiotherapist needs is there too (owner, 13 Dec 2026):** the tendons, ligaments, fasciae, joints and bony landmarks that physiotherapy plans and precautions talk about, each a named structure the figure can show. A starting list, confirmed with the owner's sister before it is drawn:
   - *tendons:* Achilles, patellar, quadriceps, the hamstring and gluteal tendons, the rotator cuff (supraspinatus, infraspinatus, teres minor, subscapularis), the long head of biceps, the common extensor and flexor origins at the elbow (tennis and golfer's elbow), the tibialis posterior and the peroneals;
@@ -304,7 +304,7 @@ The flat SVG drawing of package 1.4b-1 is gone (23 Dec 2026): it was taken out w
   - *joints and landmarks:* the spine by region (cervical, thoracic, lumbar), the sacroiliac joint, the hip, knee, ankle, shoulder, elbow and wrist, the patella and the pelvis;
   - *nerves* where exercises are planned around them, such as the sciatic nerve.
 
-  Muscles and tendons near the skin are drawn on the body; deep structures (a ligament inside the knee, a disc) are shown, only when asked for, as a calm, simplified see-through view of that joint, never a dissection. The library's list of these structures (ids, English and Hindi names, kind, region) lives in `content/` from package 1.5, so exercises can say which structures they load and plans can name precautions by structure.
+  Muscles and tendons near the skin are drawn on the body; deep structures (a ligament inside the knee, a disc) are shown, only when asked for, as a calm, simplified see-through view of that joint, never a dissection. The library's list of these structures (ids, names in the app's languages, kind, region) lives in `content/` from package 1.5, so exercises can say which structures they load and plans can name precautions by structure.
 - **The continuous shot:** from the muscle figure, the camera turns to the exercise's viewpoint and the exercise plays, as one shot. In 3D this is a camera move, so it is kept; the owner calls it a nice-to-have, so it is the one thing dropped if it proves a problem.
 
 ### Muscles at work (phase 4; owner, 16 Dec 2026)
@@ -332,7 +332,7 @@ The flat SVG drawing of package 1.4b-1 is gone (23 Dec 2026): it was taken out w
 ### When
 
 - **Package 1.4b-1** (built): the skeleton and its named joints, poses as data, the motion code, and the first, flat drawing.
-- **Package 1.4b-2, the one figure,** under way, before S.2a (owner, 22 Dec 2026, since the study's exercises are shown with it; before, it came after the gym screens): the woman and the man, Simple, with bed, chair, towel, close-ups, turn and zoom. Detailed joins it as a choice once the owner's sister has checked it, and holds nothing else up. Size and smoothness are checked on a modest Android phone and an iPhone.
+- **Package 1.4b-2, the one figure:** *Simple is built* (24 Dec 2026): the woman and the man, older and younger, with what holds them, close-ups, turn and zoom; its look and smoothness are still to be seen on a modest Android phone and an iPhone. *Detailed* joins as a choice after the study's app is built (owner, 23 Dec 2026), once the owner's sister has checked it.
 - **Package 1.6** uses the same figure for its muscle map.
 - **Phase 4** builds the rest on it: the art of every exercise in the library, the exercise pages, muscle activity from OpenSim and the bulging (owner, 16 Dec 2026).
 - **Phase 5** adds the clinical aids, in the Care presentation (owner, 16 Dec 2026).
@@ -370,9 +370,9 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ## 11. Reminders
 
-**Built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
+**To be built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
 
-**A reminder says nothing about health:** on Android its text goes to Google Calendar, and calendars show on the lock screen. It names the app only: no exercise, physiotherapy, knee or study ([SECURITY §5](SECURITY.md)).
+**A reminder says nothing about health:** on Android its text goes to Google Calendar, and calendars show on the lock screen. It names the app only (SwasthOS on a patient's phone): no exercise, physiotherapy, knee or study ([SECURITY §5](SECURITY.md)).
 
 **Simple but effective.** A web app cannot ring while it is closed without a server, so reminders live in the phone's own calendar.
 
@@ -432,7 +432,7 @@ None of these is lost; each is built when a real need appears.
 | Plans and results sent between phones | With Care: files first, both ways (a programme to the patient, results back to the clinician) |
 | **Native apps (Tauri)** | Android, iPhone and computers, wrapping the same build, only when a need appears that the installable web app cannot meet, such as Bluetooth sensors on an iPhone. Rust and Python only where a function needs them (owner, 16 Dec 2026) |
 | **A handheld sensing device** | On hold (owner, 16 Dec 2026). If built, its readings arrive as measurements taken by a device and show as layers on the figure (§10) |
-| Sync between devices | Study Director's **new sync engine** (`Sync` branch, `docs/sync-design.md`): per-device change files overwritten in place, version vectors, a conflict rule per kind (`laterWins` for most of this app's kinds), month shards for facts. Health Director becomes its third consumer, after Study Director and Practice Director ([REFERENCES](REFERENCES.md)). |
+| Sync between devices | Study Director's **new sync engine** (`Sync` branch, `docs/sync-design.md`): per-device change files overwritten in place, version vectors, a conflict rule per kind (`laterWins` for most of this app's kinds), month shards for facts. Sucharyam becomes its third consumer, after Study Director and Practice Director ([REFERENCES](REFERENCES.md)). |
 | Automatic backups and safety-net snapshots | **A simple file to save and restore comes early, in S.2b** (owner, 22 Dec 2026; below). Later, the same engine's repository: immutable, verified, content-addressed versions; retention set by this app (for example latest, daily for a week, weekly for a month); a protected safety version before every restore; Drive, the Device Folder, or an "on this device" location; encryption by password. |
 | Reminders inside the app | Only if calendar events and alarms prove not enough |
 | Calendar views (week, month) | Calendar's library reconsidered when Care needs long-range planning |
@@ -445,12 +445,12 @@ None of these is lost; each is built when a real need appears.
 
 ### Save and restore, by hand (package S.2b; owner, 22 Dec 2026)
 
-Until automatic backups exist, a lost phone or a cleared browser would lose everything. So everyone can keep a copy before they rely on the app:
+Until automatic backups exist, a lost phone or a cleared browser would lose everything. So everyone in the family can keep a copy before they rely on the app. **Patients in the study do not get this file:** their export, taken at each visit, is their copy ([SECURITY §4](SECURITY.md)).
 
 - **Save** writes one file with everything the app holds about the person, and hands it to the phone's share sheet, to keep where the family chooses. The app sends it nowhere. In Simple it is behind the For family door.
 - **Restore** puts a file back, on the same phone or a new one. The whole file is checked before anything changes. It replaces what is there and never merges; where there are records already, it says so, asks, and keeps a copy to go back to ([DATA §2](DATA.md)).
 - **It is not the study's export,** which is a spreadsheet for reading and restores nothing.
-- **It is always encrypted** (owner, 22 Dec 2026; before, it was not to be). The app makes one code of 20 digits for the person, to write down, and shows it again behind the For family door. How, and what happens if it is lost, is in [SECURITY §4](SECURITY.md). Patients in the study do not get this file: their export at each visit is their safety copy.
+- **It is always encrypted** (owner, 22 Dec 2026; before, it was not to be). The app makes one code of 20 digits for the person, to write down, and shows it again behind the For family door. How, and what happens if it is lost, is in [SECURITY §4](SECURITY.md).
 
 ### The Hindu calendar and fasting days
 

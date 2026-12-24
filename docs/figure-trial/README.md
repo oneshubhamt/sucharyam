@@ -1,6 +1,6 @@
 # The figure's trial (22 Dec 2026)
 
-Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **A trial kept for the session that builds the package, not code of the app:** nothing here is built, tested or loaded by it. The owner watches the result on [a private page](https://claude.ai/artifact/Wqjnuf11M6ThaCKtLpt6R6).
+Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not code of the app:** nothing here is built, tested or loaded by it. What it is still needed for: `clothed.tar.gz` makes the four people the app shows, and `man.tar.gz` the anatomical man. `bent-knee.tar.gz` is for when he moves; `figure-trial.tar.gz` is the first trial's record. The owner watches the result on [a private page](https://claude.ai/artifact/Wqjnuf11M6ThaCKtLpt6R6).
 
 `figure-trial.tar.gz` holds:
 
