@@ -41,7 +41,7 @@ export const SHORT_ARC_QUAD: Exercise = {
     mistakes: [{ en: 'Lifting the thigh off the roll.' }, { en: 'Dropping the heel.' }],
     avoid: [{ en: 'Resting with the roll under the knee afterwards: the knee can stiffen bent.' }],
   },
-  sources: drafted(3, 20),
+  sources: drafted(3, 20, 'southampton'),
   checked: null,
   movement: 'short-arc-quad',
 };

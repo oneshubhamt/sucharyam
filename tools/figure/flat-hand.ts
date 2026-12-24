@@ -6,7 +6,6 @@
 
 import type { LimbPatch } from '../../content/movements/movement.ts';
 import { RELAXED } from '../../source/core/motion/person.ts';
-import { outward } from '../../source/core/motion/skeleton.ts';
 import { about, add, axis, compose, cross, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
 import type { Side } from '../../source/domain/figure.ts';
 import { outsideBox, type Rail } from './furniture.ts';
@@ -18,12 +17,10 @@ import { furthest, solve } from './solve.ts';
 /** Flat with the palm down or up, or `holding`: the palm on top of a rail's end and the fingers closed round it. */
 export type Palm = 'down' | 'up' | 'holding';
 
-/** A hand with its palm down leans this many degrees on to the thumb's side: the little finger curls lower than the others, and would sink in. */
-const LEANS = 9;
 /** How far the fingers close (as `Small.grip`) round the end of an arm rest: with less they stand off it, with more they fold up in front of it. */
 const CLOSED = 0.43;
 /** How far fingers may close (as `Small.grip`) to lie flat, and how far their tips go below the rest of the hand, in centimetres. */
-const FINGERS = [-1.7, 0.3] as const;
+const FINGERS = [-1.2, 0.2] as const;
 const TIPS_BELOW = 0.1;
 /** How deep (cm) a hand laid by itself goes, and how far fingers that hold press in. */
 export const HAND_SINKS = 0.15;
@@ -38,8 +35,7 @@ const UP: Vec = [0, 1, 0];
 /** A hand pointing this way, seen from above, its heel tipped up by so many degrees. */
 function lyingHand(side: Side, palm: Palm, fingers: Vec, tip: number): Turn {
   const way = unit([fingers[0], 0, fingers[2]]);
-  const lean = about(way, radians(palm === 'up' ? 0 : outward(side) * LEANS));
-  return compose(about(cross(UP, way), radians(tip)), compose(lean, handTurn(side, way, [0, palm === 'up' ? 1 : -1, 0])));
+  return compose(about(cross(UP, way), radians(tip)), handTurn(side, way, [0, palm === 'up' ? 1 : -1, 0]));
 }
 
 interface Lie {

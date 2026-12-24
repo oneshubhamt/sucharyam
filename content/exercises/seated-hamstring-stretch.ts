@@ -39,7 +39,7 @@ export const SEATED_HAMSTRING_STRETCH: Exercise = {
     mistakes: [{ en: 'Rounding the back.' }, { en: 'Bouncing.' }],
     avoid: [{ en: 'Pushing on the knee.' }, { en: 'Going on when it tingles: a pull is right, tingling is not.' }],
   },
-  sources: drafted(16, 6),
+  sources: drafted(16, 6, 'wyeValley'),
   checked: null,
   movement: 'seated-hamstring-stretch',
 };

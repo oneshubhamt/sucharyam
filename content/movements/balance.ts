@@ -5,9 +5,11 @@ import { FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
 /** The three stages of standing balance (docs/PREHAB_DRAFT.md, 24), all at a kitchen counter with both hands on it. */
 
 const ARMS = { 'shoulder.flex': 25, 'shoulder.abduct': 8, 'elbow.flex': 45 } as const;
-const HANDS: readonly Contact[] = onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [0.2, 0, 1], swing: -40 }));
+/** Seen from behind, hands that point straight ahead are hidden by the forearms, so there they point outward. */
+const hands = (outward: number): readonly Contact[] => onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [outward, 0, 1], swing: -40 }));
+const [AHEAD, OUTWARD] = [hands(0.2), hands(1.07)];
 /** The right foot takes a small step; the body goes with the left, which stays. */
-const steps = (goes: 'along' | 'beside'): readonly Contact[] => [{ do: 'feet', of: 'left' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor', goes }, ...HANDS];
+const steps = (goes: 'along' | 'beside'): readonly Contact[] => [{ do: 'feet', of: 'left' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor', goes }];
 const HOLDS_ON = bear('counter', SIDES, FLAT_HAND);
 /** From straight behind and a little above: the hands, wide apart, are seen on both sides of the body, and so are both feet. */
 const WIDE = { is: 'counter', away: 3, hands: 0.66 } as const;
@@ -30,7 +32,7 @@ export const WEIGHT_SHIFT = movement({
     { name: 'back in the middle', travel: 2, hold: 0.6, effort: 0.35, pose: APART },
     { name: 'over the left', travel: 2, hold: 1.6, effort: 1, over: 'left', pose: standing(-2.5, 8.5) },
   ],
-  contacts: [{ do: 'feet' }, ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })), ...HANDS],
+  contacts: [{ do: 'feet' }, ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })), ...OUTWARD],
   bears: [...bear('floor', SIDES, FLAT_FOOT), ...HOLDS_ON],
   works: SIDES,
   view: BEHIND,
@@ -45,16 +47,16 @@ export const FEET_TOGETHER_STAND = movement({
   furniture: WIDE,
   keys: [
     // The weight is nearly over the leg that stays, before the other steps.
-    { name: 'feet apart', travel: 1.4, hold: 1, effort: 0.35, pose: standing(-1.5, 6) },
-    { name: 'stepping in', travel: 1.4, hold: 0, effort: 0.6, legDown: 0, pose: standing(-1, 2) },
-    { name: 'feet together', travel: 1.4, hold: 5, effort: 1, pose: standing(-2.3, -2.6) },
-    { name: 'stepping out', travel: 1.4, hold: 0, effort: 0.6, legDown: 0, pose: standing(-1, 2) },
+    { name: 'feet apart', travel: 1.5, hold: 1, effort: 0.35, pose: standing(-1.5, 6) },
+    { name: 'stepping in', travel: 1.5, hold: 0, effort: 0.6, legDown: 0, pose: standing(-1, 2) },
+    { name: 'feet together', travel: 1.5, hold: 5, effort: 1, pose: standing(-2.3, -2.6) },
+    { name: 'stepping out', travel: 1.5, hold: 0, effort: 0.6, legDown: 0, pose: standing(-1, 2) },
   ],
-  contacts: steps('beside'),
+  contacts: [...steps('beside'), ...OUTWARD],
   bears: [...bear('floor', ['left'], FLAT_FOOT), ...bear('floor', ['right'], FLAT_FOOT, ['stepping in', 'stepping out']), ...HOLDS_ON],
   works: SIDES,
   view: BEHIND,
-  arrows: [{ to: 'feet together', since: 'feet apart', at: 'right.ankle', from: [-26, -5, -2], way: [15, 0, 0] }],
+  arrows: [{ to: 'feet together', since: 'feet apart', at: 'right.ankle', from: [-33, -5, -2], way: [15, 0, 0] }],
   stills: ['feet apart', 'feet together'],
 });
 
@@ -69,15 +71,15 @@ const inLine = (apart: number, out: number): PoseSpec => ({
 export const ONE_FOOT_IN_FRONT = movement({
   furniture: { is: 'counter', away: 12, hands: 0.5 },
   keys: [
-    { name: 'side by side', travel: 1.3, hold: 1, effort: 0.35, pose: APART },
-    { name: 'stepping forward', travel: 1.3, hold: 0, effort: 0.6, legDown: 0, pose: inLine(4, -1) },
-    { name: 'one in front', travel: 1.3, hold: 5, effort: 1, pose: inLine(9, -4) },
-    { name: 'stepping back', travel: 1.3, hold: 0, effort: 0.6, legDown: 0, pose: inLine(4, -1) },
+    { name: 'side by side', travel: 1.5, hold: 1, effort: 0.35, pose: APART },
+    { name: 'stepping forward', travel: 1.5, hold: 0, effort: 0.6, legDown: 0, pose: inLine(4, -1) },
+    { name: 'one in front', travel: 1.5, hold: 5, effort: 1, pose: inLine(9, -4) },
+    { name: 'stepping back', travel: 1.5, hold: 0, effort: 0.6, legDown: 0, pose: inLine(4, -1) },
   ],
-  contacts: steps('along'),
+  contacts: [...steps('along'), ...AHEAD],
   bears: [...bear('floor', ['left'], FLAT_FOOT), ...bear('floor', ['right'], FLAT_FOOT, ['stepping forward', 'stepping back']), ...HOLDS_ON],
   works: SIDES,
   view: { yaw: -100, pitch: 16 },
-  arrows: [{ to: 'one in front', since: 'side by side', at: 'right.ankle', from: [-14, -6, 0], way: [0, 0, 17] }],
+  arrows: [{ to: 'one in front', since: 'side by side', at: 'right.ankle', from: [-22, -6, 6], way: [0, 0, 17] }],
   stills: ['side by side', 'one in front'],
 });

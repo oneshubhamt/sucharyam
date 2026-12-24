@@ -40,7 +40,7 @@ export const HEEL_SLIDE: Exercise = {
     mistakes: [{ en: 'Forcing the bend.' }, { en: 'Letting the heel leave the bed.' }],
     avoid: [{ en: 'Standing up with the cloth or bag still under the foot.' }],
   },
-  sources: drafted(2, 23),
+  sources: drafted(2, 23, 'oxford'),
   checked: null,
   movement: 'heel-slide',
 };

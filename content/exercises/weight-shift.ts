@@ -37,7 +37,7 @@ export const WEIGHT_SHIFT: Exercise = {
     mistakes: [{ en: 'Leaning the shoulders over instead of moving the hips.' }, { en: 'Moving fast.' }],
     avoid: [{ en: 'Letting go of the counter.' }, { en: 'Doing it when dizzy.' }],
   },
-  sources: drafted(24, 3),
+  sources: drafted(24, 3, 'southampton'),
   checked: null,
   movement: 'weight-shift',
 };

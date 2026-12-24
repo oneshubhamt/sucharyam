@@ -8,6 +8,7 @@ import type { Side } from '../../source/domain/figure.ts';
 import { HAND_SINKS, layHand, toSpot } from './flat-hand.ts';
 import { armThrough, armTo, elbowSwung, partWay, withArm } from './limbs.ts';
 import type { Skin } from './patches.ts';
+import { furthest } from './solve.ts';
 import { clearance, type Support } from './supports.ts';
 
 type ArmContact = Extract<Contact, { do: 'arm' }>;
@@ -26,6 +27,10 @@ const GOES_OVER = 12;
 const TURN_TRAILS = 2.2;
 /** A hand that grips is in its place by so much of the way; for the rest its fingers close, which on the way would go through what they are to hold. */
 const IN_PLACE = 0.9;
+/** The furthest that fingers bend (as `Small.grip`) to lie on something round. */
+const DRAPES = 0.3;
+/** What of a hand meets what it lies on first: on something round, any of it may. */
+const TOUCHES = { flat: ['hand.heel', 'knuckles'], round: ['hand.heel', 'knuckles', 'palm', 'thumb'] } as const satisfies Readonly<Record<string, readonly LimbPatch[]>>;
 
 /** A way written for the left hand, seen from above. */
 const forSide = (side: Side, way: Vec): Vec => unit([way[0] * outward(side), 0, way[2]]);
@@ -70,7 +75,7 @@ export function armLaid(skin: Skin, { top, handAt }: Support, { frame, small: lo
 }
 
 /** Lays a hand flat, or closes it round what it grips, as far (`hold`, 0 to 1) as it has got there; the rest of the way it is where the pose has it. */
-export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], grips, fingers, swing }: HandContact, hold: number): Laid {
+export function handLaid(skin: Skin, { top, handAt, slope = 0, round }: Support, { frame, small: loose }: Laid, { side, reach = [0, 0, 0], grips, fingers, swing }: HandContact, hold: number): Laid {
   const { body } = skin;
   const hand = layHand(skin, side, grips === true ? 'holding' : 'down', forSide(side, fingers));
   const turn = compose(aboutX(slope), hand.turn);
@@ -96,11 +101,14 @@ export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { fram
     shift = skin.shoulderShift(laid, side);
     if (held < 1) continue;
     const now = laid;
-    const gap = clearance((['hand.heel', 'knuckles'] as const).flatMap((patch) => skin.points(now, `${side}.${patch}`, small)), top) + HAND_SINKS;
+    const gap = clearance(TOUCHES[round === true ? 'round' : 'flat'].flatMap((patch) => skin.points(now, `${side}.${patch}`, small)), top) + HAND_SINKS;
     // Beside a wall there is nothing below: there the hand is as its measure says, and only the shoulder has to settle.
     if (!Number.isFinite(gap)) continue;
     wrist = subtract(wrist, [0, gap, 0]);
     if (Math.abs(gap) < NEAR_ENOUGH) break;
   }
-  return { frame: laid, small };
+  if (round !== true || hold < 1) return { frame: laid, small };
+  // Flat, its fingers would stand off what curves away under them.
+  const draped = furthest(hand.grip, DRAPES, (grip) => clearance(skin.points(laid, `${side}.fingers`, gripping(loose, side, grip)), top) > -HAND_SINKS);
+  return { frame: laid, small: gripping(loose, side, draped) };
 }

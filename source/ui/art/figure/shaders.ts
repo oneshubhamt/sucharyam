@@ -55,10 +55,13 @@ void main() {
 
 /** Half how wide the path is, in centimetres. */
 const PATH_HALF = 42;
+/** And how wide a floor tile is: one joint runs under the middle of the body. */
+const TILE = 40;
 
 export const FRAGMENT = `#version 300 es
 precision highp float;
 #define PATH_HALF ${String(PATH_HALF)}.
+#define TILE ${String(TILE)}.
 in vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
 in vec4 vWorking, vHelping;
 in vec2 vHeat, vScreen;
@@ -72,13 +75,14 @@ uniform vec3 toward;
 uniform vec2 only;
 uniform int ground, sticks;
 uniform vec2 path;
+uniform float tiled;
 uniform vec3 pathColour, gapColour;
 uniform vec4 stick[${String(MAX_STICKS * 2)}];
 uniform vec4 pad;
 uniform vec2 padHeight;
-uniform float hem;
+uniform float hem, hemOf;
 uniform vec4 band, placket;
-uniform float warmed;
+uniform float warmed, stretched;
 uniform float strands, brow;
 uniform vec4 grey, parting;
 uniform float faced, faceDepth, aside;
@@ -103,7 +107,7 @@ float shadowAt(vec3 q) {
     height = max(height, 0.);
     float d = length(q.xz - nearest.xz);
     open *= 1. - exp(-height / 18.) * (1. - smoothstep(0., 1.25, d / (r * 1.25 + height * .45 + 2.5))) * .75;
-    open *= 1. - exp(-height / 2.2) * (1. - smoothstep(.55, 1.15, d / (r + 1.2))) * .45;
+    open *= 1. - exp(-height / 2.2) * (1. - smoothstep(.6, 1.25, d / (r + 2.2))) * .62;
   }
   if (pad.z > 0. && padHeight.x > q.y + 1.) {
     vec2 out_ = abs(q.xz - pad.xy) - pad.zw;
@@ -130,11 +134,16 @@ float most(vec4 v) { return max(max(v.x, v.y), max(v.z, v.w)); }
  * How much of the glow is on a point, and how strong a yellow it is there: those of the muscle it lies furthest
  * inside. A lane's number is how far inside: a half on the muscle's edge, one from 4 cm in. The glow fades over
  * the 2 cm about that edge, and a paler line is left where two that are lit meet, so that each keeps its shape.
+ * Muscles that are stretched are one shape, which spreads from its middle to its edge as the pull grows.
  */
 vec2 glowAt() {
   vec4 all_ = max(vWorking, vHelping);
   float first = most(all_), second = most(all_ - step(first, all_) * 9.);
   float hardest = most(vWorking), helper = most(vHelping);
+  if (stretched > 0.) {
+    float edge = mix(.95, .5, vHeat.x);
+    return vec2(smoothstep(edge - .14, edge + .14, hardest) * smoothstep(0., .25, vHeat.x), 1.);
+  }
   float warm = hardest >= helper ? vHeat.x : vHeat.y * help;
   float there = smoothstep(.38, .62, first) * mix(.22, 1., smoothstep(.0, .2, first - max(second, 0.)));
   return vec2(there * smoothstep(0., .45, warm), warm);
@@ -194,6 +203,12 @@ void drawFace() {
 
 /** A path of slabs under whoever walks: it fades away ahead and behind, so nothing comes or goes at an end. */
 vec4 pathAt() {
+  if (tiled > 0.) {
+    vec2 joint = abs(fract(vPlace.xz / TILE + .5) - .5) * TILE, fine = fwidth(vPlace.xz);
+    vec2 line = 1. - smoothstep(vec2(.35), .35 + fine * 1.2, joint);
+    float there = max(line.x, line.y) * (1. - smoothstep(45., 105., length(vPlace.xz))) * smoothstep(1., .8, abs(vScreen.x)) * smoothstep(1., .8, abs(vScreen.y));
+    return vec4(gapColour * there, there) * .7;
+  }
   if (path.x == 0.) return vec4(0.);
   float slab = (vPlace.z + path.y) / path.x + .5;
   float along = abs(fract(slab) - .5) * path.x, across = PATH_HALF - abs(vPlace.x);
@@ -207,14 +222,14 @@ void main() {
   if (edge > 0. && dot(normalize(vNormal), toward) > .35) discard; // an outline is of what turns away: not of a small fold in cloth that faces the viewer
   if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5 || only.y * .45 > fract(vModel.y / 4.))) discard; // where one leg began, its line in dashes
   if (ground == 1) {
-    float a = shadowAt(vPlace) * .36 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));
+    float a = shadowAt(vPlace) * .42 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));
     vec4 paving = pathAt();
     if (a + paving.a < .004) discard;
     colour = vec4(shadowColour * a, a) + paving * (1. - a);
     return;
   }
   float trim = vTrim;
-  if (hem > 0. && vModel.y < hem + 20.) { // a top cut short for sitting and lying, or trousers over a heel that rests on the floor
+  if (hem > 0. && vModel.y < hem + 20. && (hemOf == 0. || (hemOf > 1.5 ? vLeft : 1. - vLeft) > .5)) { // a top cut short for sitting and lying, or trousers over a heel that rests on the floor
     if (vModel.y < hem) discard;
     trim = min(trim, vModel.y - hem);
   }

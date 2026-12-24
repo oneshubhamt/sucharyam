@@ -80,18 +80,16 @@ const legUnder = (skin: Skin, frame: Frame, leg: LegId, small: Small): Surface =
 /** A hand rests on its own thigh between these places, from the hip (0) to the knee (1), as far along as an arm this straight (1, all the way) reaches: it slides down as the body leans. */
 const ON_THIGH = [0.3, 0.82] as const;
 const AT_EASE = 0.95;
-/** The thigh is rounder than the slope the hand is laid on: so much higher (cm), the palm's edges stay out of it. */
-const ROUND = 0.35;
-/** The top of a thigh, for the hand on its side to lie on: as a slope, where the hand is. */
+/** The top of a thigh, for the hand on its side to lie on. */
 function thighOf(skin: Skin, { frame, small }: Settled, side: Side): Support {
   const { hip, knee } = frame.legs[side].at;
   const steep = (hip[1] - knee[1]) / (knee[2] - hip[2]);
   /** The flesh is this far above the line of the bone, at its highest. */
-  const flesh = Math.max(...skin.points(frame, `${side}.thigh.front`, small).map(([, y, z]) => y - hip[1] + (z - hip[2]) * steep)) + ROUND;
+  const flesh = Math.max(...skin.points(frame, `${side}.thigh.front`, small).map(([, y, z]) => y - hip[1] + (z - hip[2]) * steep));
   const spotAt = (along: number): Vec => add(mixVec(hip, knee, along), [0, flesh, 0]);
   const shoulder = add(frame.arms[side].at.shoulder, skin.shoulderShift(frame, side));
   const spot = spotAt(furthest(...ON_THIGH, (along) => length(subtract(spotAt(along), shoulder)) < (skin.body.upperArm + skin.body.forearm) * AT_EASE));
-  return { top: (_, z) => spot[1] - (z - spot[2]) * steep, handAt: () => spot, slope: degrees(Math.atan(steep)) };
+  return { top: skin.lap(frame, side, small, spot), handAt: () => spot, slope: degrees(Math.atan(steep)), round: true };
 }
 
 /** How far these parts are above where they should lie. */
@@ -132,7 +130,7 @@ function legLaid(setting: Setting, start: Now, { side, on, sink, most, keepsKnee
 }
 
 /** How high (cm) a foot that takes a small step goes over the floor. */
-const STEPS_OVER = 2;
+const STEPS_OVER = 4;
 /** How near one ankle may come to the other with the feet side by side, in lengths of the foot. */
 const SIDE_BY_SIDE = 0.4;
 const otherSide = (side: Side): Side => (side === 'left' ? 'right' : 'left');

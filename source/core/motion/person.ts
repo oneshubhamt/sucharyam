@@ -174,7 +174,7 @@ export function personOf(id: PersonId, shape: PersonShape, bones: readonly Bone[
     const palm: Vec = scale([hand[0][0], hand[1][0], hand[2][0]], -o);
     return {
       shoulder: subtract(add(settled(side), [-COLLAR_DRAWS_IN * o, 0, 0]), add(above(trunk), [body.shoulderHalf * o, -body.shoulderDrop, 0])),
-      knuckleLine: unit(cross(unit(from('wrist', 'knuckles')), palm)),
+      knuckleLine: unit(cross(unit(from('knuckles', 'middles')), palm)),
     };
   };
   const [left, right] = [ofSide('left'), ofSide('right')];
@@ -293,7 +293,7 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
       case 'thumb': {
         const closing = Math.max(0, grip);
         const across = about(unit(apply(restOf(`${side}.hand`).turn, DOWN)), radians(-42 * closing * outward(side)));
-        return goesWith(id, `${side}.hand`, compose(bend(30, 36), across));
+        return goesWith(id, `${side}.hand`, compose(bend(30, 26), across));
       }
       default:
         throw new Error(`${id} is not a segment of the body.`);

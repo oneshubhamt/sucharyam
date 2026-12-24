@@ -9,9 +9,9 @@ import { PERSON_IDS } from '../../source/domain/figure-person.ts';
 import { groundFaults } from './ground.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import type { Faults } from './limits.ts';
-import { balanceFaults, playedFaults, speedFaults } from './pace.ts';
+import { balanceFaults, playedFaults, speedFaults, stretchFaults } from './pace.ts';
 import { personFor } from './people.ts';
-import { buriedFaults, crossedFaults, gripFaults, restFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
+import { buriedFaults, crossedFaults, gripFaults, lapFaults, restFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
 import { showingOf } from './showing.ts';
 import { stageOf, type Stage } from './stage.ts';
 import { finished } from './write.ts';
@@ -29,6 +29,7 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
           ...restFaults(stage, MOMENTS),
           ...buriedFaults(stage, MOMENTS),
           ...gripFaults(stage),
+          ...lapFaults(stage),
           ...toeFaults(stage),
           ...crossedFaults(stage, MOMENTS),
           ...widthFaults(stage, MOMENTS),
@@ -117,6 +118,18 @@ describe('the check', () => {
   it('sees a movement too quick, and a rise with the weight behind the feet', () => {
     sees(speedFaults(spoiled('seated-knee-extension', { travel: 0.5 })), /ankle moves at/u);
     sees(balanceFaults(spoiled('sit-to-stand', { middle: { 'pelvis.tilt': 0, 'spine.flex': 0 } })), /ahead of the heel/u);
+  });
+
+  it('sees a stretch too slight to see, one that is not held, and one that shows no pull', () => {
+    const stretch = spoiled('calf-stretch', {});
+    const { pull, ...pulled } = stretch.movement;
+    assert.deepEqual(stretchFaults(stretch), []);
+    assert.deepEqual(stretchFaults({ ...stretch, movement: pulled }), ['it shows no pull']);
+    const [ready, into] = stretch.movement.keys;
+    assert.ok(ready !== undefined && into !== undefined && pull !== undefined);
+    const slight = stageOf(stretch.person, { ...stretch.movement, keys: [ready, { ...into, pose: ready.pose, hold: 1 }] });
+    sees(stretchFaults(slight), /^nothing goes more than/u);
+    sees(stretchFaults(slight), /^it is not held/u);
   });
 
   it('sees a walker whose foot slips, and one whose foot leaves the ground too soon', () => {

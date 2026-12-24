@@ -7,5 +7,5 @@ The library: nutrients, foods, dishes, supplements, exercises, plans written by 
 `movements/` holds each movement as it is written, one file each: key poses, what of the body rests on what, what bears weight, arrows, views. `movements/movement.ts` says what each means; `movements/shared.ts` has what several share, such as lying on the back. The app never reads them.
 
 1. Write the movement and name it in `movements.ts`. Several versions of one movement are one function, as in `movements/sit-to-stand.ts`.
-2. `npm run figure:movements -- <name>` settles it on each of the four people (`tools/figure/`) and writes `figure/showings/<name>.ts`, which the app plays. Without a name it does them all, a few seconds' work.
+2. `npm run figure:movements -- <name>` settles it on each of the four people (`tools/figure/`) and writes `figure/showings/<name>/<person>.json`, which the app plays. Its rules, and the mistakes already made, are in [FIGURE](../docs/FIGURE.md): read it first. Without a name it does them all, a few seconds' work.
 3. `node --test tools/figure/ content/` says, person by person, what floats, sinks, is buried or pinched, jumps or is off balance, against `tools/figure/limits.ts`. It also fails while a finished movement is not what the tools make now.

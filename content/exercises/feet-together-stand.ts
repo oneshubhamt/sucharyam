@@ -37,7 +37,7 @@ export const FEET_TOGETHER_STAND: Exercise = {
     mistakes: [{ en: 'Looking down at the feet.' }, { en: 'Stiffening the knees.' }],
     avoid: [{ en: 'Letting go of the counter altogether.' }, { en: 'Closing the eyes.' }, { en: 'Doing it when dizzy.' }],
   },
-  sources: drafted(24, 3),
+  sources: drafted(24, 3, 'oxford'),
   checked: null,
   movement: 'feet-together-stand',
 };

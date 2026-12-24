@@ -2,8 +2,9 @@
 
 import type { Movement } from '../../content/movements/movement.ts';
 import { FINE, MOMENT_SIZE, WHOLE } from '../../source/core/motion/showing.ts';
+import { jointAt } from '../../source/core/motion/skeleton.ts';
 import { add, axis, dot, scale, type Turn, type Vec } from '../../source/core/motion/space.ts';
-import type { Cue, FurniturePiece, Showing } from '../../source/domain/figure-showing.ts';
+import type { Cue, FurniturePiece, Pull, Showing } from '../../source/domain/figure-showing.ts';
 import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { restOf } from './body-points.ts';
 import type { Piece } from './furniture.ts';
@@ -109,8 +110,8 @@ function outermost(points: readonly Vec[]): readonly Vec[] {
 }
 
 const EDGES = ['palm', 'arm', 'heel', 'ball', 'sole', 'knee.front', 'thigh.front', 'shoulder.side'] as const;
-/** The outside of the body at every key pose, and of what else the picture has to hold. */
-function boundsOf({ person, plan, fitted: { seen = [] } }: Stage): readonly Vec[] {
+/** The outside of the body at every key pose, of its arrows, and of what else the picture has to hold. */
+function boundsOf({ person, plan, movement, fitted: { seen = [] } }: Stage): readonly Vec[] {
   const skin = skinOf(person);
   const points = plan.timeline.stops.flatMap(({ from }) => {
     const { frame, small } = settledAt(plan, from);
@@ -118,7 +119,12 @@ function boundsOf({ person, plan, fitted: { seen = [] } }: Stage): readonly Vec[
     const patches = [...(['head.back', 'head.left', 'head.right', 'blades', 'seat'] as const), ...SIDES.flatMap((side) => EDGES.map((edge) => `${side}.${edge}` as const))];
     return [at.skull, ...patches.flatMap((patch) => skin.points(frame, patch, small)), add(at.skull, scale(axis(turn.head, 1), person.body.head))];
   });
-  return outermost([...points, ...seen]);
+  const arrows = movement.arrows.flatMap(({ to, at, from, way, near }) => {
+    const { frame } = settledAt(plan, stopAt(plan.timeline, movement.keys.findIndex(({ name }) => name === to)).from);
+    const start = add(jointAt(frame, at), from);
+    return near ? [] : [start, add(start, way)];
+  });
+  return outermost([...points, ...arrows, ...seen]);
 }
 
 /** An arrow shows on the way to its key pose; one that stays, through the hold too. */
@@ -130,6 +136,14 @@ function cueOf({ plan: { timeline }, movement: { keys } }: Stage, { to: name, si
   return { at, from, way, during: [stopAt(timeline, since === undefined ? index - 1 : indexOf(since)).until, reached], ...(stays && { until: to.until }), ...(near && { near }) };
 }
 
+/** A pull grows on the way to its key pose, stays while it is held, and is gone half way back. */
+function pullOf({ plan: { timeline }, movement: { keys } }: Stage, { at, ...pull }: NonNullable<Movement['pull']>): Pull {
+  const index = keys.findIndex((key) => key.name === at);
+  const held = stopAt(timeline, index);
+  const next = index + 1 < keys.length ? stopAt(timeline, index + 1).from : timeline.seconds;
+  return { ...pull, grows: [stopAt(timeline, index - 1).until, held.from], stays: held.until, gone: (held.until + next) / 2 };
+}
+
 /** A long top ends at the hip on a body that stays sitting or lying, where it would otherwise ride up or spread. */
 function hemOf({ person, movement: { furniture, keys } }: Stage): number | null {
   if (furniture.is === 'counter' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
@@ -138,16 +152,17 @@ function hemOf({ person, movement: { furniture, keys } }: Stage): number | null 
 
 /** Trousers as long as they are would touch the floor behind a heel that a straight leg rests on. */
 const CUFFS_ABOVE_ANKLE = 2.5;
-function cuffsOf({ person, movement: { bears } }: Stage): number | undefined {
+function cuffsOf({ person, movement: { bears } }: Stage): Showing['cuffs'] {
   const onFloor = (part: 'heel' | 'ball') => (side: Side): boolean => bears.some((bearing) => bearing.on === 'floor' && bearing.part === `${side}.${part}`);
-  return SIDES.some((side) => onFloor('heel')(side) && !onFloor('ball')(side)) ? person.body.ankleHeight + CUFFS_ABOVE_ANKLE : undefined;
+  const side = SIDES.find((one) => onFloor('heel')(one) && !onFloor('ball')(one));
+  return side && { side, at: person.body.ankleHeight + CUFFS_ABOVE_ANKLE };
 }
 
-const drawn = ({ shape, light, dark, line, faces }: Piece): FurniturePiece => ({ shape, light, ...(dark !== undefined && { dark }), ...(line !== undefined && { line }), ...(faces && { faces }) });
+const drawn = ({ shape, light, dark, line, faces, gives }: Piece): FurniturePiece => ({ shape, light, ...(dark !== undefined && { dark }), ...(line !== undefined && { line }), ...(faces && { faces }), ...(gives !== undefined && { gives }) });
 
 export function showingOf(stage: Stage): Showing {
   const { movement, plan: { timeline }, fitted } = stage;
-  const { works, view, turns, nearer, arrows, stills, keys } = movement;
+  const { works, view, turns, nearer, pull, shod, arrows, stills, keys } = movement;
   const count = fitted.goesBack === undefined ? Math.round(timeline.seconds * RATE) : keys.length * WALKING_STEPS;
   const cuffs = cuffsOf(stage);
   return {
@@ -159,13 +174,16 @@ export function showingOf(stage: Stage): Showing {
     ...(turns && { turns }),
     ...(nearer && { nearer }),
     cues: arrows.map((arrow) => cueOf(stage, arrow)),
+    ...(pull && { pull: pullOf(stage, pull) }),
+    ...(shod && { shod }),
     // A moment inside the hold.
     stills: stills.map((name) => stopAt(timeline, keys.findIndex((key) => key.name === name)).from + 0.01),
     furniture: [...fitted.pieces.map(drawn), ...(fitted.carried ? [{ ...drawn(fitted.carried.piece), carried: true as const }] : [])],
     shades: fitted.shades,
     ...(fitted.goesBack !== undefined && { goesBack: fitted.goesBack }),
+    ...(fitted.tiled && { tiled: true }),
     bounds: boundsOf(stage),
     hem: hemOf(stage),
-    ...(cuffs !== undefined && { cuffs }),
+    ...(cuffs && { cuffs }),
   };
 }

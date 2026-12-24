@@ -43,7 +43,7 @@ export const SIT_TO_STAND_WITH_HANDS: Exercise = {
     mistakes: [{ en: 'Dropping onto the seat.' }, { en: 'Sitting down before both hands are on the arm rests.' }, { en: 'Letting the knees fall inward.' }],
     avoid: [{ en: 'A light plastic chair or one that can slide, a soft cushion, and a low seat.' }],
   },
-  sources: drafted(14, 4),
+  sources: drafted(14, 4, 'llt'),
   checked: null,
   variantOf: 'sit-to-stand',
   movement: 'sit-to-stand-with-hands',

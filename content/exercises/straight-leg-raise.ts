@@ -41,7 +41,7 @@ export const STRAIGHT_LEG_RAISE: Exercise = {
     mistakes: [{ en: 'Letting the knee sag as the leg lifts.' }, { en: 'Dropping the leg.' }],
     avoid: [{ en: 'Doing it before the thigh squeeze is easy.' }, { en: 'Doing it if it hurts the back.' }],
   },
-  sources: drafted(4, 21),
+  sources: drafted(4, 21, 'aaos'),
   checked: null,
   movement: 'straight-leg-raise',
 };

@@ -10,6 +10,7 @@ import { bodyPoints } from './body-points.ts';
 import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
 import { settledAt } from './plan.ts';
 import { moments, posedAt, type Stage } from './stage.ts';
+import { stopAt } from './timeline.ts';
 
 const JOINTS: readonly JointId[] = ['head', ...SIDES.flatMap((side) => (['hip', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist'] as const).map((joint) => `${side}.${joint}` as const))];
 
@@ -35,6 +36,26 @@ export function speedFaults({ plan, fitted }: Stage): Faults {
   const at = Array.from({ length: stretches + 1 }, (_, index) => (index * seconds) / stretches);
   const joints = at.map(jointsAt);
   return at.slice(1).flatMap((to, index) => fast(at[index] ?? 0, joints[index] ?? [], to, joints[index + 1] ?? []));
+}
+
+/** A stretch is seen to be one (FIGURE §3, "Showing a stretch"): it starts slack, goes slowly into a hold, far enough to be seen, and shows its pull. */
+export function stretchFaults({ plan: { timeline }, plan, movement: { keys, pull, nearer } }: Stage): Faults {
+  if (pull === undefined) return ['it shows no pull'];
+  const index = keys.findIndex(({ name }) => name === pull.at);
+  const [slack, into] = [keys[index - 1], keys[index]];
+  if (slack === undefined || into === undefined) return [`there is nothing before ${pull.at} to start from`];
+  const [before, after] = [index - 1, index].map((which) => {
+    const { frame } = settledAt(plan, stopAt(timeline, which).from);
+    return JOINTS.map((joint) => jointAt(frame, joint));
+  });
+  const goes = Math.max(...(after ?? []).map((at, which) => length(subtract(at, before?.[which] ?? at))));
+  const { stretch } = LIMITS;
+  return [
+    ...(slack.effort === 0 && slack.hold > 0 ? [] : ['it does not start slack']),
+    ...(into.travel >= stretch.takes ? [] : ['it is gone into too quickly to follow']),
+    ...(into.hold >= stretch.held ? [] : ['it is not held']),
+    ...(goes >= stretch.goes || nearer !== undefined ? [] : [`nothing goes more than ${cm(goes)}, and no nearer picture shows it`]),
+  ];
 }
 
 /** Where the body's weight is: Dempster's masses, as in Winter, each part's share of the body and how far along it its middle lies. */

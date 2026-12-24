@@ -4,6 +4,19 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Hands, stretches that can be seen, shoes, a floor, and a rule book (24 Dec 2026; the owner's notes after trying the page),** on `working`.
+
+- *Stretches.* The calf stretch went from 15.5 to 20 degrees at the ankle, so hardly anything moved; it now starts at 12.7, with both legs nearly straight, and the hips come forward over the front foot. The seated stretch leans a little further and is seen from the side. Every stretch now has one blue shape that spreads and a double arrow that grows with the pull. The rule is for all of them, with a check: [FIGURE §3](FIGURE.md). The arrow was then made half as heavy (owner).
+- *The hands,* which the owner found all wrong. The bodies' fingers at rest were fanned, each bent by another angle, and were straightened about the slanting row of knuckles, so that a hand laid flat came out twisted. They are posed anew in all four bodies (`body.py`), side by side and bent alike, and bend about a line square to them. Nothing else in the bodies' files changed. `flat-hand.test.ts` finds each finger and fails on the old hands, on all four people.
+- *Hands on the thighs* stood off them (owner): a thigh is round, and the hand was laid on a flat slope over its highest point. It now lies on the leg's own surface and the fingers bend until they touch (`lap` in `patches.ts`; `lapFaults`).
+- *Two fresh critics saw only pictures of all eighteen.* One, as a physiotherapist, opened leaflets of the AAOS, three NHS hospitals and two Otago programmes: every movement, range and lit muscle was judged right or nearly so, but **the arrow for sitting down pointed the head backwards**, while the figure's own head, rightly, comes forward. It is now at the hips. Also put right: elbows as high as the shoulders when pushing up; an arrow cut off by the picture's edge (arrows now count towards what the picture holds); hands hidden behind the forearms at the counter; a gap that looked like a tear by the seated stretch's hand. The leaflets are now named as sources of each exercise. *Left for the owner's sister:* shoes for every standing exercise (the leaflets ask for them), and whether the third balance stage is heel to toe (ledger 17). *Turned down:* that both hands on the wall have the thumb on one side (it is the little finger).
+- *The rule book,* [FIGURE](FIGURE.md): principles, every mistake with its cause and the check that now holds it, and what carries over to the anatomical figure.
+- *The leg that cut into the chair.* The tool let the thigh sink 6.5 cm into the front of the seat. It now sinks 4, and is drawn over what it presses in.
+- *Shoes for walking,* made on the phone from each person's own feet (`core/motion/shoes.ts`), so that nothing more is downloaded.
+- *One foot in front: in the air, or down?* In line with the other foot it is further from the viewer, so it rose in the picture, over a blank floor. The floor at the counter now has tiles, the shadow of a foot that is down is darker, and the foot steps 4 cm high in place of 2.
+
+The first tries broke four limits (ankle, wrists, a heel off the floor, a knee too quick); the movements were changed, not the limits.
+
 **Four faults of the figure put right (24 Dec 2026; the owner asked for the first three),** on `working`.
 
 - *The legs merged into one with the feet together.* An outline is drawn where a shape ends against another; pressed together, neither trouser leg ends. The line where they meet is now drawn itself, in every exercise.

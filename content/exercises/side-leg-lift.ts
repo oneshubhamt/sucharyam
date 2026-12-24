@@ -41,7 +41,7 @@ export const SIDE_LEG_LIFT: Exercise = {
     mistakes: [{ en: 'Letting the leg drift forwards.' }, { en: 'Rolling back to lift it higher.' }],
     avoid: [{ en: 'Doing it if the hip or shoulder underneath hurts.' }],
   },
-  sources: drafted(13, 1),
+  sources: drafted(13, 1, 'aaos'),
   checked: null,
   movement: 'side-leg-lift',
 };

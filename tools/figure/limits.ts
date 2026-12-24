@@ -24,6 +24,8 @@ export const LIMITS = {
   wrist: 0.25,
   /** The furthest (degrees) a hand is bent on its forearm: a wrist that bears weight folds back about 70 at most in comfort. */
   wristBend: 70,
+  /** A stretch is easily too slight to see: how far (cm) some joint goes at least into it, or a nearer picture shows it; and how long (s) it takes and is held at least. */
+  stretch: { goes: 10, takes: 2, held: 4 },
   /** The fastest (cm a second) that a joint moves in slow exercises: a jump between two moments shows as hundreds. */
   speed: 80,
   /** And in walking, where a foot swings past the other at over twice the pace of the walk. */

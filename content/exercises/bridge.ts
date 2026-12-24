@@ -42,7 +42,7 @@ export const BRIDGE: Exercise = {
     mistakes: [{ en: 'Arching the back at the top.' }, { en: 'Letting the knees fall apart or together.' }],
     avoid: [{ en: 'A soft mattress, which makes it hard.' }],
   },
-  sources: drafted(12, 3),
+  sources: drafted(12, 3, 'oxford'),
   checked: null,
   movement: 'bridge',
 };

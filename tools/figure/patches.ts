@@ -6,15 +6,18 @@
 import type { LimbPatch, Patch } from '../../content/movements/movement.ts';
 import { posePerson, shoulderShift, type Person, type PosedPerson, type Small } from '../../source/core/motion/person.ts';
 import { outward, type Frame } from '../../source/core/motion/skeleton.ts';
-import { apply, back, dot, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
+import { add, apply, back, cross, dot, length, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { LimbSegment, SegmentId } from '../../source/domain/figure-person.ts';
 import type { Body, Side } from '../../source/domain/figure.ts';
 import { along, bodyPoints, isLong, restOf, type BodyPoint } from './body-points.ts';
+import type { Surface } from './supports.ts';
 
 /** The body as the settling knows it: its lengths, and where its surface is once posed. */
 export interface Skin {
   readonly body: Body;
   points(frame: Frame, patch: Patch, small: Small): readonly Vec[];
+  /** The top of a thigh as it is, clothes and all, around a hand at `about`: how high it is at a point (x, z). */
+  lap(frame: Frame, side: Side, small: Small, about: Vec): Surface;
   /** From the skeleton's shoulder to this body's own, as posed. */
   shoulderShift(frame: Frame, side: Side): Vec;
 }
@@ -146,22 +149,60 @@ function patchOf(person: Person, patch: Patch): readonly BodyPoint[] {
   return pick(person, [`${side}.${on}`, ...other], { ...where, faces });
 }
 
+/** Of a leg seen from above, what faces up at least this much (as a cosine), and is within so many cm, makes its top there. */
+const FACES_UP = 0.3;
+const CLOSE_BY = 8;
+/** A hand and what is close by reach this far (cm) from its middle. */
+const HAND_REACHES = 24;
+/** Of the trousers' own triangles on a thigh every third, which is plenty, each as three points. */
+function lapOf(person: Person, side: Side): readonly (readonly [number, number, number])[] {
+  const { trousers } = person.parts;
+  const on = new Set(bodyPoints(person).filter(({ part, carriedBy, at }) => part === 'trousers' && (carriedBy.get(`${side}.thigh`) ?? 0) >= BELONGS && along(person, `${side}.thigh`, at) > 0.12).map(({ index }) => index));
+  return Array.from({ length: trousers.triangles.length / 9 }, (_, index) => [...trousers.triangles.subarray(index * 9, index * 9 + 3)])
+    .flatMap(([a, b, c]) => (a !== undefined && b !== undefined && c !== undefined && on.has(a) && on.has(b) && on.has(c) ? [[a, b, c] as const] : []));
+}
+
 const known = new WeakMap<Person, Skin>();
 /** One person's surface. Each patch is picked when first asked for. */
 export function skinOf(person: Person): Skin {
   const had = known.get(person);
   if (had !== undefined) return had;
   const patches = new Map<Patch, readonly BodyPoint[]>();
+  const laps = new Map<Side, ReturnType<typeof lapOf>>();
   let last: { readonly posed: PosedPerson; readonly small: Small } | null = null;
+  const posedAs = (frame: Frame, small: Small): PosedPerson => {
+    // One pose is asked about many times over.
+    if (last === null || last.posed.frame !== frame || last.small !== small) last = { posed: posePerson(person, frame, small), small };
+    return last.posed;
+  };
   const skin: Skin = {
     body: person.body,
     points(frame, patch, small) {
-      // One pose is asked about many times over.
-      if (last === null || last.posed.frame !== frame || last.small !== small) last = { posed: posePerson(person, frame, small), small };
-      const { posed } = last;
+      const posed = posedAs(frame, small);
       const points = patches.get(patch) ?? patchOf(person, patch);
       patches.set(patch, points);
       return points.map(({ of, index }) => posed.point(of, index));
+    },
+    lap(frame, side, small, about) {
+      const posed = posedAs(frame, small);
+      const triangles = laps.get(side) ?? lapOf(person, side);
+      laps.set(side, triangles);
+      const corner = (index: number): Vec => posed.point(person.parts.trousers, index);
+      const tops = triangles.flatMap(([first, second, third]) => {
+        const [a, b, c] = [corner(first), corner(second), corner(third)];
+        const at = scale(add(add(a, b), c), 1 / 3);
+        const faces = unit(cross(subtract(b, a), subtract(c, a)));
+        return faces[1] > FACES_UP && length(subtract(at, about)) < HAND_REACHES ? [{ at, faces }] : [];
+      });
+      // A thigh is round: none of it is above the plane of any piece of it close by.
+      return (x, z) => {
+        let lowest = Infinity;
+        for (const { at, faces } of tops) {
+          const [across, on] = [x - at[0], z - at[2]];
+          if (across * across + on * on < CLOSE_BY ** 2) lowest = Math.min(lowest, at[1] - (across * faces[0] + on * faces[2]) / faces[1]);
+        }
+        return lowest === Infinity ? null : lowest;
+      };
     },
     shoulderShift: (frame, side) => shoulderShift(person, frame, side),
   };

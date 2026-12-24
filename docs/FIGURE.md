@@ -1,0 +1,133 @@
+# The figure's rule book: how a body, its surroundings and an exercise are animated
+
+The owner asked for this on 24 Dec 2026: one book of first principles, with the mistakes made and what each taught, so that nothing is learned twice, and so that the detailed, anatomical figure starts from it. **Read it before drawing or changing any exercise, person or thing they use, and add to it in the same commit as a correction.** What the figure is for, and the owner's decisions about its look, are in [PLAN §10](PLAN.md); its anatomy in [ANATOMY](ANATOMY.md); the steps and commands in [content/README](../content/README.md).
+
+## 1. How it is made
+
+- **One skeleton, four people.** A woman and a man, each older and younger: four bodies that move by the same joints. Shoes, chairs, beds and counters are built to each one's size.
+- **A movement is a small script, not a film:** a few key poses in joint angles, what rests on what, what bears weight, arrows and a view. A tool settles it on each person, so that every body really touches what holds it.
+- **So a fault is put right at its root.** A wrong hand is wrong in all eighteen exercises, and put right once. Before correcting one exercise, ask whether the fault is in the body, the tool, or that exercise.
+
+## 2. Right before beautiful
+
+A wrong exercise can hurt someone. In this order:
+
+1. **Sources first.** Start, range at each joint, hold, tempo, muscles and common mistakes come from a guideline, textbook, trial or hospital leaflet that was opened and is named in the exercise. What is only our judgement says so. *Where this stands (24 Dec 2026):* the start, the steps and the support of all eighteen were compared with published instructions, most of them from hospitals. **The exact joint angles, the muscles, the tempo and the breathing are mostly our draft,** which only a physiotherapist can confirm; standing up and walking alone follow measured movement.
+2. **Real joints.** No joint leaves its normal range or the exercise's own. If a picture needs a joint to go further to look right, the picture changes: the start, the view, what is beside it. **Movements are changed, never the limits.**
+3. **What must stay still, stays still,** and is checked as closely as what moves: the back in a leg raise, the pelvis in a side lift, the heel that is down.
+4. **Weight is somewhere real:** over the feet when off a seat; shoulder blades, buttocks and heels on the bed. Hands that steady someone touch what steadies them, *before* the weight comes.
+5. **The lit muscles are those at work at that moment,** lowering included, from the exercise's sources; blue is only for a stretch.
+6. **Automatic checks** on all four people (§5), **then fresh eyes** that see only pictures: one as a physiotherapist who opens sources, one as an illustrator. Whoever made it does not judge it.
+7. **Then the owner's sister, in person.** Until she has checked an exercise it is marked unchecked, and no patient's plan nor the owner's mother's can hold it. Checks and agents never stand in for her.
+
+## 3. Principles
+
+"D" marks what holds for the detailed, anatomical figure as well; the rest is about the simple look or its clothes.
+
+### The body
+
+| | |
+|---|---|
+| D | **Proportions are measured,** not drawn by eye: arms, legs and trunk as shares of height, from published averages. Healthy and ordinary, the older ones too |
+| D | **Every limb is seen whole:** never inside the body, a mattress or a thing, never pinched thin or swollen by a bend |
+| D | **A turn is shared along a limb.** The forearm and the upper arm roll little by little; all of it at one joint wrings the skin |
+| D | **A muscle's place, shape and edges come from the atlas,** never from a hand-drawn outline |
+| D | Muscles that touch are told apart by a thin paler line. One group that works as one (the calf) is one shape |
+| | A yellow glow never comes near skin colour, or clothes look like bare skin. Nothing is lit over a woman's breast |
+| | Pressed together, two trouser legs still show the line between them |
+
+### The hands
+
+| | |
+|---|---|
+| D | **At rest, the fingers lie side by side and bend a little, all alike,** the thumb beside the index finger. A fan of fingers, each bent differently, looks like a claw |
+| D | **The fingers bend about a line square to the fingers,** not to the slanting row of knuckles, or they swing sideways as they close or open |
+| D | **Flat means flat:** heel of the hand, knuckles and all four fingertips touch. The middle knuckles stand higher, so those two fingers bend a little more |
+| D | **A hand on something round, such as a thigh, drapes over it:** the palm lies on the flesh itself, and the fingers bend until their tips do |
+| D | A hand that holds goes round what it holds, and arrives open. A hand that rests lies along the thing, near its end |
+| D | A wrist folds back 70 degrees at most, less for older people |
+| D | Both hands are seen, or it is clear where the hidden one is. Seen from behind, hands on a counter point outward, or the forearms hide them |
+| D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders |
+
+### Feet and shoes
+
+| | |
+|---|---|
+| D | **A foot that is down stays down and does not slide.** One that moves clearly lifts, travels, and lands |
+| D | **It must be plain whether a foot is in the air or on the floor:** a tiled floor, a darker shadow under a foot that is down, and a step high enough to see (about 4 cm) |
+| D | Toes stay clear of cupboards and walls |
+| | Whoever walks wears plain closed shoes; indoors, at a bed or chair, bare feet |
+
+### What holds them: bed, chair, counter, wall, roll
+
+| | |
+|---|---|
+| D | **A body rests on things:** it neither floats nor sinks. Soft things give a little and hard things don't |
+| D | What presses into a seat's edge is drawn over it, so that no leg is cut by the chair |
+| D | Things are safe to copy: a firm, heavy or fixed support; a chair against a wall for standing up; never a loose chair to hold |
+| D | Furniture is ordinary Indian home furniture, plain, and quieter than the person |
+| D | A wall meets a floor, or it reads as an open door |
+
+### Movement
+
+| | |
+|---|---|
+| D | It starts and ends in a pose one could stay in. It is slow, with no jump, and eases in and out |
+| D | A hold is long enough to be seen as a hold, with nothing moving, and no movement arrow; only a push that is itself the exercise (the thigh squeeze) keeps its arrow |
+| D | Coming back is as controlled as going |
+| D | Small movements get a nearer picture and a line where they began. They are never exaggerated |
+
+### Showing a stretch
+
+The owner, 24 Dec 2026: any stretch, from the start, because stretches are subtle; easy to see, but never cartoonish, unrealistic or exaggerated; and its arrow subtle too.
+
+1. **It starts slack,** in a pose plainly different from the stretch, with nothing blue. If the muscle is already tight in the first pose, little is left to see.
+2. **It goes in slowly** (2 seconds or more) **and is held** (4 or more). Some joint goes 10 cm or further; where the exercise has no such movement, a nearer picture shows it.
+3. **The blue is one shape** that spreads from the middle of the muscle to its ends as the pull grows. Only the muscle the stretch is for is blue, not those that merely come along.
+4. **A thin, quiet double arrow lies beside the muscle,** along its length, and grows with the pull: half as heavy as a movement's arrow. It stays through the hold and fades on the way back. It is never on top of the muscle, and is nowhere else in the app.
+5. **The camera shows the muscle side-on,** so that both the blue and the lengthening are seen.
+
+### View and arrows
+
+| | |
+|---|---|
+| D | **The view is chosen for the joint that moves:** side-on to its bend. Then everything is looked at again, mirrored and in the dark |
+| D | Never from the feet of someone lying down, nor up between the legs |
+| D | **An arrow is at the part that leads the movement, and points where that part goes:** sitting down, at the hips, back and down, for the head comes forward |
+| D | It shows only while the thing goes. It covers no face, hand or lit muscle, and is not cut off by the picture's edge |
+
+## 4. What went wrong, and what it taught
+
+Newest first. "Held by" is the check that would now notice; "eyes" means that only looking does.
+
+| What was seen | Why | The rule | Held by |
+|---|---|---|---|
+| **Sitting down, the arrow was at the head and pointed back** (24 Dec; a critic). Someone who follows it falls back into the chair | It was drawn where there was room | The arrow is at the part that leads | eyes |
+| Hands that stood off the thigh, stiff, their ends in the air (24 Dec; the owner) | They were laid on a flat slope through the highest point of a round leg | A hand drapes | `lapFaults` |
+| Elbows as high as the shoulders when pushing up (24 Dec; two critics) | Hands too close to the hips, and too deep a lean | Hands well forward | eyes |
+| **Hands like claws,** fingers fanned and twisted, on beds, arm rests, wall (24 Dec; the owner) | Fingers at rest were fanned, each bent by another angle, and all straightened about one slanting line | The hands, above | `flat-hand.test.ts` |
+| A calf stretch in which hardly anything moved; blue hard to see (24 Dec; the owner) | It began almost in the stretch; the glow came on in pieces | Showing a stretch | `stretchFaults` |
+| A leg cut by the chair (24 Dec; the owner) | The tool let the thigh sink 6.5 cm, behind the seat's edge | What presses in is drawn over | `restFaults`, eyes |
+| Is that foot in the air? (24 Dec; the owner) | A blank floor, a pale shadow, a 2 cm step | In the air or down | eyes |
+| Bare feet on a walk (24 Dec; the owner) | Nobody had asked what is worn | Shoes for walking | `shoes.test.ts` |
+| Legs merged into one; an elbow behind the back (24 Dec; the owner) | An outline is drawn only where a shape ends; the camera stood wrong | The line between the legs; the view | eyes |
+| Toes 5.6 cm inside a cupboard (24 Dec) | No check looked | Toes stay clear | `toeFaults` |
+| A saw's edge on the glow (23 Dec; the owner) | Each point held a strength; between points the picture is straight | Store how far inside the edge a point is, never how strong | eyes |
+| Lit thighs like shorts (23 Dec; the owner) | Muscles that touch were lit as one | A paler line between them | `people.test.ts` |
+| Hands hovering over the chair on the way down (23 Dec; a critic) | They were posed, not made to touch | Hands touch before the weight comes | `gripFaults`, `restFaults` |
+| The thigh's glow too far out (23 Dec; a critic) | The atlas man stands with his legs turned out | Match two bodies by their bones before copying anything across | eyes, the table in the trial's `GLOW.md` |
+| Arms a tenth too short; oddly thin arms (22 and 23 Dec; the owner) | Proportions by eye; all of a turn at one joint | Measured proportions; a shared turn | `widthFaults`, `people.test.ts` |
+| A leg lift that looked like a slide backwards (23 Dec; a critic) | The camera was too high | The view is chosen for the joint | eyes |
+| "Hand on hip", "an open door" (23 Dec; a critic) | Hidden hands; a wall without a floor | Both hands seen; a wall meets a floor | eyes |
+| **Muscles wrong from many angles** (22 Dec; the owner) | They were outlined by hand while an atlas was at hand | Shapes come from the atlas. The first piece is approved before the rest is made ([BUILD §3](BUILD.md)) | the owner |
+| Standing up with the weight behind the heels (22 Dec) | Drawn by eye | Weight is somewhere real | `balanceFaults` |
+
+## 5. What the computer checks, and what it cannot
+
+On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; speed, holds and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
+
+**It cannot tell** whether an exercise is right for a patient, whether a pose looks natural, whether the right muscles are named, or whether an arrow misleads. That is for eyes, and for the owner's sister.
+
+## 6. When the anatomical figure moves
+
+It waits until the study's app is built ([ANATOMY §7](ANATOMY.md)). Then: it plays the same scripts, so every correction above comes with it; the rules marked D hold from its first pose; muscles keep their volume and still pass on the right side of each joint as it bends; it is made one joint at a time, and each is approved before the next.

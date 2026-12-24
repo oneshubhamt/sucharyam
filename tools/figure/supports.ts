@@ -36,6 +36,8 @@ export interface Support {
   readonly handAt?: (side: Side) => Vec;
   /** How many degrees it slopes down forward there. */
   readonly slope?: number;
+  /** Round, as a thigh is: fingers bend until they lie on it. */
+  readonly round?: true;
 }
 /** How far the nearest of these points is from what holds them; less than nothing inside it. */
 export const gapFrom = ({ top, wall }: Support, points: readonly Vec[]): number => (wall === undefined ? clearance(points, top) : Math.min(...points.map(([, , z]) => wall - z)));

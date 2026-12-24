@@ -9,21 +9,23 @@ import { faceOf, personFor, savePictures as saveFor, showingOf, stillsOf } from 
 import type { Saving } from '../../../app/pictures.ts';
 import { ease, framed, framedBy, homeOf, pictured, type Camera, type Framing } from '../../../core/motion/camera.ts';
 import { meshOf } from '../../../core/motion/furniture.ts';
-import { posePerson, type Person } from '../../../core/motion/person.ts';
+import { posePerson, type BodyPart, type Person } from '../../../core/motion/person.ts';
 import { momentAt, readTrack } from '../../../core/motion/showing.ts';
 import { paceAfter, type Pace } from '../../../core/motion/pace.ts';
 import { jointAt } from '../../../core/motion/skeleton.ts';
-import { add, type Vec } from '../../../core/motion/space.ts';
+import { shoesOf } from '../../../core/motion/shoes.ts';
+import { add, mix, type Vec } from '../../../core/motion/space.ts';
 import type { Exercise } from '../../../domain/exercise.ts';
 import type { PersonId } from '../../../domain/figure-person.ts';
 import type { Plan } from '../../../domain/plan.ts';
 import type { View } from '../../../domain/figure.ts';
-import type { Cue, Showing } from '../../../domain/figure-showing.ts';
+import type { Cue, Pull, Showing } from '../../../domain/figure-showing.ts';
 import type { MuscleId } from '../../../domain/muscles.ts';
 import { button, el } from '../../kit/dom.ts';
 import { icon } from '../../kit/icons.ts';
 import type { Working } from './glow.ts';
 import { holdCamera, type HeldCamera } from './hold-camera.ts';
+import { LANE } from './lanes.ts';
 import { lookOf, type Look } from './looks.ts';
 import type { Piece } from './painter.ts';
 import { canDrawFigure, drawOn } from './studio.ts';
@@ -59,7 +61,22 @@ const NEAR_ENOUGH = 1.6;
 /** The nearer picture never looks from below this, in degrees. */
 const LOWEST_NEAR = 4;
 /** Lengths are in the page's own pixels. */
-const ARROW = { colour: '#0f6b5c', round: '#fbf9f5', shortest: 26, head: 9 } as const;
+interface ArrowLook {
+  readonly colour: string;
+  readonly round: string;
+  /** The line, and the light round it. */
+  readonly wide: number;
+  readonly roundWide: number;
+  readonly shortest: number;
+  readonly head: number;
+  /** How strongly it shows at its strongest. */
+  readonly most: number;
+  readonly bothWays?: true;
+}
+/** The way something moves. */
+const CUE: ArrowLook = { colour: '#0f6b5c', round: '#fbf9f5', wide: 3.6, roundWide: 7.5, shortest: 26, head: 9, most: 1 };
+/** The pull of a stretch: quiet, as the blue beside it says the same (owner, 24 Dec 2026). */
+const STRETCH: ArrowLook = { colour: '#2c52bd', round: '#fbf9f5', wide: 1.8, roundWide: 3.8, shortest: 16, head: 5.5, most: 0.8, bothWays: true };
 
 /** How this phone has been seen to keep up; it is found out anew each time the app is opened. */
 let pace: Pace = 'full';
@@ -75,12 +92,19 @@ interface Ready {
   readonly working: Working;
   readonly pieces: readonly (Piece & { readonly carried: boolean })[];
   readonly mirrored: boolean;
+  readonly shoes: BodyPart | undefined;
 }
 
 /** Has every exercise of the plan put on the phone, in the form this browser can show, and says how far that is. */
 export const savePictures = (person: PersonId, plan: Plan): Saving => saveFor(person, plan, canDrawFigure());
 
 const each = (muscles: readonly MuscleId[], level: 1 | 2): Working['muscles'] => Object.fromEntries(muscles.map((id) => [id, level]));
+
+/** The muscles that glow: those that work and those that help; of a stretch only those it is for, and the whole of the calf, whose two glow as one. */
+function shownOf({ kind, muscles: { primary, secondary } }: Exercise): Working['muscles'] {
+  if (kind !== 'stretch') return { ...each(secondary, 2), ...each(primary, 1) };
+  return each([...primary, ...secondary.filter((helps) => primary.some((id) => LANE[id] === LANE[helps]))], 1);
+}
 
 async function ready({ exercise, person: id, mirrored = false }: FigureOptions): Promise<Ready> {
   const face = new Image();
@@ -91,9 +115,10 @@ async function ready({ exercise, person: id, mirrored = false }: FigureOptions):
     showing,
     track: readTrack(showing.track),
     look: lookOf(id, face),
-    working: { muscles: { ...each(exercise.muscles.secondary, 2), ...each(exercise.muscles.primary, 1) }, help: HELP, stretched: exercise.kind === 'stretch' },
+    working: { muscles: shownOf(exercise), help: HELP, stretched: exercise.kind === 'stretch' },
     pieces: showing.furniture.map(({ shape, carried = false, ...piece }) => ({ ...piece, mesh: meshOf(shape), carried })),
     mirrored,
+    shoes: showing.shod === true ? shoesOf(person) : undefined,
   };
 }
 
@@ -133,29 +158,42 @@ export function strengthOf({ during: [from, to], until }: Cue, seconds: number, 
 }
 
 /** An arrow, light round dark so that it shows on anything. */
-function drawArrow(paper: CanvasRenderingContext2D, [x, y]: Spot, [toX, toY]: Spot, unit: number, strength: number): void {
+function drawArrow(paper: CanvasRenderingContext2D, [x, y]: Spot, [toX, toY]: Spot, unit: number, strength: number, look: ArrowLook): void {
   const long = Math.hypot(toX - x, toY - y) || 1;
   const [alongX, alongY] = [(toX - x) / long, (toY - y) / long];
-  const reach = Math.max(long, ARROW.shortest * unit);
+  const reach = Math.max(long, look.shortest * unit);
   const [tipX, tipY] = [x + alongX * reach, y + alongY * reach];
-  const head = ARROW.head * unit;
+  const head = look.head * unit;
   const path = new Path2D();
   path.moveTo(x, y);
   path.lineTo(tipX, tipY);
-  for (const side of [1, -1]) {
-    path.moveTo(tipX, tipY);
-    path.lineTo(tipX - head * (alongX + 0.75 * side * alongY), tipY - head * (alongY - 0.75 * side * alongX));
-  }
+  const pointed = ([atX, atY]: Spot, size: number): void => {
+    for (const side of [1, -1]) {
+      path.moveTo(atX, atY);
+      path.lineTo(atX - size * (alongX + 0.75 * side * alongY), atY - size * (alongY - 0.75 * side * alongX));
+    }
+  };
+  pointed([tipX, tipY], head);
+  if (look.bothWays) pointed([x, y], -head);
   paper.save();
-  paper.globalAlpha = strength;
+  paper.globalAlpha = strength * look.most;
   paper.lineCap = 'round';
   paper.lineJoin = 'round';
-  for (const [colour, wide] of [[ARROW.round, 7.5], [ARROW.colour, 3.6]] as const) {
-    paper.strokeStyle = colour;
+  for (const [shade, wide] of [[look.round, look.roundWide], [look.colour, look.wide]] as const) {
+    paper.strokeStyle = shade;
     paper.lineWidth = wide * unit;
     paper.stroke(path);
   }
   paper.restore();
+}
+
+/** How much of the way between its two joints a pull's line covers as it starts, and in full. */
+const PULL = { least: 0.12, most: 0.66 } as const;
+/** How far a pull has grown, and how strongly it shows. */
+export function pullAt({ grows: [from, to], stays, gone }: Pull, seconds: number, length: number): { readonly grown: number; readonly strength: number } {
+  const at = seconds % length;
+  const grown = ease(Math.min(1, Math.max(0, (at - from) / (to - from))));
+  return { grown, strength: at > stays ? Math.max(0, 1 - (at - stays) / (gone - stays)) : Math.min(1, grown * 5) };
 }
 
 /** Draws a moment on a canvas as large as it is shown, with its arrows. */
@@ -182,10 +220,12 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
       pieces: pieces.map((piece) => (piece.carried ? { ...piece, at: carried } : piece)),
       shades: showing.shades,
       ...(showing.goesBack === undefined ? {} : { path: { slab: showing.goesBack / 2, gone: ((seconds / showing.seconds) % 1) * showing.goesBack } }),
+      tiled: showing.tiled === true,
       mirrored,
       night: getComputedStyle(canvas).colorScheme === 'dark',
       hem: showing.hem,
       ...(showing.cuffs !== undefined && { cuffs: showing.cuffs }),
+      shoes: made.shoes,
       ...(began === undefined ? {} : { began }),
     },
   ]);
@@ -195,11 +235,22 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
     const [right, below] = pictured(point, shot.view, shot, mirrored);
     return [across / 2 + right * down, down / 2 + below * down];
   };
+  if (showing.pull !== undefined) {
+    const { from, to, middle = 0.5, beside } = showing.pull;
+    const { grown, strength } = pullAt(showing.pull, seconds, showing.seconds);
+    const [[x, y], [toX, toY]] = [spot(jointAt(frame, from)), spot(jointAt(frame, to))];
+    const long = Math.hypot(toX - x, toY - y) || 1;
+    const off = ((beside / shot.tall) * down * (mirrored ? -1 : 1)) / long;
+    const [middleX, middleY] = [mix(x, toX, middle) - (toY - y) * off, mix(y, toY, middle) + (toX - x) * off];
+    const half = mix(PULL.least, PULL.most, grown) / 2;
+    const end = (way: 1 | -1): Spot => [middleX + (toX - x) * half * way, middleY + (toY - y) * half * way];
+    if (strength > 0) drawArrow(paper, end(-1), end(1), sharp, strength, STRETCH);
+  }
   for (const cue of showing.cues) {
     const strength = arrows === 'all' || (cue.near === true) === (arrows === 'nearer') ? strengthOf(cue, seconds, showing.seconds) : 0;
     if (strength <= 0) continue;
     const from = add(jointAt(frame, cue.at), cue.from);
-    drawArrow(paper, spot(from), spot(add(from, cue.way)), sharp, strength);
+    drawArrow(paper, spot(from), spot(add(from, cue.way)), sharp, strength, CUE);
   }
 }
 

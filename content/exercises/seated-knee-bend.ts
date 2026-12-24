@@ -38,7 +38,7 @@ export const SEATED_KNEE_BEND: Exercise = {
     mistakes: [{ en: 'Lifting the bottom off the seat.' }, { en: 'Leaning to one side.' }],
     avoid: [{ en: 'Forcing the bend.' }, { en: 'Standing up with the cloth still under the foot.' }],
   },
-  sources: drafted(9, 13),
+  sources: drafted(9, 13, 'southampton'),
   checked: null,
   movement: 'seated-knee-bend',
 };

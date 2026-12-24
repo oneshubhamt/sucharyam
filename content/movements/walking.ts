@@ -119,7 +119,8 @@ export const WALKING = movement({
     ...bear('floor', [side], ['ball'], momentsOf(side, (index) => index < 2 || index > 11)),
   ]),
   works: SIDES,
-  view: { yaw: -62, pitch: 8 },
+  view: { yaw: -76, pitch: 8 },
+  shod: true,
   arrows: [],
   stills: ['25%', '50%', '75%'],
 });

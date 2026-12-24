@@ -21,6 +21,7 @@ it('shows an arrow through a whole step, and not in the hold after it', () => {
 });
 
 it('ends the trousers above a heel that a leg rests on, and leaves them long over feet that stand flat', () => {
-  assert.ok((shown(SEATED_HAMSTRING_STRETCH).cuffs ?? 0) > personFor('female-older').body.ankleHeight);
+  const { cuffs } = shown(SEATED_HAMSTRING_STRETCH);
+  assert.ok(cuffs?.side === 'right' && cuffs.at > personFor('female-older').body.ankleHeight);
   assert.equal(shown(FEET_TOGETHER_STAND).cuffs, undefined);
 });

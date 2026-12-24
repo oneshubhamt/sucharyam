@@ -41,7 +41,7 @@ function flesh({ trunk, legs, arms }: Frame, patch: Patch): Vec {
   assert.ok(found !== undefined, patch);
   return found;
 }
-const skin: Skin = { body, points: (frame, patch) => [flesh(frame, patch)], shoulderShift: () => NONE };
+const skin: Skin = { body, points: (frame, patch) => [flesh(frame, patch)], lap: () => () => null, shoulderShift: () => NONE };
 const highOf = ({ frame }: Settled, patch: Patch): number => flesh(frame, patch)[1];
 
 const LIE: readonly Contact[] = [
@@ -114,7 +114,7 @@ describe('settling a body on what holds it', () => {
     const at = (out: number, legDown: number): Frame['legs'] => settle({ skin, supports: floor, contacts: steps }, { pose: fullPose({ both: { 'hip.abduct': out } }), root: [0, 80, 0], holds: holdsOf({ legDown }) }).frame.legs;
     const [apart, lifted, together] = [at(4, 1), at(0, 0), at(-6, 1)];
     near(apart.right.at.ankle[1], body.ankleHeight);
-    near(lifted.right.at.ankle[1], body.ankleHeight + 2);
+    near(lifted.right.at.ankle[1], body.ankleHeight + 4);
     near(together.left.at.ankle[0] - together.right.at.ankle[0], body.foot * 0.4);
     for (const { left, right } of [apart, lifted, together]) {
       near(left.at.ankle[1], body.ankleHeight);

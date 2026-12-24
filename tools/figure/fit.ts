@@ -22,6 +22,8 @@ export interface Fitted {
   readonly pieces: readonly Piece[];
   /** How far (cm) a path underfoot goes back each time the movement repeats. */
   readonly goesBack?: number;
+  /** The floor is tiled. */
+  readonly tiled?: true;
   /** Goes along under a part of the body, or so far `ahead` of it. */
   readonly carried?: { readonly piece: Piece; readonly under: Patch; readonly ahead?: number };
   readonly shades: Shades;
@@ -132,7 +134,7 @@ function gripRests(over: Over, held: HeldEnd, hand: number, palmAt: number): Res
 /** How far (cm) behind the knee a seat ends that a foot slides back under, so that its front legs are clear of the heel. */
 const UNDER_KNEE = 9;
 /** How far (cm) the back of a thigh that slopes down over the front edge of a seat is pressed in by it. */
-const THIGH_GIVES = 6.5;
+const THIGH_GIVES = 4;
 function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnder }: Extract<Furniture, { is: 'chair' }>): Fitted {
   const skin = skinOf(person);
   const { body } = person;
@@ -175,7 +177,7 @@ function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnde
   const pushing = contacts.filter((contact) => contact.do === 'hand').find(({ on }) => on === 'arm rests');
   const held = pushing && heldEnd(skin, pushing.fingers, HELD_REST);
   const rest = held === undefined ? ARM_REST : HELD_REST;
-  const palmAt = knee - 5;
+  const palmAt = knee - 2;
   const elbowHigh = shoulder[1] - body.upperArm;
   // Where hands hold their ends, the thighs pass the thumbs on the way up.
   const thumbs = held === undefined ? 0 : Math.max(...risen.map((frame) => widest(frame, (y, z) => Math.abs(y - elbowHigh) < 8 && Math.abs(z - palmAt) < 5))) + held.thumb;
@@ -202,10 +204,11 @@ function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnde
   return {
     supports: { ...supports, 'arm rests': rests.support },
     pieces: [
-      ...chair({ front, seat: seat - lift, wide, deep, plain: edge === true, ...rests.size }),
+      ...chair({ front, seat: seat - lift, wide, deep, plain: edge === true, ...rests.size }).map((piece) => (edge === true ? { ...piece, gives: THIGH_GIVES } : piece)),
       ...(raised === true ? [cushion([0, seat, front - deep / 2 + 0.5], (restOut - rest.half) * 2 - 1, lift, deep - 1), ...wall(front - deep - BACK_LEANS - 3)] : []),
     ],
     shades: { sticks: legs, pad: { middle: [0, front - deep / 2], half: [sideOut + 3, deep / 2], height: seat - 5, blur: 13 } },
+    tiled: true,
     start,
     ...(clothUnder && { carried: { piece: cloth([0, -0.3, 0], body.foot * 0.62, body.foot * 1.25), under: `${clothUnder}.sole` as const } }),
     // Sat on at its edge, most of a chair is behind the person.
@@ -221,13 +224,16 @@ function fitCounter({ person: { body } }: Fitting, { away = 0, hands }: Extract<
     supports: { floor: FLOOR, counter: { top: level(top), handAt: (side) => [outward(side) * out, top, front + 6] } },
     pieces: counter(front, top),
     shades: { sticks: [], pad: { middle: [0, front + 26], half: [62, 24], height: 6, blur: 10 } },
+    tiled: true,
     start: [0, body.thigh + body.shank + body.ankleHeight, 0],
   };
 }
 
 /** How far a wall is from the shoulders of someone about to lean on it, in lengths of the arm: near enough for bent elbows, which spare the wrists. */
-const TO_WALL = 0.8;
-/** A wall to lean on, wider and taller than any picture, the palms on it a little wider apart than the shoulders, and as high as those are in the lowest key pose. */
+const TO_WALL = 0.92;
+/** And how far (cm) the palms are above the shoulders, for the same reason. */
+const HANDS_ABOVE = 11;
+/** A wall to lean on, wider and taller than any picture, the palms on it a little wider apart than the shoulders, and a little higher than those are in the lowest key pose. */
 function fitWall({ person, contacts, keys }: Fitting): Fitted {
   const skin = skinOf(person);
   const { body } = person;
@@ -242,9 +248,10 @@ function fitWall({ person, contacts, keys }: Fitting): Fitted {
   const high = Math.min(...shoulders.map(([, y]) => y));
   const face = z + (body.upperArm + body.forearm) * TO_WALL;
   return {
-    supports: { floor: FLOOR, wall: { top: () => null, wall: face, slope: -90, handAt: (side) => [outward(side) * (out + 3), high + 3, face] } },
+    supports: { floor: FLOOR, wall: { top: () => null, wall: face, slope: -90, handAt: (side) => [outward(side) * (out + 3), high + HANDS_ABOVE, face] } },
     pieces: wall(face, -1, 2400, 500),
     shades: { sticks: [] },
+    tiled: true,
     start,
   };
 }

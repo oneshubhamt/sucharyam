@@ -40,7 +40,7 @@ export const HEEL_RAISE: Exercise = {
     mistakes: [{ en: 'Rocking forward onto the counter.' }, { en: 'Dropping the heels.' }],
     avoid: [{ en: 'Letting go of the counter.' }],
   },
-  sources: drafted(15, 7),
+  sources: drafted(15, 7, 'oxford', 'aaos'),
   checked: null,
   movement: 'heel-raise',
 };

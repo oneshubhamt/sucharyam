@@ -41,7 +41,7 @@ export const QUAD_SET: Exercise = {
     mistakes: [{ en: 'Holding the breath.' }, { en: 'Lifting the whole leg off the bed.' }],
     avoid: [{ en: 'Forcing a knee that does not straighten: as straight as it goes is enough.' }],
   },
-  sources: drafted(1, 27),
+  sources: drafted(1, 27, 'oxford'),
   checked: null,
   movement: 'quad-set',
 };

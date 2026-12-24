@@ -35,6 +35,8 @@ export interface FurniturePiece {
   readonly line?: string;
   /** Drawn only when seen from this side: a wall. */
   readonly faces?: Point;
+  /** Gives by so much (cm) under who sits on it: they are drawn over what they press in. */
+  readonly gives?: number;
   /** Goes along with the movement: a cloth under a heel. */
   readonly carried?: true;
 }
@@ -51,6 +53,23 @@ export interface Cue {
   readonly until?: number;
   /** Drawn on the nearer picture. */
   readonly near?: true;
+}
+
+/**
+ * A muscle that is stretched is seen to be pulled: a line beside it from one joint to the other, pointing both
+ * ways, that grows as the pull does, stays through the hold and goes as it eases.
+ */
+export interface Pull {
+  readonly from: JointId;
+  readonly to: JointId;
+  /** Where its middle is on the way from one to the other: half way unless given. */
+  readonly middle?: number;
+  /** How far (cm) it is beside them, to the right of the way from one to the other as the picture shows it. */
+  readonly beside: number;
+  /** The seconds it grows in, stays until, and is gone by. */
+  readonly grows: readonly [number, number];
+  readonly stays: number;
+  readonly gone: number;
 }
 
 /** A second, nearer picture, for a movement too small to see in the whole one. */
@@ -84,18 +103,23 @@ export interface Showing {
   readonly turns?: Freedom;
   readonly nearer?: Nearer;
   readonly cues: readonly Cue[];
+  readonly pull?: Pull;
+  /** Shoes are worn. */
+  readonly shod?: true;
   /** Seconds of the moments that explain it as still pictures. */
   readonly stills: readonly number[];
   readonly furniture: readonly FurniturePiece[];
   readonly shades: Shades;
+  /** A tiled floor, on which one sees where each foot stands. */
+  readonly tiled?: true;
   /** A path underfoot, that goes back this far (cm), and steadily, each time the movement repeats: walking on the spot. */
   readonly goesBack?: number;
   /** The outermost points of the body through the whole movement, which the picture has to hold. */
   readonly bounds: readonly Point[];
   /** Ends the top at this standing height, for sitting and lying. */
   readonly hem: number | null;
-  /** Ends the trousers at this standing height, where a leg rests on its heel: the bare heel is seen to touch. */
-  readonly cuffs?: number;
+  /** Ends one trouser leg at this standing height, where that leg rests on its heel: the bare heel is seen to touch. */
+  readonly cuffs?: { readonly side: Side; readonly at: number };
 }
 
 /** Whether this is a finished movement: they are only ever written by the figure's tools, so one mark of it is enough. */

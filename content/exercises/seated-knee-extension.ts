@@ -41,7 +41,7 @@ export const SEATED_KNEE_EXTENSION: Exercise = {
     mistakes: [{ en: 'Swinging the leg.' }, { en: 'Leaning back.' }],
     avoid: [],
   },
-  sources: drafted(8, 17),
+  sources: drafted(8, 17, 'aaos', 'wyeValley'),
   checked: null,
   movement: 'seated-knee-extension',
 };

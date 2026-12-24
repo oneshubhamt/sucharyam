@@ -19,6 +19,9 @@ export interface Look {
   readonly parted: boolean;
 }
 
+/** Plain walking shoes: the upper, lit and shaded, and the edge of the sole. */
+export const SHOES = { light: '#66707c', dark: '#505a66', sole: '#e6dfd2' } as const;
+
 /** The outline; how wide it is inside the figure and round it, in the same units; and the grey of greying hair. */
 export const LINE = '#46352e';
 export const INNER_LINE = 0.65;

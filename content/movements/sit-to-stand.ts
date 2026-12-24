@@ -22,7 +22,7 @@ function sitToStand(withHands: boolean) {
   const pushing = { 'shoulder.flex': -10, 'shoulder.abduct': 20, 'elbow.flex': 40 };
   const [arms, up] = withHands ? [pushing, pushing] : [inFront(58), inFront(50)];
   const holding = withHands ? 1 : 0;
-  const leaning = flatFooted(87, 15, 34, 9, arms);
+  const leaning = withHands ? flatFooted(87, 15, 30, 8, arms) : flatFooted(87, 15, 34, 9, arms);
   const rising = withHands ? flatFooted(54, 18, 34, 8, arms) : flatFooted(54, 20, 38, 8, arms);
   const nearlyUp = (tilt: number): PoseSpec => (withHands ? flatFooted(40, 15, 31, 6, up) : flatFooted(16, 6, tilt, 4, up));
 
@@ -55,8 +55,8 @@ function sitToStand(withHands: boolean) {
       { to: 'leaning', at: 'head', from: [0, 12, 21], way: [0, -5, 14] },
       { to: 'rising', at: 'head', from: [0, 6, 24], way: [0, 14, 6] },
       { to: 'nearly up', at: 'head', from: [0, 6, 24], way: [0, 16, 0] },
-      { to: 'lowering', at: 'head', from: [0, 24, 30], way: [0, -13, -9] },
-      { to: 'sitting', at: 'head', from: [0, 20, 32], way: [0, -14, -6] },
+      { to: 'lowering', at: 'right.hip', from: [-14, 18, -19], way: [0, -12, -9] },
+      { to: 'sitting', at: 'right.hip', from: [-14, 18, -19], way: [0, -14, -5] },
     ],
     stills: ['seated', 'leaning', 'standing'],
   });

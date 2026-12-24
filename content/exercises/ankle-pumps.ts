@@ -40,7 +40,7 @@ export const ANKLE_PUMPS: Exercise = {
     mistakes: [{ en: 'Curling the toes without moving the ankle.' }],
     avoid: [],
   },
-  sources: drafted(5, 14),
+  sources: drafted(5, 14, 'wyeValley'),
   checked: null,
   movement: 'ankle-pumps',
 };

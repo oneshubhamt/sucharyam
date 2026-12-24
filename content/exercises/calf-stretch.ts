@@ -38,7 +38,7 @@ export const CALF_STRETCH: Exercise = {
     mistakes: [{ en: 'Letting the back heel lift.' }, { en: 'Turning the back foot out.' }, { en: 'Bending the back knee.' }],
     avoid: [{ en: 'Bouncing.' }, { en: 'A wet or slippery floor.' }],
   },
-  sources: drafted(18, 3),
+  sources: drafted(18, 3, 'aaos'),
   checked: null,
   movement: 'calf-stretch',
 };

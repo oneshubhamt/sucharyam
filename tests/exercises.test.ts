@@ -7,6 +7,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { EXERCISES } from '../content/exercises.ts';
+import { MOVEMENTS } from '../content/movements.ts';
 import { NORMAL_RANGES } from '../content/joints.ts';
 import { MUSCLES } from '../content/muscles.ts';
 import { exerciseOf } from '../source/app/library.ts';
@@ -17,8 +18,10 @@ import { mayBePrescribed, type Exercise, type Range } from '../source/domain/exe
 import { PERSON_IDS } from '../source/domain/figure-person.ts';
 import { SIDES, type JointAngle } from '../source/domain/figure.ts';
 import { MUSCLE_IDS } from '../source/domain/muscles.ts';
+import { stretchFaults } from '../tools/figure/pace.ts';
 import { personFor } from '../tools/figure/people.ts';
 import { legAngles } from '../tools/figure/pose.ts';
+import { stageOf } from '../tools/figure/stage.ts';
 import { MOVEMENT_NAMES, finished } from '../tools/figure/write.ts';
 
 const EVERY = EXERCISES.flat();
@@ -48,6 +51,15 @@ function faultsOf(exercise: Exercise): string[] {
 }
 
 describe('the exercise library', () => {
+  it('shows every stretch as one, on everybody, and nothing else as a stretch', () => {
+    for (const { id, kind, movement: name } of EVERY) {
+      const movement = MOVEMENTS[name];
+      assert.ok(movement !== undefined);
+      if (kind === 'stretch') for (const person of PERSON_IDS) assert.deepEqual(stretchFaults(stageOf(personFor(person), movement)), [], `${id}, ${person}`);
+      else assert.equal(movement.pull, undefined, id);
+    }
+  });
+
   it('has whole entries, each version once, found by id and version', () => {
     for (const exercise of EVERY) assert.deepEqual(faultsOf(exercise), [], exercise.id);
     for (const versions of EXERCISES) {

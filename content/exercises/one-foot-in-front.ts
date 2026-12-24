@@ -38,7 +38,7 @@ export const ONE_FOOT_IN_FRONT: Exercise = {
     mistakes: [{ en: 'Looking down at the feet.' }, { en: 'Leaning on the counter.' }],
     avoid: [{ en: 'Letting go of the counter altogether.' }, { en: 'Closing the eyes.' }, { en: 'Doing it when dizzy.' }],
   },
-  sources: drafted(24, 3),
+  sources: drafted(24, 3, 'oxford', 'otago'),
   checked: null,
   movement: 'one-foot-in-front',
 };

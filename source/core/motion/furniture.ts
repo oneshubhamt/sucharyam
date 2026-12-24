@@ -7,24 +7,25 @@ import type { Shape } from '../../domain/figure-showing.ts';
 import type { Mesh } from './person.ts';
 import { aboutX, add, apply, clamp, cross, length, mix, mixVec, reversed, scale, subtract, unit, type Vec } from './space.ts';
 
-interface Building {
+/** A surface while it is being made. */
+export interface Building {
   readonly positions: number[];
   readonly normals: number[];
   readonly triangles: number[];
 }
-const building = (): Building => ({ positions: [], normals: [], triangles: [] });
+export const building = (): Building => ({ positions: [], normals: [], triangles: [] });
 const finished = ({ positions, normals, triangles }: Building): Mesh => ({
   positions: new Float32Array(positions),
   normals: new Float32Array(normals),
   triangles: new Uint32Array(triangles),
 });
 const count = (made: Building): number => made.positions.length / 3;
-function point(made: Building, at: Vec, normal: Vec): void {
+export function point(made: Building, at: Vec, normal: Vec): void {
   made.positions.push(...at);
   made.normals.push(...normal);
 }
 /** Joins a sheet of points, `wide` to a row, into triangles. */
-function sheet(made: Building, start: number, wide: number, rows: number, flipped = false): void {
+export function sheet(made: Building, start: number, wide: number, rows: number, flipped = false): void {
   for (let row = 0; row + 1 < rows; row += 1) {
     for (let column = 0; column + 1 < wide; column += 1) {
       const at = start + row * wide + column;
@@ -144,7 +145,7 @@ function pillow(at: Vec, half: Vec, [dentX, dentZ, deep, wide]: readonly [number
 }
 
 /** Works out the normals from the triangles. A point with a `twin` in the same place shares its normal with it; where the two cancel, at a corner, it faces away from the `middle`. */
-function smoothed({ positions, triangles }: Building, middle: Vec, twin: (index: number) => number | null): Mesh {
+export function smoothed({ positions, triangles }: Building, middle: Vec, twin: (index: number) => number | null): Mesh {
   const at = (index: number): Vec => [positions[index * 3] ?? 0, positions[index * 3 + 1] ?? 0, positions[index * 3 + 2] ?? 0];
   const sums = Array.from({ length: positions.length / 3 }, (): Vec => [0, 0, 0]);
   for (let i = 0; i < triangles.length; i += 3) {

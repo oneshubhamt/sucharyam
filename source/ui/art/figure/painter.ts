@@ -6,14 +6,15 @@
 
 import { ease, eyeAt } from '../../../core/motion/camera.ts';
 import { shoulderShift, type BodyPart, type Mesh, type Person, type PosedPerson } from '../../../core/motion/person.ts';
+import { SOLE, SOLE_SHOWS } from '../../../core/motion/shoes.ts';
 import { outward } from '../../../core/motion/skeleton.ts';
 import { add, apply, axis, dot, mixVec, scale, unit, type Vec } from '../../../core/motion/space.ts';
 import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
 import { MUSCLE_IDS } from '../../../domain/muscles.ts';
-import type { Shades } from '../../../domain/figure-showing.ts';
+import type { Shades, Showing } from '../../../domain/figure-showing.ts';
 import { glowOf, type Working } from './glow.ts';
-import { GREY, INNER_LINE, LINE, OUTER_LINE, colourOf, type Look } from './looks.ts';
+import { GREY, INNER_LINE, LINE, OUTER_LINE, SHOES, colourOf, type Look } from './looks.ts';
 import { LANE, LANES } from './lanes.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
@@ -24,6 +25,7 @@ export interface Piece {
   readonly dark?: string;
   /** Its outline. Without one it is drawn bare, with no shadow on it: a seam, a handle. */
   readonly line?: string;
+  readonly gives?: number;
   /** Where it has been carried to. */
   readonly at?: Vec;
   /** Drawn only when seen from this side: a wall. */
@@ -47,14 +49,16 @@ export interface Scene {
   readonly shades: Shades;
   /** Paving underfoot, each slab so long (cm), and how far back it has gone. */
   readonly path?: { readonly slab: number; readonly gone: number };
+  readonly tiled: boolean;
   /** Shown as in a mirror, so the other leg works. */
   readonly mirrored: boolean;
   /** On a dark card: the furniture dimmer, and a light line round the person. */
   readonly night: boolean;
   /** Ends the top at this standing height, for sitting and lying. */
   readonly hem: number | null;
-  /** Ends the trousers at this standing height, where a leg rests on its heel: the bare heel is seen to touch. */
-  readonly cuffs?: number;
+  readonly cuffs?: Showing['cuffs'];
+  /** What they wear on their feet, if not bare: then the ground is a sole's thickness lower. */
+  readonly shoes?: BodyPart | undefined;
   /** Where the working leg began, as a line over everything, so that a movement of a centimetre can be seen. */
   readonly began?: { readonly posed: PosedPerson; readonly side: Side };
   /** The part of the canvas to draw in (left, bottom, width, height, in its own dots); all of it otherwise. */
@@ -71,12 +75,13 @@ interface Layer {
   readonly face: 'head' | 'with' | null;
   readonly warms: boolean;
 }
-const LAYERS: Readonly<Record<PartId, Layer>> = {
+const LAYERS: Readonly<Record<PartId | 'shoes', Layer>> = {
   skin: { back: 0.9, fore: 0.2, cloth: false, face: 'head', warms: true },
   eyes: { back: 0.9, fore: 0.3, cloth: false, face: 'with', warms: false },
   shirt: { back: 0, fore: 1.4, cloth: true, face: null, warms: true },
   trousers: { back: 1.3, fore: 0.8, cloth: true, face: null, warms: true },
   hair: { back: 0.9, fore: 0.3, cloth: true, face: 'with', warms: false },
+  shoes: { back: 0.5, fore: 0.3, cloth: false, face: null, warms: false },
 };
 
 /** How deep the picture is, in centimetres either way: a wall seen from the side runs far back in it. */
@@ -102,7 +107,7 @@ const dimmed = (hex: string): Vec => {
 const shadeOf = (light: Vec): Vec => [light[0] * 0.8, light[1] * 0.78, light[2] * 0.8];
 
 /** The person's own limbs and trunk as rounded sticks, which the soft shadow is worked out from. */
-function sticksOf(person: Person, { frame }: PosedPerson): (readonly [Vec, number, Vec, number])[] {
+function sticksOf(person: Person, { frame }: PosedPerson, sole: number): (readonly [Vec, number, Vec, number])[] {
   const { body, trunk, legs, arms } = frame;
   const hips = mixVec(legs.left.at.hip, legs.right.at.hip, 0.5);
   return [
@@ -119,7 +124,7 @@ function sticksOf(person: Person, { frame }: PosedPerson): (readonly [Vec, numbe
       return [
         [leg.hip, 9, leg.knee, 7],
         [leg.knee, 7, leg.ankle, 4.5],
-        [ofFoot(0, 2.6, -4), 3.4, ofFoot(1.5, 1.6, 14), 2.4],
+        [ofFoot(0, 2.6 - sole, -4), 3.4, ofFoot(1.5, 1.6 - sole, 14), 2.4],
         [shoulder, 5, elbow, 4],
         [elbow, 4, wrist, 2.6],
         [wrist, 2.6, add(wrist, apply(armTurn.hand, [0, -13, 0])), 1.6],
@@ -134,6 +139,9 @@ function crotchOf({ positions }: BodyPart): number {
   for (let at = 0; at < positions.length; at += 3) if (Math.abs(positions[at] ?? 0) < 0.6) low = Math.min(low, positions[at + 1] ?? 0);
   return low;
 }
+
+/** A leg by itself, as the drawing program is told of it. */
+const legOf = (side: Side): 1 | 2 => (side === 'left' ? 2 : 1);
 
 interface Sent {
   readonly shape: WebGLVertexArrayObject;
@@ -155,7 +163,7 @@ interface How {
   readonly cloth?: boolean;
   readonly face?: Layer['face'];
   readonly warms?: boolean;
-  readonly part?: PartId;
+  readonly part?: PartId | 'shoes';
   /** What darkens it: the shadow of what is above it, or, on a wall, of what is near. */
   readonly shaded?: keyof typeof SHADED;
   /** One flat colour, with nothing drawn on it. */
@@ -311,6 +319,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const hips = person.rest.get('left.thigh')?.at[1] ?? 0;
       number('hips', hips);
       number('help', working.help);
+      number('stretched', working.stretched ? 1 : 0);
       number('brow', features.joints['left.eye'][1]);
       number('faceDepth', features.face[4]);
       number('aside', ease(Math.abs(dot(toward, axis(posed.frame.trunk.turn.head, 0)))));
@@ -345,8 +354,9 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         number('strands', !plain && how.part === 'hair' ? height / 900 : 0);
         number('faced', plain || how.face === undefined || how.face === null ? 0 : how.face === 'head' ? 1 : 2);
         number('inside', how.cloth === true ? 1 : 0);
-        number('hem', (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs : null) ?? 0);
-        vector('band', !plain && shirt ? [...colourOf(look.band), 1.1] : [0, 0, 0, 0]);
+        number('hem', (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs?.at : null) ?? 0);
+        number('hemOf', shirt || scene.cuffs === undefined ? 0 : legOf(scene.cuffs.side));
+        vector('band', plain ? [0, 0, 0, 0] : shirt ? [...colourOf(look.band), 1.1] : how.part === 'shoes' ? [...colourOf(SHOES.sole), SOLE_SHOWS] : [0, 0, 0, 0]);
         vector('placket', !plain && shirt && look.opens ? [features.joints.neck[1] - NECK_OPENS, 0, 0, 1] : [0, 0, 0, 0]);
         gl.uniform1i(place('ground'), how.shaded === undefined ? 0 : SHADED[how.shaded]);
         gl.drawElements(gl.TRIANGLES, on.corners, gl.UNSIGNED_INT, 0);
@@ -363,7 +373,8 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         gl.disable(gl.CULL_FACE);
       };
 
-      const own = sticksOf(person, posed);
+      const ground = scene.shoes === undefined ? 0 : -SOLE;
+      const own = sticksOf(person, posed, -ground);
       const sticks = [...own, ...scene.shades.sticks].slice(0, MAX_STICKS);
       vector('stick', sticks.flatMap(([from, wide, to, narrow]) => [...from, wide, ...to, narrow]));
       const { pad } = scene.shades;
@@ -371,12 +382,13 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       vector('padHeight', [pad?.height ?? 0, pad?.blur ?? 1]);
 
       gl.uniform1i(place('sticks'), sticks.length);
-      boned(new Float32Array([FLOOR_HALF, 0, 0, center[0], 0, 1, 0, 0, 0, 0, FLOOR_HALF, center[2]]));
+      boned(new Float32Array([FLOOR_HALF, 0, 0, center[0], 0, 1, 0, ground, 0, 0, FLOOR_HALF, center[2]]));
       gl.depthMask(false);
       const floor = send(FLOOR);
       gl.bindVertexArray(floor.shape);
       gl.uniform1i(place('ground'), 1);
       vector('path', scene.path === undefined ? [0, 0] : [scene.path.slab, scene.path.gone]);
+      number('tiled', scene.tiled ? 1 : 0);
       const [paving, gaps] = PAVING[night ? 'night' : 'day'];
       vector('pathColour', colourOf(paving));
       vector('gapColour', colourOf(gaps));
@@ -391,7 +403,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         if (piece.faces !== undefined && dot(piece.faces, toward) < 0.02) continue;
         boned(piece.at === undefined ? STAYS : movedTo(piece.at));
         solid(piece.mesh, tone(piece.light), {
-          back: 1,
+          back: 1 + (piece.gives ?? 0),
           outline: piece.line === undefined ? 0 : unitWidth * 0.7,
           line: tone(piece.line ?? LINE),
           dark: piece.dark === undefined ? undefined : tone(piece.dark),
@@ -404,12 +416,15 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       gl.stencilFunc(gl.ALWAYS, 1, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
       boned(posed.rows());
-      const drawn = look.show.map(([id, light, dark]) => ({ id, part: person.parts[id], light, dark, layer: LAYERS[id] }));
+      const drawn = [
+        ...look.show.map(([id, light, dark]) => ({ id, part: person.parts[id], light, dark, layer: LAYERS[id] })),
+        ...(scene.shoes === undefined ? [] : [{ id: 'shoes' as const, part: scene.shoes, light: SHOES.light, dark: SHOES.dark, layer: LAYERS.shoes }]),
+      ];
       for (const { id, part, light, dark, layer } of drawn) {
         if (layer.warms) warm(part, send(part), working);
         solid(part, colourOf(light), { ...layer, part: id, dark: colourOf(dark), line, outline: id === 'eyes' ? 0 : INNER_LINE * unitWidth });
       }
-      const around = (id: PartId): How => ({ part: id, line, outline: 0, plain: true });
+      const around = (id: PartId | 'shoes'): How => ({ part: id, line, outline: 0, plain: true });
       // Where the two trouser legs press together neither has an edge, so the line between them is drawn: a line's width of the left one, on what is seen of the right.
       const { trousers } = person.parts;
       const { back } = LAYERS.trousers;
@@ -418,11 +433,11 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       gl.cullFace(near);
       gl.depthFunc(gl.LEQUAL);
       gl.stencilFunc(gl.ALWAYS, 2, 255);
-      vector('only', [1, 0]);
+      vector('only', [legOf('right'), 0]);
       pass(send(trousers), [0, 0, 0, 0], around('trousers'), 0, back);
       gl.stencilFunc(gl.EQUAL, 2, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
-      vector('only', [2, 0]);
+      vector('only', [legOf('left'), 0]);
       pass(send(trousers), line, around('trousers'), INNER_LINE * 2 * unitWidth, back);
       vector('only', [0, 0]);
       gl.depthFunc(gl.LESS);
@@ -436,7 +451,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const { began } = scene;
       if (began !== undefined) {
         boned(began.posed.rows());
-        const which = began.side === 'left' ? 2 : 1;
+        const which = legOf(began.side);
         vector('only', [which, 0]);
         gl.disable(gl.DEPTH_TEST);
         gl.clear(gl.STENCIL_BUFFER_BIT);

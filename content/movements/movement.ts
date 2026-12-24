@@ -7,7 +7,7 @@
  * The working leg is written as the right one, or the left where that one is on top.
  */
 
-import type { Freedom, Nearer } from '../../source/domain/figure-showing.ts';
+import type { Freedom, Nearer, Pull } from '../../source/domain/figure-showing.ts';
 import type { JointId, LimbAngle, MiddleAngle, Side, View } from '../../source/domain/figure.ts';
 
 type Point = readonly [number, number, number];
@@ -186,6 +186,10 @@ export interface Movement<Key extends string = string> {
   readonly view: View;
   readonly turns?: Freedom;
   readonly nearer?: Nearer;
+  /** In every stretch: where the muscle is pulled, on the way to the key pose it is `at` (FIGURE §3, "Showing a stretch"). */
+  readonly pull?: { readonly at: NoInfer<Key> } & Pick<Pull, 'from' | 'to' | 'middle' | 'beside'>;
+  /** Done in shoes. */
+  readonly shod?: true;
   readonly arrows: readonly Arrow<NoInfer<Key>>[];
   /** The key poses that explain the movement as still pictures, in order (reduced motion, thumbnails). */
   readonly stills: readonly NoInfer<Key>[];
