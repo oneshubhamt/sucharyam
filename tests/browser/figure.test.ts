@@ -1,7 +1,7 @@
 /**
  * The moving figure in a real browser (STATUS, package 1.4b-1), as the kit gallery shows it: it plays,
  * pauses and goes on by touch and keyboard; it rests while off the screen; whoever asks for less motion
- * gets its key poses, still; and each picture is drawn within its budget on a slowed phone.
+ * gets its key poses, still, and so does a phone too slow to show them moving, or unable to draw them; and each picture is drawn within its budget on a slowed phone.
  */
 
 import assert from 'node:assert/strict';
@@ -13,7 +13,7 @@ import { judge } from '../../tools/budgets.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
-import { chromiumOnly, launchBrowser, openAddress } from './engine.ts';
+import { KEEPS_UP, chromiumOnly, launchBrowser, openAddress, pictureEvery } from './engine.ts';
 
 let scratch = '';
 let served: Served;
@@ -38,6 +38,7 @@ const PICTURE = `${PLAYER} >> canvas`;
 
 async function open(reducedMotion: 'reduce' | 'no-preference' = 'no-preference'): Promise<Page> {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion });
+  await pictureEvery(page, KEEPS_UP);
   await openAddress(page, `${served.origin}/`);
   await page.locator('#gallery-figure').scrollIntoViewIfNeeded();
   await page.waitForSelector(reducedMotion === 'reduce' ? '#gallery-figure .figure-stills canvas' : PICTURE);
@@ -130,7 +131,54 @@ describe('the moving figure', () => {
     }
   });
 
-  it('is its description where it cannot be drawn', async () => {
+  for (const [apart, does] of [[60, 'is softer'], [300, 'is still']] as const) {
+    it(`${does} on a phone that shows a picture every ${String(apart)} ms`, async () => {
+      const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2 });
+      try {
+        await pictureEvery(page, apart);
+        await openAddress(page, `${served.origin}/`);
+        await page.locator('#gallery-figure').scrollIntoViewIfNeeded();
+        await page.waitForSelector(PICTURE);
+        await page.locator(PICTURE).scrollIntoViewIfNeeded();
+        if (apart === 300) {
+          await page.locator(PLAYER).getByRole('button').focus();
+          await page.waitForSelector('.figure-player .figure-stills canvas');
+          assert.ok(await page.evaluate(() => document.activeElement?.matches('.figure-stills') === true), 'whoever was on its button is on the pictures now');
+        }
+        const [shown, sharp] = apart === 300 ? ['.figure-player .figure-stills canvas', 2] : [PICTURE, 1];
+        await until(async () => {
+          await page.waitForTimeout(400);
+          return (await page.locator(shown).first().evaluate((one) => (one instanceof HTMLCanvasElement ? one.width / one.clientWidth : 0))) === sharp;
+        }, `it is never drawn with ${String(sharp)} dots to a pixel`);
+        assert.equal(await page.locator('.figure-player:has(.figure-stills) .figure-toggle').count(), 0, 'nothing is left to play or pause');
+        assert.match((await page.locator(PLAYER).getByRole('img').getAttribute('aria-label')) ?? '', /leans forward, stands up/u);
+      } finally {
+        await page.close();
+      }
+    });
+  }
+
+  it('is pictures drawn beforehand where the browser cannot draw it', async () => {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    try {
+      await page.addInitScript(() => {
+        const get = Reflect.get(HTMLCanvasElement.prototype, 'getContext') as (this: HTMLCanvasElement, kind: string, ...rest: unknown[]) => unknown;
+        Reflect.set(HTMLCanvasElement.prototype, 'getContext', function getContext(this: HTMLCanvasElement, kind: string, ...rest: unknown[]) {
+          return kind === 'webgl2' ? null : get.call(this, kind, ...rest);
+        });
+      });
+      await openAddress(page, `${served.origin}/`);
+      const drawn = page.locator('#gallery-figure img.figure-drawn').first();
+      await drawn.waitFor();
+      assert.match((await drawn.getAttribute('alt')) ?? '', /leans forward, stands up/u);
+      assert.ok(await drawn.evaluate((one) => one instanceof HTMLImageElement && one.naturalWidth > one.naturalHeight));
+      assert.equal(await page.locator('#gallery-figure canvas').count(), 0);
+    } finally {
+      await page.close();
+    }
+  });
+
+  it('is its description until it can be shown', async () => {
     const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
     try {
       await page.route('**/*.bin', async (route) => route.abort());

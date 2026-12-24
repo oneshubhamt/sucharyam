@@ -1,6 +1,6 @@
 /**
  * An exercise as one of the figure's people does it (PLAN §10): worked out beforehand, with every hand,
- * foot and back on what holds it, so that a phone only has to play it. One module a person and exercise,
+ * foot and back on what holds it, so that a phone only has to play it. One small file a person and exercise,
  * in `content/figure/showings/`, written by `npm run figure:movements` and never by hand.
  */
 
@@ -88,8 +88,15 @@ export interface Showing {
   readonly stills: readonly number[];
   readonly furniture: readonly FurniturePiece[];
   readonly shades: Shades;
+  /** A path underfoot, that goes back this far (cm), and steadily, each time the movement repeats: walking on the spot. */
+  readonly goesBack?: number;
   /** The outermost points of the body through the whole movement, which the picture has to hold. */
   readonly bounds: readonly Point[];
   /** Ends the top at this standing height, for sitting and lying. */
   readonly hem: number | null;
+  /** Ends the trousers at this standing height, where a leg rests on its heel: the bare heel is seen to touch. */
+  readonly cuffs?: number;
 }
+
+/** Whether this is a finished movement: they are only ever written by the figure's tools, so one mark of it is enough. */
+export const isShowing = (value: unknown): value is Showing => typeof value === 'object' && value !== null && 'track' in value && typeof value.track === 'string';

@@ -7,7 +7,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { EXERCISES } from '../content/exercises.ts';
-import { SHOWINGS } from '../content/figure/showings.ts';
 import { NORMAL_RANGES } from '../content/joints.ts';
 import { MUSCLES } from '../content/muscles.ts';
 import { exerciseOf } from '../source/app/library.ts';
@@ -20,12 +19,12 @@ import { SIDES, type JointAngle } from '../source/domain/figure.ts';
 import { MUSCLE_IDS } from '../source/domain/muscles.ts';
 import { personFor } from '../tools/figure/people.ts';
 import { legAngles } from '../tools/figure/pose.ts';
+import { MOVEMENT_NAMES, finished } from '../tools/figure/write.ts';
 
 const EVERY = EXERCISES.flat();
 /** A fiftieth of a second, and a degree and a half: finer than anyone sees. */
 const STEP = 0.02;
 const SLACK = 1.5;
-const MOVEMENTS = new Map(Object.entries(SHOWINGS));
 
 const ranges = (of: Readonly<Partial<Record<JointAngle, Range>>>): Map<string, Range> => new Map(Object.entries(of));
 
@@ -42,7 +41,7 @@ function faultsOf(exercise: Exercise): string[] {
     [collections.length > 0, 'it is in no collection'],
     [checked === null || /^\d{4}-\d{2}-\d{2}$/u.test(checked.on), 'its check has no date'],
     [muscles.primary.length > 0 && new Set(all).size === all.length, 'its muscles are missing or named twice'],
-    [MOVEMENTS.has(movement), 'no movement shows it'],
+    [MOVEMENT_NAMES.includes(movement), 'no movement shows it'],
     [Object.keys(how.ranges).length > 0, 'it states no ranges'],
   ];
   return holds.filter(([held]) => !held).map(([, why]) => why);
@@ -98,11 +97,9 @@ function anglesOf(frame: Frame, side: 'left' | 'right'): readonly (readonly [str
 }
 
 for (const exercise of EVERY) {
-  describe(`${exercise.id}, version ${String(exercise.version)}, as each person does it`, async () => {
-    const shown = await MOVEMENTS.get(exercise.movement)?.();
-    assert.ok(shown !== undefined);
+  describe(`${exercise.id}, version ${String(exercise.version)}, as each person does it`, () => {
     for (const id of PERSON_IDS) {
-      const { seconds, rate, track: stored, works } = shown[id];
+      const { seconds, rate, track: stored, works } = finished(exercise.movement, id);
       const track = readTrack(stored);
       const { body } = personFor(id);
       const frames = Array.from({ length: Math.ceil(seconds / STEP) }, (_, index) => momentAt(track, rate, body, index * STEP).frame);

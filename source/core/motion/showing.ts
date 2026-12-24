@@ -4,7 +4,7 @@
  * fingers and toes, how warm the muscles are, and where what is carried along has got to.
  */
 
-import { SIDES, type Body } from '../../domain/figure.ts';
+import { SIDES, type Body, type Side } from '../../domain/figure.ts';
 import type { Small } from './person.ts';
 import { frameFrom, type Frame, type Turns } from './skeleton.ts';
 import { mix, type Turn, type Vec } from './space.ts';
@@ -13,8 +13,8 @@ const TRUNK = ['pelvis', 'waist', 'chest', 'neck', 'head'] as const;
 const LEG = ['thigh', 'shank', 'foot'] as const;
 const ARM = ['upperArm', 'forearm', 'hand'] as const;
 const TURNS = TRUNK.length + SIDES.length * (LEG.length + ARM.length);
-/** Numbers a moment: the turns, then hips (3), grips (2), toes (2), warmth (2) and what is carried (2). */
-export const MOMENT_SIZE = TURNS * 4 + 11;
+/** Numbers a moment: the turns, then hips (3), grips (2), toes (2), warmth (4) and what is carried (2). */
+export const MOMENT_SIZE = TURNS * 4 + 13;
 /** One of a turn, a grip or a warmth is this much; a centimetre or a degree is `FINE`. */
 export const WHOLE = 8000;
 export const FINE = 100;
@@ -40,8 +40,8 @@ type Quaternion = readonly [number, number, number, number];
 export interface Moment {
   readonly frame: Frame;
   readonly small: Small;
-  /** How warm the muscles are: those that work hardest, and those that help. */
-  readonly warmth: readonly [number, number];
+  /** How warm the muscles of each side are: those that work hardest, and those that help. */
+  readonly warmth: Readonly<Record<Side, readonly [number, number]>>;
   /** Where what is carried along has got to. */
   readonly carried: Vec;
 }
@@ -89,7 +89,7 @@ export function momentAt(track: Int16Array, rate: number, body: Body, seconds: n
   return {
     frame: frameFrom(body, all, hips),
     small: { grip: { left: number(at + 3, WHOLE / 2), right: number(at + 4, WHOLE / 2) }, toes: { left: number(at + 5, FINE), right: number(at + 6, FINE) } },
-    warmth: [number(at + 7, WHOLE), number(at + 8, WHOLE)],
-    carried: [number(at + 9, FINE), 0, number(at + 10, FINE)],
+    warmth: { left: [number(at + 7, WHOLE), number(at + 8, WHOLE)], right: [number(at + 9, WHOLE), number(at + 10, WHOLE)] },
+    carried: [number(at + 11, FINE), 0, number(at + 12, FINE)],
   };
 }

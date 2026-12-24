@@ -17,6 +17,7 @@ import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { audit, listed } from './audit-run.ts';
+import { trying } from './engine.ts';
 import type { Step } from './harness.ts';
 import { journey, makeNewer, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
 
@@ -29,18 +30,6 @@ const PATIENT: Step = { op: 'create', kind: 'study-setup', content: { code: 'TKR
 
 async function screen(page: Page, name: string): Promise<void> {
   await page.waitForSelector(`main[data-screen="${name}"]`);
-}
-
-/** Makes it a copy for trying out: only there can a programme that nobody has checked be shown. */
-async function trying(context: BrowserContext): Promise<void> {
-  await context.addInitScript(() => {
-    // What `npm run trial` writes in the page.
-    document.addEventListener('readystatechange', () => {
-      const meta = document.createElement('meta');
-      meta.name = 'trial';
-      document.head.append(meta);
-    }, { once: true });
-  });
 }
 
 /** Someone on the programme, and their phone opened on that Wednesday. */
@@ -158,8 +147,10 @@ describe('a day of exercises', () => {
         await screen(page, 'level');
         await passes(page, 'the level');
         await tap(page, '#level-back');
-        await tap(page, '#go-on');
-        await tap(page, '#answer-done');
+        for (let left = 4; left > 0; left -= 1) {
+          await tap(page, '#go-on');
+          await tap(page, '#answer-done');
+        }
         await tap(page, '#go-on');
         await page.waitForFunction((text) => document.querySelector('main h1')?.textContent === text, words['simple.day.finished']);
         await passes(page, 'the day, finished');
@@ -177,9 +168,12 @@ describe('a day of exercises', () => {
 
         await areStored(context, profile, [
           ['ankle-pumps:2026-12-23:any-time', 'done', null, null],
-          ['heel-slide:2026-12-23:any-time', 'not-today', null, null],
+          ['balance:2026-12-23:any-time', 'done', null, null],
+          ['heel-slide:2026-12-23:any-time', 'partly', { sets: 1 }, null],
           ['knee-straightening:2026-12-23:any-time', 'done', null, null],
-          ['thigh-squeeze:2026-12-23:any-time', 'partly', { sets: 1 }, null],
+          ['thigh-squeeze:2026-12-23:any-time', 'not-today', null, null],
+          ['thigh-stretch:2026-12-23:any-time', 'done', null, null],
+          ['walk:2026-12-23:any-time', 'done', null, null],
           ['pain', 3, '2026-12-23'],
           ['weekly-steps', 21_500, '2026-12-20'],
         ]);
@@ -291,7 +285,7 @@ describe('an answer', () => {
       await letGo();
       await areStored(context, profile, [
         ['ankle-pumps:2026-12-23:any-time', 'done', null, null],
-        ['thigh-squeeze:2026-12-23:any-time', 'partly', { sets: 1 }, null],
+        ['heel-slide:2026-12-23:any-time', 'partly', { sets: 1 }, null],
         ['pain', 3, '2026-12-23'],
       ]);
       assert.equal(await heading(page), next, 'nothing changed under the finger');

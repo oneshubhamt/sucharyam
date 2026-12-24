@@ -4,6 +4,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "moduleDetection": "force",
+    "resolveJsonModule": false,
     "strict": true,
     "noImplicitAny": true,
     "strictNullChecks": true,

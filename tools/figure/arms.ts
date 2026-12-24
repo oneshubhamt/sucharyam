@@ -97,7 +97,8 @@ export function handLaid(skin: Skin, { top, handAt, slope = 0 }: Support, { fram
     if (held < 1) continue;
     const now = laid;
     const gap = clearance((['hand.heel', 'knuckles'] as const).flatMap((patch) => skin.points(now, `${side}.${patch}`, small)), top) + HAND_SINKS;
-    if (!Number.isFinite(gap)) break;
+    // Beside a wall there is nothing below: there the hand is as its measure says, and only the shoulder has to settle.
+    if (!Number.isFinite(gap)) continue;
     wrist = subtract(wrist, [0, gap, 0]);
     if (Math.abs(gap) < NEAR_ENOUGH) break;
   }

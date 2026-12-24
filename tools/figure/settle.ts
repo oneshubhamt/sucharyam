@@ -6,15 +6,16 @@
 
 import type { AngleId, Contact, KeyPose, LegId, Patch, SupportId } from '../../content/movements/movement.ts';
 import { RELAXED, type Small } from '../../source/core/motion/person.ts';
-import type { Frame, Leg } from '../../source/core/motion/skeleton.ts';
-import { NONE, aboutY, add, axis, clamp, degrees, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
+import { outward, type Frame, type Leg } from '../../source/core/motion/skeleton.ts';
+import { NONE, aboutY, add, axis, clamp, degrees, length, mixVec, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
 import { SIDES, type Body, type Side } from '../../source/domain/figure.ts';
 import { armLaid, handLaid } from './arms.ts';
 import { legBetween, legTo, withLeg, type Foothold } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { placeFigure, type Pose } from './pose.ts';
-import { solve } from './solve.ts';
-import { clearance, over, supportOf, type Supports, type Surface } from './supports.ts';
+import { furthest, solve } from './solve.ts';
+import { clearance, over, supportOf, type Support, type Supports, type Surface } from './supports.ts';
+import { walked } from './walk.ts';
 
 /** A body, what is about it, and what of the one rests on the other. */
 export interface Setting {
@@ -31,6 +32,8 @@ export const holdsOf = ({ hands = 1, seated = 1, legDown = 1 }: Partial<Holds>):
 export interface Anchors {
   readonly feet: Readonly<Partial<Record<Side, Foothold>>>;
   readonly spots: Readonly<Partial<Record<Patch, Vec>>>;
+  /** How far ahead of whoever walks a foot lands. */
+  readonly lands?: number;
 }
 
 /** What is settled: a pose, with the hip joints' middle at `root`. The first key pose has no anchors: it sets them. */
@@ -39,6 +42,8 @@ export interface Unsettled {
   readonly root: Vec;
   readonly holds: Holds;
   readonly anchors?: Anchors;
+  /** How far (0 to 1) through the movement this is, for whoever walks: the ground goes on steadily. */
+  readonly gone?: number;
   /** A key pose's knee may be corrected; between key poses, that would show. */
   readonly isKey?: boolean;
 }
@@ -71,6 +76,23 @@ const legUnder = (skin: Skin, frame: Frame, leg: LegId, small: Small): Surface =
   const side = leg === 'left leg' ? 'left' : 'right';
   return over((['thigh.inner', 'shank.inner', 'foot.inner'] as const).flatMap((patch) => skin.points(frame, `${side}.${patch}`, small)));
 };
+
+/** A hand rests on its own thigh between these places, from the hip (0) to the knee (1), as far along as an arm this straight (1, all the way) reaches: it slides down as the body leans. */
+const ON_THIGH = [0.3, 0.82] as const;
+const AT_EASE = 0.95;
+/** The thigh is rounder than the slope the hand is laid on: so much higher (cm), the palm's edges stay out of it. */
+const ROUND = 0.35;
+/** The top of a thigh, for the hand on its side to lie on: as a slope, where the hand is. */
+function thighOf(skin: Skin, { frame, small }: Settled, side: Side): Support {
+  const { hip, knee } = frame.legs[side].at;
+  const steep = (hip[1] - knee[1]) / (knee[2] - hip[2]);
+  /** The flesh is this far above the line of the bone, at its highest. */
+  const flesh = Math.max(...skin.points(frame, `${side}.thigh.front`, small).map(([, y, z]) => y - hip[1] + (z - hip[2]) * steep)) + ROUND;
+  const spotAt = (along: number): Vec => add(mixVec(hip, knee, along), [0, flesh, 0]);
+  const shoulder = add(frame.arms[side].at.shoulder, skin.shoulderShift(frame, side));
+  const spot = spotAt(furthest(...ON_THIGH, (along) => length(subtract(spotAt(along), shoulder)) < (skin.body.upperArm + skin.body.forearm) * AT_EASE));
+  return { top: (_, z) => spot[1] - (z - spot[2]) * steep, handAt: () => spot, slope: degrees(Math.atan(steep)) };
+}
 
 /** How far these parts are above where they should lie. */
 function gapOf({ skin, supports }: Setting, now: Now, { on, by, sink }: Laid): number {
@@ -109,6 +131,12 @@ function legLaid(setting: Setting, start: Now, { side, on, sink, most, keepsKnee
   return laid(withAngle(now, knee, bent));
 }
 
+/** How high (cm) a foot that takes a small step goes over the floor. */
+const STEPS_OVER = 2;
+/** How near one ankle may come to the other with the feet side by side, in lengths of the foot. */
+const SIDE_BY_SIDE = 0.4;
+const otherSide = (side: Side): Side => (side === 'left' ? 'right' : 'left');
+
 /** A foot flat on the ground where it is, pointing as it does. */
 function footholdOf({ ankleHeight }: Body, { at: { ankle }, turn }: Leg, ground: number): Foothold {
   const ahead = axis(turn.foot, 2);
@@ -140,7 +168,7 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
       const { legs } = frameOf(skin, now);
       const hold = (side: Side): Foothold => now.anchors.feet[side] ?? footholdOf(skin.body, legs[side], 0);
       const feet = { left: hold('left'), right: hold('right') };
-      const moved = mean(SIDES.map((side) => subtract(feet[side].ankle, legs[side].at.ankle)));
+      const moved = mean((contact.of === undefined ? SIDES : [contact.of]).map((side) => subtract(feet[side].ankle, legs[side].at.ankle)));
       return { ...now, root: add(now.root, moved), anchors: { ...now.anchors, feet } };
     }
     case 'toes': {
@@ -149,6 +177,7 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
       return { ...now, small: { ...now.small, toes: { ...now.small.toes, [contact.side]: lifted } } };
     }
     case 'plant':
+    case 'walk':
     case 'arm':
     case 'hand':
       break;
@@ -156,22 +185,34 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
   return now;
 }
 
-function planted({ skin, supports }: Setting, now: Settled, { side, on, lifts }: Extract<Contact, { do: 'plant' }>, legDown: number): Settled {
+function planted({ skin, supports }: Setting, now: Settled, { side, on, lifts, goes }: Extract<Contact, { do: 'plant' }>, legDown: number): Settled {
   const leg = now.frame.legs[side];
   const { ankle } = leg.at;
-  const hold = now.anchors.feet[side] ?? footholdOf(skin.body, leg, supportOf(supports, on).top(ankle[0], ankle[2]) ?? 0);
+  const ground = supportOf(supports, on).top(ankle[0], ankle[2]) ?? 0;
+  const { ankleHeight, foot } = skin.body;
+  const nearest = now.frame.legs[otherSide(side)].at.ankle[0] + outward(side) * foot * SIDE_BY_SIDE;
+  const stepped = (): Foothold => {
+    const at = footholdOf(skin.body, leg, ground);
+    const x = goes === 'beside' ? outward(side) * Math.max(outward(side) * ankle[0], outward(side) * nearest) : ankle[0];
+    return { ...at, ankle: [x, ground + ankleHeight + (1 - legDown) * STEPS_OVER, ankle[2]] };
+  };
+  const hold = goes === undefined ? (now.anchors.feet[side] ?? footholdOf(skin.body, leg, ground)) : stepped();
   const down = legTo(skin.body, leg, side, hold);
   return { ...now, frame: withLeg(now.frame, side, lifts === true ? legBetween(skin.body, side, leg, down, legDown) : down), anchors: { ...now.anchors, feet: { ...now.anchors.feet, [side]: hold } } };
 }
 
-export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, isKey = true }: Unsettled): Settled {
+export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, gone = 0, isKey = true }: Unsettled): Settled {
   const { skin, supports, contacts } = setting;
   const rested = contacts.reduce((now, contact) => bodyRested(setting, now, contact, holds, isKey), { pose, root, small: RELAXED, anchors });
   let settled: Settled = { ...rested, frame: frameOf(skin, rested) };
   for (const contact of contacts) {
+    if (contact.do === 'walk') {
+      const { frame, small, lands } = walked(skin, settled, contact, gone, anchors.lands);
+      settled = { ...settled, frame, small, anchors: { ...settled.anchors, lands } };
+    }
     if (contact.do === 'plant') settled = planted(setting, settled, contact, holds.legDown);
     if (contact.do === 'arm') settled = { ...settled, ...armLaid(skin, supportOf(supports, contact.on), settled, contact) };
-    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, supportOf(supports, contact.on), settled, contact, holds.hands) };
+    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, contact.on === 'own thigh' ? thighOf(skin, settled, contact.side) : supportOf(supports, contact.on), settled, contact, holds.hands) };
   }
   return settled;
 }

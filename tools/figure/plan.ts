@@ -21,7 +21,7 @@ export function planOf(setting: Setting, keys: readonly WholeKey[], start: Vec):
   const { anchors, root } = settled;
   const stops = timeline.stops.map((stop) => ({
     ...stop,
-    pose: stop === first ? settled.pose : settle(setting, { pose: stop.pose, root, holds: holdsOf(stop), anchors }).pose,
+    pose: stop === first ? settled.pose : settle(setting, { pose: stop.pose, root, holds: holdsOf(stop), anchors, gone: stop.from / timeline.seconds }).pose,
   }));
   return { setting, timeline: { ...timeline, stops }, anchors, root };
 }
@@ -36,5 +36,5 @@ export function between(timeline: Timeline, seconds: number, value: (key: WholeK
 export function settledAt({ setting, timeline, anchors, root }: Plan, seconds: number): Settled {
   const now = (hold: keyof Holds): number => between(timeline, seconds, (key) => holdsOf(key)[hold]);
   const holds = { hands: now('hands'), seated: now('seated'), legDown: now('legDown') };
-  return settle(setting, { pose: poseAt(timeline, seconds), root, holds, anchors, isKey: false });
+  return settle(setting, { pose: poseAt(timeline, seconds), root, holds, anchors, gone: (seconds / timeline.seconds) % 1, isKey: false });
 }

@@ -66,6 +66,8 @@ const LIMB: Readonly<Record<LimbPatch, readonly [on: LimbSegment, also: LimbSegm
   'heel': ['foot', null, { faces: [BACK, [0, -0.5, -1], [0, -1, -1], [0, -1, -0.5], [0, 0.4, -1]], nearly: 0.75 }],
   'sole': ['foot', null, { faces: [DOWN], count: 16, nearly: 0.8 }],
   'ball': ['toes', 'foot', { faces: [DOWN], nearly: 0.8 }],
+  // All a foot rolls over, from the back of the heel to the tips of the toes.
+  'underfoot': ['foot', 'toes', { faces: [DOWN, [0, -1, -1], [0, -0.5, -1], [0, -1, 1], [0, -0.5, 1]], count: 70, nearly: 0.75, bare: 'skin' }],
   'hip.side': ['thigh', 'pelvis', { faces: [OUT, [1, 0.3, 0], [1, 0, -0.3], [1, 0, 0.3]], from: -0.35, to: 0.35 }],
   'shoulder.side': ['upperArm', 'chest', { faces: [OUT, [1, 0.4, 0], [1, 0, -0.5], [1, 0.3, -0.5], [1, 0, -1], [1, -0.3, 0]], from: -0.3, to: 0.4 }],
   'arm': ['upperArm', 'forearm', { faces: [OUT, IN, FRONT, BACK], from: 0.5, to: 1.2, count: 40, nearly: 0.5, bare: 'skin' }],

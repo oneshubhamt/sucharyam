@@ -2,28 +2,29 @@
 
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { SHOWINGS } from '../../content/figure/showings.ts';
 import { MOVEMENTS } from '../../content/movements.ts';
-import type { Contact, PoseSpec } from '../../content/movements/movement.ts';
+import type { Contact, Movement, PoseSpec } from '../../content/movements/movement.ts';
 import type { Vec } from '../../source/core/motion/space.ts';
 import { PERSON_IDS } from '../../source/domain/figure-person.ts';
+import { groundFaults } from './ground.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import type { Faults } from './limits.ts';
 import { balanceFaults, playedFaults, speedFaults } from './pace.ts';
 import { personFor } from './people.ts';
 import { buriedFaults, crossedFaults, gripFaults, restFaults, widthFaults, wristFaults } from './rest.ts';
+import { showingOf } from './showing.ts';
 import { stageOf, type Stage } from './stage.ts';
+import { finished } from './write.ts';
 
 /** Moments looked at through each movement, besides its key poses. */
 const MOMENTS = 5;
 
 for (const [name, movement] of Object.entries(MOVEMENTS)) {
-  describe(name, async () => {
-    const shown = await new Map(Object.entries(SHOWINGS)).get(name)?.();
+  describe(name, () => {
     for (const id of PERSON_IDS) {
       it(`rests on what holds it, whole, without a jump and in balance: ${id}`, () => {
         const stage = stageOf(personFor(id), movement);
-        assert.ok(shown !== undefined);
+        const shown = finished(name, id);
         assert.deepEqual([
           ...restFaults(stage, MOMENTS),
           ...buriedFaults(stage, MOMENTS),
@@ -33,7 +34,8 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
           ...wristFaults(stage, MOMENTS),
           ...speedFaults(stage),
           ...balanceFaults(stage),
-          ...playedFaults(stage, shown[id], MOMENTS),
+          ...playedFaults(stage, shown, MOMENTS),
+          ...groundFaults(stage, shown),
         ], []);
       });
     }
@@ -68,6 +70,16 @@ describe('the check', () => {
     sees(restFaults(spoiled('ankle-pumps', { without: ofLegs, both: { 'hip.flex': -15 } }), 1), /^left\.heel is .* in the bed/u);
   });
 
+  it('sees hands off the wall they lean on, and in it', () => {
+    const leans = spoiled('calf-stretch', {});
+    const { wall } = leans.fitted.supports;
+    assert.ok(wall?.wall !== undefined);
+    const moved = (by: number): Stage => ({ ...leans, fitted: { ...leans.fitted, supports: { ...leans.fitted.supports, wall: { ...wall, wall: (wall.wall ?? 0) + by } } } });
+    assert.deepEqual(restFaults(leans, 1), []);
+    sees(restFaults(moved(4), 1), /^left\.hand\.heel is .* off the wall/u);
+    sees(restFaults(moved(-6), 1), /^left\.hand\.heel is .* in the wall/u);
+  });
+
   it('sees arms in the bed, and in the body', () => {
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.flex': -30 } }), 1), /is in a thing/u);
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.abduct': -8 } }), 1), /is in the body or its clothes/u);
@@ -97,6 +109,15 @@ describe('the check', () => {
   it('sees a movement too quick, and a rise with the weight behind the feet', () => {
     sees(speedFaults(spoiled('seated-knee-extension', { travel: 0.5 })), /ankle moves at/u);
     sees(balanceFaults(spoiled('sit-to-stand', { middle: { 'pelvis.tilt': 0, 'spine.flex': 0 } })), /ahead of the heel/u);
+  });
+
+  it('sees a walker whose foot slips, and one whose foot leaves the ground too soon', () => {
+    const walking = spoiled('walking', {});
+    const shown = showingOf(walking);
+    assert.deepEqual(groundFaults(walking, shown), []);
+    sees(groundFaults(walking, { ...shown, goesBack: (shown.goesBack ?? 0) * 0.9 }), /foot slips/u);
+    const early: Movement['contacts'] = walking.movement.contacts.map((contact) => (contact.do === 'walk' ? { ...contact, down: 0.53 } : contact));
+    sees(groundFaults(walking, showingOf(stageOf(walking.person, { ...walking.movement, contacts: early }))), /off the ground it stands on/u);
   });
 
   it('tells inside from outside, with a side of a box missing too', () => {

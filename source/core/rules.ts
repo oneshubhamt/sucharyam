@@ -19,6 +19,10 @@ export const RULES = {
   simpleScale: 1.375,
   undoSeconds: 8,
   settleSeconds: 0.7,
+  paceSkipSeconds: 0.5,
+  paceWatchSeconds: 1.5,
+  softerBelowPictures: 24,
+  stillBelowPictures: 5,
   dayStartHour: 4,
   operationMaxDaysAway: 365,
 } as const;
@@ -82,6 +86,26 @@ export const RULE_NOTES: { readonly [K in RuleId]: RuleNote } = {
       'When an answer brings another question into the same place, taps are passed over for this long, so that a second tap of ' +
       'a slow or shaky hand does not answer what nobody has read. Two taps of a double tap come within half a second.',
     source: 'The design of the exercise day (23 Dec 2026), from its blind judging; to try with people over 60',
+  },
+  paceSkipSeconds: {
+    unit: 'seconds',
+    reason: 'As an exercise opens, the phone is also drawing the screen round it, so the first pictures say nothing of how quickly the rest will come.',
+    source: 'Session decision (24 Dec 2026)',
+  },
+  paceWatchSeconds: {
+    unit: 'seconds',
+    reason: 'Long enough that one busy moment does not decide it, and short enough that a slow phone is helped within the first repetition.',
+    source: 'Session decision (24 Dec 2026)',
+  },
+  softerBelowPictures: {
+    unit: 'pictures a second',
+    reason: 'Films show 24 pictures a second and are seen as moving smoothly. Below that a softer picture, with a quarter of the dots, moves better.',
+    source: 'The frame rate of cinema (SMPTE); session decision (24 Dec 2026), to try on the cheapest phone at hand',
+  },
+  stillBelowPictures: {
+    unit: 'pictures a second',
+    reason: 'Below about five pictures a second a movement is seen as separate jumps, and the still moments that explain it say more.',
+    source: 'Session decision (24 Dec 2026), to try on the cheapest phone at hand',
   },
   dayStartHour: {
     unit: 'hours after midnight, by the clock in the person’s time zone',

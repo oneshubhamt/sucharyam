@@ -4,7 +4,7 @@ import type { Movement } from '../../content/movements/movement.ts';
 import { FINE, MOMENT_SIZE, WHOLE } from '../../source/core/motion/showing.ts';
 import { add, axis, dot, scale, type Turn, type Vec } from '../../source/core/motion/space.ts';
 import type { Cue, FurniturePiece, Showing } from '../../source/domain/figure-showing.ts';
-import { SIDES } from '../../source/domain/figure.ts';
+import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { restOf } from './body-points.ts';
 import type { Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
@@ -15,6 +15,8 @@ import { stopAt, type WholeKey } from './timeline.ts';
 
 /** About how many moments a second are written: enough that, played, no point of the body is over 0.2 cm from where it was settled. */
 const RATE = 15;
+/** Walking is quicker: so many from each key pose to the next, so that a foot goes back with the ground between them too, and the moment it lands is one of them. */
+const WALKING_STEPS = 5;
 
 /** A turn as a quaternion (x, y, z, w), worked out from its largest part, which keeps it exact. */
 function quaternionOf([[a, b, c], [d, e, f], [g, h, i]]: Turn): readonly number[] {
@@ -42,14 +44,20 @@ const turnsOf = ({ frame: { trunk, legs, arms } }: Settled): readonly Turn[] => 
   ...SIDES.flatMap((side) => (['upperArm', 'forearm', 'hand'] as const).map((name) => arms[side].turn[name])),
 ];
 
-const warmthOf = ({ effort }: WholeKey): readonly [most: number, helping: number] => (typeof effort === 'number' ? [effort, effort] : effort);
+/** How much a leg's muscles still work with the weight over the other: enough to be seen, and seen to be less. */
+const LIGHTLY = 0.3;
+/** How warm the muscles of a side are that work hardest (0), and that help (1). */
+function warmthOf(works: readonly Side[], side: Side, which: 0 | 1): (key: WholeKey) => number {
+  const share = (over: Side | undefined): number => (!works.includes(side) ? 0 : over === undefined || over === side ? 1 : LIGHTLY);
+  return ({ effort, over }) => (typeof effort === 'number' ? effort : effort[which]) * share(over);
+}
 
-/** Where what is carried has got to: under the middle of its part of the body, a little ahead. */
+/** Where what is carried has got to: under the middle of its part of the body, or a little ahead of it. */
 function carriedTo({ person, fitted: { carried } }: Stage, { frame, small }: Settled): readonly [x: number, z: number] {
   if (carried === undefined) return [0, 0];
   const points = skinOf(person).points(frame, carried.under, small);
   const [x, , z] = scale(points.reduce(add), 1 / points.length);
-  return [x, z + 5];
+  return [x, z + (carried.ahead ?? 0)];
 }
 
 /** A track's moments, `count` of them, number by number: each as its change from the moment before, which packs small. */
@@ -71,7 +79,7 @@ function trackOf(stage: Stage, count: number): string {
       ...frame.trunk.at.pelvis.map((value) => value * FINE),
       ...SIDES.map((side) => (small.grip[side] * WHOLE) / 2),
       ...SIDES.map((side) => small.toes[side] * FINE),
-      ...([0, 1] as const).map((which) => between(timeline, seconds, (key) => warmthOf(key)[which]) * WHOLE),
+      ...SIDES.flatMap((side) => ([0, 1] as const).map((which) => between(timeline, seconds, warmthOf(stage.movement.works, side, which)) * WHOLE)),
       ...carriedTo(stage, settled).map((value) => value * FINE),
     ].map(Math.round);
   });
@@ -101,8 +109,8 @@ function outermost(points: readonly Vec[]): readonly Vec[] {
 }
 
 const EDGES = ['palm', 'arm', 'heel', 'ball', 'sole', 'knee.front', 'thigh.front', 'shoulder.side'] as const;
-/** The outside of the body at every key pose. */
-function boundsOf({ person, plan }: Stage): readonly Vec[] {
+/** The outside of the body at every key pose, and of what else the picture has to hold. */
+function boundsOf({ person, plan, fitted: { seen = [] } }: Stage): readonly Vec[] {
   const skin = skinOf(person);
   const points = plan.timeline.stops.flatMap(({ from }) => {
     const { frame, small } = settledAt(plan, from);
@@ -110,21 +118,29 @@ function boundsOf({ person, plan }: Stage): readonly Vec[] {
     const patches = [...(['head.back', 'head.left', 'head.right', 'blades', 'seat'] as const), ...SIDES.flatMap((side) => EDGES.map((edge) => `${side}.${edge}` as const))];
     return [at.skull, ...patches.flatMap((patch) => skin.points(frame, patch, small)), add(at.skull, scale(axis(turn.head, 1), person.body.head))];
   });
-  return outermost(points);
+  return outermost([...points, ...seen]);
 }
 
 /** An arrow shows on the way to its key pose; one that stays, through the hold too. */
-function cueOf({ plan: { timeline }, movement: { keys } }: Stage, { to: name, at, from, way, stays, near }: Movement['arrows'][number]): Cue {
-  const index = keys.findIndex((key) => key.name === name);
+function cueOf({ plan: { timeline }, movement: { keys } }: Stage, { to: name, since, at, from, way, stays, near }: Movement['arrows'][number]): Cue {
+  const indexOf = (wanted: string): number => keys.findIndex((key) => key.name === wanted);
+  const index = indexOf(name);
   const to = stopAt(timeline, index);
   const reached = index === 0 ? timeline.seconds : to.from;
-  return { at, from, way, during: [stopAt(timeline, index - 1).until, reached], ...(stays && { until: to.until }), ...(near && { near }) };
+  return { at, from, way, during: [stopAt(timeline, since === undefined ? index - 1 : indexOf(since)).until, reached], ...(stays && { until: to.until }), ...(near && { near }) };
 }
 
 /** A long top ends at the hip on a body that stays sitting or lying, where it would otherwise ride up or spread. */
 function hemOf({ person, movement: { furniture, keys } }: Stage): number | null {
-  if (furniture.is === 'counter' || keys.some(({ seated = 1 }) => seated < 1)) return null;
+  if (furniture.is === 'counter' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
   return restOf(person, 'left.thigh').at[1] + (furniture.is === 'chair' ? 2 : -1);
+}
+
+/** Trousers as long as they are would touch the floor behind a heel that a straight leg rests on. */
+const CUFFS_ABOVE_ANKLE = 2.5;
+function cuffsOf({ person, movement: { bears } }: Stage): number | undefined {
+  const onFloor = (part: 'heel' | 'ball') => (side: Side): boolean => bears.some((bearing) => bearing.on === 'floor' && bearing.part === `${side}.${part}`);
+  return SIDES.some((side) => onFloor('heel')(side) && !onFloor('ball')(side)) ? person.body.ankleHeight + CUFFS_ABOVE_ANKLE : undefined;
 }
 
 const drawn = ({ shape, light, dark, line, faces }: Piece): FurniturePiece => ({ shape, light, ...(dark !== undefined && { dark }), ...(line !== undefined && { line }), ...(faces && { faces }) });
@@ -132,7 +148,8 @@ const drawn = ({ shape, light, dark, line, faces }: Piece): FurniturePiece => ({
 export function showingOf(stage: Stage): Showing {
   const { movement, plan: { timeline }, fitted } = stage;
   const { works, view, turns, nearer, arrows, stills, keys } = movement;
-  const count = Math.round(timeline.seconds * RATE);
+  const count = fitted.goesBack === undefined ? Math.round(timeline.seconds * RATE) : keys.length * WALKING_STEPS;
+  const cuffs = cuffsOf(stage);
   return {
     seconds: timeline.seconds,
     rate: count / timeline.seconds,
@@ -146,7 +163,9 @@ export function showingOf(stage: Stage): Showing {
     stills: stills.map((name) => stopAt(timeline, keys.findIndex((key) => key.name === name)).from + 0.01),
     furniture: [...fitted.pieces.map(drawn), ...(fitted.carried ? [{ ...drawn(fitted.carried.piece), carried: true as const }] : [])],
     shades: fitted.shades,
+    ...(fitted.goesBack !== undefined && { goesBack: fitted.goesBack }),
     bounds: boundsOf(stage),
     hem: hemOf(stage),
+    ...(cuffs !== undefined && { cuffs }),
   };
 }

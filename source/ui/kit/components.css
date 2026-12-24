@@ -1143,5 +1143,9 @@ h1 + .big-answers { margin-block-start: var(--space-4); }
 .figure-nearer[hidden] { display: none; }
 .figure-words { color: var(--ink-muted); }
 .button.figure-toggle { position: absolute; inset-block-end: var(--space-2); inset-inline-end: var(--space-2); border-color: var(--control-line); border-radius: var(--radius-full); background: var(--surface); }
+/* Drawn beforehand, on light: the whole row of moments, or beside a name only the second. */
+.figure-picture.figure-drawn { aspect-ratio: auto; object-fit: contain; border-radius: var(--radius-sm); background: #fbf9f5; }
+.figure-picture.figure-drawn.main { aspect-ratio: 4 / 3; object-fit: cover; object-position: var(--second) 0; }
+.figure-drawn.mirrored { transform: scaleX(-1); }
 .figure-stills { display: flex; gap: var(--space-2); }
 .figure-stills > * { flex: 1 1 0; min-inline-size: 0; }

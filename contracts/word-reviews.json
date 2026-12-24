@@ -395,6 +395,11 @@
       "text": "{…} सेकंड",
       "blind": "2026-12-23"
     },
+    "dose.minutes": {
+      "en": "{…} minutes",
+      "text": "{…} मिनट",
+      "blind": "2026-12-24"
+    },
     "dose.distance": {
       "en": "{…} metres",
       "text": "{…} मीटर",
@@ -639,6 +644,16 @@
       "en": "When the app is used in a browser, the browser may later delete what is saved.",
       "text": "ऐप को ब्राउज़र में इस्तेमाल करने पर, ब्राउज़र सेव की हुई जानकारी बाद में हटा सकता है।",
       "blind": "2026-12-23"
+    },
+    "setup.pictures": {
+      "en": "The exercise pictures are saved on this phone",
+      "text": "कसरत की तस्वीरें इस फ़ोन में सेव हैं",
+      "blind": "2026-12-24"
+    },
+    "setup.pictures.saving": {
+      "en": "Saving the exercise pictures on this phone. Stay connected to the internet.",
+      "text": "कसरत की तस्वीरें इस फ़ोन में सेव हो रही हैं। इंटरनेट चालू रखें।",
+      "blind": "2026-12-24"
     },
     "setup.handover": {
       "en": "Hand over the phone",
@@ -1204,6 +1219,211 @@
       "en": "Hold for 2.",
       "text": "ऐसे ही रुककर 2 तक गिनें।",
       "blind": "2026-12-23"
+    },
+    "exercise.name.Sitting knee bend": {
+      "en": "Sitting knee bend",
+      "text": "बैठकर घुटना मोड़ना",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person sitting on a chair, one foot on a cloth, slides that foot back under the chair, holds, then slides it forward again.": {
+      "en": "A person sitting on a chair, one foot on a cloth, slides that foot back under the chair, holds, then slides it forward again.",
+      "text": "कुर्सी पर बैठकर, कपड़े पर रखे एक पैर को कुर्सी के नीचे पीछे की ओर सरकाना, थोड़ा रुकना, फिर वापस आगे सरकाना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Sit on a firm chair, one foot on a smooth cloth on the floor.": {
+      "en": "Sit on a firm chair, one foot on a smooth cloth on the floor.",
+      "text": "मज़बूत कुर्सी पर बैठें। ज़मीन पर एक चिकना कपड़ा रखें और एक पैर उस पर रखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Slide that foot back under the chair, as far as is comfortable.": {
+      "en": "Slide that foot back under the chair, as far as is comfortable.",
+      "text": "उस पैर को पीछे, कुर्सी के नीचे सरकाएँ, जितना आराम से हो सके।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Slide it slowly forward again.": {
+      "en": "Slide it slowly forward again.",
+      "text": "उसी पैर को धीरे-धीरे वापस आगे सरकाएँ।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Take the cloth away before you stand up.": {
+      "en": "Take the cloth away before you stand up.",
+      "text": "खड़े होने से पहले कपड़ा हटा दें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Back-of-thigh stretch, sitting": {
+      "en": "Back-of-thigh stretch, sitting",
+      "text": "बैठकर जाँघ के पीछे का खिंचाव",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person sitting a little forward on a chair, one leg out straight on its heel, leans forward from the hips with a straight back and stays there.": {
+      "en": "A person sitting a little forward on a chair, one leg out straight on its heel, leans forward from the hips with a straight back and stays there.",
+      "text": "कुर्सी पर थोड़ा आगे की ओर बैठकर, एक पैर सामने सीधा करके एड़ी पर टिकाना, पीठ सीधी रखते हुए कूल्हों से आगे झुकना और वहीं रुके रहना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Sit a little forward on a firm chair, not on its edge.": {
+      "en": "Sit a little forward on a firm chair, not on its edge.",
+      "text": "मज़बूत कुर्सी पर थोड़ा आगे खिसककर बैठें, पर बिल्कुल किनारे पर नहीं।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one leg out in front, as straight as it goes, heel on the floor, toes up.": {
+      "en": "Put one leg out in front, as straight as it goes, heel on the floor, toes up.",
+      "text": "एक पैर सामने फैलाएँ, जहाँ तक पैर सीधा हो सके। एड़ी ज़मीन पर रहे और पंजा ऊपर की ओर।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep your back straight. Lean forward from the hips.": {
+      "en": "Keep your back straight. Lean forward from the hips.",
+      "text": "पीठ सीधी रखें और कूल्हों से आगे की ओर झुकें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Lean no further once you feel a gentle pull behind the thigh.": {
+      "en": "Lean no further once you feel a gentle pull behind the thigh.",
+      "text": "जाँघ के पीछे हल्का खिंचाव लगे, तो और आगे न झुकें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stay there and breathe slowly.": {
+      "en": "Stay there and breathe slowly.",
+      "text": "वहीं रुके रहें और धीरे-धीरे साँस लेते रहें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Calf stretch": {
+      "en": "Calf stretch",
+      "text": "पिंडली का खिंचाव",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person with both hands on a wall, one foot well behind the other, bends the front knee and brings the whole body towards the wall, the back heel staying down.": {
+      "en": "A person with both hands on a wall, one foot well behind the other, bends the front knee and brings the whole body towards the wall, the back heel staying down.",
+      "text": "दोनों हाथ दीवार पर और एक पैर दूसरे से काफ़ी पीछे रखकर, आगे वाला घुटना मोड़ते हुए पूरा शरीर दीवार की ओर लाना, पीछे वाली एड़ी ज़मीन पर टिकाए रखना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stand with both hands on a wall.": {
+      "en": "Stand with both hands on a wall.",
+      "text": "दीवार के सामने खड़े होकर दोनों हाथ दीवार पर रखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one foot well behind the other, both pointing forward.": {
+      "en": "Put one foot well behind the other, both pointing forward.",
+      "text": "एक पैर दूसरे से काफ़ी पीछे रखें। दोनों पंजे सीधे दीवार की ओर रहें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Without moving your feet, bend the front knee and bring your whole body towards the wall.": {
+      "en": "Without moving your feet, bend the front knee and bring your whole body towards the wall.",
+      "text": "पैर हटाए बिना, आगे वाला घुटना मोड़ें और पूरा शरीर दीवार की ओर लाएँ।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep the back knee straight and the back heel down.": {
+      "en": "Keep the back knee straight and the back heel down.",
+      "text": "पीछे वाला घुटना सीधा रखें और पीछे वाली एड़ी ज़मीन पर टिकाए रखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.You should feel a gentle pull in the calf of the back leg. Stay there and breathe slowly.": {
+      "en": "You should feel a gentle pull in the calf of the back leg. Stay there and breathe slowly.",
+      "text": "पीछे वाले पैर की पिंडली में हल्का खिंचाव लगना चाहिए। वहीं रुके रहें और धीरे-धीरे साँस लेते रहें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Moving the weight from side to side": {
+      "en": "Moving the weight from side to side",
+      "text": "शरीर का वज़न एक पैर से दूसरे पैर पर डालना",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands on it, moves the weight slowly over one leg and then over the other, both feet staying on the floor.": {
+      "en": "A person standing at a kitchen counter, both hands on it, moves the weight slowly over one leg and then over the other, both feet staying on the floor.",
+      "text": "रसोई के स्लैब के सामने खड़े होकर, दोनों हाथ उस पर रखकर, शरीर का वज़न धीरे-धीरे एक पैर पर, फिर दूसरे पैर पर डालना, दोनों पैर ज़मीन पर ही टिकाए रखना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Have a firm chair just behind you, to sit on if you need it.": {
+      "en": "Have a firm chair just behind you, to sit on if you need it.",
+      "text": "अपने ठीक पीछे एक मज़बूत कुर्सी रखें, ताकि ज़रूरत पड़ने पर बैठ सकें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep a little space between your feet. Move your weight slowly over one leg.": {
+      "en": "Keep a little space between your feet. Move your weight slowly over one leg.",
+      "text": "दोनों पैरों के बीच थोड़ी जगह रखें। शरीर का वज़न धीरे-धीरे एक पैर पर डालें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Wait a moment. Both feet stay on the floor.": {
+      "en": "Wait a moment. Both feet stay on the floor.",
+      "text": "थोड़ा रुकें। दोनों पैर ज़मीन पर ही रहें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Now move your weight slowly over the other leg.": {
+      "en": "Now move your weight slowly over the other leg.",
+      "text": "अब शरीर का वज़न धीरे-धीरे दूसरे पैर पर डालें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Standing with feet together": {
+      "en": "Standing with feet together",
+      "text": "दोनों पैर पास-पास रखकर खड़े रहना",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands resting on it, brings one foot in beside the other and stands still.": {
+      "en": "A person standing at a kitchen counter, both hands resting on it, brings one foot in beside the other and stands still.",
+      "text": "रसोई के स्लैब के सामने खड़े होकर, दोनों हाथ उस पर रखकर, एक पैर को दूसरे के पास लाना और बिना हिले खड़े रहना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Bring your feet as close together as is comfortable.": {
+      "en": "Bring your feet as close together as is comfortable.",
+      "text": "दोनों पैर एक-दूसरे के पास लाएँ, जितना आराम से हो सके।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stand tall and look ahead.": {
+      "en": "Stand tall and look ahead.",
+      "text": "सीधे खड़े रहें और सामने देखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stay still. Keep your hands on the counter.": {
+      "en": "Stay still. Keep your hands on the counter.",
+      "text": "बिना हिले खड़े रहें। दोनों हाथ स्लैब पर ही रखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Standing with one foot in front": {
+      "en": "Standing with one foot in front",
+      "text": "एक पैर आगे रखकर खड़े रहना",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands resting on it, puts one foot in front of the other and stands still.": {
+      "en": "A person standing at a kitchen counter, both hands resting on it, puts one foot in front of the other and stands still.",
+      "text": "रसोई के स्लैब के सामने खड़े होकर, दोनों हाथ उस पर रखकर, एक पैर दूसरे के आगे रखना और बिना हिले खड़े रहना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one foot in front of the other, its heel close to the toes of the other foot.": {
+      "en": "Put one foot in front of the other, its heel close to the toes of the other foot.",
+      "text": "एक पैर दूसरे पैर के आगे रखें। आगे वाले पैर की एड़ी, पीछे वाले पैर की उँगलियों के पास रहे।",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Walking": {
+      "en": "Walking",
+      "text": "पैदल चलना",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person walks evenly, heel first and then the toes, the arms swinging gently.": {
+      "en": "A person walks evenly, heel first and then the toes, the arms swinging gently.",
+      "text": "बाँहें हल्के-हल्के झुलाते हुए एक जैसी चाल से चलना, पहले एड़ी और फिर पंजा ज़मीन पर रखना।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put on footwear that does not slip. Use your stick or walker if you have one.": {
+      "en": "Put on footwear that does not slip. Use your stick or walker if you have one.",
+      "text": "ऐसे जूते या चप्पल पहनें जो फिसलें नहीं। छड़ी या वॉकर हो, तो उसे लेकर ही चलें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Choose a flat way. Keep your body upright and look ahead.": {
+      "en": "Choose a flat way. Keep your body upright and look ahead.",
+      "text": "समतल रास्ता चुनें। शरीर सीधा रखें और सामने देखें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put the heel down first, then push off with the toes.": {
+      "en": "Put the heel down first, then push off with the toes.",
+      "text": "पहले एड़ी ज़मीन पर रखें, फिर पंजे से हल्का ज़ोर लगाकर आगे बढ़ें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Walk so that you breathe a little faster but can still talk.": {
+      "en": "Walk so that you breathe a little faster but can still talk.",
+      "text": "ऐसी चाल से चलें कि साँस थोड़ी तेज़ हो जाए, पर आप बात कर सकें।",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stop and rest when you need to.": {
+      "en": "Stop and rest when you need to.",
+      "text": "जब भी ज़रूरत लगे, रुककर आराम करें।",
+      "blind": "2026-12-24"
     }
   },
   "kn": {
@@ -1602,6 +1822,11 @@
       "text": "{…} ಸೆಕೆಂಡ್",
       "blind": "2026-12-23"
     },
+    "dose.minutes": {
+      "en": "{…} minutes",
+      "text": "{…} ನಿಮಿಷ",
+      "blind": "2026-12-24"
+    },
     "dose.distance": {
       "en": "{…} metres",
       "text": "{…} ಮೀಟರ್",
@@ -1846,6 +2071,16 @@
       "en": "When the app is used in a browser, the browser may later delete what is saved.",
       "text": "ಆ್ಯಪ್ ಅನ್ನು ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಬಳಸಿದರೆ, ಸೇವ್ ಆಗಿರುವ ಮಾಹಿತಿಯನ್ನು ಮುಂದೆ ಬ್ರೌಸರ್ ಅಳಿಸಬಹುದು.",
       "blind": "2026-12-23"
+    },
+    "setup.pictures": {
+      "en": "The exercise pictures are saved on this phone",
+      "text": "ವ್ಯಾಯಾಮದ ಚಿತ್ರಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗಿವೆ",
+      "blind": "2026-12-24"
+    },
+    "setup.pictures.saving": {
+      "en": "Saving the exercise pictures on this phone. Stay connected to the internet.",
+      "text": "ವ್ಯಾಯಾಮದ ಚಿತ್ರಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಸೇವ್ ಆಗುತ್ತಿವೆ. ಇಂಟರ್ನೆಟ್ ಆನ್ ಇರಲಿ.",
+      "blind": "2026-12-24"
     },
     "setup.handover": {
       "en": "Hand over the phone",
@@ -2411,6 +2646,211 @@
       "en": "Hold for 2.",
       "text": "2 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.",
       "blind": "2026-12-23"
+    },
+    "exercise.name.Sitting knee bend": {
+      "en": "Sitting knee bend",
+      "text": "ಕುಳಿತು ಮೊಣಕಾಲು ಮಡಚುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person sitting on a chair, one foot on a cloth, slides that foot back under the chair, holds, then slides it forward again.": {
+      "en": "A person sitting on a chair, one foot on a cloth, slides that foot back under the chair, holds, then slides it forward again.",
+      "text": "ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತಿರುವ ಒಬ್ಬರು ಬಟ್ಟೆಯ ಮೇಲಿಟ್ಟ ಒಂದು ಪಾದವನ್ನು ಕುರ್ಚಿಯ ಕೆಳಗೆ ಹಿಂದಕ್ಕೆ ಜಾರಿಸುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಮತ್ತೆ ಮುಂದಕ್ಕೆ ಜಾರಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Sit on a firm chair, one foot on a smooth cloth on the floor.": {
+      "en": "Sit on a firm chair, one foot on a smooth cloth on the floor.",
+      "text": "ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತುಕೊಳ್ಳಿ. ನೆಲದ ಮೇಲೆ ನುಣುಪಾದ ಬಟ್ಟೆ ಹಾಕಿ, ಅದರ ಮೇಲೆ ಒಂದು ಪಾದ ಇಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Slide that foot back under the chair, as far as is comfortable.": {
+      "en": "Slide that foot back under the chair, as far as is comfortable.",
+      "text": "ಆ ಪಾದವನ್ನು ಕುರ್ಚಿಯ ಕೆಳಗೆ ಹಿಂದಕ್ಕೆ ಜಾರಿಸಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Slide it slowly forward again.": {
+      "en": "Slide it slowly forward again.",
+      "text": "ಆ ಪಾದವನ್ನು ನಿಧಾನವಾಗಿ ಮತ್ತೆ ಮುಂದಕ್ಕೆ ಜಾರಿಸಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Take the cloth away before you stand up.": {
+      "en": "Take the cloth away before you stand up.",
+      "text": "ಎದ್ದು ನಿಲ್ಲುವ ಮೊದಲು, ಪಾದದ ಕೆಳಗಿನ ಬಟ್ಟೆಯನ್ನು ತೆಗೆದು ಪಕ್ಕಕ್ಕೆ ಇಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Back-of-thigh stretch, sitting": {
+      "en": "Back-of-thigh stretch, sitting",
+      "text": "ಕುಳಿತು ತೊಡೆಯ ಹಿಂದಿನ ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person sitting a little forward on a chair, one leg out straight on its heel, leans forward from the hips with a straight back and stays there.": {
+      "en": "A person sitting a little forward on a chair, one leg out straight on its heel, leans forward from the hips with a straight back and stays there.",
+      "text": "ಒಬ್ಬರು ಕುರ್ಚಿಯಲ್ಲಿ ಸ್ವಲ್ಪ ಮುಂದಕ್ಕೆ ಸರಿದು ಕುಳಿತು, ಒಂದು ಕಾಲನ್ನು ಮುಂದಕ್ಕೆ ನೇರವಾಗಿ ಚಾಚಿ, ಹಿಮ್ಮಡಿಯನ್ನು ನೆಲದ ಮೇಲೆ ಇಟ್ಟಿದ್ದಾರೆ. ಬೆನ್ನು ನೇರವಾಗಿಟ್ಟು, ಸೊಂಟದಿಂದ ಮುಂದಕ್ಕೆ ಬಾಗಿ, ಹಾಗೆಯೇ ಇರುತ್ತಾರೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Sit a little forward on a firm chair, not on its edge.": {
+      "en": "Sit a little forward on a firm chair, not on its edge.",
+      "text": "ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿಯಲ್ಲಿ ಸ್ವಲ್ಪ ಮುಂದಕ್ಕೆ ಸರಿದು ಕುಳಿತುಕೊಳ್ಳಿ. ತೀರಾ ಅಂಚಿನಲ್ಲಿ ಕುಳಿತುಕೊಳ್ಳಬೇಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one leg out in front, as straight as it goes, heel on the floor, toes up.": {
+      "en": "Put one leg out in front, as straight as it goes, heel on the floor, toes up.",
+      "text": "ಒಂದು ಕಾಲನ್ನು ಮುಂದಕ್ಕೆ ಚಾಚಿ, ಆಗುವಷ್ಟು ನೇರ ಮಾಡಿ. ಹಿಮ್ಮಡಿ ನೆಲದ ಮೇಲಿರಲಿ, ಕಾಲ್ಬೆರಳುಗಳು ಮೇಲಕ್ಕಿರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep your back straight. Lean forward from the hips.": {
+      "en": "Keep your back straight. Lean forward from the hips.",
+      "text": "ಬೆನ್ನು ನೇರವಾಗಿರಲಿ. ಸೊಂಟದಿಂದ ಮುಂದಕ್ಕೆ ಬಾಗಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Lean no further once you feel a gentle pull behind the thigh.": {
+      "en": "Lean no further once you feel a gentle pull behind the thigh.",
+      "text": "ತೊಡೆಯ ಹಿಂಭಾಗದಲ್ಲಿ ಸ್ವಲ್ಪ ಎಳೆದಂತೆ ಅನಿಸಿದ ಮೇಲೆ, ಇನ್ನೂ ಮುಂದಕ್ಕೆ ಬಾಗಬೇಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stay there and breathe slowly.": {
+      "en": "Stay there and breathe slowly.",
+      "text": "ಹಾಗೇ ಇದ್ದು, ನಿಧಾನವಾಗಿ ಉಸಿರಾಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Calf stretch": {
+      "en": "Calf stretch",
+      "text": "ಮೀನಖಂಡದ ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person with both hands on a wall, one foot well behind the other, bends the front knee and brings the whole body towards the wall, the back heel staying down.": {
+      "en": "A person with both hands on a wall, one foot well behind the other, bends the front knee and brings the whole body towards the wall, the back heel staying down.",
+      "text": "ಗೋಡೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು, ಒಂದು ಪಾದವನ್ನು ಸಾಕಷ್ಟು ಹಿಂದೆ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು, ಮುಂದೆ ಇರುವ ಕಾಲಿನ ಮೊಣಕಾಲು ಮಡಚಿ ಇಡೀ ದೇಹವನ್ನು ಗೋಡೆಯ ಕಡೆಗೆ ತರುತ್ತಾರೆ. ಹಿಂದೆ ಇರುವ ಕಾಲಿನ ಹಿಮ್ಮಡಿ ನೆಲದ ಮೇಲೆಯೇ ಇರುತ್ತದೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stand with both hands on a wall.": {
+      "en": "Stand with both hands on a wall.",
+      "text": "ಗೋಡೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಲ್ಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one foot well behind the other, both pointing forward.": {
+      "en": "Put one foot well behind the other, both pointing forward.",
+      "text": "ಒಂದು ಪಾದವನ್ನು ಇನ್ನೊಂದಕ್ಕಿಂತ ಸಾಕಷ್ಟು ಹಿಂದೆ ಇಡಿ. ಎರಡೂ ಪಾದಗಳ ಬೆರಳುಗಳು ಗೋಡೆಯ ಕಡೆಗೆ ಇರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Without moving your feet, bend the front knee and bring your whole body towards the wall.": {
+      "en": "Without moving your feet, bend the front knee and bring your whole body towards the wall.",
+      "text": "ಪಾದಗಳನ್ನು ಅಲುಗಿಸದೆ, ಮುಂದೆ ಇರುವ ಕಾಲಿನ ಮೊಣಕಾಲು ಮಡಚಿ, ಇಡೀ ದೇಹವನ್ನು ಗೋಡೆಯ ಕಡೆಗೆ ತನ್ನಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep the back knee straight and the back heel down.": {
+      "en": "Keep the back knee straight and the back heel down.",
+      "text": "ಹಿಂದೆ ಇರುವ ಕಾಲಿನ ಮೊಣಕಾಲು ನೇರವಾಗಿರಲಿ, ಆ ಕಾಲಿನ ಹಿಮ್ಮಡಿ ನೆಲದ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.You should feel a gentle pull in the calf of the back leg. Stay there and breathe slowly.": {
+      "en": "You should feel a gentle pull in the calf of the back leg. Stay there and breathe slowly.",
+      "text": "ಹಿಂದೆ ಇರುವ ಕಾಲಿನ ಮೀನಖಂಡದಲ್ಲಿ ಸ್ವಲ್ಪ ಎಳೆದಂತೆ ಅನಿಸಬೇಕು. ಹಾಗೇ ಇದ್ದು, ನಿಧಾನವಾಗಿ ಉಸಿರಾಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Moving the weight from side to side": {
+      "en": "Moving the weight from side to side",
+      "text": "ದೇಹದ ಭಾರವನ್ನು ಒಂದು ಕಾಲಿನಿಂದ ಇನ್ನೊಂದು ಕಾಲಿಗೆ ಹಾಕುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands on it, moves the weight slowly over one leg and then over the other, both feet staying on the floor.": {
+      "en": "A person standing at a kitchen counter, both hands on it, moves the weight slowly over one leg and then over the other, both feet staying on the floor.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ದೇಹದ ಭಾರವನ್ನು ನಿಧಾನವಾಗಿ ಒಂದು ಕಾಲಿನ ಮೇಲೆ, ನಂತರ ಇನ್ನೊಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕುತ್ತಾರೆ. ಎರಡೂ ಪಾದಗಳು ನೆಲದ ಮೇಲೆಯೇ ಇರುತ್ತವೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Have a firm chair just behind you, to sit on if you need it.": {
+      "en": "Have a firm chair just behind you, to sit on if you need it.",
+      "text": "ನಿಮ್ಮ ಹಿಂದೆ, ಹತ್ತಿರದಲ್ಲೇ ಒಂದು ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿ ಇರಲಿ. ಬೇಕೆನಿಸಿದರೆ ಅದರಲ್ಲಿ ಕುಳಿತುಕೊಳ್ಳಬಹುದು.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Keep a little space between your feet. Move your weight slowly over one leg.": {
+      "en": "Keep a little space between your feet. Move your weight slowly over one leg.",
+      "text": "ಎರಡೂ ಪಾದಗಳ ನಡುವೆ ಸ್ವಲ್ಪ ಜಾಗ ಇರಲಿ. ದೇಹದ ಭಾರವನ್ನು ನಿಧಾನವಾಗಿ ಒಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Wait a moment. Both feet stay on the floor.": {
+      "en": "Wait a moment. Both feet stay on the floor.",
+      "text": "ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೇ ಇರಿ. ಎರಡೂ ಪಾದಗಳು ನೆಲದ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Now move your weight slowly over the other leg.": {
+      "en": "Now move your weight slowly over the other leg.",
+      "text": "ಈಗ ದೇಹದ ಭಾರವನ್ನು ನಿಧಾನವಾಗಿ ಇನ್ನೊಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Standing with feet together": {
+      "en": "Standing with feet together",
+      "text": "ಪಾದಗಳನ್ನು ಜೋಡಿಸಿ ನಿಲ್ಲುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands resting on it, brings one foot in beside the other and stands still.": {
+      "en": "A person standing at a kitchen counter, both hands resting on it, brings one foot in beside the other and stands still.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ಒಂದು ಪಾದವನ್ನು ಇನ್ನೊಂದರ ಪಕ್ಕಕ್ಕೆ ತಂದು, ಅಲುಗಾಡದೆ ನಿಲ್ಲುತ್ತಾರೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Bring your feet as close together as is comfortable.": {
+      "en": "Bring your feet as close together as is comfortable.",
+      "text": "ಎರಡೂ ಪಾದಗಳನ್ನು ಒಂದಕ್ಕೊಂದು ಹತ್ತಿರ ತನ್ನಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stand tall and look ahead.": {
+      "en": "Stand tall and look ahead.",
+      "text": "ನೇರವಾಗಿ ನಿಂತು, ಮುಂದೆ ನೋಡಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stay still. Keep your hands on the counter.": {
+      "en": "Stay still. Keep your hands on the counter.",
+      "text": "ಅಲುಗಾಡದೆ ನಿಲ್ಲಿ. ಕೈಗಳು ಕಟ್ಟೆಯ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Standing with one foot in front": {
+      "en": "Standing with one foot in front",
+      "text": "ಒಂದು ಪಾದ ಮುಂದಿಟ್ಟು ನಿಲ್ಲುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person standing at a kitchen counter, both hands resting on it, puts one foot in front of the other and stands still.": {
+      "en": "A person standing at a kitchen counter, both hands resting on it, puts one foot in front of the other and stands still.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ಒಂದು ಪಾದವನ್ನು ಇನ್ನೊಂದರ ಮುಂದೆ ಇಟ್ಟು, ಅಲುಗಾಡದೆ ನಿಲ್ಲುತ್ತಾರೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put one foot in front of the other, its heel close to the toes of the other foot.": {
+      "en": "Put one foot in front of the other, its heel close to the toes of the other foot.",
+      "text": "ಒಂದು ಪಾದವನ್ನು ಇನ್ನೊಂದು ಪಾದದ ಮುಂದೆ ಇಡಿ. ಮುಂದೆ ಇರುವ ಪಾದದ ಹಿಮ್ಮಡಿ, ಹಿಂದೆ ಇರುವ ಪಾದದ ಬೆರಳುಗಳ ಹತ್ತಿರ ಇರಲಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.name.Walking": {
+      "en": "Walking",
+      "text": "ನಡೆಯುವುದು",
+      "blind": "2026-12-24"
+    },
+    "exercise.description.A person walks evenly, heel first and then the toes, the arms swinging gently.": {
+      "en": "A person walks evenly, heel first and then the toes, the arms swinging gently.",
+      "text": "ಒಬ್ಬರು ಕೈಗಳನ್ನು ಸಹಜವಾಗಿ ಬೀಸುತ್ತಾ ಒಂದೇ ವೇಗದಲ್ಲಿ ನಡೆಯುತ್ತಾರೆ. ಮೊದಲು ಹಿಮ್ಮಡಿ, ನಂತರ ಪಾದದ ಮುಂಭಾಗ ನೆಲಕ್ಕೆ ತಾಗುತ್ತದೆ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put on footwear that does not slip. Use your stick or walker if you have one.": {
+      "en": "Put on footwear that does not slip. Use your stick or walker if you have one.",
+      "text": "ಜಾರದ ಚಪ್ಪಲಿ ಅಥವಾ ಶೂ ಹಾಕಿಕೊಳ್ಳಿ. ಕೋಲು ಅಥವಾ ವಾಕರ್ ಇದ್ದರೆ, ಅದನ್ನು ಹಿಡಿದುಕೊಂಡೇ ನಡೆಯಿರಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Choose a flat way. Keep your body upright and look ahead.": {
+      "en": "Choose a flat way. Keep your body upright and look ahead.",
+      "text": "ಸಮತಟ್ಟಾದ ದಾರಿ ಆರಿಸಿ. ಬೆನ್ನು ನೇರವಾಗಿಟ್ಟುಕೊಂಡು, ಮುಂದೆ ನೋಡುತ್ತಾ ನಡೆಯಿರಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Put the heel down first, then push off with the toes.": {
+      "en": "Put the heel down first, then push off with the toes.",
+      "text": "ಮೊದಲು ಹಿಮ್ಮಡಿಯನ್ನು ನೆಲಕ್ಕೆ ಊರಿ. ನಂತರ ಕಾಲ್ಬೆರಳುಗಳಿಂದ ನೆಲವನ್ನು ಒತ್ತಿ, ಮುಂದಕ್ಕೆ ಹೆಜ್ಜೆ ಹಾಕಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Walk so that you breathe a little faster but can still talk.": {
+      "en": "Walk so that you breathe a little faster but can still talk.",
+      "text": "ಉಸಿರಾಟ ಸ್ವಲ್ಪ ವೇಗವಾಗುವಷ್ಟು, ಆದರೆ ಮಾತಾಡಲು ಆಗುವಷ್ಟು ವೇಗದಲ್ಲಿ ನಡೆಯಿರಿ.",
+      "blind": "2026-12-24"
+    },
+    "exercise.step.Stop and rest when you need to.": {
+      "en": "Stop and rest when you need to.",
+      "text": "ಬೇಕೆನಿಸಿದಾಗ ನಿಂತು, ದಣಿವಾರಿಸಿಕೊಳ್ಳಿ.",
+      "blind": "2026-12-24"
     }
   }
 }

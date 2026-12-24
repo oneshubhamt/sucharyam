@@ -17,7 +17,7 @@ import { button, el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { dayName } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
-import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, trialLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, trialLine, unknownDay, type Due, type Now } from './programme.ts';
 import type { ScreenView } from './screen.ts';
 
 type Step =
@@ -216,6 +216,8 @@ export function exerciseDay(target: HTMLElement, view: ScreenView): boolean {
     unknownDay(target, view);
     return true;
   }
+  // Without them, what can be shown is shown: each picture is asked for again when it is needed.
+  void savePictures(view, now.plan).catch(() => null);
   const { words, lang, today, canWrite } = view;
   const { from } = view.programme.programme ?? { from: today };
   if (now.phase !== 'on') {

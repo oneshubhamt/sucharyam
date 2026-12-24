@@ -13,7 +13,7 @@ import { outsideBox, type Rail } from './furniture.ts';
 import { handTurn, withArm } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { fullPose, placeFigure } from './pose.ts';
-import { solve } from './solve.ts';
+import { furthest, solve } from './solve.ts';
 
 /** Flat with the palm down or up, or `holding`: the palm on top of a rail's end and the fingers closed round it. */
 export type Palm = 'down' | 'up' | 'holding';
@@ -47,17 +47,6 @@ interface Lie {
   /** How far the wrist is above what the hand lies on. */
   readonly high: number;
   readonly grip: number;
-}
-
-/** The furthest from the first of these values, towards the second, that is still so. */
-function furthest(from: number, to: number, isSo: (value: number) => boolean): number {
-  let [so, not] = [from, to];
-  for (let i = 0; i < 12; i += 1) {
-    const middle = (so + not) / 2;
-    if (isSo(middle)) so = middle;
-    else not = middle;
-  }
-  return (so + not) / 2;
 }
 
 /** Some of a hand's surface, turned so and closed so far, from its wrist. */

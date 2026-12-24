@@ -24,6 +24,13 @@ export const LIMITS = {
   wristBend: 70,
   /** The fastest (cm a second) that a joint moves in slow exercises: a jump between two moments shows as hundreds. */
   speed: 80,
+  /** And in walking, where a foot swings past the other at over twice the pace of the walk. */
+  walkingSpeed: 400,
+  /** Walking, how far (cm) a foot that is down may be off the ground or in it, and how far it may slip on it in a whole step. */
+  footing: 0.4,
+  slip: 1,
+  /** And how far off it a foot that swings stays while it passes the other. */
+  toesClear: 0.8,
   /** How far (cm) inside both ends of the feet the weight stays while the hips are off the seat. */
   balance: 1,
   /** How far (cm) the body may be, as it is played between its written moments, from where it was settled. */

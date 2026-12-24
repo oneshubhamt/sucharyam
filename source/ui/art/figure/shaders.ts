@@ -53,8 +53,12 @@ void main() {
   vScreen = gl_Position.xy;
 }`;
 
+/** Half how wide the path is, in centimetres. */
+const PATH_HALF = 42;
+
 export const FRAGMENT = `#version 300 es
 precision highp float;
+#define PATH_HALF ${String(PATH_HALF)}.
 in vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
 in vec4 vWorking, vHelping;
 in vec2 vHeat, vScreen;
@@ -66,6 +70,8 @@ uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, paleColour, s
 uniform float lit, inside, mirrored, help;
 uniform vec2 only;
 uniform int ground, sticks;
+uniform vec2 path;
+uniform vec3 pathColour, gapColour;
 uniform vec4 stick[${String(MAX_STICKS * 2)}];
 uniform vec4 pad;
 uniform vec2 padHeight;
@@ -103,6 +109,18 @@ float shadowAt(vec3 q) {
     open *= 1. - (1. - smoothstep(-padHeight.y, padHeight.y * .7, max(out_.x, out_.y))) * .5;
   }
   return 1. - open;
+}
+
+/** And how much a limb that touches a wall, or nearly, darkens it there, a little below where it is. */
+float touchAt(vec3 q) {
+  float near = 9.;
+  for (int i = 0; i < sticks; i++) {
+    vec4 a = stick[2 * i], b = stick[2 * i + 1];
+    vec3 along = b.xyz - a.xyz, from = q + vec3(0., 1.2, 0.) - a.xyz;
+    float t = clamp(dot(from, along) / max(dot(along, along), 1e-4), 0., 1.);
+    near = min(near, length(from - along * t) - mix(a.w, b.w, t));
+  }
+  return 1. - smoothstep(0., 6., near);
 }
 
 float most(vec4 v) { return max(max(v.x, v.y), max(v.z, v.w)); }
@@ -173,16 +191,28 @@ void drawFace() {
   }
 }
 
+/** A path of slabs under whoever walks: it fades away ahead and behind, so nothing comes or goes at an end. */
+vec4 pathAt() {
+  if (path.x == 0.) return vec4(0.);
+  float slab = (vPlace.z + path.y) / path.x + .5;
+  float along = abs(fract(slab) - .5) * path.x, across = PATH_HALF - abs(vPlace.x);
+  float fineZ = fwidth(vPlace.z), fineX = fwidth(vPlace.x);
+  float gap = max(1. - smoothstep(.7, .7 + fineZ, path.x * .5 - along), 1. - smoothstep(.7, .7 + fineX, across));
+  float there = smoothstep(-fineX, 0., across) * (1. - smoothstep(60., 125., abs(vPlace.z)));
+  return vec4(mix(pathColour, gapColour, gap) * there, there);
+}
+
 void main() {
   if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5 || only.y * .45 > fract(vModel.y / 4.))) discard; // where one leg began, its line in dashes
   if (ground == 1) {
     float a = shadowAt(vPlace) * .36 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));
-    if (a < .004) discard;
-    colour = vec4(shadowColour * a, a);
+    vec4 paving = pathAt();
+    if (a + paving.a < .004) discard;
+    colour = vec4(shadowColour * a, a) + paving * (1. - a);
     return;
   }
   float trim = vTrim;
-  if (hem > 0. && vModel.y < hem + 20.) { // a top cut short for sitting and lying
+  if (hem > 0. && vModel.y < hem + 20.) { // a top cut short for sitting and lying, or trousers over a heel that rests on the floor
     if (vModel.y < hem) discard;
     trim = min(trim, vModel.y - hem);
   }
@@ -196,6 +226,7 @@ void main() {
     if (inside > 0. && gl_FrontFacing == (mirrored > 0.)) light = mix(dark, light, .45);
     else light = mix(dark, light, smoothstep(.43 - edge, .43 + edge, s));
     if (ground == 2) light = mix(light, shadowColour, shadowAt(vPlace) * .42 * smoothstep(.55, .95, vNormal.y));
+    if (ground == 3) light = mix(light, shadowColour, touchAt(vPlace) * .6);
   }
   colour = vec4(light * flatColour.a, flatColour.a);
 }`;

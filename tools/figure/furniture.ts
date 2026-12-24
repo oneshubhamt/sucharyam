@@ -47,6 +47,8 @@ export interface ChairSize {
   /** Where the level part of the arm rests ends in front (z). On those made to push up from, the end to be held slopes down from there, so long. */
   readonly restFront: number;
   readonly grip?: number;
+  /** A plain chair has none of them. */
+  readonly plain?: boolean;
 }
 /** How many degrees the end to be held slopes down, so that a hand that pushes on it need not fold back. */
 export const GRIP_SLOPES = 40;
@@ -57,7 +59,7 @@ export const BACK_LEANS = 5;
 
 /** A firm chair with a back and arm rests, facing forward. */
 export function chair(size: ChairSize): readonly Piece[] {
-  const { front, seat, wide, deep, rest, restOut, restHigh, restFront, grip } = size;
+  const { front, seat, wide, deep, rest, restOut, restHigh, restFront, grip, plain = false } = size;
   const half = wide / 2;
   const behind = (by: number): number => front - by;
   const top = seat + 45;
@@ -71,8 +73,8 @@ export function chair(size: ChairSize): readonly Piece[] {
   };
   const restLong = restFront - behind(deep + 4);
   return [
-    ...ENDS.flatMap((x) => [restFrom(x, 0, -restLong, 0), ...(grip === undefined ? [] : [restFrom(x, GRIP_SLOPES, -0.6, grip)])]),
-    ...ENDS.map((x) => leg(x * (half - 3), front - frontLegAt(size), restHigh - rest.thick + 0.8)),
+    ...(plain ? [] : ENDS).flatMap((x) => [restFrom(x, 0, -restLong, 0), ...(grip === undefined ? [] : [restFrom(x, GRIP_SLOPES, -0.6, grip)])]),
+    ...ENDS.map((x) => leg(x * (half - 3), front - frontLegAt(size), plain ? seat - 2 : restHigh - rest.thick + 0.8)),
     ...ENDS.map((x) => leg(x * (half - 3), deep - 1, top - 3, deep + BACK_LEANS)),
     { shape: box([0, seat - 5.5, behind(deep / 2)], [wide - 4, 5, deep - 5], 1.2), ...WOOD },
     // From the front legs to the back ones, one rail holding the seat and one below it.
@@ -92,10 +94,10 @@ export const cushion = ([x, top, z]: Vec, wide: number, thick: number, deep: num
   soft: true,
 });
 
-/** A wall and its skirting, seen only from the side the person is on. */
-export const wall = (z: number): readonly Piece[] => [
-  { shape: box([0, 74, z - 1.5], [120, 148, 3], 0.4), light: '#e9e2d6', dark: '#e4dccf', line: '#d8cfc1', faces: [0, 0, 1] },
-  { shape: box([0, 4, z + 0.4], [120, 8, 1.2], 0.3), light: '#ddd4c6', dark: '#d8cebf', line: '#d0c6b7', faces: [0, 0, 1] },
+/** A wall and its skirting, behind the person (1) or in front (-1), seen only from the side the person is on. */
+export const wall = (z: number, faces: 1 | -1 = 1, wide = 120, tall = 148): readonly Piece[] => [
+  { shape: box([0, tall / 2, z - 1.5 * faces], [wide, tall, 3], 0.4), light: '#e9e2d6', dark: '#e4dccf', line: '#d8cfc1', faces: [0, 0, faces] },
+  { shape: box([0, 4, z + 0.4 * faces], [wide, 8, 1.2], 0.3), light: '#ddd4c6', dark: '#d8cebf', line: '#d0c6b7', faces: [0, 0, faces] },
 ];
 
 /** A firm bed, its head behind (or, `sideways`, to the right); `middle` is the middle of its top, `long` and `wide` its size. */
@@ -130,8 +132,8 @@ export const towel = (at: Vec, half: number, radius: number): readonly Piece[] =
   ...ENDS.map((end): Piece => ({ shape: { is: 'spiral', at, half, radius, end }, light: '#8d7381' })),
 ];
 
-/** A smooth cloth, to slide under a heel. */
-export const cloth = (at: Vec): Piece => ({ shape: box(at, [24, 0.9, 26], 0.44), light: '#b7c4d6', line: '#7f8da0' });
+/** A smooth cloth, so wide, to slide under a heel or a foot. */
+export const cloth = (at: Vec, wide: number, long: number): Piece => ({ shape: box(at, [wide, 0.9, long], 0.44), light: '#b7c4d6', line: '#7f8da0' });
 
 /** A kitchen counter the person faces, its front edge at `front`. */
 export function counter(front: number, top: number): readonly Piece[] {

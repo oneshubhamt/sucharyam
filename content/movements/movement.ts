@@ -26,12 +26,16 @@ export interface PoseSpec {
 export type Furniture =
   /** A bed and a pillow; a rolled towel under a knee, or a cloth that slides with a heel. */
   | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side'; readonly towelUnder?: Side; readonly clothUnder?: Side }
-  /** A chair with arm rests; `raised` by a firm cushion for standing up, with a wall behind it. */
-  | { readonly is: 'chair'; readonly raised?: true }
-  | { readonly is: 'counter' };
+  /** A chair with arm rests; `raised` by a firm cushion for standing up, with a wall behind it; or a plain one, sat on near its front `edge`, so that a leg can reach out straight; or a cloth on the floor that slides with a foot. */
+  | { readonly is: 'chair'; readonly raised?: true; readonly edge?: true; readonly clothUnder?: Side }
+  /** A kitchen counter to stand at, so much further (in centimetres) `away` than usual, or with the `hands` this far out on it, in lengths of the arm; or a wall to lean on. */
+  | { readonly is: 'counter'; readonly away?: number; readonly hands?: number }
+  | { readonly is: 'wall' }
+  /** Paving that goes back underfoot, for walking on the spot. */
+  | { readonly is: 'path' };
 
 /** What can hold a part of the body. */
-export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter';
+export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter' | 'wall';
 /** Lying on one side, the top leg rests on the lower one. */
 export type LegId = `${Side} leg`;
 
@@ -51,6 +55,7 @@ export type LimbPatch =
   | 'heel'
   | 'sole'
   | 'ball'
+  | 'underfoot'
   | 'hip.side'
   | 'shoulder.side'
   | 'arm'
@@ -88,20 +93,41 @@ export type Contact =
   | { readonly do: 'leg'; readonly side: Side; readonly on: SupportId; readonly sink: number; readonly most: number; readonly keepsKnee?: true }
   /** The whole body slides along so that this part stays where it was in the first key pose. */
   | { readonly do: 'stay'; readonly by: Patch }
-  /** The whole body goes with its feet, which stay where they stood in the first key pose. */
-  | { readonly do: 'feet' }
+  /** The whole body goes with its feet, or with one `of` them, which stay where they stood in the first key pose. */
+  | { readonly do: 'feet'; readonly of?: Side }
   /** The toes stay flat while the heel lifts. */
   | { readonly do: 'toes'; readonly side: Side }
-  /** A foot stays flat where it stood in the first key pose: hip, knee and ankle close on to it. One that `lifts` leaves as far as the key pose's `legDown` says. */
-  | { readonly do: 'plant'; readonly side: Side; readonly on: SupportId; readonly lifts?: true }
+  /** A foot stays flat where it stood in the first key pose: hip, knee and ankle close on to it. One that `lifts` leaves as far as the key pose's `legDown` says; one that `goes` moves over the floor with the pose, lifted a little off it where `legDown` is less than 1: `beside` the other foot, never so near that they are in one another. */
+  | { readonly do: 'plant'; readonly side: Side; readonly on: SupportId; readonly lifts?: true; readonly goes?: 'along' | 'beside' }
+  | Walk
   /** A whole arm lies down, elbow first, then the flat hand; the upper arm and the forearm point these ways. */
   | { readonly do: 'arm'; readonly side: Side; readonly on: SupportId; readonly upper: Way; readonly fore: Way; readonly palm: 'down' | 'up'; readonly sink: number }
   /**
    * A flat hand is laid on a rail made for it, or on a surface `reach` from the shoulder, in lengths of the arm.
-   * One that `grips` closes its fingers round the rail's end, once it is there.
+   * One that `grips` closes its fingers round the rail's end, once it is there. On the person's own thigh, it
+   * lies as far down as the arm reaches at ease.
    * `swing` is where the elbow points round the line from shoulder to hand: 0 straight out to the side, 90 up.
    */
-  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId; readonly reach?: Way; readonly grips?: true; readonly fingers: Way; readonly swing: number };
+  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId | 'own thigh'; readonly reach?: Way; readonly grips?: true; readonly fingers: Way; readonly swing: number };
+
+/**
+ * Both feet walk on ground that goes steadily back under them, two steps each time the movement repeats: the right
+ * heel lands as it starts, the left half way through. A foot that is down rolls over its own heel, ball and toes and
+ * goes back with the ground; for the rest it goes as the pose has it. It lands as far ahead as both legs then reach,
+ * and the hips are as high as the knee that stands needs. Lengths are in lengths of the leg, from hip to ankle.
+ */
+export interface Walk {
+  readonly do: 'walk';
+  readonly step: number;
+  /** How much of the time (0 to 1) a foot is down, and how far from the middle. */
+  readonly down: number;
+  readonly wide: number;
+  /** How many degrees outward the feet point. */
+  readonly toesOut: number;
+  /** How far to each side the hips go, and how far ahead and back of their steady way. */
+  readonly sway: number;
+  readonly surge: number;
+}
 
 /** One key pose of a movement. */
 export interface KeyPose<Key extends string = string> {
@@ -114,6 +140,8 @@ export interface KeyPose<Key extends string = string> {
   readonly hold: number;
   /** How hard the muscles work, 0 to 1: all of them, or those that work hardest and those that help. */
   readonly effort: number | readonly [number, number];
+  /** The weight is over this leg, and the muscles of the other work less. */
+  readonly over?: Side;
   /** How far (0 to 1) the hands are on what they hold, the weight is on the seat, and a leg that lifts is down: 1 unless given. */
   readonly hands?: number;
   readonly seated?: number;
@@ -124,9 +152,10 @@ export interface KeyPose<Key extends string = string> {
   readonly lifts?: { readonly side: Side; readonly by: Patch; readonly up: number };
 }
 
-/** An arrow beside a part that moves, on the way to a key pose; or `stays` through its hold too. */
+/** An arrow beside a part that moves, on the way to a key pose from the one before, or `since` an earlier one; or `stays` through its hold too. */
 interface Arrow<Key extends string> {
   readonly to: Key;
+  readonly since?: Key;
   readonly at: JointId;
   /** Where it starts, from that joint, and where it points. */
   readonly from: Point;

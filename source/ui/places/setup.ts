@@ -26,7 +26,7 @@ import { icon } from '../kit/icons.ts';
 import { fullDate } from '../kit/locale.ts';
 import { card, line, list, row } from '../kit/surfaces.ts';
 import type { TextKey } from '../kit/words/words.ts';
-import { inWords, nowOf } from './programme.ts';
+import { inWords, nowOf, savePictures } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** Each optional log's name; a log `content/` adds without one does not compile. */
@@ -63,6 +63,22 @@ function supervision(view: ScreenView): HTMLElement {
   ]);
 }
 
+/** Says when the pictures of the whole plan are on the phone, so that it is not handed over before. */
+function picturesLine(view: ScreenView, plan: Plan): HTMLElement {
+  const { words } = view;
+  const shown = el('p', { class: 'line info', id: 'pictures', role: 'status', hidden: true });
+  const say = (held: boolean): void => {
+    shown.hidden = false;
+    shown.replaceChildren(icon(held ? 'check' : 'info'), el('span', {}, [words[held ? 'setup.pictures' : 'setup.pictures.saving']]));
+  };
+  void savePictures(view, plan).then(async (saving) => {
+    say(saving.saved);
+    await saving.whenSaved;
+    say(true);
+  }, () => undefined);
+  return shown;
+}
+
 /** The programme: giving one, moving it on a level, and taking it away. */
 function programmeCard(view: ScreenView): HTMLElement {
   const { words, lang, canWrite, programme: { programme } } = view;
@@ -84,6 +100,7 @@ function programmeCard(view: ScreenView): HTMLElement {
   facts.classList.add('facts');
   return card('programme', title, [
     facts,
+    picturesLine(view, plan),
     stepper({
       id: 'level',
       label: words['setup.programme.level'],

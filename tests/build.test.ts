@@ -16,7 +16,7 @@ import { TODAY_SCREEN } from '../tools/budgets.ts';
 import { TOKENS_INPUT, WORKER_FILE, buildApp, buildBoot, chunkClosure, validatePage } from '../tools/build-app.ts';
 import { GALLERY_ENTRY, buildGallery } from '../tools/build-gallery.ts';
 import { packageOf } from '../tools/layers.ts';
-import { ROOT, makeScratchDir } from '../tools/repo.ts';
+import { makeScratchDir } from '../tools/repo.ts';
 
 /** The packages whose code may reach the browser: the runtime dependencies and what they ship. */
 const SHIPPABLE = new Set([
@@ -36,8 +36,8 @@ const second = await buildApp({ outDir: path.join(scratch, 'second') });
 const page = fs.readFileSync(path.join(first.outDir, first.page), 'utf8');
 const boot = await buildBoot();
 
-/** The figure's own code, and each exercise it shows, come when they are first shown. */
-const FIGURE = ['source/ui/art/figure/player.ts', ...fs.readdirSync(path.join(ROOT, 'content/figure/showings')).map((file) => `content/figure/showings/${file}`)];
+/** The figure's own code comes when it is first shown or its pictures are first saved; its people and movements are files of their own. */
+const FIGURE = ['source/ui/art/figure/player.ts'];
 
 describe('the built app', () => {
   it('comes out byte for byte the same from the same source', () => {
@@ -66,7 +66,7 @@ describe('the built app', () => {
       assert.equal(file.integrity, `sha256-${createHash('sha256').update(bytes).digest('base64')}`, file.path);
     }
     const later = first.offline.filter((file) => file.keep !== 'now');
-    for (const file of later) assert.ok(file.keep === 'no-temporal' || /\.(?:woff2|bin|webp)$/u.test(file.path), `${file.path} may wait`);
+    for (const file of later) assert.ok(file.keep === 'no-temporal' || /\.(?:woff2|bin|webp|json)$/u.test(file.path), `${file.path} may wait`);
     const fallback = first.chunks.find((chunk) => chunk.entryPoint === 'source/temporal-fallback.ts');
     assert.ok(fallback !== undefined);
     assert.ok(later.some((file) => file.path === fallback.path && file.keep === 'no-temporal'));

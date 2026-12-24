@@ -20,8 +20,8 @@ export type Position = (typeof POSITIONS)[number];
 export const EQUIPMENT = ['chair', 'bed', 'counter', 'towel', 'cloth', 'blanket', 'mat', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
-/** How an amount of it is given. */
-export const DOSE_TYPES = ['reps', 'time', 'distance'] as const;
+/** How an amount of it is given: `time` in seconds. */
+export const DOSE_TYPES = ['reps', 'time', 'minutes', 'distance'] as const;
 export type DoseType = (typeof DOSE_TYPES)[number];
 
 /** What to take care over before prescribing it. A plan's checks read these. */

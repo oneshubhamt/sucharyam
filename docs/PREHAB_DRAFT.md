@@ -20,15 +20,17 @@ The owner's sister named them on 23 Dec 2026: the study's programme holds **rang
 
 | Component | From the draft | The figure shows |
 |---|---|---|
-| **Range of motion** | Ankle pumps (5); heel slide (2); sitting knee bend (9); heel on a roll, press the knee down (6) | 5, 2 |
-| **Stretching** | Back-of-thigh stretch, sitting (16); calf stretch (18) | *none yet* |
+| **Range of motion** | Ankle pumps (5); heel slide (2); sitting knee bend (9); heel on a roll, press the knee down (6) | 5, 2, 9 |
+| **Stretching** | Back-of-thigh stretch, sitting (16); calf stretch (18) | 16, 18 |
 | **Strengthening** | Lying: thigh squeeze (1); knee straightening over a roll (3); straight leg raise (4); buttock squeeze (7); heel press (10); lying leg slide (11); bridge (12); side-lying leg lift (13). Sitting: sitting knee straightening (8); sit to stand (14); arm push-up in a chair (17). Standing: heel raises (15); small knee bend (19); side leg lift (20); leg back (21); heel lift behind (22); low step-up (23) | 1, 3, 4, 8, 12, 13, 14, 15 |
-| **Balance** | Balance, in three stages (24) | *none yet* |
-| **Aerobic** | Walking (25) | *none yet* |
+| **Balance** | Balance, in three stages (24) | 24, all three |
+| **Aerobic** | Walking (25) | 25 |
 
 Deep breathing (26) is in none of the five, so it is left out of the study's programme unless she wants it.
 
-**What this changed.** The draft had stretching, balance and walking as optional, and no level's day held them. They now belong in every level (the table below; the session's reading of her word, for her to confirm), and their figures are being drawn first. A day stays short: about seven things, the stretches and the walk among them.
+**What this changed.** The draft had stretching, balance and walking as optional, and no level's day held them. They now belong in every level (the table below; the session's reading of her word, for her to confirm), and their figures are drawn (24 Dec 2026). A day stays short: about seven things, the stretches and the walk among them.
+
+**In the app since 24 Dec 2026, as a draft nobody can be given yet:** three levels, each with all five components in this order. Where an exercise of the table below is not drawn yet, the level leaves it out.
 
 **The order within a day** (*proposed; hers to confirm*): range of motion to loosen the knee, then strengthening, then balance while still fresh enough to stand safely, then the walk, then the stretches while warm.
 

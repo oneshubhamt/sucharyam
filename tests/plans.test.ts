@@ -38,6 +38,15 @@ describe('the plans', () => {
     }
   });
 
+  it('of the study hold all five components of the owner’s sister at every level, and a day goes through them in order', () => {
+    const plan = planOf('before-surgery');
+    assert.ok(plan !== undefined);
+    for (const level of plan.levels) {
+      const kinds = level.map(({ exercise }) => exerciseOf(exercise.id, exercise.version)?.kind);
+      assert.deepEqual(kinds.filter((kind, index) => kind !== kinds[index - 1]), ['mobility', 'strength', 'balance', 'cardio', 'stretch']);
+    }
+  });
+
   it('can be given to someone only once every exercise is checked and the words for bad pain are written', () => {
     const plan = planOf('before-surgery');
     const exercise = exerciseOf('sit-to-stand');

@@ -30,7 +30,7 @@ In the five components the owner's sister named for her study (23 Dec 2026; [RES
 | **Aerobic** | Walking | 1 |
 | *In none of the five* | Deep breathing | 1 |
 
-**Being drawn now** (23 Dec 2026), because no figure showed them: the two stretches, the three stages of balance, walking, and the sitting knee bend.
+**Drawn so far** (24 Dec 2026): 15 of these 26, the balance one in its three stages and sit to stand both with the hands and without. Not yet: heel on a roll, buttock squeeze, heel press, lying leg slide, arm push-up in a chair, small knee bend, side leg lift standing, leg back, heel lift behind, low step-up, deep breathing.
 
 Doses, sources and questions are in [PREHAB_DRAFT.md](PREHAB_DRAFT.md). Suggested for your mother to start: sit to stand, heel raises holding on, sitting knee straightening, and a walk.
 

@@ -1,4 +1,4 @@
-/** Finding the angle that closes a gap. */
+/** Finding the angle that closes a gap, and how far something may go. */
 
 import { clamp } from '../../source/core/motion/space.ts';
 
@@ -47,4 +47,15 @@ export function solve(gap: (angle: number) => number, from: number, reach = 40):
   }
   if (Math.abs(now[1]) <= CLOSED) return now[0];
   return searched(gap, from, reach, Math.abs(was[1]) < Math.abs(now[1]) ? was : now);
+}
+
+/** The furthest from the first of these values, towards the second, that is still so. */
+export function furthest(from: number, to: number, isSo: (value: number) => boolean): number {
+  let [so, not] = [from, to];
+  for (let i = 0; i < 12; i += 1) {
+    const middle = (so + not) / 2;
+    if (isSo(middle)) so = middle;
+    else not = middle;
+  }
+  return (so + not) / 2;
 }

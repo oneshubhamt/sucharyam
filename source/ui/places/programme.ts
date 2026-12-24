@@ -9,6 +9,7 @@ import { mayBeGiven, programmeDay, type Occurrence, type ProgrammeDay } from '..
 import type { Language } from '../../domain/choices.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
 import type { Plan, PlanItem } from '../../domain/plan.ts';
+import type { Saving } from '../../app/pictures.ts';
 import type { FigurePlayer } from '../art/figure/player.ts';
 import type { BigAnswer, DayMark, MarkNames } from '../kit/day.ts';
 import { el, heading } from '../kit/dom.ts';
@@ -81,6 +82,9 @@ function placed(name: string, description: string, make: (from: Awaited<ReturnTy
   }, () => undefined);
   return place;
 }
+
+/** Has the pictures of the whole plan put on the phone, as this person's figure does it, and says how far that is. */
+export const savePictures = async ({ settings }: ScreenView, plan: Plan): Promise<Saving> => (await figure()).savePictures(settings.figure, plan);
 
 /** One still picture of an exercise: beside its name, so it says nothing of its own. */
 export const pictureOf = (view: ScreenView, exercise: Exercise): HTMLElement =>

@@ -1,16 +1,10 @@
 /**
  * How a person is coloured (PLAN §10): clothed, in calm colours. The body is neutral and cool clothes
- * surround it, so the one warm colour on the picture is the muscle at work.
+ * surround it, so the one warm colour on the picture is the muscle at work;
+ * a muscle that is stretched has a colour of its own.
  */
 
 import type { PartId, PersonId } from '../../../domain/figure-person.ts';
-import type { MuscleId } from '../../../domain/muscles.ts';
-
-/** Which muscles work, the hardest (1) and those that help (2), and how much of the full colour helping gets. */
-export interface Working {
-  readonly muscles: Readonly<Partial<Record<MuscleId, 1 | 2>>>;
-  readonly help: number;
-}
 
 export interface Look {
   /** The parts to draw, back to front, each with its lit and its shaded colour. */
@@ -30,10 +24,6 @@ export const LINE = '#46352e';
 export const INNER_LINE = 0.65;
 export const OUTER_LINE = 1.3;
 export const GREY = '#8d847c';
-/** Marigold: well away from every skin tone. Beside skin, orange or peach would look like bare skin. */
-export const WARM = '#fbbe2a';
-/** And where a muscle only helps, or is only starting: the same yellow, paler, so that it never fades into beige. */
-export const WARM_PALE = '#fbe08f';
 
 const SKIN = '#c8946e';
 

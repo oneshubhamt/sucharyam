@@ -9,13 +9,13 @@ import { meshOf } from './furniture.ts';
 import { FINE, MOMENT_SIZE, WHOLE, momentAt, readTrack } from './showing.ts';
 import { aboutX, apply, cross, dot, length, subtract, type Vec } from './space.ts';
 
-const TURNS = MOMENT_SIZE - 11;
+const TURNS = MOMENT_SIZE - 13;
 const pointAt = (list: Float32Array, index: number): Vec => [list[index * 3] ?? Number.NaN, list[index * 3 + 1] ?? Number.NaN, list[index * 3 + 2] ?? Number.NaN];
 /** A moment with every segment tilted forward by `tilt` degrees, the hips `up` and what is carried `along`. */
 function moment(tilt: number, up: number, along: number, way: 1 | -1 = 1): number[] {
   const half = (tilt * Math.PI) / 360;
   const turn = [Math.sin(half), 0, 0, Math.cos(half)].map((value) => Math.round(value * WHOLE * way) + 0);
-  return [...Array.from({ length: TURNS / 4 }, () => turn).flat(), 0, up * FINE, 0, WHOLE / 2, 0, 0, 10 * FINE, WHOLE, 0, along * FINE, 0];
+  return [...Array.from({ length: TURNS / 4 }, () => turn).flat(), 0, up * FINE, 0, WHOLE / 2, 0, 0, 10 * FINE, WHOLE, 0, WHOLE / 2, 0, along * FINE, 0];
 }
 /** As the tools store a movement: number by number, each as its change from the moment before. */
 const stored = (moments: readonly (readonly number[])[]): string =>
@@ -37,7 +37,7 @@ describe('a stored movement', () => {
     for (const point of [[1, 0, 0], [0, 1, 0], [0, 0, 1]] as const) {
       assert.ok(length(subtract(apply(middle.frame.trunk.turn.chest, point), apply(aboutX(10), point))) < 0.001);
     }
-    assert.deepEqual([middle.small.grip.left, middle.small.toes.right, middle.warmth[0], middle.carried[0]], [1, 10, 1, 3]);
+    assert.deepEqual([middle.small.grip.left, middle.small.toes.right, middle.warmth, middle.carried[0]], [1, 10, { left: [1, 0], right: [0.5, 0] }, 3]);
     const again = momentAt(track, 1, BODIES.female, 2.5);
     assert.deepEqual(again.frame, middle.frame);
   });

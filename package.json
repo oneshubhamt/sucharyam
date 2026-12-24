@@ -34,6 +34,7 @@
     "trial": "node build/trial.mts",
     "words": "node build/words.mts",
     "figure:movements": "node build/figure-movements.mts",
+    "figure:pictures": "node tests/browser/figure-pictures-run.ts",
     "legacy:build": "node legacy/build/build.mjs",
     "legacy:verify": "node legacy/build/verify.mjs",
     "legacy:test": "node legacy/tests/smoke.cjs && node --test legacy/tests/core.test.mjs"

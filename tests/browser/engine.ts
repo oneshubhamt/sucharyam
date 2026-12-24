@@ -71,3 +71,33 @@ export async function keptForOffline(page: Page): Promise<void> {
     }),
   );
 }
+
+/** Makes it a copy for trying out: only there can a programme that nobody has checked be shown. */
+export async function trying(context: BrowserContext): Promise<void> {
+  await context.addInitScript(() => {
+    // What `npm run trial` writes in the page.
+    document.addEventListener('readystatechange', () => {
+      const meta = document.createElement('meta');
+      meta.name = 'trial';
+      document.head.append(meta);
+    }, { once: true });
+  });
+}
+
+/** Milliseconds between pictures on a phone that draws the moving figure with ease. */
+export const KEEPS_UP = 33;
+
+/** Makes the page's pictures come this many milliseconds apart, as it sees it, however quick the machine is: the figure goes by that. */
+export async function pictureEvery(page: Page, milliseconds: number): Promise<void> {
+  await page.addInitScript((apart) => {
+    const ask = window.requestAnimationFrame.bind(window);
+    let now = 0;
+    let at = 0;
+    window.requestAnimationFrame = (draw) =>
+      ask((real) => {
+        // Everyone asking for the same picture is told the same time.
+        if (real !== at) [at, now] = [real, now + apart];
+        draw(now);
+      });
+  }, milliseconds);
+}

@@ -4,6 +4,18 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Seven more exercises and a lighter figure (24 Dec 2026),** the first part of S.2c, on `working`. What waits on people: [LEDGER](LEDGER.md) items 2, 16, 17, 20 and 33. Nobody can be given any of it yet, except in a copy for trying out.
+
+*The exercises:* sitting knee bend; back-of-thigh stretch, sitting; calf stretch; moving the weight from side to side; feet together; one foot in front; walking. With them every level of the draft plan holds all five of the components the owner's sister named, which a test keeps. The walk is worked out from measured walking of 21 people aged 70 to 80 (Van Criekinge and others, 2023, CC0).
+
+*How they were made:* one agent drew the six, another the walk, the session joined them. Two fresh critics with a physiotherapist's eye saw only pictures, one after the other. The first found that hands hidden from behind read as "hand on hip", that the wall looked like an open door, and that arrows stayed on through a hold. The second found the calf stretch's step too short to stretch much, and the feet in the sitting knee bend seeming to stand on one another. All were put right; the last corrections were looked at by the session only. *Left, and small:* the legs merge into one shape in "feet together" seen from behind; the far elbow shows behind the back in "one foot in front"; the front toes come close to the cupboard there.
+
+*What a phone downloads* (the owner and the owner's sister asked): a person's body is sent once, about 0.3 MB, and each exercise is a small file that moves it, about 3 KB. Until now every phone fetched every exercise for all four people when the app was installed, but a person only when first shown, so a phone that had not yet shown a figure had none without internet. Now the programme's own files, all levels, are fetched as soon as it is given, and the setup says when they are really kept. A browser test turns the network off and looks at exercises never opened before.
+
+*Slow phones:* the time between pictures is watched while an exercise plays; below 24 a second they get a quarter of the dots, and below 5 even so, the still moments take over. The numbers are ours, to be tried on a cheap phone. Phones without WebGL2 get pictures drawn beforehand, 72 files made by `npm run figure:pictures`; a test tells when they are out of date with a movement or a person, but not with a change in how the figure is drawn.
+
+*The words:* 44 lines in each language through the blind review ([LANGUAGE](LANGUAGE.md)).
+
 **Package S.2a, the exercise day, is built (23 Dec 2026),** on `working`. What waits on people is in the [LEDGER](LEDGER.md): items 2 to 5, 9, 17, 20, 31 and 32. Nobody can be given it in the app that is staged until the owner's sister has checked the exercises and written the words for bad pain.
 
 *What is there* ([PLAN §6](PLAN.md)):

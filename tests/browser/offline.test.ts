@@ -15,13 +15,14 @@ import path from 'node:path';
 import { after, beforeEach, describe, it } from 'node:test';
 import type { BrowserContext, BrowserContextOptions, Page } from 'playwright';
 import { CACHES, LOCKS } from '../../contracts/canonical-identities.ts';
+import { planOf } from '../../source/app/library.ts';
 import type { Language } from '../../source/domain/choices.ts';
 import { PLACE_IDS } from '../../source/domain/presentation.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
-import { ENGINE, chromiumOnly, goOffline, keptForOffline, openAddress, untilKept } from './engine.ts';
+import { ENGINE, chromiumOnly, goOffline, keptForOffline, openAddress, trying, untilKept } from './engine.ts';
 import { serveVersions } from './versions.ts';
 
 const versions = await serveVersions();
@@ -137,6 +138,28 @@ describe('opening offline', () => {
       await page.waitForSelector('main[data-screen="today"]');
       assert.equal(await page.textContent('#family-door'), wordsFor('kn')['simple.study-door']);
     }, {}, UNUSED_FONT);
+  });
+
+  it('has the moving pictures of the whole programme, and of no other, on the phone once it says so', async () => {
+    await journey(async (context) => {
+      await trying(context);
+      const page = await firstVisit(context, 'hi', 'simple');
+      await page.click('#family-door');
+      await page.click('#door-open');
+      await page.click('#settings-setup');
+      await page.click('#give-before-surgery');
+      await page.waitForFunction((said) => document.querySelector('#pictures')?.textContent === said, wordsFor('hi')['setup.pictures']);
+      const there = Object.values(await kept(page)).flat();
+      const exercises = new Set(planOf('before-surgery')?.levels.flat().map(({ exercise }) => exercise.id));
+      assert.equal(there.filter((file) => file.endsWith('.bin')).length, 1);
+      assert.equal(there.filter((file) => file.endsWith('.json')).length, exercises.size);
+      await page.close();
+      await goOffline(context, versions);
+      const later = await open(context);
+      await later.waitForSelector('.figure-place canvas');
+      await later.click('#my-day');
+      await later.waitForFunction(() => document.querySelectorAll('.picture-place canvas').length === document.querySelectorAll('.picture-place').length);
+    }, { reducedMotion: 'reduce' }, UNUSED_FONT);
   });
 
   it('works for a visitor who left before the first run, and saves what they then choose', async () => {

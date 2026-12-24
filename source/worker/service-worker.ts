@@ -90,8 +90,8 @@ async function answer(event: FetchEvent, url: string): Promise<Response> {
   // Not the file the build made, perhaps from a newer deployment: the browser's own request decides.
   const fetched = await fetchFile(url, file).catch(() => null);
   if (fetched === null) return fetch(event.request);
-  // A full disk must not cost the person the file they asked for.
-  event.waitUntil(cache.put(url, fetched.clone()).catch(() => null));
+  // Kept before it is handed over, so whoever has it can count on it being there. A full disk must not cost them the file itself.
+  await cache.put(url, fetched.clone()).catch(() => null);
   return fetched;
 }
 

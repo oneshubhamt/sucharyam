@@ -4,6 +4,10 @@ declare module '*.bin' {
   const address: string;
   export default address;
 }
+declare module '*.json' {
+  const address: string;
+  export default address;
+}
 declare module '*.webp' {
   const address: string;
   export default address;

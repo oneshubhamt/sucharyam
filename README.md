@@ -4,7 +4,7 @@ This repository (`Health-Director` until 23 Dec 2026) began as **Health Director
 
 The repository holds two apps until package 1.8:
 
-- **the new app**, built package by package under `source/`, `content/` and `contracts/` (today: first run, the Gym, Everything and Simple presentations with their screens, settings and the study's setup, over encrypted storage, and the figure with its first ten exercises, which no screen shows yet; most screens still say what they will hold);
+- **the new app**, built package by package under `source/`, `content/` and `contracts/` (today: first run, the Gym, Everything and Simple presentations with their screens, settings and the study's setup, over encrypted storage, and the exercise day in Simple, with a figure that shows eighteen exercises; the Gym and Everything screens still say what they will hold);
 - **today's gym tracker**, moved to [`legacy/`](legacy/) in package 1.1 and still working, until the new app replaces it.
 
 ## Layout

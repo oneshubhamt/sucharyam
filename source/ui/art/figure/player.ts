@@ -1,27 +1,31 @@
 /**
  * An exercise done by one of the figure's people (PLAN §10): it repeats until paused, rests while it is off
  * the screen, and can be turned and brought nearer (`hold-camera.ts`). For whoever asks for less motion it
- * is the moments that explain it, side by side, still. Until it is drawn, and where it cannot be, its
- * description stands in its place.
+ * is the moments that explain it, side by side, still; where the browser cannot draw it, the same moments drawn
+ * beforehand. Until it is there its description stands in its place.
  */
 
-import { faceOf, personFor, showingOf } from '../../../app/people.ts';
+import { faceOf, personFor, savePictures as saveFor, showingOf, stillsOf } from '../../../app/people.ts';
+import type { Saving } from '../../../app/pictures.ts';
 import { ease, framed, framedBy, homeOf, pictured, type Camera, type Framing } from '../../../core/motion/camera.ts';
 import { meshOf } from '../../../core/motion/furniture.ts';
 import { posePerson, type Person } from '../../../core/motion/person.ts';
 import { momentAt, readTrack } from '../../../core/motion/showing.ts';
+import { paceAfter, type Pace } from '../../../core/motion/pace.ts';
 import { jointAt } from '../../../core/motion/skeleton.ts';
 import { add, type Vec } from '../../../core/motion/space.ts';
 import type { Exercise } from '../../../domain/exercise.ts';
 import type { PersonId } from '../../../domain/figure-person.ts';
-import type { Side, View } from '../../../domain/figure.ts';
+import type { Plan } from '../../../domain/plan.ts';
+import type { View } from '../../../domain/figure.ts';
 import type { Cue, Showing } from '../../../domain/figure-showing.ts';
 import type { MuscleId } from '../../../domain/muscles.ts';
 import { button, el } from '../../kit/dom.ts';
 import { icon } from '../../kit/icons.ts';
+import type { Working } from './glow.ts';
 import { holdCamera, type HeldCamera } from './hold-camera.ts';
-import { lookOf, type Look, type Working } from './looks.ts';
-import type { Heat, Piece } from './painter.ts';
+import { lookOf, type Look } from './looks.ts';
+import type { Piece } from './painter.ts';
 import { canDrawFigure, drawOn } from './studio.ts';
 
 export interface FigureOptions {
@@ -46,8 +50,8 @@ export interface FigurePlayer {
 
 /** How much of the full colour the muscles that help are given. */
 const HELP = 0.55;
-/** A picture sharper than this costs time and shows nothing more. */
-const SHARPEST = 2;
+/** The most dots across each of the page's own pixels: more cost time and show nothing more. Softer, on a slow phone, there are a quarter of them. */
+const SHARPEST = { full: 2, softer: 1 } as const;
 /** The longest a moment may last, in seconds, so that a phone that was busy goes on from where it was. */
 const LONGEST_STEP = 0.1;
 /** Brought this near by hand, the whole picture shows what the nearer one would. */
@@ -56,6 +60,9 @@ const NEAR_ENOUGH = 1.6;
 const LOWEST_NEAR = 4;
 /** Lengths are in the page's own pixels. */
 const ARROW = { colour: '#0f6b5c', round: '#fbf9f5', shortest: 26, head: 9 } as const;
+
+/** How this phone has been seen to keep up; it is found out anew each time the app is opened. */
+let pace: Pace = 'full';
 
 type Spot = readonly [number, number];
 
@@ -70,10 +77,12 @@ interface Ready {
   readonly mirrored: boolean;
 }
 
+/** Has every exercise of the plan put on the phone, in the form this browser can show, and says how far that is. */
+export const savePictures = (person: PersonId, plan: Plan): Saving => saveFor(person, plan, canDrawFigure());
+
 const each = (muscles: readonly MuscleId[], level: 1 | 2): Working['muscles'] => Object.fromEntries(muscles.map((id) => [id, level]));
 
 async function ready({ exercise, person: id, mirrored = false }: FigureOptions): Promise<Ready> {
-  if (!canDrawFigure()) throw new Error('This browser cannot draw the figure.');
   const face = new Image();
   face.src = faceOf(id);
   const [person, showing] = await Promise.all([personFor(id), showingOf(exercise.movement, id), face.decode()]);
@@ -82,7 +91,7 @@ async function ready({ exercise, person: id, mirrored = false }: FigureOptions):
     showing,
     track: readTrack(showing.track),
     look: lookOf(id, face),
-    working: { muscles: { ...each(exercise.muscles.secondary, 2), ...each(exercise.muscles.primary, 1) }, help: HELP },
+    working: { muscles: { ...each(exercise.muscles.secondary, 2), ...each(exercise.muscles.primary, 1) }, help: HELP, stretched: exercise.kind === 'stretch' },
     pieces: showing.furniture.map(({ shape, carried = false, ...piece }) => ({ ...piece, mesh: meshOf(shape), carried })),
     mirrored,
   };
@@ -113,12 +122,14 @@ function nearerShot({ person, showing: { nearer, view, rate }, track }: Ready, c
   };
 }
 
+/** This part of the way through its time a movement, which ends gently, is seen to have arrived: its arrow is gone. */
+const ARRIVED = 0.8;
 /** How strongly an arrow shows at a moment: it comes and goes with the movement, or stays through the hold. */
 export function strengthOf({ during: [from, to], until }: Cue, seconds: number, length: number): number {
   const at = seconds % length;
   if (at < from || at > (until ?? to)) return 0;
-  const part = Math.min(1, (at - from) / (to - from));
-  return until === undefined ? Math.sin(Math.PI * part) ** 0.6 : ease(Math.min(1, part * 3));
+  const part = (at - from) / (to - from);
+  return until === undefined ? Math.sin(Math.PI * Math.min(1, part / ARRIVED)) ** 0.6 : ease(Math.min(1, part * 3));
 }
 
 /** An arrow, light round dark so that it shows on anything. */
@@ -148,14 +159,13 @@ function drawArrow(paper: CanvasRenderingContext2D, [x, y]: Spot, [toX, toY]: Sp
 }
 
 /** Draws a moment on a canvas as large as it is shown, with its arrows. */
-function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, shotFor: (aspect: number) => Shot | null, arrows: 'whole' | 'nearer' | 'all'): void {
+function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, shotFor: (aspect: number) => Shot | null, arrows: 'whole' | 'nearer' | 'all', sharpest: number = SHARPEST.full): void {
   const { clientWidth: wide, clientHeight: tall } = canvas;
   const shot = wide === 0 || tall === 0 ? null : shotFor(wide / tall);
   if (shot === null) return;
   const { person, showing, track, look, working, pieces, mirrored } = made;
   const { frame, small, warmth, carried } = momentAt(track, showing.rate, person.body, seconds);
-  const warm = (which: Side): Heat['left'] => (showing.works.includes(which) ? warmth : [0, 0]);
-  const sharp = Math.min(SHARPEST, devicePixelRatio);
+  const sharp = Math.min(sharpest, devicePixelRatio);
   const [across, down] = [Math.round(wide * sharp), Math.round(tall * sharp)];
   const [side, other] = showing.works;
   const began = shot.nearer && showing.nearer?.shows !== 'muscle' && side !== undefined && other === undefined ? { side, posed: posePerson(person, momentAt(track, showing.rate, person.body, 0).frame) } : undefined;
@@ -165,15 +175,17 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
       posed: posePerson(person, frame, small),
       look,
       working,
-      heat: { left: warm('left'), right: warm('right') },
+      heat: warmth,
       view: shot.view,
       center: shot.center,
       tall: shot.tall,
       pieces: pieces.map((piece) => (piece.carried ? { ...piece, at: carried } : piece)),
       shades: showing.shades,
+      ...(showing.goesBack === undefined ? {} : { path: { slab: showing.goesBack / 2, gone: ((seconds / showing.seconds) % 1) * showing.goesBack } }),
       mirrored,
       night: getComputedStyle(canvas).colorScheme === 'dark',
       hem: showing.hem,
+      ...(showing.cuffs !== undefined && { cuffs: showing.cuffs }),
       ...(began === undefined ? {} : { began }),
     },
   ]);
@@ -191,8 +203,25 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   }
 }
 
+/** The same moments, drawn beforehand: one file of them side by side, each four wide to three tall. */
+function drawnStills({ exercise, person, description, mirrored = false }: FigureOptions, which: 'all' | 'main'): FigurePlayer {
+  const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [description])]);
+  const picture = new Image();
+  picture.className = which === 'main' ? 'figure-picture figure-drawn main' : 'figure-picture figure-drawn';
+  picture.classList.toggle('mirrored', mirrored);
+  picture.alt = description;
+  picture.src = stillsOf(exercise.movement, person);
+  void picture.decode().then(() => {
+    const count = Math.round((picture.naturalWidth * 3) / (picture.naturalHeight * 4));
+    picture.style.setProperty('--second', `${String(100 / Math.max(1, count - 1))}%`);
+    element.replaceChildren(picture);
+  }, () => undefined);
+  return { element, close: () => undefined };
+}
+
 /** The moments that explain an exercise, side by side: one picture, with one description. Or only the main one (the second: the work itself, before any standing up after it), as near as shows it, for a small picture. */
 export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'all'): FigurePlayer {
+  if (!canDrawFigure()) return drawnStills(options, which);
   const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [options.description])]);
   const closing = new AbortController();
   void ready(options).then((made) => {
@@ -231,10 +260,29 @@ export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'al
 }
 
 export function figurePlayer(options: FigureOptions, words: PlayerWords): FigurePlayer {
+  if (!canDrawFigure()) return drawnStills(options, 'all');
+  if (pace === 'still') return figureStills(options);
   const element = el('div', { class: 'figure-player' }, [el('p', { class: 'figure-words' }, [options.description])]);
   const closing = new AbortController();
   void ready(options).then((made) => {
-    if (!closing.signal.aborted) play(element, made, options.description, words, closing.signal);
+    if (closing.signal.aborted) return;
+    const moving = new AbortController();
+    closing.signal.addEventListener('abort', () => {
+      moving.abort();
+    });
+    play(element, made, options.description, words, moving.signal, () => {
+      moving.abort();
+      const stills = figureStills(options);
+      closing.signal.addEventListener('abort', () => {
+        stills.close();
+      });
+      const held = element.contains(document.activeElement);
+      element.replaceChildren(stills.element);
+      // Its button is gone: whoever was on it goes on from the pictures.
+      if (!held) return;
+      stills.element.tabIndex = -1;
+      stills.element.focus({ preventScroll: true });
+    });
   }, () => undefined);
   return {
     element,
@@ -244,7 +292,8 @@ export function figurePlayer(options: FigureOptions, words: PlayerWords): Figure
   };
 }
 
-function play(element: HTMLElement, made: Ready, description: string, words: PlayerWords, closing: AbortSignal): void {
+/** Plays it on `element`; `tooSlow` is called if this phone cannot. */
+function play(element: HTMLElement, made: Ready, description: string, words: PlayerWords, closing: AbortSignal, tooSlow: () => void): void {
   const canvas = el('canvas', { class: 'figure-picture', role: 'img', 'aria-label': description, tabindex: 0 });
   const atLeft = made.showing.nearer?.corner === 'left' && !made.mirrored;
   const nearer = made.showing.nearer === undefined ? null : el('canvas', { class: atLeft ? 'figure-nearer at-left' : 'figure-nearer', 'aria-hidden': true });
@@ -254,10 +303,22 @@ function play(element: HTMLElement, made: Ready, description: string, words: Pla
   let request = 0;
   let last: number | undefined;
   let seconds = 0;
+  /** The seconds between the pictures drawn since the pace was last looked at. */
+  let gaps: number[] = [];
 
   const step = (now: number): void => {
     request = 0;
-    if (playing) seconds += last === undefined ? 0 : Math.min(LONGEST_STEP, (now - last) / 1000);
+    if (playing && last !== undefined) {
+      const gap = (now - last) / 1000;
+      seconds += Math.min(LONGEST_STEP, gap);
+      gaps.push(gap);
+      const next = paceAfter(pace, gaps);
+      if (next !== null) [pace, gaps] = [next, []];
+      if (pace === 'still') {
+        tooSlow();
+        return;
+      }
+    }
     last = now;
     if (playing || stale) draw();
     stale = false;
@@ -266,10 +327,11 @@ function play(element: HTMLElement, made: Ready, description: string, words: Pla
   const draw = (): void => {
     const now = camera.now();
     const near = nearer === null ? null : nearerShot(made, now);
-    drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, now, aspect), near === null ? 'all' : 'whole');
+    const sharpest = SHARPEST[pace === 'full' ? 'full' : 'softer'];
+    drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, now, aspect), near === null ? 'all' : 'whole', sharpest);
     if (nearer === null) return;
     nearer.hidden = near === null;
-    drawMoment(nearer, made, seconds, () => near, 'nearer');
+    drawMoment(nearer, made, seconds, () => near, 'nearer', sharpest);
   };
   /** Asks for the next picture, if there is one to draw. */
   function ask(): void {

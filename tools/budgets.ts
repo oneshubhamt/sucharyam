@@ -17,7 +17,7 @@ import { codeTexts, paddedLength } from '../source/domain/sealed.ts';
 import { dayText, instantText } from '../source/domain/time.ts';
 import { NOTE, TALLY } from '../tests/fixtures/kinds.ts';
 import { Seeded } from '../tests/fixtures/random.ts';
-import { buildApp, chunkClosure } from './build-app.ts';
+import { buildApp, chunkClosure, type BuildResult } from './build-app.ts';
 import { makeScratchDir } from './repo.ts';
 
 export type Measurement =
@@ -32,23 +32,24 @@ export type Measurement =
 /** The screen every presentation opens on, which the shell budget counts with the shell. */
 export const TODAY_SCREEN = 'source/ui/places/today.ts';
 
-/**
- * The compressed size of what must arrive before Today can show (gzip at its default level): the shell
- * (the page, its stylesheet, the entry and its static imports) and Today's own chunks.
- */
-export async function measureShellCompressed(): Promise<number> {
-  const scratch = makeScratchDir('budget-shell');
+/** The compressed size (gzip at its default level) of the files of a fresh build that `pick` names. */
+async function measureCompressed(pick: (built: BuildResult) => Iterable<string>): Promise<number> {
+  const scratch = makeScratchDir('budget-size');
   try {
     const built = await buildApp({ outDir: path.join(scratch, 'out') });
-    const today = built.chunks.find((chunk) => chunk.entryPoint === TODAY_SCREEN);
-    if (today === undefined) throw new Error(`The build has no chunk for ${TODAY_SCREEN}.`);
-    const files = new Set([...built.shell, ...chunkClosure(built.chunks, today.path)]);
-    return [...files]
+    return [...new Set(pick(built))]
       .map((file) => zlib.gzipSync(fs.readFileSync(path.join(built.outDir, file))).byteLength)
       .reduce((sum, bytes) => sum + bytes, 0);
   } finally {
     fs.rmSync(scratch, { recursive: true, force: true });
   }
+}
+
+/** What must arrive before Today can show: the shell (the page, its stylesheet, the entry and its static imports) and Today's own chunks. */
+function shellFiles(built: BuildResult): readonly string[] {
+  const today = built.chunks.find((chunk) => chunk.entryPoint === TODAY_SCREEN);
+  if (today === undefined) throw new Error(`The build has no chunk for ${TODAY_SCREEN}.`);
+  return [...built.shell, ...chunkClosure(built.chunks, today.path)];
 }
 
 /** A heavy year for one person (BUILD §3's "one person's data after a year"). */
@@ -149,7 +150,12 @@ export const MEASUREMENTS: { readonly [K in BudgetId]: Measurement } = {
     how:
       "Build into a scratch folder; gzip the page, its stylesheet, the entry and its static imports, and Today's chunk " +
       'with its static imports; add them up.',
-    measure: measureShellCompressed,
+    measure: async () => measureCompressed(shellFiles),
+  },
+  wholeApp: {
+    status: 'measured',
+    how: 'Build into a scratch folder; gzip every file; add them up.',
+    measure: async () => measureCompressed(({ files }) => files.map((file) => file.path)),
   },
   personYear: {
     status: 'measured',

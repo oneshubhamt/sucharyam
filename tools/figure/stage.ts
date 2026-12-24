@@ -47,12 +47,11 @@ function armsHungClear(person: Person, keys: readonly WholeKey[]): readonly Whol
       return x > (widest.get(squareOf(y, z)) ?? 0) - gives;
     });
   };
-  return keys.map((key) => {
-    if (!hangsFree(key)) return key;
-    let out = 6;
-    while (out < 26 && !clear(key, out)) out += 1;
-    return { ...key, pose: abducted(key, out) };
-  });
+  // As far out in one key pose as in the next, so that arms that swing do not flap.
+  const hanging = keys.filter(hangsFree);
+  let out = 6;
+  while (out < 26 && !hanging.every((key) => clear(key, out))) out += 1;
+  return keys.map((key) => (hangsFree(key) ? { ...key, pose: abducted(key, out) } : key));
 }
 
 /** The upper back is kept as it lay in the first key pose, but for a degree. */

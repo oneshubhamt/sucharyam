@@ -31,7 +31,7 @@ export const EXERCISE_SESSION = declareFact({
     exercise: LIBRARY_VERSION_CODEC,
     /**
      * How much was done, when it was said: the sets and, if known, how much each held, in the unit of that version of
-     * the exercise (`DOSE_TYPES`: repetitions, seconds or metres). Without it, `done` means the dose that version of
+     * the exercise (`DOSE_TYPES`: repetitions, seconds, minutes or metres). Without it, `done` means the dose that version of
      * the plan asks for, and `partly` means some of it, how much unknown.
      */
     did: optional(object({ sets: wholeNumber(1, PRODUCTION_LIMITS.sessionSetsMax), each: optional(wholeNumber(1, PRODUCTION_LIMITS.sessionEachMax)) })),

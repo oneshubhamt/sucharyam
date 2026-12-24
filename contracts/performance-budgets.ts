@@ -61,6 +61,15 @@ export const PERFORMANCE_BUDGETS = {
       'often over a phone connection. Each screen and the library load only when used.',
     source: 'BUILD §3 (owner)',
   },
+  wholeApp: {
+    measures: 'Everything the app can ever download, compressed: every screen, language, person and exercise',
+    limit: 10_000_000,
+    unit: 'bytes',
+    reason:
+      'An alarm, not a target: quality is not given up for size (owner, 24 Dec 2026). Nobody downloads all of it, since each ' +
+      'phone gets one person and its own programme. Past this, how the figure is sent is thought over again before more is added.',
+    source: 'BUILD §3 (owner, 24 Dec 2026)',
+  },
   personYear: {
     measures: "One person's data after a year",
     limit: 5_000_000,

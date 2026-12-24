@@ -16,19 +16,19 @@ import { insideOf, type Triangle } from './inside.ts';
 import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
 import { bareArms, bearingPart } from './parts.ts';
 import { moments, posedAt, type Stage } from './stage.ts';
-import { clearance, supportOf } from './supports.ts';
+import { gapFrom, supportOf } from './supports.ts';
 import { stopAt, whereAt } from './timeline.ts';
 import { ringAt, ringWhere, widthsAt, widthsOf } from './widths.ts';
 
 /** Every part that bears weight meets what holds it: never off it while it is down, nor deep in it where a pose is held. */
 export function restFaults(stage: Stage, count: number): Faults {
   const { person, movement, fitted, plan: { timeline } } = stage;
-  const bearings = movement.bears.map((bearing) => ({ ...bearing, points: bearingPart(person, bearing.part), top: supportOf(fitted.supports, bearing.on).top }));
+  const bearings = movement.bears.map((bearing) => ({ ...bearing, points: bearingPart(person, bearing.part), support: supportOf(fitted.supports, bearing.on) }));
   /** How far each part that is down at these key poses is above what holds it. */
   const gaps = (posed: PosedPerson, keys: readonly number[]): readonly { readonly part: Bearing['part']; readonly on: Bearing['on']; readonly gap: number }[] =>
     bearings
       .filter(({ lifted = [] }) => !keys.some((key) => lifted.includes(stopAt(timeline, key).name)))
-      .map(({ part, on, points, top }) => ({ part, on, gap: clearance(points.map(({ of, index }) => posed.point(of, index)), top) }));
+      .map(({ part, on, points, support }) => ({ part, on, gap: gapFrom(support, points.map(({ of, index }) => posed.point(of, index))) }));
   const floats = (posed: PosedPerson, keys: readonly number[], when: string): Faults =>
     gaps(posed, keys).filter(({ gap }) => gap > LIMITS.off).map(({ part, on, gap }) => `${part} is ${cm(gap)} off the ${on}, ${when}`);
   const sinks = (posed: PosedPerson, key: number, when: string): Faults =>
@@ -121,7 +121,7 @@ export function buriedFaults(stage: Stage, count: number): Faults {
 /** Hands on arm rests made to be gripped hold their ends: the fingers go round, touching them and not going in. */
 export function gripFaults(stage: Stage): Faults {
   const { person, movement, fitted, plan } = stage;
-  const hands = movement.contacts.flatMap((contact) => (contact.do === 'hand' && supportOf(fitted.supports, contact.on).slope !== undefined ? [contact.side] : []));
+  const hands = movement.contacts.flatMap((contact) => (contact.do === 'hand' && contact.on === 'arm rests' && supportOf(fitted.supports, contact.on).slope !== undefined ? [contact.side] : []));
   return plan.timeline.stops
     .filter(({ hands: held = 1 }) => held === 1)
     .flatMap(({ from, name }) => hands.flatMap((side) => {

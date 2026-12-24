@@ -21,7 +21,7 @@ import { REM_PX } from '../../source/ui/kit/tokens.ts';
 import { buildGallery } from '../../tools/build-gallery.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
 import { serveFolder, type Served } from '../../tools/serve.ts';
-import { launchBrowser, openAddress } from './engine.ts';
+import { KEEPS_UP, launchBrowser, openAddress, pictureEvery } from './engine.ts';
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
@@ -61,6 +61,7 @@ after(async () => {
 /** Opens the gallery in a look, failing on any error in the page, once fonts and motion have settled. */
 async function open(look: Look, viewport = PHONE, reducedMotion: 'reduce' | 'no-preference' = 'no-preference'): Promise<{ readonly page: Page; readonly errors: string[] }> {
   const page = await browser.newPage({ viewport, reducedMotion });
+  await pictureEvery(page, KEEPS_UP);
   const errors: string[] = [];
   page.on('pageerror', (error) => errors.push(error.message));
   page.on('console', (message) => {

@@ -108,6 +108,20 @@ describe('settling a body on what holds it', () => {
     near(length(subtract(up.at.ankle, up.at.knee)), body.shank, 1e-6);
   });
 
+  it('takes a foot that steps with the pose, over the floor and never into the other foot, and keeps the other still', () => {
+    const floor: Supports = { ...SUPPORTS, floor: { top: level(0) } };
+    const steps: readonly Contact[] = [{ do: 'feet', of: 'left' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor', goes: 'beside' }];
+    const at = (out: number, legDown: number): Frame['legs'] => settle({ skin, supports: floor, contacts: steps }, { pose: fullPose({ both: { 'hip.abduct': out } }), root: [0, 80, 0], holds: holdsOf({ legDown }) }).frame.legs;
+    const [apart, lifted, together] = [at(4, 1), at(0, 0), at(-6, 1)];
+    near(apart.right.at.ankle[1], body.ankleHeight);
+    near(lifted.right.at.ankle[1], body.ankleHeight + 2);
+    near(together.left.at.ankle[0] - together.right.at.ankle[0], body.foot * 0.4);
+    for (const { left, right } of [apart, lifted, together]) {
+      near(left.at.ankle[1], body.ankleHeight);
+      near(axis(right.turn.foot, 1)[1], 1, 1e-6);
+    }
+  });
+
   it('puts a hand flat on its place, its palm in the middle', () => {
     const standing = settled([{ do: 'hand', side: 'right', on: 'arm rests', fingers: [0, 0, 1], swing: 20 }], { both: { 'shoulder.flex': 20, 'elbow.flex': 40 } }, [0, 84.8, 0]);
     near(highOf(standing, 'right.hand.heel'), 92, 0.3);

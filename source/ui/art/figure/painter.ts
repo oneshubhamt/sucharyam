@@ -12,7 +12,8 @@ import { SIDES, type Side, type View } from '../../../domain/figure.ts';
 import type { PartId } from '../../../domain/figure-person.ts';
 import { MUSCLE_IDS } from '../../../domain/muscles.ts';
 import type { Shades } from '../../../domain/figure-showing.ts';
-import { GREY, INNER_LINE, LINE, OUTER_LINE, WARM, WARM_PALE, colourOf, type Look, type Working } from './looks.ts';
+import { glowOf, type Working } from './glow.ts';
+import { GREY, INNER_LINE, LINE, OUTER_LINE, colourOf, type Look } from './looks.ts';
 import { LANE, LANES } from './lanes.ts';
 import { FRAGMENT, MAX_STICKS, VERTEX } from './shaders.ts';
 
@@ -44,12 +45,16 @@ export interface Scene {
   readonly tall: number;
   readonly pieces: readonly Piece[];
   readonly shades: Shades;
+  /** Paving underfoot, each slab so long (cm), and how far back it has gone. */
+  readonly path?: { readonly slab: number; readonly gone: number };
   /** Shown as in a mirror, so the other leg works. */
   readonly mirrored: boolean;
   /** On a dark card: the furniture dimmer, and a light line round the person. */
   readonly night: boolean;
   /** Ends the top at this standing height, for sitting and lying. */
   readonly hem: number | null;
+  /** Ends the trousers at this standing height, where a leg rests on its heel: the bare heel is seen to touch. */
+  readonly cuffs?: number;
   /** Where the working leg began, as a line over everything, so that a movement of a centimetre can be seen. */
   readonly began?: { readonly posed: PosedPerson; readonly side: Side };
   /** The part of the canvas to draw in (left, bottom, width, height, in its own dots); all of it otherwise. */
@@ -74,10 +79,12 @@ const LAYERS: Readonly<Record<PartId, Layer>> = {
   hair: { back: 0.9, fore: 0.3, cloth: true, face: 'with', warms: false },
 };
 
-/** How deep the picture is, in centimetres either way. */
-const DEPTH = 400;
+/** How deep the picture is, in centimetres either way: a wall seen from the side runs far back in it. */
+const DEPTH = 800;
 const FLOOR_HALF = 190;
 const SHADOW: Vec = [0.3, 0.22, 0.16];
+/** Paving and the gaps between its slabs, by day and by night: quieter than the person, but seen to move. */
+const PAVING = { day: ['#ece4d8', '#c9bba8'], night: ['#3b352f', '#5d544a'] } as const;
 const BEGAN = [0.06, 0.47, 0.4, 0.9] as const;
 const NIGHT_RIM = '#e6d5c0';
 const NECK_OPENS = 16;
@@ -131,6 +138,7 @@ interface Sent {
   glowing: Working | null;
 }
 
+const SHADED = { above: 2, near: 3 } as const;
 interface How {
   readonly back?: number;
   readonly fore?: number;
@@ -141,7 +149,8 @@ interface How {
   readonly face?: Layer['face'];
   readonly warms?: boolean;
   readonly part?: PartId;
-  readonly shadowed?: boolean;
+  /** What darkens it: the shadow of what is above it, or, on a wall, of what is near. */
+  readonly shaded?: keyof typeof SHADED;
   /** One flat colour, with nothing drawn on it. */
   readonly plain?: boolean;
 }
@@ -300,8 +309,9 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       vector('only', [0, 0]);
       vector('lineColour', line);
       vector('skinColour', colourOf(look.skin));
-      vector('workColour', colourOf(WARM));
-      vector('paleColour', colourOf(WARM_PALE));
+      const [full, pale] = glowOf(working);
+      vector('workColour', colourOf(full));
+      vector('paleColour', colourOf(pale));
       vector('shadowColour', SHADOW);
       vector('grey', [...colourOf(GREY), look.greying]);
       vector('parting', [features.parting, features.joints['left.eye'][2] - 11, 0, look.parted ? 1 : 0]);
@@ -325,10 +335,10 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         number('strands', !plain && how.part === 'hair' ? height / 900 : 0);
         number('faced', plain || how.face === undefined || how.face === null ? 0 : how.face === 'head' ? 1 : 2);
         number('inside', how.cloth === true ? 1 : 0);
-        number('hem', shirt ? (scene.hem ?? 0) : 0);
+        number('hem', (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs : null) ?? 0);
         vector('band', !plain && shirt ? [...colourOf(look.band), 1.1] : [0, 0, 0, 0]);
         vector('placket', !plain && shirt && look.opens ? [features.joints.neck[1] - NECK_OPENS, 0, 0, 1] : [0, 0, 0, 0]);
-        gl.uniform1i(place('ground'), how.shadowed === true ? 2 : 0);
+        gl.uniform1i(place('ground'), how.shaded === undefined ? 0 : SHADED[how.shaded]);
         gl.drawElements(gl.TRIANGLES, on.corners, gl.UNSIGNED_INT, 0);
       };
       const solid = (mesh: Mesh, light: Vec, how: How): void => {
@@ -356,6 +366,10 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const floor = send(FLOOR);
       gl.bindVertexArray(floor.shape);
       gl.uniform1i(place('ground'), 1);
+      vector('path', scene.path === undefined ? [0, 0] : [scene.path.slab, scene.path.gone]);
+      const [paving, gaps] = PAVING[night ? 'night' : 'day'];
+      vector('pathColour', colourOf(paving));
+      vector('gapColour', colourOf(gaps));
       number('grow', 0);
       number('back', 0);
       gl.drawElements(gl.TRIANGLES, floor.corners, gl.UNSIGNED_INT, 0);
@@ -371,7 +385,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
           outline: piece.line === undefined ? 0 : unitWidth * 0.7,
           line: tone(piece.line ?? LINE),
           dark: piece.dark === undefined ? undefined : tone(piece.dark),
-          shadowed: piece.line !== undefined,
+          ...(piece.line !== undefined && { shaded: piece.faces === undefined ? 'above' : 'near' }),
         });
       }
 

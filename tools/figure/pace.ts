@@ -14,9 +14,9 @@ import { moments, posedAt, type Stage } from './stage.ts';
 const JOINTS: readonly JointId[] = ['head', ...SIDES.flatMap((side) => (['hip', 'knee', 'ankle', 'shoulder', 'elbow', 'wrist'] as const).map((joint) => `${side}.${joint}` as const))];
 
 /** Nothing jumps. A stretch of time in which a joint goes far is halved, down to a hundredth of a second, to see how fast it went. */
-export function speedFaults({ plan }: Stage): Faults {
+export function speedFaults({ plan, fitted }: Stage): Faults {
   const shortest = 0.01;
-  const far = LIMITS.speed * shortest;
+  const far = (fitted.goesBack === undefined ? LIMITS.speed : LIMITS.walkingSpeed) * shortest;
   const jointsAt = (seconds: number): readonly Vec[] => {
     const { frame } = settledAt(plan, seconds);
     return JOINTS.map((joint) => jointAt(frame, joint));
