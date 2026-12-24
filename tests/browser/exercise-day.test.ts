@@ -20,7 +20,8 @@ import { audit, listed } from './audit-run.ts';
 import type { Step } from './harness.ts';
 import { journey, makeNewer, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
 
-const PHONE = { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } as const;
+/** With still pictures: a machine without a graphics chip draws the moving figure so slowly that a journey takes minutes. */
+const PHONE = { hasTouch: true, isMobile: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } } as const;
 /** A Wednesday, when everything of the first level is due. */
 const WEDNESDAY = '2026-12-23T04:00:00Z';
 const PROGRAMME: Step = { op: 'create', kind: 'programme', content: { plan: { id: 'before-surgery', version: 1 }, level: 1, from: '2026-12-21' } };
@@ -67,7 +68,7 @@ async function answers(context: BrowserContext, profile: string): Promise<readon
 /** Waits until exactly this is stored: what was said is on the screen before it is saved. */
 async function areStored(context: BrowserContext, profile: string, expected: readonly unknown[]): Promise<void> {
   let found = await answers(context, profile);
-  for (const end = Date.now() + 5000; !isDeepStrictEqual(found, expected) && Date.now() < end; ) found = await answers(context, profile);
+  for (const end = Date.now() + 10_000; !isDeepStrictEqual(found, expected) && Date.now() < end; ) found = await answers(context, profile);
   assert.deepEqual(found, expected);
 }
 
@@ -94,6 +95,28 @@ async function tap(page: Page, selector: string): Promise<void> {
   await page.waitForSelector(selector);
   await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
   await page.tap(selector);
+}
+
+/** Presses `pressed`, and says what of the new page could be pressed as soon as `comes` is there: in the page itself, however slow the machine is. */
+async function pressableAtOnce(page: Page, pressed: string, comes: string): Promise<readonly string[]> {
+  await page.waitForSelector(pressed);
+  await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
+  return page.evaluate(async ([first, next]) => {
+    const has = new Promise<void>((resolve) => {
+      new MutationObserver((_, watching) => {
+        if (document.querySelector(next) === null) return;
+        watching.disconnect();
+        resolve();
+      }).observe(document.body, { childList: true, subtree: true });
+    });
+    document.querySelector<HTMLElement>(first)?.click();
+    await has;
+    return [...document.querySelectorAll('main button, main a')].flatMap((control) => {
+      const box = control.getBoundingClientRect();
+      const there = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+      return there !== null && control.contains(there) ? [control.id] : [];
+    });
+  }, [pressed, comes] as const);
 }
 
 async function passes(page: Page, where: string): Promise<void> {
@@ -187,7 +210,7 @@ describe('a day of exercises', () => {
 
   it('goes on where it was when the app is opened again, and is a new day the next morning', async () => {
     await journey(async (context) => {
-      const { page } = await onProgramme(context, 'en', true);
+      const { page, profile } = await onProgramme(context, 'en', true);
       await tap(page, '#pain-0');
       await page.waitForSelector('#answer-done');
       const first = await heading(page);
@@ -197,6 +220,7 @@ describe('a day of exercises', () => {
       await page.waitForSelector('#answer-done');
       const second = await heading(page);
       assert.notEqual(second, first);
+      await areStored(context, profile, [['ankle-pumps:2026-12-23:any-time', 'done', null, null], ['pain', 0, '2026-12-23']]);
       await page.close();
       const again = await openApp(context, { from: '2026-12-23T12:00:00Z' });
       await again.waitForSelector('#answer-done');
@@ -233,15 +257,8 @@ describe('an answer', () => {
   it('is not given by the second tap of a double tap', async () => {
     await journey(async (context) => {
       const { page, profile } = await onProgramme(context, 'en', true);
-      await tap(page, '#pain-8');
-      await page.waitForSelector('#bad-pain');
-      const covered = await page.evaluate(() => {
-        const box = document.querySelector('#go-on')?.getBoundingClientRect();
-        return box === undefined ? null : document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2)?.closest('button')?.id;
-      });
-      assert.equal(covered, undefined, 'what has just come cannot be pressed yet');
-      await tap(page, '#go-on');
-      await page.waitForSelector('#answer-done');
+      assert.deepEqual(await pressableAtOnce(page, '#pain-8', '#bad-pain'), []);
+      assert.deepEqual(await pressableAtOnce(page, '#go-on', '#answer-done'), []);
       await areStored(context, profile, [['pain', 8, '2026-12-23']]);
     }, PHONE);
   });
@@ -251,13 +268,7 @@ describe('an answer', () => {
       const { page, profile } = await onProgramme(context, 'en', false);
       await tap(page, '#my-day');
       await screen(page, 'day');
-      await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
-      const box = await page.locator('#go-on').boundingBox();
-      assert.ok(box !== null);
-      const [x, y] = [box.x + box.width / 2, box.y + box.height / 2];
-      await page.touchscreen.tap(x, y);
-      await page.waitForSelector('#answer-done');
-      for (const place of [y, y - 60, y + 20]) await page.touchscreen.tap(x, place);
+      assert.deepEqual(await pressableAtOnce(page, '#go-on', '#answer-done'), []);
       await tap(page, '#answer-done');
       await areStored(context, profile, [['ankle-pumps:2026-12-23:any-time', 'done', null, null]]);
     }, PHONE);
@@ -287,27 +298,28 @@ describe('an answer', () => {
     }, PHONE);
   });
 
-  it('is not written down for yesterday on a page left open overnight', async () => {
+  it('is not written down for yesterday on a page left open overnight, its figure moving', async () => {
     await journey(async (context) => {
       const { page, profile } = await onProgramme(context, 'en', true);
       await tap(page, '#pain-skip');
-      await page.waitForSelector('#answer-done');
+      await page.waitForSelector('.figure-player canvas');
       await page.clock.runFor(RULES.settleSeconds * 1000 + 100);
       // The clock has moved on, and no timer has run yet.
       await page.clock.setSystemTime('2026-12-24T05:00:00Z');
       await page.tap('#answer-done');
       await page.waitForSelector('#pain-0');
       await areStored(context, profile, []);
-    }, PHONE);
+    }, { ...PHONE, reducedMotion: 'no-preference' });
   });
 });
 
 describe('when it matters most', () => {
   it('the message for bad pain comes whole, before anything else, until it is read; and again if the pain is said anew', async () => {
     await journey(async (context) => {
-      const { page } = await onProgramme(context, 'en', true);
+      const { page, profile } = await onProgramme(context, 'en', true);
       await tap(page, '#pain-9');
       await page.waitForSelector('#bad-pain');
+      await areStored(context, profile, [['pain', 9, '2026-12-23']]);
       await page.close();
       const again = await openApp(context, { from: '2026-12-23T12:00:00Z' });
       await again.waitForSelector('#bad-pain');
