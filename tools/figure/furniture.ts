@@ -135,20 +135,23 @@ export const towel = (at: Vec, half: number, radius: number): readonly Piece[] =
 /** A smooth cloth, so wide, to slide under a heel or a foot. */
 export const cloth = (at: Vec, wide: number, long: number): Piece => ({ shape: box(at, [wide, 0.9, long], 0.44), light: '#b7c4d6', line: '#7f8da0' });
 
+/** How far (cm) a counter's top reaches out over its cupboards: room for the toes of a foot a step ahead. */
+const OVERHANG = 10;
 /** A kitchen counter the person faces, its front edge at `front`. */
 export function counter(front: number, top: number): readonly Piece[] {
   const [wide, deep] = [124, 48];
+  const [under, inner] = [front + OVERHANG, deep - OVERHANG];
   const door = (side: -1 | 1): readonly Piece[] => {
     const x = side * (wide / 4 - 0.5);
     const handle = x - side * (wide / 4 - 6);
     return [
-      { shape: box([x, top / 2 + 1, front + 3.2], [wide / 2 - 5, top - 20, 1.4], 0.6), light: '#e0d6c6', line: '#b9ab99' },
-      { shape: rod([handle, top - 26, front + 1.7], [handle, top - 14, front + 1.7], 0.7), light: '#a4968a' },
+      { shape: box([x, top / 2 + 1, under + 3.2], [wide / 2 - 5, top - 20, 1.4], 0.6), light: '#e0d6c6', line: '#b9ab99' },
+      { shape: rod([handle, top - 26, under + 1.7], [handle, top - 14, under + 1.7], 0.7), light: '#a4968a' },
     ];
   };
   return [
-    { shape: box([0, (top - 4) / 2 + 3.5, front + deep / 2 + 3], [wide - 4, top - 11, deep - 4], 1), light: '#d8cdbb', line: LINE },
-    { shape: box([0, 4, front + deep / 2 + 7], [wide - 8, 8, deep - 10], 0.5), light: '#b7aa98', line: LINE },
+    { shape: box([0, (top - 4) / 2 + 3.5, under + inner / 2 + 3], [wide - 4, top - 11, inner - 4], 1), light: '#d8cdbb', line: LINE },
+    { shape: box([0, 4, under + inner / 2 + 7], [wide - 8, 8, inner - 10], 0.5), light: '#b7aa98', line: LINE },
     ...ENDS.flatMap(door),
     { shape: box([0, top - 2, front + deep / 2], [wide, 4, deep + 2], 1.4), light: '#c3b49c', line: LINE },
   ];

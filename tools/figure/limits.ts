@@ -9,6 +9,8 @@ export const LIMITS = {
   in: 3,
   /** How much further a calf may: a wide trouser leg squashes flat under it. */
   trouser: 1.7,
+  /** How near (cm) the toes may come to the cupboards they face. */
+  toeRoom: 4,
   /** What share of a hand, a forearm or an upper arm may be inside the body, its clothes or a thing: a few points where they meet. */
   buried: 0.03,
   /** How deep (cm) an arm lies before it counts as inside: in a mattress or a pillow, in something hard, and in the shirt, which gives as the arm hangs against it. */

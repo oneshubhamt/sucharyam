@@ -67,7 +67,7 @@ const inLine = (apart: number, out: number): PoseSpec => ({
 });
 
 export const ONE_FOOT_IN_FRONT = movement({
-  furniture: { is: 'counter', away: 10, hands: 0.5 },
+  furniture: { is: 'counter', away: 12, hands: 0.5 },
   keys: [
     { name: 'side by side', travel: 1.3, hold: 1, effort: 0.35, pose: APART },
     { name: 'stepping forward', travel: 1.3, hold: 0, effort: 0.6, legDown: 0, pose: inLine(4, -1) },
@@ -77,7 +77,7 @@ export const ONE_FOOT_IN_FRONT = movement({
   contacts: steps('along'),
   bears: [...bear('floor', ['left'], FLAT_FOOT), ...bear('floor', ['right'], FLAT_FOOT, ['stepping forward', 'stepping back']), ...HOLDS_ON],
   works: SIDES,
-  view: { yaw: -108, pitch: 20 },
+  view: { yaw: -100, pitch: 16 },
   arrows: [{ to: 'one in front', since: 'side by side', at: 'right.ankle', from: [-14, -6, 0], way: [0, 0, 17] }],
   stills: ['side by side', 'one in front'],
 });

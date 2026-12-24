@@ -4,14 +4,14 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { MOVEMENTS } from '../../content/movements.ts';
 import type { Contact, Movement, PoseSpec } from '../../content/movements/movement.ts';
-import type { Vec } from '../../source/core/motion/space.ts';
+import { add, type Vec } from '../../source/core/motion/space.ts';
 import { PERSON_IDS } from '../../source/domain/figure-person.ts';
 import { groundFaults } from './ground.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import type { Faults } from './limits.ts';
 import { balanceFaults, playedFaults, speedFaults } from './pace.ts';
 import { personFor } from './people.ts';
-import { buriedFaults, crossedFaults, gripFaults, restFaults, widthFaults, wristFaults } from './rest.ts';
+import { buriedFaults, crossedFaults, gripFaults, restFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
 import { showingOf } from './showing.ts';
 import { stageOf, type Stage } from './stage.ts';
 import { finished } from './write.ts';
@@ -29,6 +29,7 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
           ...restFaults(stage, MOMENTS),
           ...buriedFaults(stage, MOMENTS),
           ...gripFaults(stage),
+          ...toeFaults(stage),
           ...crossedFaults(stage, MOMENTS),
           ...widthFaults(stage, MOMENTS),
           ...wristFaults(stage, MOMENTS),
@@ -94,6 +95,13 @@ describe('the check', () => {
     const longer = (by: number): Stage => ({ ...held, fitted: { ...held.fitted, pieces: held.fitted.pieces.map((piece) => (piece.shape.is === 'box' && piece.shape.tipped !== undefined ? { ...piece, shape: { ...piece.shape, size: [piece.shape.size[0], piece.shape.size[1], piece.shape.size[2] + by * 2] } } : piece)) } });
     sees(gripFaults(longer(1.5)), /fingers are .* in what they hold/u);
     sees(gripFaults(longer(-3)), /fingers are .* off what they hold/u);
+  });
+
+  it('sees toes that reach the cupboards of a counter', () => {
+    const stands = spoiled('one-foot-in-front', {});
+    assert.deepEqual(toeFaults(stands), []);
+    const nearer = stands.fitted.pieces.map((piece) => (piece.shape.is === 'box' ? { ...piece, shape: { ...piece.shape, at: add(piece.shape.at, [0, 0, -12]) } } : piece));
+    sees(toeFaults({ ...stands, fitted: { ...stands.fitted, pieces: nearer } }), /^the right foot is .* from the cupboards, one in front/u);
   });
 
   it('sees a foot in the other leg, a wrist folded back, and a thigh that lifts off the seat', () => {

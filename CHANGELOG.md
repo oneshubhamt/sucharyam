@@ -4,6 +4,7 @@ Notable changes to Health Director are recorded here alongside current-state doc
 
 ## Unreleased
 
+- **Four faults of the moving figure put right (24 Dec 2026):** a line shows where the legs meet, the far elbow no longer shows behind the back, the toes stay clear of the cupboards, and the clothes have no specks.
 - **Seven new exercises, and the draft programme in five components (24 Dec 2026):** sitting knee bend, back-of-thigh and calf stretches, three stages of balance, and walking, drawn on all four people with their words in three languages. A stretched muscle shows in blue, and the leg that bears the weight glows more. Every level of the draft plan holds all five components, by a test.
 - **The figure asks less of a phone (owner, 24 Dec 2026):** each phone downloads only the person it shows and its own programme's exercises, while it is being set up; the setup says when they are there, and they then show without internet. A slow phone gets softer pictures, then still ones; one that cannot draw 3D gets pictures drawn beforehand (`npm run figure:pictures`).
 - **The study's programme has five components (the owner's sister, 23 Dec 2026):** range of motion, stretching, strengthening, balance and aerobic exercise. The draft and the exercise list are grouped under them. How an answer from someone who checks is taken in: `docs/BUILD.md` §3.

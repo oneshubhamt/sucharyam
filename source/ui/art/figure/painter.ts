@@ -128,6 +128,13 @@ function sticksOf(person: Person, { frame }: PosedPerson): (readonly [Vec, numbe
   ];
 }
 
+/** How high the trouser legs part, as the body was modelled. */
+function crotchOf({ positions }: BodyPart): number {
+  let low = Infinity;
+  for (let at = 0; at < positions.length; at += 3) if (Math.abs(positions[at] ?? 0) < 0.6) low = Math.min(low, positions[at + 1] ?? 0);
+  return low;
+}
+
 interface Sent {
   readonly shape: WebGLVertexArrayObject;
   readonly points: number;
@@ -294,13 +301,15 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const camera = [0, 1, 2].flatMap((along) => [(right[along] ?? 0) * across, (top[along] ?? 0) * up, -(toward[along] ?? 0) / DEPTH, 0]);
       gl.uniformMatrix4fv(place('camera'), false, [...camera, -dot(right, center) * across, -dot(top, center) * up, dot(toward, center) / DEPTH, 1]);
       vector('pixel', [2 / width, 2 / height]);
+      vector('toward', toward);
       vector('sun', unit(add(add(scale(right, -0.45 * mirror), [0, 0.7, 0]), scale(toward, 0.75))));
       const [away, near] = scene.mirrored ? [gl.BACK, gl.FRONT] : [gl.FRONT, gl.BACK];
 
       const line = colourOf(LINE);
       const unitWidth = Math.max(1.15, height / 420);
       number('mirrored', scene.mirrored ? 1 : 0);
-      number('hips', person.rest.get('left.thigh')?.at[1] ?? 0);
+      const hips = person.rest.get('left.thigh')?.at[1] ?? 0;
+      number('hips', hips);
       number('help', working.help);
       number('brow', features.joints['left.eye'][1]);
       number('faceDepth', features.face[4]);
@@ -321,13 +330,14 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       show(look.face);
 
       /** One pass over a shape: the outline's when it is grown, the colour's when it is not. */
-      const pass = (on: Sent, light: readonly number[], how: How, grown: number, back: number): void => {
+      const pass = (on: Sent, light: readonly number[], how: How, grown: number, back: number, edge = false): void => {
         const plain = grown > 0 || how.plain === true;
         const shirt = how.part === 'shirt';
         gl.bindVertexArray(on.shape);
         vector('flatColour', light.length === 4 ? light : [...light, 1]);
         vector('shadeColour', how.dark ?? shadeOf([light[0] ?? 0, light[1] ?? 0, light[2] ?? 0]));
         number('grow', grown);
+        number('edge', edge ? 1 : 0);
         number('back', back / DEPTH);
         number('lined', plain && how.face === 'head' ? 1 + ease(Math.min(1, Math.max(0, (height / scene.tall - 7) / 9))) : 0);
         number('lit', plain ? 0 : 1);
@@ -346,7 +356,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         const { back = 0, fore = 0 } = how;
         gl.enable(gl.CULL_FACE);
         gl.cullFace(away);
-        if (how.outline > 0) pass(on, how.line, how, how.outline, back - fore);
+        if (how.outline > 0) pass(on, how.line, how, how.outline, back - fore, true);
         if (how.cloth === true) pass(on, light, how, 0, back - fore - 0.12); // the inside of a sleeve
         gl.cullFace(near);
         pass(on, light, how, 0, back);
@@ -400,8 +410,26 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         solid(part, colourOf(light), { ...layer, part: id, dark: colourOf(dark), line, outline: id === 'eyes' ? 0 : INNER_LINE * unitWidth });
       }
       const around = (id: PartId): How => ({ part: id, line, outline: 0, plain: true });
-      gl.stencilFunc(gl.EQUAL, 0, 255);
+      // Where the two trouser legs press together neither has an edge, so the line between them is drawn: a line's width of the left one, on what is seen of the right.
+      const { trousers } = person.parts;
+      const { back } = LAYERS.trousers;
+      number('hips', crotchOf(trousers));
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(near);
+      gl.depthFunc(gl.LEQUAL);
+      gl.stencilFunc(gl.ALWAYS, 2, 255);
+      vector('only', [1, 0]);
+      pass(send(trousers), [0, 0, 0, 0], around('trousers'), 0, back);
+      gl.stencilFunc(gl.EQUAL, 2, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+      vector('only', [2, 0]);
+      pass(send(trousers), line, around('trousers'), INNER_LINE * 2 * unitWidth, back);
+      vector('only', [0, 0]);
+      gl.depthFunc(gl.LESS);
+      gl.disable(gl.CULL_FACE);
+      number('hips', hips);
+
+      gl.stencilFunc(gl.EQUAL, 0, 255);
       const rim = night ? colourOf(NIGHT_RIM) : line;
       for (const { id, part } of drawn) if (id !== 'eyes') pass(send(part), rim, around(id), OUTER_LINE * unitWidth * (night ? 1.15 : 1), 0.6);
 

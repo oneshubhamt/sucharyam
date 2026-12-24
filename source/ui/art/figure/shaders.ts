@@ -67,7 +67,8 @@ out vec4 colour;
 
 uniform vec4 flatColour;
 uniform vec3 shadeColour, sun, skinColour, lineColour, workColour, paleColour, shadowColour;
-uniform float lit, inside, mirrored, help;
+uniform float lit, inside, mirrored, help, edge;
+uniform vec3 toward;
 uniform vec2 only;
 uniform int ground, sticks;
 uniform vec2 path;
@@ -203,6 +204,7 @@ vec4 pathAt() {
 }
 
 void main() {
+  if (edge > 0. && dot(normalize(vNormal), toward) > .35) discard; // an outline is of what turns away: not of a small fold in cloth that faces the viewer
   if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5 || only.y * .45 > fract(vModel.y / 4.))) discard; // where one leg began, its line in dashes
   if (ground == 1) {
     float a = shadowAt(vPlace) * .36 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));

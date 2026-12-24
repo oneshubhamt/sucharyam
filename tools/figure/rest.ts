@@ -15,6 +15,8 @@ import { outsideBox, type Piece } from './furniture.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import { LIMITS, cm, inSeconds, type Faults } from './limits.ts';
 import { bareArms, bearingPart } from './parts.ts';
+import { skinOf } from './patches.ts';
+import { settledAt } from './plan.ts';
 import { moments, posedAt, type Stage } from './stage.ts';
 import { gapFrom, supportOf } from './supports.ts';
 import { stopAt, whereAt } from './timeline.ts';
@@ -115,6 +117,23 @@ export function buriedFaults(stage: Stage, count: number): Faults {
         return share > LIMITS.buried ? [`${(share * 100).toFixed(0)}% of the ${name} is in ${what}, ${inSeconds(seconds)}`] : [];
       }),
     );
+  });
+}
+
+/** The feet of whoever stands at a counter stay clear of the front of its cupboards, though they could go in under the doors. */
+export function toeFaults(stage: Stage): Faults {
+  const { person, movement, fitted, plan } = stage;
+  if (movement.furniture.is !== 'counter') return [];
+  const boxes = fitted.pieces.flatMap(({ shape }) => (shape.is === 'box' ? [{ top: shape.at[1] + shape.size[1] / 2, front: shape.at[2] - shape.size[2] / 2 }] : []));
+  const worktop = Math.max(...boxes.map(({ top }) => top));
+  const front = Math.min(...boxes.filter(({ top }) => top < worktop).map((box) => box.front));
+  const skin = skinOf(person);
+  return plan.timeline.stops.flatMap(({ from, name }) => {
+    const { frame, small } = settledAt(plan, from);
+    return SIDES.flatMap((side) => {
+      const room = front - Math.max(...skin.points(frame, `${side}.underfoot`, small).map(([, , z]) => z));
+      return room < LIMITS.toeRoom ? [`the ${side} foot is ${cm(room)} from the cupboards, ${name}`] : [];
+    });
   });
 }
 
