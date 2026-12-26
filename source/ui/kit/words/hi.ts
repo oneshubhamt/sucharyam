@@ -177,6 +177,7 @@ export const hi: WordList = {
   'library.balance': 'संतुलन',
   'library.cardio': 'साँस और दिल की कसरत',
   'library.stretch': 'स्ट्रेचिंग',
+  'library.breathing': 'साँस की कसरत',
 
   'files.copy': 'सेव की हुई कॉपी',
   'files.copy.line': 'सब कुछ एक फ़ाइल में रखें, या पहले की फ़ाइल से वापस लाएँ।',

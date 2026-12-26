@@ -735,6 +735,11 @@
       "text": "स्ट्रेचिंग",
       "blind": "2026-12-26"
     },
+    "library.breathing": {
+      "en": "Breathing",
+      "text": "साँस की कसरत",
+      "blind": "2026-12-26"
+    },
     "files.copy": {
       "en": "Saved copy",
       "text": "सेव की हुई कॉपी",
@@ -1307,8 +1312,8 @@
     },
     "exercise.step.Let go completely.": {
       "en": "Let go completely.",
-      "text": "जाँघ को पूरा ढीला छोड़ दें।",
-      "blind": "2026-12-23"
+      "text": "पूरा ढीला छोड़ दें।",
+      "blind": "2026-12-26"
     },
     "exercise.name.Heel slide": {
       "en": "Heel slide",
@@ -1339,6 +1344,11 @@
       "en": "Slide it slowly back, as straight as it goes.",
       "text": "एड़ी को धीरे-धीरे वापस सरकाएँ, जहाँ तक पैर सीधा हो सके।",
       "blind": "2026-12-23"
+    },
+    "exercise.step.Take the cloth away before you stand up.": {
+      "en": "Take the cloth away before you stand up.",
+      "text": "खड़े होने से पहले कपड़ा हटा दें।",
+      "blind": "2026-12-24"
     },
     "exercise.name.Straight leg raise": {
       "en": "Straight leg raise",
@@ -1393,11 +1403,6 @@
     "exercise.step.Keep the back of the knee on the roll.": {
       "en": "Keep the back of the knee on the roll.",
       "text": "घुटने का पिछला हिस्सा रोल पर ही टिकाए रखें।",
-      "blind": "2026-12-23"
-    },
-    "exercise.step.Hold for 5.": {
-      "en": "Hold for 5.",
-      "text": "ऐसे ही रुककर 5 तक गिनें।",
       "blind": "2026-12-23"
     },
     "exercise.step.Lower slowly.": {
@@ -1455,11 +1460,6 @@
       "text": "ऊपर वाला पैर उठाएँ, बहुत ऊँचा नहीं।",
       "blind": "2026-12-23"
     },
-    "exercise.step.Lower it slowly.": {
-      "en": "Lower it slowly.",
-      "text": "पैर धीरे-धीरे नीचे लाएँ।",
-      "blind": "2026-12-23"
-    },
     "exercise.name.Sitting knee straightening": {
       "en": "Sitting knee straightening",
       "text": "बैठकर घुटना सीधा करना",
@@ -1473,11 +1473,6 @@
     "exercise.step.Sit tall on a firm chair, feet on the floor.": {
       "en": "Sit tall on a firm chair, feet on the floor.",
       "text": "मज़बूत कुर्सी पर पीठ सीधी रखकर बैठें, दोनों पैर ज़मीन पर रखें।",
-      "blind": "2026-12-23"
-    },
-    "exercise.step.Pull the toes up.": {
-      "en": "Pull the toes up.",
-      "text": "पैर का पंजा ऊपर की ओर मोड़ें।",
       "blind": "2026-12-23"
     },
     "exercise.step.Straighten the knee slowly, as far as it goes.": {
@@ -1598,11 +1593,6 @@
     "exercise.step.Slide it slowly forward again.": {
       "en": "Slide it slowly forward again.",
       "text": "उसी पैर को धीरे-धीरे वापस आगे सरकाएँ।",
-      "blind": "2026-12-24"
-    },
-    "exercise.step.Take the cloth away before you stand up.": {
-      "en": "Take the cloth away before you stand up.",
-      "text": "खड़े होने से पहले कपड़ा हटा दें।",
       "blind": "2026-12-24"
     },
     "exercise.name.Back-of-thigh stretch, sitting": {
@@ -1779,6 +1769,256 @@
       "en": "Stop and rest when you need to.",
       "text": "जब भी ज़रूरत लगे, रुककर आराम करें।",
       "blind": "2026-12-24"
+    },
+    "exercise.name.Heel on a roll, press the knee down": {
+      "en": "Heel on a roll, press the knee down",
+      "text": "तौलिए के रोल पर एड़ी रखकर घुटना नीचे दबाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with one heel on a rolled towel and nothing under the knee tightens the thigh, pressing the back of the knee down, holds, then lets go.": {
+      "en": "A person lying on a bed with one heel on a rolled towel and nothing under the knee tightens the thigh, pressing the back of the knee down, holds, then lets go.",
+      "text": "बिस्तर पर लेटकर एक एड़ी तौलिए के रोल पर रखना, घुटने के नीचे कुछ न रखना, जाँघ कसकर घुटने का पिछला हिस्सा नीचे दबाना, थोड़ा रुकना, फिर ढीला छोड़ना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, a firm roll under one heel and nothing under the knee.": {
+      "en": "Lie on your back, a firm roll under one heel and nothing under the knee.",
+      "text": "पीठ के बल लेटें। एक एड़ी के नीचे तौलिए का सख़्त रोल बनाकर रखें, घुटने के नीचे कुछ न रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Buttock squeeze": {
+      "en": "Buttock squeeze",
+      "text": "कूल्हे कसना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed, legs straight, tightens both buttocks together, holds, then lets go.": {
+      "en": "A person lying on a bed, legs straight, tightens both buttocks together, holds, then lets go.",
+      "text": "बिस्तर पर पीठ के बल लेटकर, घुटने मोड़े बिना, दोनों कूल्हे एक साथ कसना, थोड़ा रुकना, फिर ढीला छोड़ना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.A firm squeeze is enough, not as hard as you can.": {
+      "en": "A firm squeeze is enough, not as hard as you can.",
+      "text": "मज़बूती से कसना काफ़ी है, पूरा ज़ोर न लगाएँ।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Heel press": {
+      "en": "Heel press",
+      "text": "एड़ी नीचे दबाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with one knee a little bent presses the heel of that leg down into the bed without moving the leg, holds, then lets go.": {
+      "en": "A person lying on a bed with one knee a little bent presses the heel of that leg down into the bed without moving the leg, holds, then lets go.",
+      "text": "बिस्तर पर लेटकर एक घुटना थोड़ा मोड़ना, पैर हिलाए बिना उसी पैर की एड़ी नीचे बिस्तर में दबाना, थोड़ा रुकना, फिर ढीला छोड़ना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, one knee a little bent, the heel of that leg on the bed.": {
+      "en": "Lie on your back, one knee a little bent, the heel of that leg on the bed.",
+      "text": "पीठ के बल लेटें। एक घुटना थोड़ा मोड़ें, उसी पैर की एड़ी बिस्तर पर रहे।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Press the heel down into the bed until the back of the thigh tightens. The leg does not move.": {
+      "en": "Press the heel down into the bed until the back of the thigh tightens. The leg does not move.",
+      "text": "एड़ी को नीचे बिस्तर में दबाएँ, जब तक जाँघ का पिछला हिस्सा कस न जाए। पैर अपनी जगह से न हिले।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Lying leg slide": {
+      "en": "Lying leg slide",
+      "text": "लेटकर पैर बाहर की ओर सरकाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed slides one straight leg out to the side on a cloth, then slides it slowly back to the middle.": {
+      "en": "A person lying on a bed slides one straight leg out to the side on a cloth, then slides it slowly back to the middle.",
+      "text": "बिस्तर पर लेटकर, घुटना मोड़े बिना, एक पैर को कपड़े पर बाहर की ओर सरकाना, फिर धीरे-धीरे सरकाकर वापस बीच में लाना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Keep the leg straight, toes pointing to the ceiling.": {
+      "en": "Keep the leg straight, toes pointing to the ceiling.",
+      "text": "घुटना न मोड़ें, पैर की उँगलियाँ छत की ओर रहें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Slide the leg out to the side, as far as is comfortable, the heel staying on the bed.": {
+      "en": "Slide the leg out to the side, as far as is comfortable, the heel staying on the bed.",
+      "text": "पैर को बाहर की ओर सरकाएँ, जितना आराम से हो सके। एड़ी बिस्तर पर ही रहे।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Slide it slowly back to the middle.": {
+      "en": "Slide it slowly back to the middle.",
+      "text": "पैर को धीरे-धीरे सरकाकर वापस बीच में लाएँ।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Arm push-up in a chair": {
+      "en": "Arm push-up in a chair",
+      "text": "कुर्सी पर हाथों के ज़ोर से थोड़ा ऊपर उठना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person sitting in a chair with arm rests presses down with both hands, lifts the bottom a little off the seat, holds a moment, then lowers slowly.": {
+      "en": "A person sitting in a chair with arm rests presses down with both hands, lifts the bottom a little off the seat, holds a moment, then lowers slowly.",
+      "text": "हत्थे वाली कुर्सी पर बैठकर दोनों हाथों से हत्थों पर ज़ोर देना, शरीर को सीट से थोड़ा ऊपर उठाना, थोड़ा रुकना, फिर धीरे-धीरे वापस बैठना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Use a firm chair with arm rests, its back against a wall.": {
+      "en": "Use a firm chair with arm rests, its back against a wall.",
+      "text": "हत्थे वाली मज़बूत कुर्सी लें और उसकी पीठ दीवार से सटाकर रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put your hands on the arm rests, feet flat on the floor.": {
+      "en": "Put your hands on the arm rests, feet flat on the floor.",
+      "text": "दोनों हाथ हत्थों पर रखें, तलवे ज़मीन पर टिकाएँ।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe out and press down with your hands, until your bottom is a little off the seat.": {
+      "en": "Breathe out and press down with your hands, until your bottom is a little off the seat.",
+      "text": "साँस छोड़ते हुए हाथों से हत्थों पर ज़ोर दें और शरीर को सीट से थोड़ा ऊपर उठाएँ।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Hold for 2. Push more with your arms than with your legs.": {
+      "en": "Hold for 2. Push more with your arms than with your legs.",
+      "text": "ऐसे ही रुककर 2 तक गिनें। हाथों से ज़्यादा ज़ोर लगाएँ, पैरों से कम।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Sit back down slowly.": {
+      "en": "Sit back down slowly.",
+      "text": "धीरे-धीरे वापस बैठ जाएँ।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Small knee bend, holding on": {
+      "en": "Small knee bend, holding on",
+      "text": "सहारा लेकर घुटने थोड़े मोड़ना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter moves the hips back and bends both knees a little, holds, then stands up tall.": {
+      "en": "A person standing with both hands on a kitchen counter moves the hips back and bends both knees a little, holds, then stands up tall.",
+      "text": "रसोई के स्लैब पर दोनों हाथ रखकर खड़े-खड़े कूल्हे पीछे ले जाना और दोनों घुटने थोड़े मोड़ना, थोड़ा रुकना, फिर शरीर पूरा सीधा करना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Move your hips back as if to sit, and bend both knees a little, heels down.": {
+      "en": "Move your hips back as if to sit, and bend both knees a little, heels down.",
+      "text": "बैठने की तरह कूल्हे पीछे ले जाएँ और दोनों घुटने थोड़े मोड़ें। एड़ियाँ ज़मीन पर रहें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Keep your knees pointing the same way as your toes.": {
+      "en": "Keep your knees pointing the same way as your toes.",
+      "text": "घुटने उसी ओर रखें जिस ओर पैर की उँगलियाँ हैं।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Hold for 3, then stand tall again.": {
+      "en": "Hold for 3, then stand tall again.",
+      "text": "ऐसे ही रुककर 3 तक गिनें, फिर शरीर वापस पूरा सीधा करें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Side leg lift, standing": {
+      "en": "Side leg lift, standing",
+      "text": "खड़े होकर पैर बाहर की ओर उठाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other out to the side, straight, holds, then lowers it slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other out to the side, straight, holds, then lowers it slowly.",
+      "text": "रसोई के स्लैब पर दोनों हाथ रखकर खड़े-खड़े शरीर का वज़न एक पैर पर डालना, घुटना मोड़े बिना दूसरा पैर बाहर की ओर उठाना, थोड़ा रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put your weight on one leg and stand tall.": {
+      "en": "Put your weight on one leg and stand tall.",
+      "text": "शरीर का वज़न एक पैर पर डालें और शरीर पूरा सीधा रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lift the other leg out to the side, straight, toes forward, not very high.": {
+      "en": "Lift the other leg out to the side, straight, toes forward, not very high.",
+      "text": "घुटना मोड़े बिना दूसरा पैर बाहर की ओर उठाएँ, बहुत ऊँचा नहीं। पंजा सामने की ओर रहे।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Leg back, standing": {
+      "en": "Leg back, standing",
+      "text": "खड़े होकर पैर पीछे की ओर उठाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other back a little, the knee straight, holds, then lowers it slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other back a little, the knee straight, holds, then lowers it slowly.",
+      "text": "रसोई के स्लैब पर दोनों हाथ रखकर खड़े-खड़े शरीर का वज़न एक पैर पर डालना, घुटना मोड़े बिना दूसरा पैर थोड़ा पीछे की ओर उठाना, थोड़ा रुकना, फिर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lift the other leg back a little, the knee straight, without leaning forward.": {
+      "en": "Lift the other leg back a little, the knee straight, without leaning forward.",
+      "text": "घुटना मोड़े बिना दूसरा पैर थोड़ा पीछे की ओर उठाएँ। शरीर आगे न झुके।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Heel lift behind, standing": {
+      "en": "Heel lift behind, standing",
+      "text": "खड़े होकर एड़ी पीछे उठाना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, bends the other knee so that the heel comes up behind, holds, then lowers the foot slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, bends the other knee so that the heel comes up behind, holds, then lowers the foot slowly.",
+      "text": "रसोई के स्लैब पर दोनों हाथ रखकर खड़े-खड़े शरीर का वज़न एक पैर पर डालना, दूसरा घुटना मोड़कर एड़ी पीछे की ओर ऊपर उठाना, थोड़ा रुकना, फिर पैर धीरे-धीरे नीचे लाना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Bend the other knee and lift the heel up behind you, as far as is comfortable, the knees side by side.": {
+      "en": "Bend the other knee and lift the heel up behind you, as far as is comfortable, the knees side by side.",
+      "text": "दूसरा घुटना मोड़ें और एड़ी को पीछे की ओर ऊपर उठाएँ, जितना आराम से हो सके। दोनों घुटने अगल-बगल रहें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Low step-up": {
+      "en": "Low step-up",
+      "text": "एक नीची सीढ़ी पर चढ़ना-उतरना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person beside a rail puts one whole foot on a low step, stands up on it, brings the other foot up, then steps slowly back down with that other foot first.": {
+      "en": "A person beside a rail puts one whole foot on a low step, stands up on it, brings the other foot up, then steps slowly back down with that other foot first.",
+      "text": "रेलिंग पकड़कर एक पैर का पूरा तलवा नीची सीढ़ी पर रखना, उस पर चढ़ना, दूसरा पैर भी ऊपर लाना, फिर धीरे-धीरे पीछे की ओर उतरना, वही दूसरा पैर पहले नीचे रखना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Stand facing a firm step about 10 cm high, one hand on a fixed rail.": {
+      "en": "Stand facing a firm step about 10 cm high, one hand on a fixed rail.",
+      "text": "क़रीब 10 सेंटीमीटर ऊँची, मज़बूत सीढ़ी के सामने आएँ और मुँह उसी की ओर रखें। एक हाथ से पक्की रेलिंग पकड़ें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put one whole foot on the step.": {
+      "en": "Put one whole foot on the step.",
+      "text": "एक पैर का पूरा तलवा सीढ़ी पर रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Push up through that foot, not pulling on the rail, and bring the other foot up beside it.": {
+      "en": "Push up through that foot, not pulling on the rail, and bring the other foot up beside it.",
+      "text": "उसी पैर पर ज़ोर देकर ऊपर चढ़ें, रेलिंग को न खींचें। दूसरा पैर भी ऊपर लाकर उसके पास रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Step slowly back down: the foot that came up last goes down first.": {
+      "en": "Step slowly back down: the foot that came up last goes down first.",
+      "text": "धीरे-धीरे पीछे की ओर उतरें। जो पैर बाद में ऊपर आया था, उसे पहले नीचे रखें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Belly breathing": {
+      "en": "Belly breathing",
+      "text": "पेट से साँस लेना",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with both knees bent, one hand on the belly and one on the chest, breathes in gently so that the belly rises, then breathes out slowly.": {
+      "en": "A person lying on a bed with both knees bent, one hand on the belly and one on the chest, breathes in gently so that the belly rises, then breathes out slowly.",
+      "text": "बिस्तर पर दोनों घुटने मोड़कर लेटना, एक हाथ पेट पर और एक छाती पर रखना, आराम से साँस लेना ताकि पेट ऊपर उठे, फिर धीरे-धीरे साँस छोड़ना।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, knees bent, feet flat. If lying makes you breathless, do it sitting.": {
+      "en": "Lie on your back, knees bent, feet flat. If lying makes you breathless, do it sitting.",
+      "text": "पीठ के बल लेटें, दोनों घुटने मोड़ें और तलवे बिस्तर पर टिकाएँ। लेटने से साँस फूले तो बैठकर करें।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put one hand on your belly and the other on your chest.": {
+      "en": "Put one hand on your belly and the other on your chest.",
+      "text": "एक हाथ पेट पर रखें और दूसरा छाती पर।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe in gently through your nose. The belly rises, the chest hardly moves.": {
+      "en": "Breathe in gently through your nose. The belly rises, the chest hardly moves.",
+      "text": "नाक से आराम से साँस लें। पेट ऊपर उठे, छाती बहुत कम हिले।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe out slowly through your mouth, lips nearly closed. The belly sinks.": {
+      "en": "Breathe out slowly through your mouth, lips nearly closed. The belly sinks.",
+      "text": "होंठ थोड़े-से खुले रखकर मुँह से धीरे-धीरे साँस छोड़ें। पेट नीचे जाएगा।",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.If you feel dizzy, stop and breathe as usual.": {
+      "en": "If you feel dizzy, stop and breathe as usual.",
+      "text": "चक्कर आए तो कसरत रोक दें और हमेशा की तरह साँस लें।",
+      "blind": "2026-12-26"
     }
   },
   "kn": {
@@ -2517,6 +2757,11 @@
       "text": "ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು",
       "blind": "2026-12-26"
     },
+    "library.breathing": {
+      "en": "Breathing",
+      "text": "ಉಸಿರಾಟದ ವ್ಯಾಯಾಮ",
+      "blind": "2026-12-26"
+    },
     "files.copy": {
       "en": "Saved copy",
       "text": "ಸೇವ್ ಮಾಡಿದ ಕಾಪಿ",
@@ -3122,6 +3367,11 @@
       "text": "ಹಿಮ್ಮಡಿಯನ್ನು ನಿಧಾನವಾಗಿ ವಾಪಸ್ ಜಾರಿಸಿ, ಕಾಲನ್ನು ಆಗುವಷ್ಟು ನೇರ ಮಾಡಿ.",
       "blind": "2026-12-23"
     },
+    "exercise.step.Take the cloth away before you stand up.": {
+      "en": "Take the cloth away before you stand up.",
+      "text": "ಎದ್ದು ನಿಲ್ಲುವ ಮೊದಲು, ಪಾದದ ಕೆಳಗಿನ ಬಟ್ಟೆಯನ್ನು ತೆಗೆದು ಪಕ್ಕಕ್ಕೆ ಇಡಿ.",
+      "blind": "2026-12-24"
+    },
     "exercise.name.Straight leg raise": {
       "en": "Straight leg raise",
       "text": "ಕಾಲು ಮಡಚದೆ ಎತ್ತುವುದು",
@@ -3175,11 +3425,6 @@
     "exercise.step.Keep the back of the knee on the roll.": {
       "en": "Keep the back of the knee on the roll.",
       "text": "ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗ ಟವೆಲ್ ಸುರುಳಿಯ ಮೇಲೆಯೇ ಇರಲಿ.",
-      "blind": "2026-12-23"
-    },
-    "exercise.step.Hold for 5.": {
-      "en": "Hold for 5.",
-      "text": "5 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.",
       "blind": "2026-12-23"
     },
     "exercise.step.Lower slowly.": {
@@ -3237,11 +3482,6 @@
       "text": "ಮೇಲಿನ ಕಾಲನ್ನು ಎತ್ತಿ, ತುಂಬಾ ಎತ್ತರಕ್ಕೆ ಬೇಡ.",
       "blind": "2026-12-23"
     },
-    "exercise.step.Lower it slowly.": {
-      "en": "Lower it slowly.",
-      "text": "ಕಾಲನ್ನು ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.",
-      "blind": "2026-12-23"
-    },
     "exercise.name.Sitting knee straightening": {
       "en": "Sitting knee straightening",
       "text": "ಕುಳಿತು ಮೊಣಕಾಲು ನೇರ ಮಾಡುವುದು",
@@ -3255,11 +3495,6 @@
     "exercise.step.Sit tall on a firm chair, feet on the floor.": {
       "en": "Sit tall on a firm chair, feet on the floor.",
       "text": "ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿಯಲ್ಲಿ ಬೆನ್ನು ನೇರ ಮಾಡಿ ಕುಳಿತುಕೊಳ್ಳಿ, ಪಾದಗಳು ನೆಲದ ಮೇಲಿರಲಿ.",
-      "blind": "2026-12-23"
-    },
-    "exercise.step.Pull the toes up.": {
-      "en": "Pull the toes up.",
-      "text": "ಕಾಲ್ಬೆರಳುಗಳು ಮೇಲಕ್ಕೆ ಬರುವಂತೆ ಪಾದವನ್ನು ಬಗ್ಗಿಸಿ.",
       "blind": "2026-12-23"
     },
     "exercise.step.Straighten the knee slowly, as far as it goes.": {
@@ -3380,11 +3615,6 @@
     "exercise.step.Slide it slowly forward again.": {
       "en": "Slide it slowly forward again.",
       "text": "ಆ ಪಾದವನ್ನು ನಿಧಾನವಾಗಿ ಮತ್ತೆ ಮುಂದಕ್ಕೆ ಜಾರಿಸಿ.",
-      "blind": "2026-12-24"
-    },
-    "exercise.step.Take the cloth away before you stand up.": {
-      "en": "Take the cloth away before you stand up.",
-      "text": "ಎದ್ದು ನಿಲ್ಲುವ ಮೊದಲು, ಪಾದದ ಕೆಳಗಿನ ಬಟ್ಟೆಯನ್ನು ತೆಗೆದು ಪಕ್ಕಕ್ಕೆ ಇಡಿ.",
       "blind": "2026-12-24"
     },
     "exercise.name.Back-of-thigh stretch, sitting": {
@@ -3561,6 +3791,256 @@
       "en": "Stop and rest when you need to.",
       "text": "ಬೇಕೆನಿಸಿದಾಗ ನಿಂತು, ದಣಿವಾರಿಸಿಕೊಳ್ಳಿ.",
       "blind": "2026-12-24"
+    },
+    "exercise.name.Heel on a roll, press the knee down": {
+      "en": "Heel on a roll, press the knee down",
+      "text": "ಟವೆಲ್ ಸುರುಳಿಯ ಮೇಲೆ ಹಿಮ್ಮಡಿ ಇಟ್ಟು ಮೊಣಕಾಲನ್ನು ಕೆಳಕ್ಕೆ ಒತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with one heel on a rolled towel and nothing under the knee tightens the thigh, pressing the back of the knee down, holds, then lets go.": {
+      "en": "A person lying on a bed with one heel on a rolled towel and nothing under the knee tightens the thigh, pressing the back of the knee down, holds, then lets go.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಮಲಗಿರುವ ಒಬ್ಬರು ಒಂದು ಹಿಮ್ಮಡಿಯನ್ನು ಟವೆಲ್ ಸುರುಳಿಯ ಮೇಲೆ ಇಟ್ಟಿದ್ದಾರೆ, ಮೊಣಕಾಲಿನ ಕೆಳಗೆ ಏನೂ ಇಲ್ಲ. ತೊಡೆಯನ್ನು ಬಿಗಿ ಮಾಡಿ, ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗವನ್ನು ಕೆಳಕ್ಕೆ ಒತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಸಡಿಲ ಬಿಡುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, a firm roll under one heel and nothing under the knee.": {
+      "en": "Lie on your back, a firm roll under one heel and nothing under the knee.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ. ಒಂದು ಹಿಮ್ಮಡಿಯ ಕೆಳಗೆ ಗಟ್ಟಿಯಾಗಿ ಸುತ್ತಿದ ಟವೆಲ್ ಸುರುಳಿ ಇಡಿ. ಮೊಣಕಾಲಿನ ಕೆಳಗೆ ಏನೂ ಇಡಬೇಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Buttock squeeze": {
+      "en": "Buttock squeeze",
+      "text": "ಪೃಷ್ಠ ಬಿಗಿ ಮಾಡುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed, legs straight, tightens both buttocks together, holds, then lets go.": {
+      "en": "A person lying on a bed, legs straight, tightens both buttocks together, holds, then lets go.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಕಾಲುಗಳನ್ನು ನೇರವಾಗಿ ಚಾಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಪೃಷ್ಠದ ಎರಡೂ ಬದಿಗಳನ್ನು ಒಟ್ಟಿಗೆ ಬಿಗಿ ಮಾಡುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಸಡಿಲ ಬಿಡುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.A firm squeeze is enough, not as hard as you can.": {
+      "en": "A firm squeeze is enough, not as hard as you can.",
+      "text": "ಚೆನ್ನಾಗಿ ಬಿಗಿಯಾದರೆ ಸಾಕು, ಪೂರ್ತಿ ಬಲ ಹಾಕಬೇಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Heel press": {
+      "en": "Heel press",
+      "text": "ಹಿಮ್ಮಡಿಯನ್ನು ಹಾಸಿಗೆಗೆ ಒತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with one knee a little bent presses the heel of that leg down into the bed without moving the leg, holds, then lets go.": {
+      "en": "A person lying on a bed with one knee a little bent presses the heel of that leg down into the bed without moving the leg, holds, then lets go.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಒಂದು ಮೊಣಕಾಲನ್ನು ಸ್ವಲ್ಪ ಮಡಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು, ಕಾಲನ್ನು ಅಲುಗಿಸದೆ ಆ ಕಾಲಿನ ಹಿಮ್ಮಡಿಯನ್ನು ಕೆಳಗೆ ಹಾಸಿಗೆಗೆ ಒತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಸಡಿಲ ಬಿಡುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, one knee a little bent, the heel of that leg on the bed.": {
+      "en": "Lie on your back, one knee a little bent, the heel of that leg on the bed.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ. ಒಂದು ಮೊಣಕಾಲನ್ನು ಸ್ವಲ್ಪ ಮಡಚಿ, ಆ ಕಾಲಿನ ಹಿಮ್ಮಡಿ ಹಾಸಿಗೆಯ ಮೇಲಿರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Press the heel down into the bed until the back of the thigh tightens. The leg does not move.": {
+      "en": "Press the heel down into the bed until the back of the thigh tightens. The leg does not move.",
+      "text": "ತೊಡೆಯ ಹಿಂಭಾಗ ಬಿಗಿಯಾಗುವವರೆಗೆ ಹಿಮ್ಮಡಿಯನ್ನು ಕೆಳಗೆ ಹಾಸಿಗೆಗೆ ಒತ್ತಿ. ಕಾಲು ಅಲುಗಾಡಬಾರದು.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Lying leg slide": {
+      "en": "Lying leg slide",
+      "text": "ಮಲಗಿ ಕಾಲನ್ನು ಪಕ್ಕಕ್ಕೆ ಜಾರಿಸುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed slides one straight leg out to the side on a cloth, then slides it slowly back to the middle.": {
+      "en": "A person lying on a bed slides one straight leg out to the side on a cloth, then slides it slowly back to the middle.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಮಲಗಿರುವ ಒಬ್ಬರು ಮೊಣಕಾಲು ಮಡಚದೆ ಒಂದು ಕಾಲನ್ನು ಬಟ್ಟೆಯ ಮೇಲೆ ಪಕ್ಕಕ್ಕೆ ಜಾರಿಸಿ, ನಂತರ ನಿಧಾನವಾಗಿ ಮಧ್ಯಕ್ಕೆ ವಾಪಸ್ ತರುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Keep the leg straight, toes pointing to the ceiling.": {
+      "en": "Keep the leg straight, toes pointing to the ceiling.",
+      "text": "ಮೊಣಕಾಲು ಮಡಚಬೇಡಿ, ಕಾಲ್ಬೆರಳುಗಳು ಮೇಲಕ್ಕೆ ಚಾವಣಿಯ ಕಡೆಗೆ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Slide the leg out to the side, as far as is comfortable, the heel staying on the bed.": {
+      "en": "Slide the leg out to the side, as far as is comfortable, the heel staying on the bed.",
+      "text": "ಕಾಲನ್ನು ಪಕ್ಕಕ್ಕೆ ಜಾರಿಸಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ. ಹಿಮ್ಮಡಿ ಹಾಸಿಗೆಯ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Slide it slowly back to the middle.": {
+      "en": "Slide it slowly back to the middle.",
+      "text": "ಕಾಲನ್ನು ನಿಧಾನವಾಗಿ ಮಧ್ಯಕ್ಕೆ ವಾಪಸ್ ಜಾರಿಸಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Arm push-up in a chair": {
+      "en": "Arm push-up in a chair",
+      "text": "ಕುರ್ಚಿಯಲ್ಲಿ ಕೈ ಊರಿ ದೇಹ ಎತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person sitting in a chair with arm rests presses down with both hands, lifts the bottom a little off the seat, holds a moment, then lowers slowly.": {
+      "en": "A person sitting in a chair with arm rests presses down with both hands, lifts the bottom a little off the seat, holds a moment, then lowers slowly.",
+      "text": "ಕೈ ಇಡಲು ಹಿಡಿಕೆ ಇರುವ ಕುರ್ಚಿಯಲ್ಲಿ ಕುಳಿತಿರುವ ಒಬ್ಬರು ಎರಡೂ ಕೈಗಳಿಂದ ಹಿಡಿಕೆಗಳನ್ನು ಕೆಳಕ್ಕೆ ಒತ್ತಿ, ದೇಹವನ್ನು ಸೀಟಿನಿಂದ ಸ್ವಲ್ಪ ಮೇಲಕ್ಕೆ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Use a firm chair with arm rests, its back against a wall.": {
+      "en": "Use a firm chair with arm rests, its back against a wall.",
+      "text": "ಕೈ ಇಡಲು ಹಿಡಿಕೆ ಇರುವ ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿ ಬಳಸಿ, ಕುರ್ಚಿಯ ಹಿಂಬದಿ ಗೋಡೆಗೆ ತಾಗಿರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put your hands on the arm rests, feet flat on the floor.": {
+      "en": "Put your hands on the arm rests, feet flat on the floor.",
+      "text": "ಎರಡೂ ಕೈಗಳನ್ನು ಹಿಡಿಕೆಗಳ ಮೇಲೆ ಇಡಿ, ಪಾದಗಳನ್ನು ನೆಲದ ಮೇಲೆ ಪೂರ್ತಿ ಊರಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe out and press down with your hands, until your bottom is a little off the seat.": {
+      "en": "Breathe out and press down with your hands, until your bottom is a little off the seat.",
+      "text": "ಉಸಿರು ಬಿಡುತ್ತಾ, ಕೈಗಳಿಂದ ಹಿಡಿಕೆಗಳನ್ನು ಕೆಳಕ್ಕೆ ಒತ್ತಿ, ದೇಹವನ್ನು ಸೀಟಿನಿಂದ ಸ್ವಲ್ಪ ಮೇಲಕ್ಕೆ ಎತ್ತಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Hold for 2. Push more with your arms than with your legs.": {
+      "en": "Hold for 2. Push more with your arms than with your legs.",
+      "text": "2 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ. ಕಾಲುಗಳಿಗಿಂತ ಕೈಗಳಿಂದ ಹೆಚ್ಚು ಬಲ ಹಾಕಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Sit back down slowly.": {
+      "en": "Sit back down slowly.",
+      "text": "ನಿಧಾನವಾಗಿ ಮತ್ತೆ ಕುಳಿತುಕೊಳ್ಳಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Small knee bend, holding on": {
+      "en": "Small knee bend, holding on",
+      "text": "ಆಸರೆ ಹಿಡಿದು ಮೊಣಕಾಲು ಸ್ವಲ್ಪ ಮಡಚುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter moves the hips back and bends both knees a little, holds, then stands up tall.": {
+      "en": "A person standing with both hands on a kitchen counter moves the hips back and bends both knees a little, holds, then stands up tall.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ಸೊಂಟವನ್ನು ಹಿಂದಕ್ಕೆ ಸರಿಸಿ, ಎರಡೂ ಮೊಣಕಾಲುಗಳನ್ನು ಸ್ವಲ್ಪ ಮಡಚುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನೇರವಾಗಿ ನಿಲ್ಲುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Move your hips back as if to sit, and bend both knees a little, heels down.": {
+      "en": "Move your hips back as if to sit, and bend both knees a little, heels down.",
+      "text": "ಕುಳಿತುಕೊಳ್ಳಲು ಹೊರಟಂತೆ ಸೊಂಟವನ್ನು ಹಿಂದಕ್ಕೆ ಸರಿಸಿ, ಎರಡೂ ಮೊಣಕಾಲುಗಳನ್ನು ಸ್ವಲ್ಪ ಮಡಚಿ. ಹಿಮ್ಮಡಿಗಳು ನೆಲದ ಮೇಲೆಯೇ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Keep your knees pointing the same way as your toes.": {
+      "en": "Keep your knees pointing the same way as your toes.",
+      "text": "ಕಾಲ್ಬೆರಳುಗಳು ಇರುವ ದಿಕ್ಕಿಗೇ ಮೊಣಕಾಲುಗಳೂ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Hold for 3, then stand tall again.": {
+      "en": "Hold for 3, then stand tall again.",
+      "text": "3 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ, ನಂತರ ಮತ್ತೆ ನೇರವಾಗಿ ನಿಲ್ಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Side leg lift, standing": {
+      "en": "Side leg lift, standing",
+      "text": "ನಿಂತು ಕಾಲನ್ನು ಪಕ್ಕಕ್ಕೆ ಎತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other out to the side, straight, holds, then lowers it slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other out to the side, straight, holds, then lowers it slowly.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ದೇಹದ ಭಾರವನ್ನು ಒಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ, ಇನ್ನೊಂದು ಕಾಲನ್ನು ಮೊಣಕಾಲು ಮಡಚದೆ ಪಕ್ಕಕ್ಕೆ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put your weight on one leg and stand tall.": {
+      "en": "Put your weight on one leg and stand tall.",
+      "text": "ದೇಹದ ಭಾರವನ್ನು ಒಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ, ನೇರವಾಗಿ ನಿಲ್ಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lift the other leg out to the side, straight, toes forward, not very high.": {
+      "en": "Lift the other leg out to the side, straight, toes forward, not very high.",
+      "text": "ಇನ್ನೊಂದು ಕಾಲನ್ನು ಮೊಣಕಾಲು ಮಡಚದೆ ಪಕ್ಕಕ್ಕೆ ಎತ್ತಿ, ತುಂಬಾ ಮೇಲಕ್ಕೆ ಬೇಡ. ಕಾಲ್ಬೆರಳುಗಳು ಮುಂದಕ್ಕೆ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Leg back, standing": {
+      "en": "Leg back, standing",
+      "text": "ನಿಂತು ಕಾಲನ್ನು ಹಿಂದಕ್ಕೆ ಎತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other back a little, the knee straight, holds, then lowers it slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, lifts the other back a little, the knee straight, holds, then lowers it slowly.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ದೇಹದ ಭಾರವನ್ನು ಒಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ, ಇನ್ನೊಂದು ಕಾಲನ್ನು ಮೊಣಕಾಲು ಮಡಚದೆ ಸ್ವಲ್ಪ ಹಿಂದಕ್ಕೆ ಎತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lift the other leg back a little, the knee straight, without leaning forward.": {
+      "en": "Lift the other leg back a little, the knee straight, without leaning forward.",
+      "text": "ಇನ್ನೊಂದು ಕಾಲನ್ನು ಮೊಣಕಾಲು ಮಡಚದೆ ಸ್ವಲ್ಪ ಹಿಂದಕ್ಕೆ ಎತ್ತಿ. ದೇಹ ಮುಂದಕ್ಕೆ ಬಾಗಬಾರದು.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Heel lift behind, standing": {
+      "en": "Heel lift behind, standing",
+      "text": "ನಿಂತು ಹಿಮ್ಮಡಿಯನ್ನು ಹಿಂದಕ್ಕೆ ಎತ್ತುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person standing with both hands on a kitchen counter puts the weight on one leg, bends the other knee so that the heel comes up behind, holds, then lowers the foot slowly.": {
+      "en": "A person standing with both hands on a kitchen counter puts the weight on one leg, bends the other knee so that the heel comes up behind, holds, then lowers the foot slowly.",
+      "text": "ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ದೇಹದ ಭಾರವನ್ನು ಒಂದು ಕಾಲಿನ ಮೇಲೆ ಹಾಕಿ, ಇನ್ನೊಂದು ಮೊಣಕಾಲು ಮಡಚಿ ಹಿಮ್ಮಡಿಯನ್ನು ಹಿಂದಕ್ಕೆ ಮೇಲೆತ್ತುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ಪಾದವನ್ನು ನಿಧಾನವಾಗಿ ಇಳಿಸುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Bend the other knee and lift the heel up behind you, as far as is comfortable, the knees side by side.": {
+      "en": "Bend the other knee and lift the heel up behind you, as far as is comfortable, the knees side by side.",
+      "text": "ಇನ್ನೊಂದು ಮೊಣಕಾಲು ಮಡಚಿ, ಹಿಮ್ಮಡಿಯನ್ನು ಹಿಂದಕ್ಕೆ ಮೇಲೆತ್ತಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ. ಎರಡೂ ಮೊಣಕಾಲುಗಳು ಅಕ್ಕಪಕ್ಕ ಇರಲಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Low step-up": {
+      "en": "Low step-up",
+      "text": "ಕಡಿಮೆ ಎತ್ತರದ ಒಂದು ಮೆಟ್ಟಿಲು ಹತ್ತಿ ಇಳಿಯುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person beside a rail puts one whole foot on a low step, stands up on it, brings the other foot up, then steps slowly back down with that other foot first.": {
+      "en": "A person beside a rail puts one whole foot on a low step, stands up on it, brings the other foot up, then steps slowly back down with that other foot first.",
+      "text": "ರೇಲಿಂಗ್ ಹಿಡಿದಿರುವ ಒಬ್ಬರು ಒಂದು ಪಾದವನ್ನು ಕಡಿಮೆ ಎತ್ತರದ ಮೆಟ್ಟಿಲಿನ ಮೇಲೆ ಪೂರ್ತಿ ಇಟ್ಟು ಹತ್ತಿ, ಇನ್ನೊಂದು ಪಾದವನ್ನೂ ಮೇಲಕ್ಕೆ ತರುತ್ತಾರೆ. ನಂತರ ಆ ಎರಡನೇ ಪಾದವನ್ನು ಮೊದಲು ಕೆಳಗಿಟ್ಟು, ನಿಧಾನವಾಗಿ ಹಿಂದಕ್ಕೆ ಇಳಿಯುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Stand facing a firm step about 10 cm high, one hand on a fixed rail.": {
+      "en": "Stand facing a firm step about 10 cm high, one hand on a fixed rail.",
+      "text": "ಸುಮಾರು 10 ಸೆಂಟಿಮೀಟರ್ ಎತ್ತರದ ಗಟ್ಟಿಯಾದ ಮೆಟ್ಟಿಲಿನ ಎದುರು ನಿಲ್ಲಿ. ಒಂದು ಕೈಯಿಂದ ಅಲುಗಾಡದ ರೇಲಿಂಗ್ ಹಿಡಿದುಕೊಳ್ಳಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put one whole foot on the step.": {
+      "en": "Put one whole foot on the step.",
+      "text": "ಒಂದು ಪಾದವನ್ನು ಮೆಟ್ಟಿಲಿನ ಮೇಲೆ ಪೂರ್ತಿ ಇಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Push up through that foot, not pulling on the rail, and bring the other foot up beside it.": {
+      "en": "Push up through that foot, not pulling on the rail, and bring the other foot up beside it.",
+      "text": "ರೇಲಿಂಗ್ ಎಳೆಯದೆ, ಆ ಪಾದದ ಮೇಲೆ ಬಲ ಹಾಕಿ ಮೇಲೆ ಹತ್ತಿ. ಇನ್ನೊಂದು ಪಾದವನ್ನೂ ಮೇಲೆ ತಂದು ಅದರ ಪಕ್ಕದಲ್ಲಿ ಇಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Step slowly back down: the foot that came up last goes down first.": {
+      "en": "Step slowly back down: the foot that came up last goes down first.",
+      "text": "ನಿಧಾನವಾಗಿ ಹಿಂದಕ್ಕೆ ಇಳಿಯಿರಿ. ಮೇಲೆ ಬಂದ ಎರಡನೇ ಪಾದವನ್ನು ಮೊದಲು ಕೆಳಗಿಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.name.Belly breathing": {
+      "en": "Belly breathing",
+      "text": "ಹೊಟ್ಟೆಯಿಂದ ಉಸಿರಾಡುವುದು",
+      "blind": "2026-12-26"
+    },
+    "exercise.description.A person lying on a bed with both knees bent, one hand on the belly and one on the chest, breathes in gently so that the belly rises, then breathes out slowly.": {
+      "en": "A person lying on a bed with both knees bent, one hand on the belly and one on the chest, breathes in gently so that the belly rises, then breathes out slowly.",
+      "text": "ಹಾಸಿಗೆಯ ಮೇಲೆ ಎರಡೂ ಮೊಣಕಾಲು ಮಡಚಿ ಮಲಗಿರುವ ಒಬ್ಬರು ಒಂದು ಕೈಯನ್ನು ಹೊಟ್ಟೆಯ ಮೇಲೆ, ಇನ್ನೊಂದನ್ನು ಎದೆಯ ಮೇಲೆ ಇಟ್ಟಿದ್ದಾರೆ. ಹೊಟ್ಟೆ ಮೇಲೇರುವಂತೆ ಮೆಲ್ಲಗೆ ಉಸಿರು ತೆಗೆದುಕೊಂಡು, ನಂತರ ನಿಧಾನವಾಗಿ ಉಸಿರು ಬಿಡುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Lie on your back, knees bent, feet flat. If lying makes you breathless, do it sitting.": {
+      "en": "Lie on your back, knees bent, feet flat. If lying makes you breathless, do it sitting.",
+      "text": "ಅಂಗಾತ ಮಲಗಿ. ಎರಡೂ ಮೊಣಕಾಲು ಮಡಚಿ, ಪಾದಗಳನ್ನು ಹಾಸಿಗೆಯ ಮೇಲೆ ಪೂರ್ತಿ ಊರಿ. ಮಲಗಿದಾಗ ಉಸಿರಾಡಲು ಕಷ್ಟವಾದರೆ, ಕುಳಿತು ಮಾಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Put one hand on your belly and the other on your chest.": {
+      "en": "Put one hand on your belly and the other on your chest.",
+      "text": "ಒಂದು ಕೈಯನ್ನು ಹೊಟ್ಟೆಯ ಮೇಲೆ, ಇನ್ನೊಂದನ್ನು ಎದೆಯ ಮೇಲೆ ಇಡಿ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe in gently through your nose. The belly rises, the chest hardly moves.": {
+      "en": "Breathe in gently through your nose. The belly rises, the chest hardly moves.",
+      "text": "ಮೂಗಿನಿಂದ ಮೆಲ್ಲಗೆ ಉಸಿರು ತೆಗೆದುಕೊಳ್ಳಿ. ಹೊಟ್ಟೆ ಮೇಲೇರುತ್ತದೆ, ಎದೆ ಹೆಚ್ಚು ಅಲುಗಾಡುವುದಿಲ್ಲ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.Breathe out slowly through your mouth, lips nearly closed. The belly sinks.": {
+      "en": "Breathe out slowly through your mouth, lips nearly closed. The belly sinks.",
+      "text": "ತುಟಿಗಳನ್ನು ಸ್ವಲ್ಪವೇ ತೆರೆದು, ಬಾಯಿಯಿಂದ ನಿಧಾನವಾಗಿ ಉಸಿರು ಬಿಡಿ. ಹೊಟ್ಟೆ ಕೆಳಗಿಳಿಯುತ್ತದೆ.",
+      "blind": "2026-12-26"
+    },
+    "exercise.step.If you feel dizzy, stop and breathe as usual.": {
+      "en": "If you feel dizzy, stop and breathe as usual.",
+      "text": "ತಲೆ ಸುತ್ತಿದರೆ ನಿಲ್ಲಿಸಿ, ಎಂದಿನಂತೆ ಉಸಿರಾಡಿ.",
+      "blind": "2026-12-26"
     }
   }
 }

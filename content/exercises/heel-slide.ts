@@ -16,6 +16,7 @@ export const HEEL_SLIDE: Exercise = {
     { en: 'Slide the heel towards you, as far as is comfortable.', hi: 'एड़ी को अपनी ओर सरकाएँ, जितना आराम से हो सके।', kn: 'ಹಿಮ್ಮಡಿಯನ್ನು ನಿಮ್ಮ ಕಡೆಗೆ ಜಾರಿಸಿ, ಕಷ್ಟವಾಗದಷ್ಟು ಮಾತ್ರ.' },
     { en: 'Hold for 3.', hi: 'ऐसे ही रुककर 3 तक गिनें।', kn: '3 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.' },
     { en: 'Slide it slowly back, as straight as it goes.', hi: 'एड़ी को धीरे-धीरे वापस सरकाएँ, जहाँ तक पैर सीधा हो सके।', kn: 'ಹಿಮ್ಮಡಿಯನ್ನು ನಿಧಾನವಾಗಿ ವಾಪಸ್ ಜಾರಿಸಿ, ಕಾಲನ್ನು ಆಗುವಷ್ಟು ನೇರ ಮಾಡಿ.' },
+    { en: 'Take the cloth away before you stand up.', hi: 'खड़े होने से पहले कपड़ा हटा दें।', kn: 'ಎದ್ದು ನಿಲ್ಲುವ ಮೊದಲು, ಪಾದದ ಕೆಳಗಿನ ಬಟ್ಟೆಯನ್ನು ತೆಗೆದು ಪಕ್ಕಕ್ಕೆ ಇಡಿ.' },
   ],
   kind: 'mobility',
   collections: ['physio'],

@@ -189,6 +189,7 @@ export const en = {
   'library.balance': 'Balance',
   'library.cardio': 'Aerobic exercise',
   'library.stretch': 'Stretching',
+  'library.breathing': 'Breathing',
 
   // The files that leave the phone (SECURITY §4): the study's, and for the family a saved copy and bringing one back (PLAN §14).
   'files.copy': 'Saved copy',

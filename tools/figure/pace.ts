@@ -75,26 +75,28 @@ function middleOfWeight({ trunk, legs, arms, body }: Frame): Vec {
   return parts.map(([share, from, to, along]) => scale(mixVec(from, to, along), share / whole)).reduce(add, NONE);
 }
 
-/** Someone who rises from a seat has their weight over their feet from the moment the hips lift. */
-export function balanceFaults({ plan, movement: { keys }, person: { body } }: Stage): Faults {
+/** Someone who rises from a seat has their weight over their feet from the moment the hips lift; or, lifted by arms that never let go, between the hands and the feet. */
+export function balanceFaults({ plan, movement: { keys, bears }, person: { body } }: Stage): Faults {
   if (keys.every(({ seated = 1 }) => seated > 0)) return [];
   const frames = Array.from({ length: Math.ceil(plan.timeline.seconds / 0.05) }, (_, index) => settledAt(plan, index * 0.05).frame);
   const seat = frames[0]?.trunk.at.pelvis[1] ?? 0;
+  const lifted = bears.some(({ on, part, lifted: off = [] }) => on === 'arm rests' && part.endsWith('hand.heel') && off.length === 0);
   return frames.flatMap((frame, index) => {
     if (frame.trunk.at.pelvis[1] < seat + 3) return [];
     const heel = frame.legs.left.at.ankle[2] - body.foot * 0.2;
-    const ahead = middleOfWeight(frame)[2] - heel;
-    return ahead > LIMITS.balance && ahead < body.foot - LIMITS.balance ? [] : [`the weight is ${cm(ahead)} ahead of the heel, ${inSeconds(index * 0.05)}`];
+    const back = lifted ? Math.min(heel, frame.arms.left.at.wrist[2]) : heel;
+    const weight = middleOfWeight(frame)[2];
+    return weight > back + LIMITS.balance && weight < heel + body.foot - LIMITS.balance ? [] : [`the weight is ${cm(weight - heel)} ahead of the heel, ${inSeconds(index * 0.05)}`];
   });
 }
 
 /** The movement as the app plays it, between the moments written down, keeps to the one that was settled. */
-export function playedFaults(stage: Stage, { track, rate }: Showing, count: number): Faults {
+export function playedFaults(stage: Stage, { track, rate, breath }: Showing, count: number): Faults {
   const { person } = stage;
   const read = readTrack(track);
   const points = bodyPoints(person).filter((_, index) => index % 41 === 0);
   return moments(stage, count).flatMap((seconds) => {
-    const { frame, small } = momentAt(read, rate, person.body, seconds);
+    const { frame, small } = momentAt(read, rate, person.body, seconds, breath);
     const [played, settled] = [posePerson(person, frame, small), posedAt(stage, seconds)];
     const apart = Math.max(...points.map(({ of, index }) => length(subtract(played.point(of, index), settled.point(of, index)))));
     return apart > LIMITS.played ? [`played, the body is ${cm(apart)} from where it should be, ${inSeconds(seconds)}`] : [];

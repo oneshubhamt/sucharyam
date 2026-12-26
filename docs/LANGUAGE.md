@@ -94,6 +94,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 **The run for the pain question and scale (26 Dec 2026):** three lines in each language, by the small review: two writers, a reader-back, and a judge who was also the critic. Each judge caught all three planted faults ("slight" for moderate, "more than before" for the worst, "how often" or "how long" for how much). The Hindi stayed as drafted. In Kannada our question had an ending set apart from its digit, which is a spelling fault, and our end of the scale did not say "possible"; both were replaced by a reviewer's line. If a voice ever reads the question, it must say ಸೊನ್ನೆಯಿಂದ for 0ಯಿಂದ.
 
+**The run for the last eleven exercises of set A (26 Dec 2026):** 52 lines in Hindi and 51 in Kannada. Here each reviewer took both languages, one after the other. The reader and the critic found real faults in our drafts: in Hindi "without being pulled by the railing", a heel lifted "from behind", "sit down" for "do it sitting"; in Kannada two names that read as massaging the knee and the heel by hand, and "a little tight is enough" for a firm squeeze. Six English lines were unclear and were put right. Both judges caught all seven planted faults in each language, five of them subtle. They chose the same version for 19 of 27 Hindi pairs and 18 of 21 Kannada ones; the session settled the rest. The last reader understood every line as meant and found four small faults: three repaired as proposed, the fourth is below.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
@@ -114,6 +116,9 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `day.pain.ask` | 0 से 10 के बीच बताएँ, आज आपको कितना दर्द है? | आज आपको कितना दर्द है, 0 से 10 के बीच? (the judge found both equally good) |
 | `library.stretch` | स्ट्रेचिंग | खिंचाव, as in the names of the two stretches; alone, could it be heard as a strain? |
 | `library.cardio` | साँस और दिल की कसरत; ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ | Could it be heard as exercise for heart patients? |
+| the buttocks | ಪೃಷ್ಠ | A word from newspapers; the everyday ones are coarse. What would a physiotherapist in Udupi say? |
+| the buttocks and the hips | कूल्हे for both | Is it plain in "Buttock squeeze" that the seat is meant? |
+| a dizzy spell | चक्कर आए तो कसरत रोक दें | चक्कर आए तो रुक जाएँ |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
 ## Exercises (from package S.2c)

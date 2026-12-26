@@ -16,7 +16,7 @@ export const SIDE_LEG_LIFT: Exercise = {
     { en: 'Keep the top leg straight, toes pointing forwards.', hi: 'ऊपर वाला पैर सीधा रखें, पंजा सामने की ओर।', kn: 'ಮೇಲಿನ ಕಾಲು ನೇರವಾಗಿರಲಿ, ಕಾಲ್ಬೆರಳುಗಳು ಮುಂದಕ್ಕೆ ತಿರುಗಿರಲಿ.' },
     { en: 'Lift it, not very high.', hi: 'ऊपर वाला पैर उठाएँ, बहुत ऊँचा नहीं।', kn: 'ಮೇಲಿನ ಕಾಲನ್ನು ಎತ್ತಿ, ತುಂಬಾ ಎತ್ತರಕ್ಕೆ ಬೇಡ.' },
     { en: 'Hold for 3.', hi: 'ऐसे ही रुककर 3 तक गिनें।', kn: '3 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ.' },
-    { en: 'Lower it slowly.', hi: 'पैर धीरे-धीरे नीचे लाएँ।', kn: 'ಕಾಲನ್ನು ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.' },
+    { en: 'Lower slowly.', hi: 'धीरे-धीरे नीचे लाएँ।', kn: 'ನಿಧಾನವಾಗಿ ಇಳಿಸಿ.' },
   ],
   kind: 'strength',
   collections: ['physio'],

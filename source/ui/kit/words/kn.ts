@@ -179,6 +179,7 @@ export const kn: WordList = {
   'library.balance': 'ಸಮತೋಲನ',
   'library.cardio': 'ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ',
   'library.stretch': 'ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು',
+  'library.breathing': 'ಉಸಿರಾಟದ ವ್ಯಾಯಾಮ',
 
   'files.copy': 'ಸೇವ್ ಮಾಡಿದ ಕಾಪಿ',
   'files.copy.line': 'ಎಲ್ಲವನ್ನೂ ಒಂದು ಫೈಲ್‌ನಲ್ಲಿ ಇಡಿ, ಅಥವಾ ಹಿಂದಿನ ಫೈಲ್‌ನಿಂದ ವಾಪಸ್ ತನ್ನಿ.',

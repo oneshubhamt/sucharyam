@@ -1,6 +1,6 @@
 /**
  * Each muscle's lane, one of four. The drawing marks a point of the cloth with a number for each lane, not for
- * each of the 27 muscles; muscles that touch are in different lanes, so that it can tell them apart and leave a
+ * each of the 28 muscles; muscles that touch are in different lanes, so that it can tell them apart and leave a
  * line between them. The calf's two are in one, and glow as one calf. Worked out from the bodies, and held to
  * them by `tools/figure/people.test.ts`.
  */
@@ -36,4 +36,6 @@ export const LANE: Readonly<Record<MuscleId, 0 | 1 | 2 | 3>> = {
   triceps: 2,
   'forearm-flexors': 1,
   'forearm-extensors': 0,
+  // Deep inside, so no body lights it.
+  diaphragm: 3,
 };

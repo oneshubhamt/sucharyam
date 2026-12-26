@@ -142,7 +142,7 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   const shot = wide === 0 || tall === 0 ? null : shotFor(wide / tall);
   if (shot === null) return;
   const { person, showing, track, look, working, pieces, mirrored } = made;
-  const { frame, small, warmth, carried } = momentAt(track, showing.rate, person.body, seconds);
+  const { frame, small, warmth, carried } = momentAt(track, showing.rate, person.body, seconds, showing.breath);
   const sharp = Math.min(sharpest, devicePixelRatio);
   const [across, down] = [Math.round(wide * sharp), Math.round(tall * sharp)];
   const [side, other] = showing.works;

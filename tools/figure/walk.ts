@@ -27,7 +27,7 @@ export const strideOf = (body: Body, { step }: Walk): number => 2 * step * legLe
 
 /** The toes stay flat until they are bent up this far (degrees); then the foot goes on over their tips. */
 const TOES_BEND = 24;
-const toesFor = (up: number): number => clamp(-up, 0, TOES_BEND);
+export const toesFor = (up: number): number => clamp(-up, 0, TOES_BEND);
 /** Over how much of a stride a foot leaves the way of the ground, and comes back to it before it lands. */
 const LEAVES = 0.08;
 const RETURNS = 0.06;
@@ -69,7 +69,8 @@ function rollOf(skin: Skin, side: Side): readonly Vec[] {
   const flat: Vec = [0, -Math.min(...pointsAt(0).map(([, y]) => y)), 0];
   return [...reversed(roll(-1, MOST_DOWN)), flat, ...roll(1, MOST_UP)];
 }
-function rolledTo(skin: Skin, side: Side, up: number): Vec {
+/** Where the ankle is over a foot whose toes point up so many degrees, or down, from the foot's own place on the ground. */
+export function rolledTo(skin: Skin, side: Side, up: number): Vec {
   const known = rolls.get(skin) ?? new Map(SIDES.map((which) => [which, rollOf(skin, which)]));
   rolls.set(skin, known);
   const places = known.get(side) ?? [];

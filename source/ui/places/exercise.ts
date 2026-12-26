@@ -3,7 +3,7 @@
  * that comes from, for the physiotherapist who checks it. From each the next is one tap away.
  */
 
-import { exercisesByComponent } from '../../app/library.ts';
+import { exercisesByHeading } from '../../app/library.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
 import { action } from '../kit/controls.ts';
 import { el, type Child } from '../kit/dom.ts';
@@ -12,7 +12,7 @@ import { idText, PHYSIO, rangeTexts } from '../kit/words/physio.ts';
 import { exerciseShown, inWords } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
-const ALL = exercisesByComponent().flatMap(({ component, exercises }) => exercises.map((exercise) => ({ component, exercise })));
+const ALL = exercisesByHeading().flatMap(({ heading, exercises }) => exercises.map((exercise) => ({ heading, exercise })));
 
 /** Which of them is open: the first, until one is chosen. */
 let open = 0;
@@ -57,7 +57,7 @@ export const exercise: Screen = {
     const next = ALL[open + 1];
     target.append(
       el('a', { class: 'back', id: 'exercise-back', href: view.href('library') }, [icon('back'), words['library.title']]),
-      exerciseShown(view, shown.exercise, [el('p', { class: 'muted' }, [words[`library.${shown.component}`]])]),
+      exerciseShown(view, shown.exercise, [el('p', { class: 'muted' }, [words[`library.${shown.heading}`]])]),
       forThePhysio(shown.exercise),
       el('div', { class: 'reach' }, [
         next === undefined

@@ -6,7 +6,8 @@
 
 import type { LimbPatch } from '../../content/movements/movement.ts';
 import { RELAXED } from '../../source/core/motion/person.ts';
-import { about, add, axis, compose, cross, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
+import { outward } from '../../source/core/motion/skeleton.ts';
+import { LEVEL, about, add, apply, axis, compose, cross, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
 import type { Side } from '../../source/domain/figure.ts';
 import { outsideBox, type Rail } from './furniture.ts';
 import { handTurn, withArm } from './limbs.ts';
@@ -80,6 +81,36 @@ export function layHand(skin: Skin, side: Side, palm: Palm, fingers: Vec): Omit<
 export function toSpot(skin: Skin, { turn, high }: Pick<ReturnType<typeof layHand>, 'turn' | 'high'>): Vec {
   const [x, , z] = scale(axis(turn, 1), -skin.body.hand * PALM);
   return [x, HAND_SINKS - high, z];
+}
+
+/** The middle of a closed fist is this far along the hand from the wrist. */
+const FIST = 0.72;
+/** How far fingers may close (as `Small.grip`) round a bar. */
+const ROUND_A_BAR = [0.25, 1] as const;
+
+/** A hand closed round a bar so thick (its radius), turned so: how far its fingers close, and where the bar's middle is, from the wrist. */
+export function closeHand(skin: Skin, side: Side, turn: Turn, radius: number): { readonly grip: number; readonly bar: Vec } {
+  const lies = closed.get(skin) ?? new Map<string, { readonly grip: number; readonly off: number }>();
+  closed.set(skin, lies);
+  const key = `${side} ${String(radius)}`;
+  const made = lies.get(key) ?? closedRound(skin, side, radius);
+  lies.set(key, made);
+  return { grip: made.grip, bar: apply(turn, barIn(skin, side, made.off)) };
+}
+const closed = new WeakMap<Skin, Map<string, { readonly grip: number; readonly off: number }>>();
+/** The bar's middle in the hand's own directions, `off` the middle of the hand on its palm's side. */
+const barIn = ({ body }: Skin, side: Side, off: number): Vec => [-off * outward(side), -body.hand * FIST, 0];
+
+/** The palm lies on the bar, then the fingers close until they touch it. */
+function closedRound(skin: Skin, side: Side, radius: number): { readonly grip: number; readonly off: number } {
+  const apart = (points: readonly Vec[], off: number): number => {
+    const [x, y] = barIn(skin, side, off);
+    return Math.min(...points.map((point) => Math.hypot(point[0] - x, point[1] - y))) - radius;
+  };
+  const palm = handSurface(skin, side, LEVEL, 0, ['knuckles', 'palm']);
+  const off = furthest(radius + 6, 0, (value) => apart(palm, value) > -PRESSED);
+  const grip = furthest(...ROUND_A_BAR, (value) => apart(handSurface(skin, side, LEVEL, value, ['fingers']), off) > -PRESSED);
+  return { grip, off };
 }
 
 /** Where the end of an arm rest is in the hand that holds it, from the spot under the middle of its palm. */

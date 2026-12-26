@@ -1,0 +1,62 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const LOW_STEP_UP: Exercise = {
+  id: 'low-step-up',
+  version: 1,
+  name: { en: 'Low step-up', hi: 'एक नीची सीढ़ी पर चढ़ना-उतरना', kn: 'ಕಡಿಮೆ ಎತ್ತರದ ಒಂದು ಮೆಟ್ಟಿಲು ಹತ್ತಿ ಇಳಿಯುವುದು' },
+  otherNames: [{ en: 'Step-up' }, { en: 'Forward step-up' }],
+  description: { en: 'A person beside a rail puts one whole foot on a low step, stands up on it, brings the other foot up, then steps slowly back down with that other foot first.', hi: 'रेलिंग पकड़कर एक पैर का पूरा तलवा नीची सीढ़ी पर रखना, उस पर चढ़ना, दूसरा पैर भी ऊपर लाना, फिर धीरे-धीरे पीछे की ओर उतरना, वही दूसरा पैर पहले नीचे रखना।', kn: 'ರೇಲಿಂಗ್ ಹಿಡಿದಿರುವ ಒಬ್ಬರು ಒಂದು ಪಾದವನ್ನು ಕಡಿಮೆ ಎತ್ತರದ ಮೆಟ್ಟಿಲಿನ ಮೇಲೆ ಪೂರ್ತಿ ಇಟ್ಟು ಹತ್ತಿ, ಇನ್ನೊಂದು ಪಾದವನ್ನೂ ಮೇಲಕ್ಕೆ ತರುತ್ತಾರೆ. ನಂತರ ಆ ಎರಡನೇ ಪಾದವನ್ನು ಮೊದಲು ಕೆಳಗಿಟ್ಟು, ನಿಧಾನವಾಗಿ ಹಿಂದಕ್ಕೆ ಇಳಿಯುತ್ತಾರೆ.' },
+  steps: [
+    { en: 'Stand facing a firm step about 10 cm high, one hand on a fixed rail.', hi: 'क़रीब 10 सेंटीमीटर ऊँची, मज़बूत सीढ़ी के सामने आएँ और मुँह उसी की ओर रखें। एक हाथ से पक्की रेलिंग पकड़ें।', kn: 'ಸುಮಾರು 10 ಸೆಂಟಿಮೀಟರ್ ಎತ್ತರದ ಗಟ್ಟಿಯಾದ ಮೆಟ್ಟಿಲಿನ ಎದುರು ನಿಲ್ಲಿ. ಒಂದು ಕೈಯಿಂದ ಅಲುಗಾಡದ ರೇಲಿಂಗ್ ಹಿಡಿದುಕೊಳ್ಳಿ.' },
+    { en: 'Put one whole foot on the step.', hi: 'एक पैर का पूरा तलवा सीढ़ी पर रखें।', kn: 'ಒಂದು ಪಾದವನ್ನು ಮೆಟ್ಟಿಲಿನ ಮೇಲೆ ಪೂರ್ತಿ ಇಡಿ.' },
+    { en: 'Push up through that foot, not pulling on the rail, and bring the other foot up beside it.', hi: 'उसी पैर पर ज़ोर देकर ऊपर चढ़ें, रेलिंग को न खींचें। दूसरा पैर भी ऊपर लाकर उसके पास रखें।', kn: 'ರೇಲಿಂಗ್ ಎಳೆಯದೆ, ಆ ಪಾದದ ಮೇಲೆ ಬಲ ಹಾಕಿ ಮೇಲೆ ಹತ್ತಿ. ಇನ್ನೊಂದು ಪಾದವನ್ನೂ ಮೇಲೆ ತಂದು ಅದರ ಪಕ್ಕದಲ್ಲಿ ಇಡಿ.' },
+    { en: 'Step slowly back down: the foot that came up last goes down first.', hi: 'धीरे-धीरे पीछे की ओर उतरें। जो पैर बाद में ऊपर आया था, उसे पहले नीचे रखें।', kn: 'ನಿಧಾನವಾಗಿ ಹಿಂದಕ್ಕೆ ಇಳಿಯಿರಿ. ಮೇಲೆ ಬಂದ ಎರಡನೇ ಪಾದವನ್ನು ಮೊದಲು ಕೆಳಗಿಡಿ.' },
+  ],
+  kind: 'strength',
+  collections: ['physio'],
+  muscles: {
+    primary: ['rectus-femoris', 'vastus-lateralis', 'vastus-medialis', 'gluteus-maximus'],
+    secondary: ['gluteus-medius'],
+    tertiary: ['gastrocnemius', 'soleus'],
+  },
+  equipment: ['step'],
+  position: 'standing',
+  dose: 'reps',
+  precautions: ['balance', 'knee-load', 'hip-load'],
+  how: {
+    start: { en: 'Standing in front of one low step, about 10 cm high (7 to 12), that cannot slide, one hand on a fixed rail.' },
+    movement: { en: 'The working foot goes whole onto the step and pushes the body up; the other foot follows, the knee straight but not locked. The other foot goes down first, slowly, while the working leg lowers the body; the working foot comes down last.' },
+    ranges: {
+      'hip.flex': [0, 65],
+      'hip.abduct': [-10, 10],
+      'knee.flex': [0, 80],
+      'ankle.flex': [-15, 20],
+    },
+    tempo: { en: 'Slow both ways: about three seconds up and four down.' },
+    breathing: { en: 'Breathe out going up, in coming down. Never hold the breath.' },
+    mistakes: [{ en: 'Pulling up on the rail.' }, { en: 'Pushing off from the foot on the floor.' }, { en: 'Letting the knee fall inward.' }, { en: 'Dropping down.' }],
+    avoid: [
+      { en: 'Doing it without a rail, or on a step that can move.' },
+      { en: 'Using an ordinary stair (15 cm or more) in its place, unless a physiotherapist has seen it done safely.' },
+      { en: 'Doing it when dizzy.' },
+      { en: 'Doing it with a knee that gives way, or with much pain or swelling.' },
+      { en: 'Taking it as the way to use the stairs at home: there the better leg goes up first and the sore leg comes down first.' },
+    ],
+  },
+  sources: [
+    from('versusArthritis', 'That it suits people waiting for a joint replacement, as one of the harder ones, on a bottom stair with a rail, and 10 times.'),
+    from('northMidlands', 'Which foot goes first, up and down (after surgery).'),
+    from('kings', 'The same order of the feet, for a worn knee.'),
+    from('umass', 'A step of 7.5 to 12.5 cm to begin with, not pushing off from the floor, and the knee not locked.'),
+    from('southampton', 'A step that cannot slide, and not pulling on the rail.'),
+    from('nhsBalance', 'Slow and controlled, up to 5 times to begin with.'),
+    from('fifeKnee', 'Only with little or no pain and swelling, and the knee in line with the toes.'),
+    from('kutzner', 'That stairs, going down above all, load the knee more than anything else measured.'),
+    from('macadam', 'That the buttock works, in healthy adults on a step of 15 to 20 cm.'),
+    from('aaosAfterKnee', 'The better leg first going up the stairs of a home, and the sore one first coming down; and that an ordinary stair is about 18 cm.'),
+    ours('The angles and the tempo; leaving it out when the knee gives way or there is no rail; that the calf helps.'),
+  ],
+  checked: null,
+  movement: 'low-step-up',
+};

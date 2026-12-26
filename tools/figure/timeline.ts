@@ -53,19 +53,24 @@ function slope(before: number, after: number, beforeSeconds: number, afterSecond
   return (a + b) / (a / before + b / after);
 }
 
-/** The pose at a moment, `seconds` from the start; the movement repeats. */
-export function poseAt(timeline: Timeline, seconds: number): Pose {
+/** Any number that key poses give, at a moment `seconds` from the start; the movement repeats. */
+export function valuesAt(timeline: Timeline, seconds: number): (value: (key: WholeKey) => number) => number {
   const { from, gone: t } = whereAt(timeline, seconds);
   const [p0, p1, p2, p3] = [stopAt(timeline, from - 1), stopAt(timeline, from), stopAt(timeline, from + 1), stopAt(timeline, from + 2)];
-  if (t === 0) return p1.pose;
   const t2 = t * t;
   const t3 = t2 * t;
-  return poseOf((id) => {
-    const [a, b] = [p1.pose[id], p2.pose[id]];
-    if (a === b) return a;
+  return (value) => {
+    const [a, b] = [value(p1), value(p2)];
+    if (t === 0 || a === b) return a;
     const rate = (b - a) / p2.travel;
-    const enter = slope((a - p0.pose[id]) / p1.travel, rate, p1.travel, p2.travel, p1.hold > 0) * p2.travel;
-    const leave = slope(rate, (p3.pose[id] - b) / p3.travel, p2.travel, p3.travel, p2.hold > 0) * p2.travel;
+    const enter = slope((a - value(p0)) / p1.travel, rate, p1.travel, p2.travel, p1.hold > 0) * p2.travel;
+    const leave = slope(rate, (value(p3) - b) / p3.travel, p2.travel, p3.travel, p2.hold > 0) * p2.travel;
     return (2 * t3 - 3 * t2 + 1) * a + (t3 - 2 * t2 + t) * enter + (3 * t2 - 2 * t3) * b + (t3 - t2) * leave;
-  });
+  };
+}
+
+/** The pose at a moment. */
+export function poseAt(timeline: Timeline, seconds: number): Pose {
+  const now = valuesAt(timeline, seconds);
+  return poseOf((id) => now(({ pose }) => pose[id]));
 }

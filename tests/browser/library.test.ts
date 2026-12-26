@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { Page } from 'playwright';
-import { exercisesByComponent } from '../../source/app/library.ts';
+import { exercisesByHeading } from '../../source/app/library.ts';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
@@ -14,7 +14,7 @@ import { journey, makePerson, openApp, openHarness } from './pages.ts';
 import { firstRun, passes, PHONE, screen, throughDoor } from './phone.ts';
 
 const STILL = { ...PHONE, reducedMotion: 'reduce' } as const;
-const ALL = exercisesByComponent().flatMap(({ exercises }) => exercises);
+const ALL = exercisesByHeading().flatMap(({ exercises }) => exercises);
 
 const titleIs = async (page: Page, title: string): Promise<void> => {
   await page.waitForFunction((expected) => document.querySelector('main h1')?.textContent === expected, title);
@@ -22,12 +22,12 @@ const titleIs = async (page: Page, title: string): Promise<void> => {
 
 describe('the library of exercises', () => {
   for (const lang of LANGUAGES) {
-    it(`lists every exercise under its component, and opens one: ${lang}`, async () => {
+    it(`lists every exercise under its heading, and opens one: ${lang}`, async () => {
       await journey(async (context) => {
         const words = wordsFor(lang);
         const page = await firstRun(context, lang);
         await throughDoor(page, 'library');
-        assert.deepEqual(await page.locator('main h2').allTextContents(), exercisesByComponent().map(({ component }) => words[`library.${component}`]));
+        assert.deepEqual(await page.locator('main h2').allTextContents(), exercisesByHeading().map(({ heading }) => words[`library.${heading}`]));
         assert.equal(await page.locator('main ul button').count(), ALL.length);
         assert.equal(await page.locator('.unchecked-mark').count(), ALL.filter(({ checked }) => checked === null).length);
         await passes(page, 'the library');

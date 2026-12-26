@@ -6,10 +6,17 @@
 import type { Exercise } from '../source/domain/exercise.ts';
 import { ANKLE_PUMPS } from './exercises/ankle-pumps.ts';
 import { BRIDGE } from './exercises/bridge.ts';
+import { BUTTOCK_SQUEEZE } from './exercises/buttock-squeeze.ts';
 import { CALF_STRETCH } from './exercises/calf-stretch.ts';
+import { CHAIR_PUSH_UP } from './exercises/chair-push-up.ts';
+import { DEEP_BREATHING } from './exercises/deep-breathing.ts';
 import { FEET_TOGETHER_STAND } from './exercises/feet-together-stand.ts';
+import { HEEL_ON_A_ROLL } from './exercises/heel-on-a-roll.ts';
+import { HEEL_PRESS } from './exercises/heel-press.ts';
 import { HEEL_RAISE } from './exercises/heel-raise.ts';
 import { HEEL_SLIDE } from './exercises/heel-slide.ts';
+import { LOW_STEP_UP } from './exercises/low-step-up.ts';
+import { LYING_LEG_SLIDE } from './exercises/lying-leg-slide.ts';
 import { ONE_FOOT_IN_FRONT } from './exercises/one-foot-in-front.ts';
 import { QUAD_SET } from './exercises/quad-set.ts';
 import { SEATED_HAMSTRING_STRETCH } from './exercises/seated-hamstring-stretch.ts';
@@ -17,8 +24,12 @@ import { SEATED_KNEE_BEND } from './exercises/seated-knee-bend.ts';
 import { SEATED_KNEE_EXTENSION } from './exercises/seated-knee-extension.ts';
 import { SHORT_ARC_QUAD } from './exercises/short-arc-quad.ts';
 import { SIDE_LEG_LIFT } from './exercises/side-leg-lift.ts';
-import { SIT_TO_STAND } from './exercises/sit-to-stand.ts';
 import { SIT_TO_STAND_WITH_HANDS } from './exercises/sit-to-stand-with-hands.ts';
+import { SIT_TO_STAND } from './exercises/sit-to-stand.ts';
+import { SMALL_KNEE_BEND } from './exercises/small-knee-bend.ts';
+import { STANDING_HEEL_LIFT } from './exercises/standing-heel-lift.ts';
+import { STANDING_LEG_BACK } from './exercises/standing-leg-back.ts';
+import { STANDING_SIDE_LEG_LIFT } from './exercises/standing-side-leg-lift.ts';
 import { STRAIGHT_LEG_RAISE } from './exercises/straight-leg-raise.ts';
 import { WALKING } from './exercises/walking.ts';
 import { WEIGHT_SHIFT } from './exercises/weight-shift.ts';
@@ -42,4 +53,15 @@ export const EXERCISES: readonly (readonly Exercise[])[] = [
   [FEET_TOGETHER_STAND],
   [ONE_FOOT_IN_FRONT],
   [WALKING],
+  [HEEL_ON_A_ROLL],
+  [BUTTOCK_SQUEEZE],
+  [HEEL_PRESS],
+  [LYING_LEG_SLIDE],
+  [CHAIR_PUSH_UP],
+  [SMALL_KNEE_BEND],
+  [STANDING_SIDE_LEG_LIFT],
+  [STANDING_LEG_BACK],
+  [STANDING_HEEL_LIFT],
+  [LOW_STEP_UP],
+  [DEEP_BREATHING],
 ];

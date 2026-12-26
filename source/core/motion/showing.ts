@@ -62,8 +62,8 @@ function quaternionBetween(a: Quaternion, b: Quaternion, t: number): Quaternion 
   return [x / size, y / size, z / size, w / size];
 }
 
-/** The body at a moment, `seconds` from the start; the movement repeats. */
-export function momentAt(track: Int16Array, rate: number, body: Body, seconds: number): Moment {
+/** The body at a moment, `seconds` from the start; the movement repeats. `breath` is there only where one breathes to be seen. */
+export function momentAt(track: Int16Array, rate: number, body: Body, seconds: number, breath?: readonly number[]): Moment {
   const count = track.length / MOMENT_SIZE;
   const now = (((seconds * rate) % count) + count) % count;
   const from = Math.floor(now) * MOMENT_SIZE;
@@ -88,7 +88,7 @@ export function momentAt(track: Int16Array, rate: number, body: Body, seconds: n
   const hips: Vec = [number(at, FINE), number(at + 1, FINE), number(at + 2, FINE)];
   return {
     frame: frameFrom(body, all, hips),
-    small: { grip: { left: number(at + 3, WHOLE / 2), right: number(at + 4, WHOLE / 2) }, toes: { left: number(at + 5, FINE), right: number(at + 6, FINE) } },
+    small: { grip: { left: number(at + 3, WHOLE / 2), right: number(at + 4, WHOLE / 2) }, toes: { left: number(at + 5, FINE), right: number(at + 6, FINE) }, ...(breath && { breath: mix(breath[Math.floor(now)] ?? 0, breath[Math.floor(now + 1) % count] ?? 0, t) }) },
     warmth: { left: [number(at + 7, WHOLE), number(at + 8, WHOLE)], right: [number(at + 9, WHOLE), number(at + 10, WHOLE)] },
     carried: [number(at + 11, FINE), 0, number(at + 12, FINE)],
   };
