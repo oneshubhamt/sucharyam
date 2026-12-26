@@ -88,8 +88,8 @@ export const markOf = ({ occ, answer }: Due, next: Due | null): DayMark => answe
 const figure = async (): Promise<typeof import('../art/figure/player.ts')> => import('../art/figure/player.ts');
 
 /** The figure's own code comes when it is first shown; until then, and where it cannot be drawn, its place says what it does. */
-function placed(name: string, description: string, make: (from: Awaited<ReturnType<typeof figure>>) => FigurePlayer): HTMLElement {
-  const place = el('div', { class: name }, [el('p', { class: 'figure-words' }, [description])]);
+function placed(description: string, make: (from: Awaited<ReturnType<typeof figure>>) => FigurePlayer): HTMLElement {
+  const place = el('div', { class: 'figure-place' }, [el('p', { class: 'figure-words' }, [description])]);
   void figure().then((from) => {
     place.replaceChildren(make(from).element);
   }, () => undefined);
@@ -99,9 +99,22 @@ function placed(name: string, description: string, make: (from: Awaited<ReturnTy
 /** Has the pictures of the whole plan, as this person's figure does it, and the sounds of its steps put on the phone, and says how far that is. */
 export const savePictures = async ({ settings, lang }: ScreenView, plan: Plan): Promise<Saving> => (await figure()).savePictures(settings.figure, plan, lang);
 
-/** One still picture of an exercise: beside its name, so it says nothing of its own. */
-export const pictureOf = (view: ScreenView, exercise: Exercise): HTMLElement =>
-  placed('picture-place', '', ({ figureStills }) => figureStills({ exercise, person: view.settings.figure, description: '' }, 'main'));
+/** How far beyond the screen a small picture is already drawn, as a part of the screen's height: a long list would else draw them all at once. */
+const AHEAD = '50%';
+
+/** One still picture of an exercise: beside its name, so it says nothing of its own. It is drawn as it comes near the screen. */
+export function pictureOf(view: ScreenView, exercise: Exercise): HTMLElement {
+  const place = el('div', { class: 'picture-place' }, [el('p', { class: 'figure-words' }, [''])]);
+  const watcher = new IntersectionObserver((entries) => {
+    if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
+    watcher.disconnect();
+    void figure().then(({ figureStills }) => {
+      place.replaceChildren(figureStills({ exercise, person: view.settings.figure, description: '' }, 'main').element);
+    }, () => undefined);
+  }, { rootMargin: `${AHEAD} 0px` });
+  watcher.observe(place);
+  return place;
+}
 
 let shown: { readonly key: string; readonly place: HTMLElement } | null = null;
 
@@ -116,7 +129,7 @@ export function exerciseShown(view: ScreenView, exercise: Exercise, under: reado
   if (shown?.key === key) return shown.place;
   const description = inWords(exercise.description, lang);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const figurePlace = placed('figure-place', description, ({ figurePlayer, figureStills }) => {
+  const figurePlace = placed(description, ({ figurePlayer, figureStills }) => {
     const options = { exercise, person: settings.figure, description };
     return calm ? figureStills(options) : figurePlayer(options, { play: words['figure.play'], pause: words['figure.pause'] });
   });

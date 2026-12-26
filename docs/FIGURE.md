@@ -24,6 +24,8 @@ A wrong exercise can hurt someone. In this order:
 
 "D" marks what holds for the detailed, anatomical figure as well; the rest is about the simple look or its clothes.
 
+**In layers, from the widest to the narrowest:** §2 comes first and is never broken; then the rules for every body and every movement below; then those for things, stretches and views; last, what one exercise alone needs, said in its own movement file. How to use them with judgement is in [AGENTS](../AGENTS.md), "The rule books".
+
 ### The body
 
 | | |

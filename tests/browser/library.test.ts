@@ -40,6 +40,19 @@ describe('the library of exercises', () => {
     });
   }
 
+  it('draws the small pictures as they come near the screen, not all at once', async () => {
+    await journey(async (context) => {
+      const page = await firstRun(context, 'en');
+      await throughDoor(page, 'library');
+      const drawn = page.locator('.picture-place canvas');
+      await drawn.first().waitFor();
+      assert.ok((await drawn.count()) < ALL.length / 2, 'those far below are not drawn yet');
+      const last = page.locator('.picture-place').last();
+      await last.scrollIntoViewIfNeeded();
+      await last.locator('canvas').waitFor();
+    }, STILL);
+  });
+
   it('keeps the place of the moving figure while it comes, so that nothing below it moves under a finger', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');

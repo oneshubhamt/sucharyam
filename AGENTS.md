@@ -61,11 +61,36 @@ Sessions may read, never write, any of the owner's repositories that a document 
 The full routine, the meaning of "done", the budgets and the tests are in [docs/BUILD.md](docs/BUILD.md) §3. In short:
 
 1. Read `AGENTS.md`, `docs/STATUS.md`, `docs/LEDGER.md`, and the documents your package names.
-2. For anything her patients or the owner's mother will see or do, read [docs/RESEARCH.md](docs/RESEARCH.md) too; before drawing or changing an exercise, a person or their things, [docs/FIGURE.md](docs/FIGURE.md), the figure's rule book (owner, 24 Dec 2026), and [docs/EXERCISE_RULES.md](docs/EXERCISE_RULES.md), the exercises' own (owner, 26 Dec 2026). Say what you will build; ask only what is truly the owner's to decide.
+2. Read what the table below, "What to read", gives for the work at hand. Say what you will build; ask only what is truly the owner's to decide.
 3. Build, with tests beside the code.
 4. Prove it: the checks pass, and screens are looked at in screenshots at 390, 820 and 1440 px in both themes.
 5. Update `docs/STATUS.md` (what is true now), add the package's note to `docs/HISTORY.md`, commit, push to `working`.
 6. Report: what works, what to try, what was left out, any question, and **the one to three items of the ledger that matter most next** (owner, 22 Dec 2026).
+
+## What to read, for what you are doing (owner, 26 Dec 2026)
+
+The documents are long because each fact has one home. Nobody reads them all; everybody reads the right ones, **before the first edit, again when a session's earlier part has been summarised, and in the brief of every agent that does or judges the work.**
+
+| Doing | Read whole | Look things up in |
+|---|---|---|
+| Any exercise: its words, ranges, muscles, sources | [EXERCISE_RULES](docs/EXERCISE_RULES.md) | EXERCISES, PREHAB_DRAFT, `content/exercises/sources.ts` |
+| Any movement, person or thing they use | [FIGURE](docs/FIGURE.md) and EXERCISE_RULES | `content/README.md`, ANATOMY |
+| Hindi or Kannada | [LANGUAGE](docs/LANGUAGE.md) | |
+| Anything a patient sees, or the study's data | [RESEARCH](docs/RESEARCH.md) | SECURITY, PREHAB_DRAFT |
+| Storage, records, files | [DATA](docs/DATA.md), [SECURITY](docs/SECURITY.md) | |
+| Food | [NUTRITION](docs/NUTRITION.md) | CHECKS |
+| A screen, or how the app behaves | its section of [PLAN](docs/PLAN.md) | |
+| Any package | its line in STATUS; BUILD §3 | the rest of BUILD |
+
+HISTORY, DECISIONS and REFERENCES are records: search them for a reason, don't read them through. Where a folder has rules of its own (`content/exercises/`, `content/movements/`, `tools/figure/`), its `CLAUDE.md` brings the rule book in by itself for Claude Code, once a file there is opened with the Read tool (not through the shell: tried 26 Dec 2026); other agents open it from the folder's `AGENTS.md`. `tests/documents.test.ts` holds the links, the sections named, the one list, and these folders.
+
+### The rule books
+
+EXERCISE_RULES and FIGURE are there so that the first try is nearly right. The reviews still happen.
+
+- **They stand in layers:** first principles; what holds for everything; what holds for a kind, a thing or a person; what one exercise alone needs. The narrower rule wins over the wider, except over a first principle, which nothing overrides.
+- **Don't pigeonhole yourself.** A rule is there for its reason. Where following it would make this exercise worse, or it plainly was not meant for this case, do what serves the person, and say so: beside the exercise, and in the package's note. What touches safety, the owner's or a physiotherapist's word, or a first principle is asked about instead.
+- **They stay alive.** A correction goes in with the commit that makes it, at the widest layer where it is true. An exception made twice becomes a rule; a rule that no longer serves is changed or taken out, not worked around.
 
 ## The rules of the new code
 
