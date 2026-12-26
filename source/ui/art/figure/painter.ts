@@ -322,7 +322,9 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       number('stretched', working.stretched ? 1 : 0);
       number('brow', features.joints['left.eye'][1]);
       number('faceDepth', features.face[4]);
-      number('aside', ease(Math.abs(dot(toward, axis(posed.frame.trunk.turn.head, 0)))));
+      number('near', ease(Math.min(1, Math.max(0, (height / scene.tall - 2) / 7))));
+      const sideways = dot(toward, axis(posed.frame.trunk.turn.head, 0));
+      number('aside', Math.sign(sideways) * ease(Math.abs(sideways)));
       vector('heat', [...scene.heat.left, ...scene.heat.right]);
       vector('only', [0, 0]);
       vector('lineColour', line);
@@ -351,7 +353,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         number('lined', plain && how.face === 'head' ? 1 + ease(Math.min(1, Math.max(0, (height / scene.tall - 7) / 9))) : 0);
         number('lit', plain ? 0 : 1);
         number('warmed', !plain && how.warms === true ? 1 : 0);
-        number('strands', !plain && how.part === 'hair' ? height / 900 : 0);
+        number('strands', !plain && how.part === 'hair' ? 1 : 0);
         number('faced', plain || how.face === undefined || how.face === null ? 0 : how.face === 'head' ? 1 : 2);
         number('inside', how.cloth === true ? 1 : 0);
         number('hem', (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs?.at : null) ?? 0);

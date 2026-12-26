@@ -4,6 +4,13 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**New faces (26 Dec 2026; the owner's choice),** on `working`. The owner and the owner's sister did not like the first ones. Two agents each designed all four people anew, one with very few marks and one warmer and more natural; a critic who saw only pictures preferred the second, which was then put right on nine points, and the owner chose it. Heads, faces, ears and hair are new; the bodies, clothes, joints and the glow are as they were.
+
+- *The older man has a moustache,* which the owner has not spoken of; without it only his face's picture changes ([figure-trial](figure-trial/README.md)).
+- *The movements and still pictures are made again,* since a resting head lies by its hair.
+- *Size:* a person's shape is about 11 % larger, and the picture of the face twice as large, 37 to 42 kB.
+- *Still weak:* in dark mode a face seen exactly from the side is hard to read; from behind, the bun has no outline of its own. Not seen on a phone.
+
 **Pages about the operation, still empty (26 Dec 2026; the owner),** on `working`. The fourth step of what is left of S.2c.
 
 - *Where:* "About the operation", below the exercises in My day, before the programme begins and after it ends too. It lists the topics, each a short page, and from each the next is one tap away.
@@ -27,7 +34,7 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 **The pain on a graduated line (26 Dec 2026; the owner's sister, by the owner),** on `working`. The eleven buttons looked like a phone's keypad; the scale is now drawn as it is printed (`source/ui/kit/number-line.ts`), and answered in two steps, picked and saved, because a finger easily lands one mark off. No new words. Looked at from 320 to 820 px, at Simple's letters and at twice the size, light and dark, in the three languages. Not tried by a patient, nor on a real phone.
 
-**One arrow for everything (26 Dec 2026; the owner's note),** on `working`. The stretch's arrow and the movement's looked as if from different universes: one a bold round line, the other a thin one with an open head. There is now one arrow (`source/ui/art/figure/arrows.ts`), a slender stroke that swells into its head: once, in green, for the way to move; twice, back to back, smaller and in the stretch's blue, for a pull. It also bends as the part beside it travels, worked out from the joint's own way. The rule is in [FIGURE §3](FIGURE.md). Looked at in twelve exercises, light, dark and mirrored; the still pictures are drawn again. The faces, which the owner and the owner's sister do not like, are being designed anew.
+**One arrow for everything (26 Dec 2026; the owner's note),** on `working`. The stretch's arrow and the movement's looked as if from different universes: one a bold round line, the other a thin one with an open head. There is now one arrow (`source/ui/art/figure/arrows.ts`), a slender stroke that swells into its head: once, in green, for the way to move; twice, back to back, smaller and in the stretch's blue, for a pull. It also bends as the part beside it travels, worked out from the joint's own way. The rule is in [FIGURE §3](FIGURE.md). Looked at in twelve exercises, light, dark and mirrored; the still pictures are drawn again.
 
 **The library of exercises (26 Dec 2026; the owner),** on `working`. The second step of what is left of S.2c.
 

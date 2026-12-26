@@ -26,7 +26,7 @@ export const SHOES = { light: '#66707c', dark: '#505a66', sole: '#e6dfd2' } as c
 export const LINE = '#46352e';
 export const INNER_LINE = 0.65;
 export const OUTER_LINE = 1.3;
-export const GREY = '#8d847c';
+export const GREY = '#c6bfb7';
 
 const SKIN = '#c8946e';
 
@@ -36,16 +36,16 @@ export function lookOf(id: PersonId, face: HTMLImageElement): Look {
   return {
     show: [
       ['skin', SKIN, '#b07c5a'],
-      ['eyes', '#fbf4ea', '#e6dace'],
+      ['eyes', '#e2d4c5', '#c9b8a8'],
       man ? ['shirt', '#7f97ad', '#647c92'] : ['shirt', '#6d9f97', '#54837c'],
       ['trousers', '#aebac2', '#8f9ca6'],
-      older ? ['hair', '#a9a29a', '#8b847d'] : ['hair', '#3b302c', '#2a211e'],
+      older ? (man ? ['hair', '#aaa39c', '#857d77'] : ['hair', '#98918b', '#79716c']) : ['hair', '#3a2f2b', '#271e1b'],
     ],
     face,
     skin: SKIN,
     band: man ? '#7089a0' : '#5d9088',
     opens: !man,
-    greying: older ? 0 : man ? 0.75 : 0.5,
+    greying: older ? (man ? 0.6 : 0.45) : 0,
     parted: !man,
   };
 }

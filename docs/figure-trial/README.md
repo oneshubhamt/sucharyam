@@ -10,11 +10,12 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not 
 | `anatomy/` | The muscle map and the knee, with their own `NOTES.md`. |
 | `ship/` | The finished files the page loads, for all four people. |
 
-`clothed.tar.gz` holds the tools behind what the app now shows (23 Dec 2026), newer than the same files in `figure-trial.tar.gz`:
+`clothed.tar.gz` holds the tools behind what the app now shows (23 to 26 Dec 2026), newer than the same files in `figure-trial.tar.gz`:
 
 | Folder | What |
 |---|---|
 | `bodies/` | The four people's bodies, faces and clothes: healthy proportions, closer sleeves, straight trousers. `NOTES.md` says what changed and what is still a little wrong |
+| `face/` | The heads, faces, ears and hair as they are now (26 Dec 2026), laid over what `bodies/` makes; newer than its `face.py` and the hair in its `wear.py`. `make.py` builds them, `face.mts` looks at a head. `male-older-face-no-moustache.webp` is the older man's face without his moustache: only that picture differs. `NOTES.md` says what is still weak |
 | `glow/` | Where the clothes glow, taken from the flesh of the man's own muscles (BodyParts3D). `GLOW.md` says how, what was held back on purpose, and what is still wrong |
 | `one/` | The ten movements, written as key poses, and what settles each body on what holds it, with its checks: gaps, sinking, joint speed, and weight over the feet. Read `NOTES.md` first |
 | `bake/` | `pack-app.mts` writes the people into `content/figure/`. What wrote the movements, and the movements in `one/`, are now `content/movements/` and `tools/figure/` (`npm run figure:movements`). **After new people, run that too:** `tools/figure/write.test.ts` fails until it is |

@@ -22,7 +22,7 @@ uniform float hips, grow, lined, back;
 out vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
 out vec4 vWorking, vHelping;
 out vec2 vHeat, vScreen;
-out float vTrim, vFull, vLeft, vLeg;
+out float vTrim, vFull, vLeft, vLeg, vLine;
 void main() {
   ivec4 b = ivec4(boneIds) * 3;
   vec4 w = boneWeights;
@@ -36,9 +36,13 @@ void main() {
   vShading = normalize(turn * shading);
   gl_Position = camera * vec4(vPlace, 1.);
   gl_Position.z += back;
+  vLine = 1.;
   if (grow > 0.) { // the outline: the same body, a little larger, behind; on a face it thins toward the middle
     vec2 away = (camera * vec4(vNormal, 0.)).xy;
-    float width = lined > 0. ? mix(min(trim * 2., 1.) * (lined - 1.), 1., smoothstep(.6, 1., trim)) : 1.;
+    float width = 1.;
+    if (lined > 0.) width = mix(min(trim * 2., 1.) * (lined - 1.), 1., smoothstep(.6, 1., trim));
+    else if (full > -5.) width = smoothstep(.4, 1.6, full); // and hair has none where it begins
+    vLine = width;
     gl_Position.xy += normalize(away / pixel + 1e-6) * grow * width * pixel;
   }
   vModel = position;
@@ -65,7 +69,7 @@ precision highp float;
 in vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
 in vec4 vWorking, vHelping;
 in vec2 vHeat, vScreen;
-in float vTrim, vFull, vLeft, vLeg;
+in float vTrim, vFull, vLeft, vLeg, vLine;
 out vec4 colour;
 
 uniform vec4 flatColour;
@@ -83,7 +87,7 @@ uniform vec2 padHeight;
 uniform float hem, hemOf;
 uniform vec4 band, placket;
 uniform float warmed, stretched;
-uniform float strands, brow;
+uniform float strands, brow, near;
 uniform vec4 grey, parting;
 uniform float faced, faceDepth, aside;
 uniform vec4 faceBox, ear;
@@ -165,39 +169,58 @@ void drawCloth(float trim) {
   }
 }
 
-/** Hair: soft at the hairline, greyer at the temples, with two or three uneven strands on each side. */
+/** One set of locks of hair: tapered strands, each beginning and ending where chance puts it. */
+float strandsAt(float across, float seed) {
+  float k = floor(across), fine = fwidth(across);
+  vec3 chance = fract(sin(vec3(k * 12.99, k * 7.13, k * 3.71) + seed) * 43758.55);
+  float t = (vFull - .4 - 6. * chance.x) / (3. + 6. * chance.y), wide = .34 * chance.z * smoothstep(0., .35, t) * smoothstep(1., .5, t);
+  return (1. - smoothstep(wide, wide + fine * 1.2, abs(fract(across) - .5))) * smoothstep(0., .08, wide) * (1. - smoothstep(.3, .7, fine));
+}
+
+/** Hair: soft at the hairline, with a sheen where it is round, and strands that lie as it is combed. */
 void drawHair() {
-  float k = floor(vTrim + .5), d = abs(vTrim - k) / max(fwidth(vTrim), 1e-4);
-  float shown = step(.62, fract(sin(k * 12.99 + 1.7) * 43758.55)) * smoothstep(.15, .7, .5 + .5 * sin(k * 2.4 + vModel.z * .30 + vModel.y * .2));
-  float width = strands * (.6 + .8 * fract(sin(k * 7.1) * 917.3));
-  float strand = (1. - smoothstep(width * .5, width * .5 + 1., d)) * shown;
-  both(grey.rgb, grey.rgb * .72, grey.w * (1. - smoothstep(1., 6.5, vModel.y - brow)) * .55);
-  light = mix(light, mix(light + (1. - light) * .20, grey.rgb, grey.w), strand * (1. - .45 * grey.w));
-  dark = mix(dark, dark + (1. - dark) * .12, strand);
-  float thick = smoothstep(-.1, .75 + .45 * sin(vTrim * 6.3) + .25 * sin(vTrim * 15.1), vFull);
-  both(mix(skinColour, light, .42), mix(skinColour * .86, dark, .42), 1. - thick);
+  float lock = vTrim * 1.8;
+  float shine = dot(normalize(vShading), sun);
+  both(grey.rgb, grey.rgb * .80, grey.w * (1. - smoothstep(-1., 6., vModel.y - brow + 1.5 * sin(lock * 2.7))) * (1. - smoothstep(2.5, 7., vFull)));
+  vec3 bright = light + (1. - light) * mix(.13, .30, step(.4, light.g));
+  both(bright, bright * .8, .55 * smoothstep(mix(.82, .66, near), .88, shine + near * (1. - smoothstep(9., 14., vFull)) * (.09 * sin(lock * 3.1) + .05 * sin(lock * 7.3))));
+  float long_ = near * parting.w; // strands show on long hair only
+  both(dark, dark * .85, .42 * long_ * strandsAt(lock * .9 + .3, 1.7));
+  both(bright, mix(dark, bright, .5), .75 * long_ * strandsAt(lock * .7, 4.2));
+  float thick = smoothstep(.02, .34 + .06 * sin(lock * 9.) + .03 * sin(lock * 23.), vFull);
+  float root = .30 * smoothstep(0., .3, vFull);
+  both(mix(skinColour, light, root), mix(skinColour * .87, dark, root), 1. - thick);
   if (parting.w > 0.) {
-    float line = 1. - smoothstep(.07, .07 + max(fwidth(vModel.x), .05), abs(vModel.x - parting.x));
-    both(skinColour, skinColour * .86, line * smoothstep(parting.y, parting.y + 3., vModel.z) * step(brow + 4., vModel.y) * .75);
+    float line = 1. - smoothstep(.05, .05 + max(fwidth(vModel.x), .05), abs(vModel.x - parting.x));
+    both(skinColour * .92, skinColour * .80, line * smoothstep(parting.y, parting.y + 3., vModel.z) * step(brow + 4., vModel.y) * .8);
   }
 }
 
+/**
+ * The picture holds the face, 16 cm wide, and beside it one ear, which reaches this many of its half sizes. Above the
+ * ear is the face once more, a quarter of the size and drawn broader: what is seen of it when the whole person is small.
+ */
+const float FACE_WIDE = 16., EAR_REACH = 1.45, SMALL = .25, SMALL_LEFT = 16.25;
 void drawFace() {
-  // Seen from the side, an eye looks a little toward the viewer, or only its white would show.
-  float glance = faced > 1.5 ? sign(vModel.x) * aside * .6 : 0.;
+  // Seen from the side, the eyes look a little toward the viewer, or only their whites would show.
+  float glance = faced > 1.5 ? aside * .6 : 0.;
   vec2 u = (vModel.xy - vec2(glance, 0.) - faceBox.xy) / faceBox.zw;
-  if (u.x > 0. && u.x < 1. && u.y > 0. && u.y < 1. && vModel.z > faceDepth) {
-    vec4 q = texture(face, u);
-    if (q.a > 0.) both(q.rgb / q.a, q.rgb / q.a * .9, q.a * smoothstep(-.05, .25, faced > 1.5 ? 1. : vModelNormal.z));
-  }
-  if (faced < 1.5 && abs(vModel.x) > earLean.y) { // the ear: a simple C with one line inside it
+  float there = smoothstep(-.05, .25, faced > 1.5 ? 1. : vModelNormal.z) * smoothstep(faceDepth, faceDepth + 2.5, vModel.z);
+  bool onFace = u.x > 0. && u.x < FACE_WIDE / faceBox.z && u.y > 0. && u.y < 1. && vModel.z > faceDepth;
+  if (faced < 1.5 && abs(vModel.x) > earLean.y) {
     vec2 q = vec2(vModel.z - ear.y, vModel.y - ear.x);
-    q = vec2(cos(earLean.x) * q.x - sin(earLean.x) * q.y, sin(earLean.x) * q.x + cos(earLean.x) * q.y);
-    vec2 a = q / vec2(ear.w, ear.z), b = (a - vec2(-.05, .12)) / vec2(.52, .58);
-    float edge = max(fwidth(q.y), .03), size = min(ear.w, ear.z);
-    float outer = (1. - smoothstep(.075, .075 + edge, abs(length(a) - .97) * size)) * (1. - smoothstep(1.75, 2.25, abs(atan(a.y, -a.x))));
-    float inner = (1. - smoothstep(.06, .06 + edge, abs(length(b) - 1.) * size * .55)) * (1. - smoothstep(1.3, 1.9, abs(atan(b.y, -b.x) - .25)));
-    both(lineColour, lineColour, max(outer, inner * .75) * .8);
+    q = vec2(cos(earLean.x) * q.x - sin(earLean.x) * q.y, sin(earLean.x) * q.x + cos(earLean.x) * q.y) / vec2(ear.w, ear.z) / EAR_REACH;
+    if (max(abs(q.x), abs(q.y)) < 1.) {
+      float wide = faceBox.z - FACE_WIDE;
+      u = vec2(FACE_WIDE + (q.x * .5 + .5) * wide, (q.y * .5 + .5) * wide * ear.z / ear.w) / faceBox.zw;
+      there = smoothstep(.15, .5, abs(vModelNormal.x));
+      onFace = true;
+    }
+  }
+  if (onFace) {
+    vec4 q = texture(face, u);
+    if (near < 1. && u.x < FACE_WIDE / faceBox.z) q = mix(texture(face, vec2(SMALL_LEFT / faceBox.z + u.x * SMALL, 1. - SMALL + u.y * SMALL), -1.), q, near);
+    if (q.a > 0.) both(q.rgb / q.a, q.rgb / q.a * .88, q.a * there);
   }
 }
 
@@ -219,7 +242,8 @@ vec4 pathAt() {
 }
 
 void main() {
-  if (edge > 0. && dot(normalize(vNormal), toward) > .35) discard; // an outline is of what turns away: not of a small fold in cloth that faces the viewer
+  if (vFull > -5. && vFull < .03) discard; // the edge of the hair, where it goes down into the skin
+  if (edge > 0. && (vLine < .02 || dot(normalize(vNormal), toward) > .35)) discard; // an outline is of what turns away: not of a small fold in cloth that faces the viewer
   if (only.x > 0. && ((only.x > 1.5 ? vLeft : 1. - vLeft) < .5 || vLeg < .5 || only.y * .45 > fract(vModel.y / 4.))) discard; // where one leg began, its line in dashes
   if (ground == 1) {
     float a = shadowAt(vPlace) * .42 * smoothstep(1., .88, abs(vScreen.x)) * smoothstep(1., .88, abs(vScreen.y));
@@ -239,7 +263,7 @@ void main() {
   if (strands > 0.) drawHair();
   if (faced > 0.) drawFace();
   if (lit > 0.) {
-    float s = dot(normalize(vShading), sun) * .5 + .5, edge = max(fwidth(s) * 1.2, .028);
+    float s = dot(normalize(vShading), sun) * .5 + .5, edge = max(fwidth(s) * 1.2, faced == 1. ? .028 + .03 * smoothstep(-9., -6., vModel.y - brow) : .028);
     if (inside > 0. && gl_FrontFacing == (mirrored > 0.)) light = mix(dark, light, .45);
     else light = mix(dark, light, smoothstep(.43 - edge, .43 + edge, s));
     if (ground == 2) light = mix(light, shadowColour, shadowAt(vPlace) * .42 * smoothstep(.55, .95, vNormal.y));

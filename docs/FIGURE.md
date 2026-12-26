@@ -58,6 +58,17 @@ A wrong exercise can hurt someone. In this order:
 | D | Toes stay clear of cupboards and walls |
 | | Whoever walks wears plain closed shoes; indoors, at a bed or chair, bare feet |
 
+### Faces and hair
+
+| | |
+|---|---|
+| D | **Kind, calm, ordinary people, liked at once and then forgotten:** the exercise is what matters. The owner chose this look from two (26 Dec 2026); a new person is drawn like these four |
+| D | **Age is told by grey hair, a softer jaw and fuller lids,** never by drawn wrinkles |
+| D | Eyes are dark and quiet, under a lid. Little white shows, or they stare |
+| D | Hair is one mass with a clean edge and a few broad locks, as flat as the clothes. No single strands |
+| D | **A face is looked at as small as a phone shows it.** There a second, simpler drawing of it takes over, broader and darker |
+| D | Brows are level: raised at the inner end, they look worried |
+
 ### What holds them: bed, chair, counter, wall, roll
 
 | | |
@@ -104,6 +115,7 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| Nobody liked the faces (26 Dec; the owner and the owner's sister) | Small glossy eyes with white on both sides, hair like a cap with a torn edge, age drawn as lines; judged large, never as small as they are used | "Faces and hair" | eyes |
 | The stretch's arrow and the movement's seemed "from different universes" (26 Dec; the owner) | Each was drawn, then thinned, by itself: two weights, two heads, two kinds of line | One arrow, whatever it says | `arrows.test.ts` for its shape; eyes |
 | **Sitting down, the arrow was at the head and pointed back** (24 Dec; a critic). Someone who follows it falls back into the chair | It was drawn where there was room | The arrow is at the part that leads | eyes |
 | Hands that stood off the thigh, stiff, their ends in the air (24 Dec; the owner) | They were laid on a flat slope through the highest point of a round leg | A hand drapes | `lapFaults` |
