@@ -12,6 +12,7 @@ Each package's notes as they were written when it was done, newest first, moved 
 - *A page for each:* what a patient sees (the figure, the steps, the line that nobody has checked it), and below it, in English, what the owner's sister has to judge: the start, the movement, the joint ranges in her own terms, tempo, breathing, mistakes, what to avoid, muscles, precautions and sources. One button leads on to the next.
 - *Words:* six headings in each language, through the small review. The reader-back found a true fault in our Kannada for aerobic exercise (it said breathing exercises). It and three other Kannada lines were changed, and the Hindi for the same heading. Each judge caught all four planted faults given them.
 - *Found on the way:* at the largest letters on the narrowest phone, a long Kannada word in the steps ran off the side of the screen, on the patient's page as well. Put right.
+- *Safari found one more:* it doesn't hyphenate Kannada, so names in the list ran off the side at that size, where Chromium broke them. They may break anywhere now, and at that size the mark stands below the name.
 
 **One app, for the owner's sister to try (26 Dec 2026; the owner),** on `working`. The first step of what is left of S.2c.
 

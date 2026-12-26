@@ -767,7 +767,7 @@ h1 + .big-answers { margin-block-start: var(--space-4); }
 .question { margin-block: var(--space-4) var(--space-2); }
 
 .day-list { container-type: inline-size; }
-.day-list .row-text { hyphens: auto; }
+.day-list .row-text { hyphens: auto; overflow-wrap: anywhere; }
 .day-list .row-detail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); }
 .day-list .row.next { background: var(--accent-soft); color: var(--accent-ink); }
 .change { margin-inline-start: auto; color: var(--accent); font-weight: var(--weight-strong); text-decoration: underline; text-underline-offset: 0.2em; }
@@ -785,6 +785,9 @@ h1 + .big-answers { margin-block-start: var(--space-4); }
   .two .button { flex-direction: column; gap: var(--space-1); font-size: var(--text-sm); }
   .day-list .row > .icon { display: none; }
   .day-list .thumb { inline-size: 3rem; }
+  /* The name has the rest of the line to itself; a mark after it goes below. */
+  .day-list .row { flex-wrap: wrap; }
+  .day-list .row-text { flex-basis: calc(100% - 3rem - var(--space-3)); }
 }
 
 /* Just after one question took another's place, a second tap of the same finger answers nothing (`RULES.settleSeconds`). */
