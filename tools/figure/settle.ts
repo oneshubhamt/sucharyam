@@ -7,13 +7,14 @@
 import type { AngleId, Contact, KeyPose, LegId, Patch, SupportId } from '../../content/movements/movement.ts';
 import { RELAXED, type Small } from '../../source/core/motion/person.ts';
 import { outward, type Frame, type Leg } from '../../source/core/motion/skeleton.ts';
-import { NONE, aboutY, add, axis, clamp, degrees, length, mixVec, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
+import { NONE, aboutY, add, apply, axis, clamp, degrees, length, mixVec, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
 import { SIDES, type Body, type Side } from '../../source/domain/figure.ts';
-import { armLaid, handLaid } from './arms.ts';
+import { armLaid, handHeld, handLaid } from './arms.ts';
 import { legBetween, legTo, withLeg, type Foothold } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { placeFigure, type Pose } from './pose.ts';
 import { furthest, solve } from './solve.ts';
+import { stoodOn, type Stood } from './stand.ts';
 import { clearance, over, supportOf, type Support, type Supports, type Surface } from './supports.ts';
 import { walked } from './walk.ts';
 
@@ -25,8 +26,8 @@ export interface Setting {
 }
 
 /** How far each hold has been taken up, 0 to 1, at a key pose or between two. */
-export type Holds = Readonly<Required<Pick<KeyPose, 'hands' | 'seated' | 'legDown'>>>;
-export const holdsOf = ({ hands = 1, seated = 1, legDown = 1 }: Partial<Holds>): Holds => ({ hands, seated, legDown });
+export type Holds = Readonly<Required<Pick<KeyPose, 'hands' | 'seated' | 'legDown' | 'breath'>>>;
+export const holdsOf = ({ hands = 1, seated = 1, legDown = 1, breath = 0 }: Partial<Holds>): Holds => ({ hands, seated, legDown, breath });
 
 /** What stays where it was in the first key pose. */
 export interface Anchors {
@@ -44,6 +45,8 @@ export interface Unsettled {
   readonly anchors?: Anchors;
   /** How far (0 to 1) through the movement this is, for whoever walks: the ground goes on steadily. */
   readonly gone?: number;
+  /** Where the feet of whoever steps are. */
+  readonly stood?: Stood | undefined;
   /** A key pose's knee may be corrected; between key poses, that would show. */
   readonly isKey?: boolean;
 }
@@ -90,6 +93,16 @@ function thighOf(skin: Skin, { frame, small }: Settled, side: Side): Support {
   const shoulder = add(frame.arms[side].at.shoulder, skin.shoulderShift(frame, side));
   const spot = spotAt(furthest(...ON_THIGH, (along) => length(subtract(spotAt(along), shoulder)) < (skin.body.upperArm + skin.body.forearm) * AT_EASE));
   return { top: skin.lap(frame, side, small, spot), handAt: () => spot, slope: degrees(Math.atan(steep)), round: true };
+}
+
+/** Where a hand lies on the front of someone lying on the back: this far (cm) out to its own side, and above the waist or below the neck. */
+const ON_FRONT = { 'own belly': { out: 1, above: 2 }, 'own chest': { out: -1, below: 15 } } as const;
+function frontOf(skin: Skin, { frame, small }: Settled, side: Side, on: keyof typeof ON_FRONT): Support {
+  const { at, turn } = frame.trunk;
+  const spot = on === 'own belly' ? add(at.waist, apply(turn.waist, [ON_FRONT[on].out * outward(side), ON_FRONT[on].above, 0])) : add(at.neck, apply(turn.chest, [ON_FRONT[on].out * outward(side), -ON_FRONT[on].below, 0]));
+  const top = skin.lap(frame, 'front', small, [spot[0], spot[1] + skin.body.chest * 0.6, spot[2]]);
+  const lies: Vec = [spot[0], top(spot[0], spot[2]) ?? spot[1], spot[2]];
+  return { top, handAt: () => lies, round: true };
 }
 
 /** How far these parts are above where they should lie. */
@@ -176,8 +189,10 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
     }
     case 'plant':
     case 'walk':
+    case 'stand':
     case 'arm':
     case 'hand':
+    case 'hold':
       break;
   }
   return now;
@@ -199,18 +214,26 @@ function planted({ skin, supports }: Setting, now: Settled, { side, on, lifts, g
   return { ...now, frame: withLeg(now.frame, side, lifts === true ? legBetween(skin.body, side, leg, down, legDown) : down), anchors: { ...now.anchors, feet: { ...now.anchors.feet, [side]: hold } } };
 }
 
-export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, gone = 0, isKey = true }: Unsettled): Settled {
+/** What a hand is laid on: a thing, or the person's own body. */
+function holdOf({ skin, supports }: Setting, settled: Settled, { side, on }: Extract<Contact, { do: 'hand' }>): Support {
+  if (on === 'own thigh') return thighOf(skin, settled, side);
+  return on === 'own belly' || on === 'own chest' ? frontOf(skin, settled, side, on) : supportOf(supports, on);
+}
+
+export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, gone = 0, stood, isKey = true }: Unsettled): Settled {
   const { skin, supports, contacts } = setting;
-  const rested = contacts.reduce((now, contact) => bodyRested(setting, now, contact, holds, isKey), { pose, root, small: RELAXED, anchors });
+  const rested = contacts.reduce((now, contact) => bodyRested(setting, now, contact, holds, isKey), { pose, root, small: holds.breath === 0 ? RELAXED : { ...RELAXED, breath: holds.breath }, anchors });
   let settled: Settled = { ...rested, frame: frameOf(skin, rested) };
   for (const contact of contacts) {
     if (contact.do === 'walk') {
       const { frame, small, lands } = walked(skin, settled, contact, gone, anchors.lands);
       settled = { ...settled, frame, small, anchors: { ...settled.anchors, lands } };
     }
+    if (contact.do === 'stand' && stood !== undefined) settled = { ...settled, ...stoodOn(skin, settled.pose, settled.small, stood) };
     if (contact.do === 'plant') settled = planted(setting, settled, contact, holds.legDown);
     if (contact.do === 'arm') settled = { ...settled, ...armLaid(skin, supportOf(supports, contact.on), settled, contact) };
-    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, contact.on === 'own thigh' ? thighOf(skin, settled, contact.side) : supportOf(supports, contact.on), settled, contact, holds.hands) };
+    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, holdOf(setting, settled, contact), settled, contact, holds.hands) };
+    if (contact.do === 'hold') settled = { ...settled, ...handHeld(skin, supportOf(supports, contact.on), settled, contact, holds.hands, stood?.slid) };
   }
   return settled;
 }

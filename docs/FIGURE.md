@@ -6,7 +6,7 @@ The owner asked for this on 24 Dec 2026: one book of first principles, with the 
 
 - **One skeleton, four people.** A woman and a man, each older and younger: four bodies that move by the same joints. Shoes, chairs, beds and counters are built to each one's size.
 - **A movement is a small script, not a film:** a few key poses in joint angles, what rests on what, what bears weight, arrows and a view. A tool settles it on each person, so that every body really touches what holds it.
-- **So a fault is put right at its root.** A wrong hand is wrong in all eighteen exercises, and put right once. Before correcting one exercise, ask whether the fault is in the body, the tool, or that exercise.
+- **So a fault is put right at its root.** A wrong hand is wrong in every exercise, and put right once. Before correcting one exercise, ask whether the fault is in the body, the tool, or that exercise.
 
 ## 2. Right before beautiful
 
@@ -48,7 +48,9 @@ A wrong exercise can hurt someone. In this order:
 | D | A hand that holds goes round what it holds, and arrives open. A hand that rests lies along the thing, near its end |
 | D | A wrist folds back 70 degrees at most, less for older people |
 | D | Both hands are seen, or it is clear where the hidden one is. Seen from behind, hands on a counter point outward, or the forearms hide them |
-| D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders |
+| D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders. When only the arms lift (the push-up in a chair), the hands are beside the thighs on low arm rests, and the elbows straighten as the seat comes free |
+| D | **A hand on a rail goes with the body:** it slides along, a little ahead, and never ends behind the back |
+| D | A hand on one's own belly or chest lies on it, goes with the breath, and its elbow rests low beside the body |
 
 ### Feet and shoes
 
@@ -57,6 +59,7 @@ A wrong exercise can hurt someone. In this order:
 | D | **A foot that is down stays down and does not slide.** One that moves clearly lifts, travels, and lands |
 | D | **It must be plain whether a foot is in the air or on the floor:** a tiled floor, a darker shadow under a foot that is down, and a step high enough to see (about 4 cm) |
 | D | Toes stay clear of cupboards and walls |
+| D | **Stepping up and down:** the whole foot on the step; the weight goes over the standing foot before the other leaves; the hips rise as the knees straighten, never ahead of them |
 | | Whoever walks wears plain closed shoes; indoors, at a bed or chair, bare feet |
 
 ### Faces and hair
@@ -79,6 +82,7 @@ A wrong exercise can hurt someone. In this order:
 | D | Things are safe to copy: a firm, heavy or fixed support; a chair against a wall for standing up; never a loose chair to hold |
 | D | Furniture is ordinary Indian home furniture, plain, and quieter than the person |
 | D | A wall meets a floor, or it reads as an open door |
+| D | A step is low, stands firm, and has a rail |
 
 ### Movement
 
@@ -116,6 +120,12 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| **A push-up in a chair that was half a standing up** (26 Dec; the critic with a physiotherapist's eye): the hips 15 cm up and forward over the feet | The arm rests were as high as for standing up, so the arms had no room to straighten and the legs did the work | Low arm rests, hands beside the thighs, a lift of a few centimetres straight up | `balanceFaults`, eyes |
+| **An exercise that could not be recognized** (26 Dec; a fresh judge): the buttock squeeze read as "lie flat" or "press your hand down" | The arm lay over the only muscle that works, and nothing moves | What works is in the open: the hands lie on the body, and two arrows press inwards | eyes |
+| A leg back that read as a step back, the toes on the floor (26 Dec; a fresh judge) | Only the hip went back; the foot pointed down | A foot that lifts clears the floor whole, toes too | eyes |
+| Arrows on a forearm or an elbow that stood for the whole body: "swing the arm" (26 Dec; a fresh judge) | The arrow was tied to a joint near which an arm hangs | An arrow stands clear of every part it does not mean | eyes |
+| The foot that goes first hidden behind the other leg (26 Dec; a fresh judge) | The camera stood half in front | Where the order of the feet is the lesson, the view is from the side, and each foot has its own arrow | eyes |
+| A hand left behind on the rail (26 Dec; a fresh judge) | It held one place while the body went up past it | A hand on a rail goes with the body | eyes |
 | **A foot apart from its leg** (26 Dec; the owner): a gap at the ankle in the sitting back-of-thigh stretch and the knee straightening over a roll, when turned and seen from near | To keep the files small, skin under the clothes had been cut away close to their edges; then one trouser leg was shortened over a heel on the floor. Every check looked at whole poses from the exercise's own view | No part of the body may be seen to stop. A figure that can be turned is looked at turned, and near | `openingFaults` |
 | Slits under the jaw, and a sleeve that showed the pillow through the body (26 Dec; found while mending that) | Two pieces of skin had been joined badly; a sleeve was open inside | The same | `openingFaults` |
 | Nobody liked the faces (26 Dec; the owner and the owner's sister) | Small glossy eyes with white on both sides, hair like a cap with a torn edge, age drawn as lines; judged large, never as small as they are used | "Faces and hair" | eyes |

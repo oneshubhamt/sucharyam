@@ -7,27 +7,43 @@
 import { ANKLE_PUMPS } from './movements/ankle-pumps.ts';
 import { FEET_TOGETHER_STAND, ONE_FOOT_IN_FRONT, WEIGHT_SHIFT } from './movements/balance.ts';
 import { BRIDGE } from './movements/bridge.ts';
+import { BUTTOCK_SQUEEZE } from './movements/buttock-squeeze.ts';
 import { CALF_STRETCH } from './movements/calf-stretch.ts';
+import { CHAIR_PUSH_UP } from './movements/chair-push-up.ts';
+import { DEEP_BREATHING } from './movements/deep-breathing.ts';
+import { HEEL_ON_A_ROLL } from './movements/heel-on-a-roll.ts';
+import { HEEL_PRESS } from './movements/heel-press.ts';
 import { HEEL_RAISE } from './movements/heel-raise.ts';
 import { HEEL_SLIDE } from './movements/heel-slide.ts';
-import type { Movement } from './movements/movement.ts';
+import { LOW_STEP_UP } from './movements/low-step-up.ts';
+import { LYING_LEG_SLIDE } from './movements/lying-leg-slide.ts';
 import { QUAD_SET } from './movements/quad-set.ts';
+import { SEATED_HAMSTRING_STRETCH } from './movements/seated-hamstring-stretch.ts';
 import { SEATED_KNEE_BEND } from './movements/seated-knee-bend.ts';
 import { SEATED_KNEE_EXTENSION } from './movements/seated-knee-extension.ts';
-import { SEATED_HAMSTRING_STRETCH } from './movements/seated-hamstring-stretch.ts';
 import { SHORT_ARC_QUAD } from './movements/short-arc-quad.ts';
 import { SIDE_LEG_LIFT } from './movements/side-leg-lift.ts';
 import { SIT_TO_STAND, SIT_TO_STAND_WITH_HANDS } from './movements/sit-to-stand.ts';
+import { SMALL_KNEE_BEND } from './movements/small-knee-bend.ts';
+import { STANDING_HEEL_LIFT, STANDING_LEG_BACK, STANDING_SIDE_LEG_LIFT } from './movements/standing-leg.ts';
 import { STRAIGHT_LEG_RAISE } from './movements/straight-leg-raise.ts';
 import { WALKING } from './movements/walking.ts';
+import type { Movement } from './movements/movement.ts';
 
 export const MOVEMENTS: Readonly<Record<string, Movement>> = {
   'ankle-pumps': ANKLE_PUMPS,
   'bridge': BRIDGE,
+  'buttock-squeeze': BUTTOCK_SQUEEZE,
   'calf-stretch': CALF_STRETCH,
+  'chair-push-up': CHAIR_PUSH_UP,
+  'deep-breathing': DEEP_BREATHING,
   'feet-together-stand': FEET_TOGETHER_STAND,
+  'heel-on-a-roll': HEEL_ON_A_ROLL,
+  'heel-press': HEEL_PRESS,
   'heel-raise': HEEL_RAISE,
   'heel-slide': HEEL_SLIDE,
+  'low-step-up': LOW_STEP_UP,
+  'lying-leg-slide': LYING_LEG_SLIDE,
   'one-foot-in-front': ONE_FOOT_IN_FRONT,
   'quad-set': QUAD_SET,
   'seated-knee-bend': SEATED_KNEE_BEND,
@@ -37,6 +53,10 @@ export const MOVEMENTS: Readonly<Record<string, Movement>> = {
   'side-leg-lift': SIDE_LEG_LIFT,
   'sit-to-stand': SIT_TO_STAND,
   'sit-to-stand-with-hands': SIT_TO_STAND_WITH_HANDS,
+  'small-knee-bend': SMALL_KNEE_BEND,
+  'standing-heel-lift': STANDING_HEEL_LIFT,
+  'standing-leg-back': STANDING_LEG_BACK,
+  'standing-side-leg-lift': STANDING_SIDE_LEG_LIFT,
   'straight-leg-raise': STRAIGHT_LEG_RAISE,
   'walking': WALKING,
   'weight-shift': WEIGHT_SHIFT,

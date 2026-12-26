@@ -32,5 +32,6 @@ export const MUSCLE_IDS = [
   'triceps',
   'forearm-flexors',
   'forearm-extensors',
+  'diaphragm',
 ] as const;
 export type MuscleId = (typeof MUSCLE_IDS)[number];

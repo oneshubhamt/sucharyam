@@ -43,4 +43,5 @@ export const MUSCLES: Readonly<Record<MuscleId, Muscle>> = {
   triceps: { en: 'Back of the upper arm', anatomical: 'musculus triceps brachii', group: 'arms' },
   'forearm-flexors': { en: 'Inner forearm', anatomical: 'musculi flexores antebrachii', group: 'forearms' },
   'forearm-extensors': { en: 'Outer forearm', anatomical: 'musculi extensores antebrachii', group: 'forearms' },
+  diaphragm: { en: 'Breathing muscle, under the ribs', anatomical: 'diaphragma', group: 'core' },
 };

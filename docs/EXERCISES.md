@@ -1,6 +1,6 @@
 # The exercises the app comes with
 
-**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Eighteen movements are built so far, none checked yet;** they are 15 of set A, listed there.
+**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Twenty-nine movements are built so far, none checked yet:** all of set A.
 
 | Set | For | How many | Built |
 |---|---|---|---|
@@ -30,7 +30,7 @@ In the five components the owner's sister named for her study (23 Dec 2026; [RES
 | **Aerobic** | Walking | 1 |
 | *In none of the five* | Deep breathing | 1 |
 
-**Drawn so far** (24 Dec 2026): 15 of these 26, the balance one in its three stages and sit to stand both with the hands and without. Not yet: heel on a roll, buttock squeeze, heel press, lying leg slide, arm push-up in a chair, small knee bend, side leg lift standing, leg back, heel lift behind, low step-up, deep breathing.
+**All 26 are drawn** (26 Dec 2026), the balance one in its three stages and sit to stand both with the hands and without, so 29 movements. Each of the last eleven names its sources one by one, and marks what has none. Deep breathing is shown as "Belly breathing", under a heading of its own in the list.
 
 **Before the voices are bought,** the same step is worded the same way everywhere: `npm run sounds` lists the ones that nearly are ([PLAN §10](PLAN.md), "Heard as well as read").
 

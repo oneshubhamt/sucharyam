@@ -20,13 +20,15 @@ The owner's sister named them on 23 Dec 2026: the study's programme holds **rang
 
 | Component | From the draft | The figure shows |
 |---|---|---|
-| **Range of motion** | Ankle pumps (5); heel slide (2); sitting knee bend (9); heel on a roll, press the knee down (6) | 5, 2, 9 |
+| **Range of motion** | Ankle pumps (5); heel slide (2); sitting knee bend (9); heel on a roll, press the knee down (6) | 5, 2, 9, 6 |
 | **Stretching** | Back-of-thigh stretch, sitting (16); calf stretch (18) | 16, 18 |
-| **Strengthening** | Lying: thigh squeeze (1); knee straightening over a roll (3); straight leg raise (4); buttock squeeze (7); heel press (10); lying leg slide (11); bridge (12); side-lying leg lift (13). Sitting: sitting knee straightening (8); sit to stand (14); arm push-up in a chair (17). Standing: heel raises (15); small knee bend (19); side leg lift (20); leg back (21); heel lift behind (22); low step-up (23) | 1, 3, 4, 8, 12, 13, 14, 15 |
+| **Strengthening** | Lying: thigh squeeze (1); knee straightening over a roll (3); straight leg raise (4); buttock squeeze (7); heel press (10); lying leg slide (11); bridge (12); side-lying leg lift (13). Sitting: sitting knee straightening (8); sit to stand (14); arm push-up in a chair (17). Standing: heel raises (15); small knee bend (19); side leg lift (20); leg back (21); heel lift behind (22); low step-up (23) | All seventeen |
 | **Balance** | Balance, in three stages (24) | 24, all three |
 | **Aerobic** | Walking (25) | 25 |
 
-Deep breathing (26) is in none of the five, so it is left out of the study's programme unless she wants it.
+Deep breathing (26) is in none of the five, so it is left out of the study's programme unless she wants it. It is drawn, under a heading of its own in the list of exercises.
+
+**All 26 are drawn since 26 Dec 2026.** The last eleven (6, 7, 10, 11, 17, 19 to 23 and 26) were drafted anew from named sources, each opened and listed in the exercise itself with what it gave; a second agent attacked them as a strict physiotherapist. What that changed is in the entries below. **None of the eleven was added to the study's plan:** which of them join it is hers to say.
 
 **What this changed.** The draft had stretching, balance and walking as optional, and no level's day held them. They now belong in every level (the table below; the session's reading of her word, for her to confirm), and their figures are drawn (24 Dec 2026). A day stays short: about seven things, the stretches and the walk among them.
 
@@ -255,10 +257,10 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 - **Movement:** (1) Slide one leg out to the side, toes still pointing up. (2) Slide it back to the middle.
 - **Dose at first:** 10 times, each leg
 - **Builds to:** 2 rounds
-- **Joints, in degrees:** Hip 0 to about 20 to 30 out to the side†. Knee as straight as it goes.
+- **Joints, in degrees:** Hip 0 to about 17 to 25 out to the side†. Knee as straight as it goes.
 - **Muscles, main:** Side of the hip (gluteus medius)†
 - **Muscles, helping:** Tensor fasciae latae; inner thigh on the way back†
-- **Take care:** The leg must not roll outwards. Take the cloth or bag away before standing up.
+- **Take care:** The leg must not roll outwards. The heel stays on the bed, away from its edge. Take the cloth or bag away before standing up.
 - **Easier:** A smaller slide.
 - **Harder:** The side-lying leg lift (exercise 13).
 - **Needs at home:** Bed; a cloth.
@@ -360,7 +362,7 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 *Also called: Chair push-up.*
 
 - **Start:** Sitting in a sturdy armchair against a wall, hands on the armrests, feet on the floor.
-- **Movement:** (1) Push down through the hands. (2) Straighten the elbows and lift the bottom a little. (3) Hold a moment. (4) Lower slowly.
+- **Movement:** (1) Push down through the hands, breathing out. (2) Straighten the elbows and lift the bottom a little: a few centimetres†, not half way to standing. (3) Hold a moment. (4) Lower slowly.
 - **Dose at first:** 5 to 8 times
 - **Builds to:** 10 times
 - **Joints, in degrees:** Elbow from about 90 to nearly 0†.
@@ -400,8 +402,8 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 - **Joints, in degrees:** Knee 0 to about 30, never more than 45†. In one trial the body dropped only about 5 cm.
 - **Muscles, main:** Front of the thigh, buttocks
 - **Muscles, helping:** Calf, back of the thigh†
-- **Take care:** Call it a small knee bend, never a squat: here "squat" may be taken as sitting right down on the heels. Heels down, knees in line with the toes. Go back to sit to stand if it hurts under the kneecap.
-- **Easier:** Sit to stand.
+- **Take care:** Call it a small knee bend, never a squat: here "squat" may be taken as sitting right down on the heels. Heels down, knees pointing the same way as the toes. If it hurts under the kneecap, bend less; if it still hurts, leave it out and do the thigh squeeze lying down. (*Corrected 26 Dec 2026:* this said to go back to sit to stand, which bends the knee far more, and the AAOS names rising from a chair among what brings that pain on.)
+- **Easier:** A smaller bend.
 - **Harder:** A longer hold, not a deeper bend.
 - **Needs at home:** A counter or heavy table.
 - **In leaflets:** 7 of 31. Research: [9, 19]
@@ -470,7 +472,7 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 - **Joints, in degrees:** Knee and hip bend with the height of the step†: about 40 to 60 at 10 to 15 cm†.
 - **Muscles, main:** Front of the thigh, buttocks
 - **Muscles, helping:** Side of the hip; calf†
-- **Take care:** The riskiest of these at home: no rail, no step-ups. India's ICMR advice for knee arthritis is to avoid stairs where possible. Only if she has seen the person do it safely.
+- **Take care:** The riskiest of these at home: no rail, no step-ups. An ordinary stair is about 17 to 18 cm, too high to begin with: the words say about 10 cm. Coming down is backwards. At home on real stairs the order of the feet is another one: the better leg up first, the sore leg down first. India's ICMR advice for knee arthritis is to avoid stairs where possible. Only if she has seen the person do it safely.
 - **Easier:** Sit to stand.
 - **Harder:** A slower step down.
 - **Needs at home:** A safe step with something to hold.
@@ -513,12 +515,14 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 
 ### 26. Deep breathing (not in the five components)
 
-- **Start:** Sitting or lying, shoulders loose, a hand on the belly.
-- **Movement:** (1) Breathe in slowly through the nose; the hand rises. (2) Pause. (3) Breathe out slowly through the mouth.
-- **Dose at first:** 5 breaths
+*In the app: Belly breathing, since "deep" invites the big breaths that make one dizzy.*
+
+- **Start:** Sitting or lying, shoulders loose, one hand on the belly and one on the chest.
+- **Movement:** (1) Breathe in gently through the nose; the hand on the belly rises, the one on the chest hardly moves. (2) Breathe out slowly through nearly closed lips, for a little longer.
+- **Dose at first:** 5 to 10 breaths
 - **Joints, in degrees:** No movement.
 - **Muscles, main:** Diaphragm†
-- **Take care:** No more than 5 at a time: too many make one light-headed.
+- **Take care:** No more than 10 at a time to begin with†: too many, or too big, make one light-headed; then stop and breathe as usual. (The leaflets ask for more: at least 10 breaths, or 5 to 10 minutes.) Someone breathless lying flat sits; with asthma or lung disease, ask first.
 - **Needs at home:** Anywhere.
 - **In leaflets:** 2 of 31. No study read for it
 - **For the picture:** Close-up of the belly.

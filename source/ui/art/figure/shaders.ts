@@ -4,6 +4,8 @@
  * is only drawn: the face, a hem, strands of hair, the glow of a working muscle.
  */
 
+import { BELLY } from '../../../core/motion/person.ts';
+
 /** The most bones a body may have, and the most rounded sticks the contact shadow is worked out from. */
 export const MAX_BONES = 73;
 export const MAX_STICKS = 26;
@@ -17,7 +19,7 @@ in float trim, full;
 uniform vec4 bones[${String(MAX_BONES * 3)}];
 uniform mat4 camera;
 uniform vec4 heat;
-uniform vec2 pixel;
+uniform vec2 pixel, belly;
 uniform float hips, grow, lined, back;
 out vec3 vPlace, vModel, vNormal, vShading, vModelNormal;
 out vec4 vWorking, vHelping;
@@ -30,6 +32,10 @@ void main() {
   vec4 r1 = bones[b.x + 1] * w.x + bones[b.y + 1] * w.y + bones[b.z + 1] * w.z + bones[b.w + 1] * w.w;
   vec4 r2 = bones[b.x + 2] * w.x + bones[b.y + 2] * w.y + bones[b.z + 2] * w.z + bones[b.w + 2] * w.w;
   vec4 at = vec4(position, 1.);
+  if (belly.y > 0.) { // the breath, as in core/motion/person.ts
+    vec2 off = vec2(position.x / ${BELLY.across.toFixed(1)}, (position.y - belly.x) / ${BELLY.along.toFixed(1)});
+    at.z += belly.y * exp(-dot(off, off)) * smoothstep(0., ${BELLY.front.toFixed(1)}, position.z);
+  }
   vPlace = vec3(dot(r0, at), dot(r1, at), dot(r2, at));
   mat3 turn = transpose(mat3(r0.xyz, r1.xyz, r2.xyz));
   vNormal = normalize(turn * normal);

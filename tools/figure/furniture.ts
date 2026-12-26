@@ -156,3 +156,19 @@ export function counter(front: number, top: number): readonly Piece[] {
     { shape: box([0, top - 2, front + deep / 2], [wide, 4, deep + 2], 1.4), light: '#c3b49c', line: LINE },
   ];
 }
+
+/** How thick (its radius, cm) a hand rail is. */
+export const RAIL_THICK = 1.9;
+/** One firm step, its front edge at `front`, as high as that. */
+export const step = (front: number, high: number, wide: number, deep: number): readonly Piece[] => [
+  { shape: box([0, (high - 2.4) / 2, front + deep / 2 + 1], [wide - 2, high - 2.4, deep - 2], 0.6), ...DARK_WOOD },
+  { shape: box([0, high - 1.2, front + deep / 2], [wide, 2.4, deep], 0.8), light: '#c3b49c', line: LINE },
+];
+/** A rail so high along one side, on two posts fixed to the floor, from here to there (z). */
+export const handRail = (x: number, high: number, from: number, to: number): readonly Piece[] => [
+  ...[from + 5, to - 5].flatMap((z): readonly Piece[] => [
+    { shape: rod([x, 0, z], [x, high, z], 1.5), ...WOOD },
+    { shape: rod([x, 0, z], [x, 1, z], 4.4, 3.6), ...DARK_WOOD },
+  ]),
+  { shape: rod([x, high, from], [x, high, to], RAIL_THICK), ...DARK_WOOD },
+];

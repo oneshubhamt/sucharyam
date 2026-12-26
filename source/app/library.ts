@@ -2,7 +2,7 @@
 
 import { EXERCISES } from '../../content/exercises.ts';
 import { PLANS } from '../../content/plans.ts';
-import { COMPONENTS, type Component, type Exercise } from '../domain/exercise.ts';
+import { COMPONENTS, type Exercise } from '../domain/exercise.ts';
 import type { LibraryVersion, Plan } from '../domain/plan.ts';
 
 /** The version asked for, or the latest; undefined where the library has none. */
@@ -14,9 +14,11 @@ function versionOf<T extends LibraryVersion>(all: readonly (readonly T[])[], id:
 const latest = <T>(all: readonly (readonly T[])[]): readonly T[] => all.flatMap((versions) => versions.slice(-1));
 
 export const exerciseOf = (id: string, version?: number): Exercise | undefined => versionOf(EXERCISES, id, version);
-/** The latest version of every exercise, under the component it belongs to. */
-export const exercisesByComponent = (): readonly { readonly component: Component; readonly exercises: readonly Exercise[] }[] =>
-  COMPONENTS.map((component) => ({ component, exercises: latest(EXERCISES).filter(({ kind }) => kind === component) }));
+/** The list's headings: the study's five components, then what is in none of them. */
+const HEADINGS = [...COMPONENTS, 'breathing'] as const;
+/** The latest version of every exercise, under the heading it belongs to. */
+export const exercisesByHeading = (): readonly { readonly heading: (typeof HEADINGS)[number]; readonly exercises: readonly Exercise[] }[] =>
+  HEADINGS.map((heading) => ({ heading, exercises: latest(EXERCISES).filter(({ kind }) => kind === heading) }));
 /** The latest version of every plan. */
 export const latestPlans = (): readonly Plan[] => latest(PLANS);
 

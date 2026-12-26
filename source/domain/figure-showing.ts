@@ -97,6 +97,8 @@ export interface Showing {
   readonly rate: number;
   /** Its moments, as `readTrack` in `core/motion/showing.ts` reads them. */
   readonly track: string;
+  /** How far the breath is in (0 to 1), moment by moment, where the belly is seen to breathe. */
+  readonly breath?: readonly number[];
   /** The legs whose muscles warm. */
   readonly works: readonly Side[];
   readonly view: View;

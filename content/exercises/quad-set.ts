@@ -16,7 +16,7 @@ export const QUAD_SET: Exercise = {
     { en: 'Pull the toes up towards you.', hi: 'पैर का पंजा ऊपर, अपनी ओर मोड़ें।', kn: 'ಕಾಲ್ಬೆರಳುಗಳು ನಿಮ್ಮ ಕಡೆಗೆ ಬರುವಂತೆ ಪಾದವನ್ನು ಮೇಲಕ್ಕೆ ಬಗ್ಗಿಸಿ.' },
     { en: 'Tighten the front of the thigh and press the back of the knee down.', hi: 'जाँघ का आगे का हिस्सा कसें और घुटने के पिछले हिस्से को नीचे बिस्तर पर दबाएँ।', kn: 'ತೊಡೆಯ ಮುಂಭಾಗವನ್ನು ಬಿಗಿ ಮಾಡಿ, ಮೊಣಕಾಲಿನ ಹಿಂಭಾಗವನ್ನು ಕೆಳಗೆ ಹಾಸಿಗೆಗೆ ಒತ್ತಿ.' },
     { en: 'Hold for 5, breathing normally.', hi: 'ऐसे ही रुककर 5 तक गिनें, साँस सामान्य चलने दें।', kn: '5 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ, ಉಸಿರಾಟ ಎಂದಿನಂತೆ ಇರಲಿ.' },
-    { en: 'Let go completely.', hi: 'जाँघ को पूरा ढीला छोड़ दें।', kn: 'ಪೂರ್ತಿ ಸಡಿಲ ಬಿಡಿ.' },
+    { en: 'Let go completely.', hi: 'पूरा ढीला छोड़ दें।', kn: 'ಪೂರ್ತಿ ಸಡಿಲ ಬಿಡಿ.' },
   ],
   kind: 'strength',
   collections: ['physio'],

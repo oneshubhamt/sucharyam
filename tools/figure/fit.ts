@@ -8,7 +8,7 @@ import type { Shades } from '../../source/domain/figure-showing.ts';
 import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints } from './body-points.ts';
 import { PALM, heldEnd, type HeldEnd } from './flat-hand.ts';
-import { ARM_REST, BACK_LEANS, GRIP_SLOPES, HELD_REST, bed, chair, cloth, counter, cushion, frontLegAt, pillow, towel, wall, type ChairSize, type Piece } from './furniture.ts';
+import { ARM_REST, BACK_LEANS, GRIP_SLOPES, HELD_REST, RAIL_THICK, bed, chair, cloth, counter, cushion, frontLegAt, handRail, pillow, step, towel, wall, type ChairSize, type Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
 import { placeFigure } from './pose.ts';
 import { holdsOf, settle, type Setting, type Settled } from './settle.ts';
@@ -77,26 +77,49 @@ function fitBed({ person, contacts, keys }: Fitting, { lying, towelUnder, clothU
   const fitted = { supports, pieces, shades, start, ...(clothUnder && { carried: { piece: cloth([0, BED + 0.2, 0], 24, 26), under: `${clothUnder}.heel` as const, ahead: 5 } }) };
   if (towelUnder === undefined) return fitted;
 
-  const about = placeFigure(person.body, first.pose, start).legs[towelUnder].at.knee[2];
-  const rolled = fitTowel(towelUnder, about, (support) => settled({ ...supports, towel: support }, without(contacts, 'arm', 'hand')));
+  const under = towelUnder.endsWith('heel') ? 'heel' : 'knee';
+  const side = towelUnder.startsWith('left') ? 'left' : 'right';
+  const about = placeFigure(person.body, first.pose, start).legs[side].at[under === 'heel' ? 'ankle' : 'knee'][2];
+  const lain = (support: Support): Settled => settled({ ...supports, towel: support }, without(contacts, 'arm', 'hand'));
+  const rolled = under === 'heel' ? heelTowel(about, ({ frame, small }) => skin.points(frame, `${side}.heel`, small), lain) : kneeTowel(side, about, lain);
   return { ...fitted, supports: { ...supports, towel: rolled.support }, pieces: [...pieces, ...rolled.pieces] };
 }
 
-/** A towel is rolled as thick as it takes for the knee on it to start bent about so many degrees, within reason. */
+/** A rolled towel, across the bed or under one leg alone, with its middle there. */
+const rolledAt = (middle: number, radius: number): Support => ({
+  top: (_, z) => (Math.abs(z - middle) > radius ? null : BED + radius + Math.sqrt(radius ** 2 - (z - middle) ** 2) - 0.4),
+});
+interface Rolled {
+  readonly support: Support;
+  readonly pieces: readonly Piece[];
+}
+const rolledUp = (x: number, z: number, radius: number, half: number): Rolled => ({ support: rolledAt(z, radius), pieces: towel([x, BED + radius - 0.4, z], half, radius) });
+
+/** Under a knee a towel is rolled as thick as it takes for that knee to start bent about so many degrees, within reason. */
 const TOWEL_BENDS = 38;
 const TOWEL_RADIUS = [4.5, 8] as const;
-function fitTowel(side: Side, about: number, settled: (towel: Support) => Settled): { readonly support: Support; readonly pieces: readonly Piece[] } {
-  const rolled = (middle: number, radius: number): Support => ({
-    top: (_, z) => (Math.abs(z - middle) > radius ? null : BED + radius + Math.sqrt(radius ** 2 - (z - middle) ** 2) - 0.4),
-  });
+function kneeTowel(side: Side, about: number, lain: (towel: Support) => Settled): Rolled {
   let [x, z, radius] = [0, about, 6];
   for (let i = 0; i < 9; i += 1) {
-    const { frame, pose } = settled(rolled(z, radius));
+    const { frame, pose } = lain(rolledAt(z, radius));
     const { knee } = frame.legs[side].at;
     [x, z] = [knee[0], knee[2] - 1];
     radius = clamp(radius + (TOWEL_BENDS - pose[`${side}.knee.flex`]) * 0.09, ...TOWEL_RADIUS);
   }
-  return { support: rolled(z, radius), pieces: towel([x + outward(side) * 2, BED + radius - 0.4, z], 20, radius) };
+  return rolledUp(x + outward(side) * 2, z, radius, 20);
+}
+
+/** Under a heel it is a hand towel rolled firmly, thick enough to keep the calf and the knee off the bed. */
+const HEEL_TOWEL = { radius: 5, half: 12 } as const;
+function heelTowel(about: number, heelOf: (lain: Settled) => readonly Vec[], lain: (towel: Support) => Settled): Rolled {
+  const { radius, half } = HEEL_TOWEL;
+  let [x, z] = [0, about];
+  for (let i = 0; i < 6; i += 1) {
+    const heel = heelOf(lain(rolledAt(z, radius)));
+    const lowest = heel.reduce((low, point) => (point[1] < low[1] ? point : low));
+    [x, z] = [lowest[0], lowest[2]];
+  }
+  return rolledUp(x, z, radius, half);
 }
 
 const FLOOR: Support = { top: level(0) };
@@ -135,7 +158,9 @@ function gripRests(over: Over, held: HeldEnd, hand: number, palmAt: number): Res
 const UNDER_KNEE = 9;
 /** How far (cm) the back of a thigh that slopes down over the front edge of a seat is pressed in by it. */
 const THIGH_GIVES = 4;
-function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnder }: Extract<Furniture, { is: 'chair' }>): Fitted {
+/** Where the palms go on arm rests that lift the body: this far (cm) behind the knees, and below an elbow that hangs. */
+const BESIDE_THIGHS = { behind: 28, below: 15 } as const;
+function fitChair({ person, contacts, keys }: Fitting, { raised, short, edge, clothUnder }: Extract<Furniture, { is: 'chair' }>): Fitted {
   const skin = skinOf(person);
   const { body } = person;
   const first = firstOf(keys);
@@ -177,7 +202,7 @@ function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnde
   const pushing = contacts.filter((contact) => contact.do === 'hand').find(({ on }) => on === 'arm rests');
   const held = pushing && heldEnd(skin, pushing.fingers, HELD_REST);
   const rest = held === undefined ? ARM_REST : HELD_REST;
-  const palmAt = knee - 2;
+  const palmAt = knee - (short === true ? BESIDE_THIGHS.behind : 2);
   const elbowHigh = shoulder[1] - body.upperArm;
   // Where hands hold their ends, the thighs pass the thumbs on the way up.
   const thumbs = held === undefined ? 0 : Math.max(...risen.map((frame) => widest(frame, (y, z) => Math.abs(y - elbowHigh) < 8 && Math.abs(z - palmAt) < 5))) + held.thumb;
@@ -188,7 +213,7 @@ function fitChair({ person, contacts, keys }: Fitting, { raised, edge, clothUnde
   const supports = { floor: FLOOR, seat: seatTop };
   let rests = levelRests(over, front + 2);
   // Palms that push are a little lower than that, which keeps the forearms off the wood behind them.
-  if (held !== undefined) rests = gripRests({ ...over, restHigh: restHigh - 2 }, held, body.hand, palmAt);
+  if (held !== undefined) rests = gripRests({ ...over, restHigh: restHigh - (short === true ? BESIDE_THIGHS.below : 2) }, held, body.hand, palmAt);
   if (contacts.some((contact) => contact.do === 'arm')) {
     const lying = settle({ skin, supports: { ...supports, 'arm rests': levelRests(over, 0).support }, contacts }, { pose: first.pose, root: start, holds: holdsOf(first) });
     rests = levelRests(over, Math.max(...skin.points(lying.frame, 'left.fingers', lying.small).map(([, , z]) => z)) + 1);
@@ -256,6 +281,27 @@ function fitWall({ person, contacts, keys }: Fitting): Fitted {
   };
 }
 
+/** A step for the whole of both feet, a little ahead of the toes; and where the hand is on its rail, in reach of where one stands below. */
+const STEP = { wide: 58, room: 5, behindHeel: 5, spare: 8 } as const;
+const RAIL = { out: 30, high: 0.5, behind: 14, beyond: 26 } as const;
+function fitStep({ person: { body } }: Fitting, { high }: Extract<Furniture, { is: 'step' }>): Fitted {
+  const front = body.foot * 0.75 + STEP.room;
+  const ahead = front + body.foot * 0.25 + STEP.behindHeel;
+  const deep = body.foot + STEP.behindHeel + STEP.spare;
+  const railHigh = body.height * RAIL.high + high / 2;
+  return {
+    supports: {
+      floor: FLOOR,
+      step: { top: (_, z) => (z < front ? null : high), ahead },
+      rail: { top: () => null, bar: { at: (side) => [outward(side) * RAIL.out, railHigh, ahead * 0.9], way: [0, 0, 1], radius: RAIL_THICK } },
+    },
+    pieces: [...step(front, high, STEP.wide, deep), ...handRail(RAIL.out, railHigh, -RAIL.behind, front + deep + RAIL.beyond)],
+    shades: { sticks: [], pad: { middle: [0, front + deep / 2], half: [STEP.wide / 2, deep / 2], height: 2, blur: 5 } },
+    tiled: true,
+    start: [0, body.thigh + body.shank + body.ankleHeight, 0],
+  };
+}
+
 /** Open ground: nothing stands on it, and all of it goes back underfoot. */
 function fitPath({ person: { body }, contacts }: Fitting): Fitted {
   const walk = contacts.find((contact) => contact.do === 'walk');
@@ -267,5 +313,6 @@ export function fit(furniture: Furniture, fitting: Fitting): Fitted {
   if (furniture.is === 'bed') return fitBed(fitting, furniture);
   if (furniture.is === 'chair') return fitChair(fitting, furniture);
   if (furniture.is === 'counter') return fitCounter(fitting, furniture);
+  if (furniture.is === 'step') return fitStep(fitting, furniture);
   return furniture.is === 'path' ? fitPath(fitting) : fitWall(fitting);
 }

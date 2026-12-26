@@ -159,6 +159,7 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'library.mobility': 'Heading over ankle pumps, a heel slide and a knee bend: exercises that keep a joint moving through all of its movement.',
   'library.strength': 'Heading over exercises that make the muscles stronger, such as standing up from a chair.',
   'library.balance': 'Heading over exercises for standing steadily, such as one foot in front of the other.',
+  'library.breathing': 'Heading over deep breathing: slow, gentle breaths with a hand on the belly.',
   'library.cardio': 'Heading over walking: exercise that makes the heart and the breath work a little harder for some minutes.',
   'library.stretch': 'Heading over two stretches, of the back of the thigh and of the calf, held still.',
   'files.': 'The screen from which files leave this phone. For the physiotherapist who looks after a patient’s phone, or a grown-up of any age, often a son or daughter looking after a parent’s phone.',

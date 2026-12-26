@@ -10,7 +10,7 @@ import { EXERCISES } from '../content/exercises.ts';
 import { MOVEMENTS } from '../content/movements.ts';
 import { NORMAL_RANGES } from '../content/joints.ts';
 import { MUSCLES } from '../content/muscles.ts';
-import { exerciseOf, exercisesByComponent } from '../source/app/library.ts';
+import { exerciseOf, exercisesByHeading } from '../source/app/library.ts';
 import type { Frame } from '../source/core/motion/skeleton.ts';
 import { momentAt, readTrack } from '../source/core/motion/showing.ts';
 import { back, compose, degrees, type Turn } from '../source/core/motion/space.ts';
@@ -51,8 +51,8 @@ function faultsOf(exercise: Exercise): string[] {
 }
 
 describe('the exercise library', () => {
-  it('shows the latest of every exercise under a component, once', () => {
-    const shown = exercisesByComponent().flatMap(({ exercises }) => exercises);
+  it('shows the latest of every exercise under a heading, once', () => {
+    const shown = exercisesByHeading().flatMap(({ exercises }) => exercises);
     assert.equal(shown.length, EXERCISES.length);
     assert.deepEqual(new Set(shown.map(({ id }) => id)), new Set(EXERCISES.map(([first]) => first?.id)));
     for (const exercise of shown) assert.equal(exercise, exerciseOf(exercise.id));
@@ -88,7 +88,7 @@ describe('the exercise library', () => {
   });
 
   it('names every muscle', () => {
-    for (const id of MUSCLE_IDS) assert.ok(MUSCLES[id].en !== '' && MUSCLES[id].anatomical.startsWith('muscul'), id);
+    for (const id of MUSCLE_IDS) assert.ok(MUSCLES[id].en !== '' && /^(?:muscul|diaphragma$)/u.test(MUSCLES[id].anatomical), id);
   });
 
   it('states ranges inside what the joint normally does', () => {

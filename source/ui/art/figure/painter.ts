@@ -211,8 +211,9 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
     else if (value.length === 3) gl.uniform3fv(place(name), value);
     else gl.uniform4fv(place(name), value);
   };
-  const boned = (rows: Float32Array): void => {
+  const boned = (rows: Float32Array, belly: PosedPerson['belly'] = [0, 0]): void => {
     gl.uniform4fv(place('bones'), rows);
+    vector('belly', belly);
   };
 
   const sent = new WeakMap<object, Sent>();
@@ -419,7 +420,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       gl.enable(gl.STENCIL_TEST);
       gl.stencilFunc(gl.ALWAYS, 1, 255);
       gl.stencilOp(gl.KEEP, gl.KEEP, gl.REPLACE);
-      boned(posed.rows());
+      boned(posed.rows(), posed.belly);
       const drawn = [
         ...look.show.map(([id, light, dark]) => ({ id, part: person.parts[id], light, dark, layer: LAYERS[id] })),
         ...(scene.shoes === undefined ? [] : [{ id: 'shoes' as const, part: scene.shoes, light: SHOES.light, dark: SHOES.dark, layer: LAYERS.shoes }]),
@@ -454,7 +455,7 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
 
       const { began } = scene;
       if (began !== undefined) {
-        boned(began.posed.rows());
+        boned(began.posed.rows(), began.posed.belly);
         const which = legOf(began.side);
         vector('only', [which, 0]);
         gl.disable(gl.DEPTH_TEST);

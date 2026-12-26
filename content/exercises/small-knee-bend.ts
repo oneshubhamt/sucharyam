@@ -1,0 +1,55 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const SMALL_KNEE_BEND: Exercise = {
+  id: 'small-knee-bend',
+  version: 1,
+  name: { en: 'Small knee bend, holding on', hi: 'सहारा लेकर घुटने थोड़े मोड़ना', kn: 'ಆಸರೆ ಹಿಡಿದು ಮೊಣಕಾಲು ಸ್ವಲ್ಪ ಮಡಚುವುದು' },
+  otherNames: [{ en: 'Mini squat' }],
+  description: { en: 'A person standing with both hands on a kitchen counter moves the hips back and bends both knees a little, holds, then stands up tall.', hi: 'रसोई के स्लैब पर दोनों हाथ रखकर खड़े-खड़े कूल्हे पीछे ले जाना और दोनों घुटने थोड़े मोड़ना, थोड़ा रुकना, फिर शरीर पूरा सीधा करना।', kn: 'ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆಯ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಂತಿರುವ ಒಬ್ಬರು ಸೊಂಟವನ್ನು ಹಿಂದಕ್ಕೆ ಸರಿಸಿ, ಎರಡೂ ಮೊಣಕಾಲುಗಳನ್ನು ಸ್ವಲ್ಪ ಮಡಚುತ್ತಾರೆ. ಸ್ವಲ್ಪ ಹೊತ್ತು ಹಾಗೆಯೇ ಇದ್ದು, ನಂತರ ನೇರವಾಗಿ ನಿಲ್ಲುತ್ತಾರೆ.' },
+  steps: [
+    { en: 'Have a firm chair just behind you, to sit on if you need it.', hi: 'अपने ठीक पीछे एक मज़बूत कुर्सी रखें, ताकि ज़रूरत पड़ने पर बैठ सकें।', kn: 'ನಿಮ್ಮ ಹಿಂದೆ, ಹತ್ತಿರದಲ್ಲೇ ಒಂದು ಗಟ್ಟಿಯಾದ ಕುರ್ಚಿ ಇರಲಿ. ಬೇಕೆನಿಸಿದರೆ ಅದರಲ್ಲಿ ಕುಳಿತುಕೊಳ್ಳಬಹುದು.' },
+    { en: 'Stand with both hands on a counter or a heavy table.', hi: 'खड़े होकर दोनों हाथ रसोई के स्लैब या किसी भारी मेज़ पर रखें।', kn: 'ಅಡುಗೆಮನೆಯ ಕಟ್ಟೆ ಅಥವಾ ಭಾರವಾದ ಮೇಜಿನ ಮೇಲೆ ಎರಡೂ ಕೈ ಇಟ್ಟು ನಿಲ್ಲಿ.' },
+    { en: 'Move your hips back as if to sit, and bend both knees a little, heels down.', hi: 'बैठने की तरह कूल्हे पीछे ले जाएँ और दोनों घुटने थोड़े मोड़ें। एड़ियाँ ज़मीन पर रहें।', kn: 'ಕುಳಿತುಕೊಳ್ಳಲು ಹೊರಟಂತೆ ಸೊಂಟವನ್ನು ಹಿಂದಕ್ಕೆ ಸರಿಸಿ, ಎರಡೂ ಮೊಣಕಾಲುಗಳನ್ನು ಸ್ವಲ್ಪ ಮಡಚಿ. ಹಿಮ್ಮಡಿಗಳು ನೆಲದ ಮೇಲೆಯೇ ಇರಲಿ.' },
+    { en: 'Keep your knees pointing the same way as your toes.', hi: 'घुटने उसी ओर रखें जिस ओर पैर की उँगलियाँ हैं।', kn: 'ಕಾಲ್ಬೆರಳುಗಳು ಇರುವ ದಿಕ್ಕಿಗೇ ಮೊಣಕಾಲುಗಳೂ ಇರಲಿ.' },
+    { en: 'Hold for 3, then stand tall again.', hi: 'ऐसे ही रुककर 3 तक गिनें, फिर शरीर वापस पूरा सीधा करें।', kn: '3 ಎಣಿಸುವವರೆಗೆ ಹಾಗೇ ಇರಿ, ನಂತರ ಮತ್ತೆ ನೇರವಾಗಿ ನಿಲ್ಲಿ.' },
+  ],
+  kind: 'strength',
+  collections: ['physio'],
+  muscles: {
+    primary: ['rectus-femoris', 'vastus-lateralis', 'vastus-medialis'],
+    secondary: ['gluteus-maximus'],
+    tertiary: ['hamstrings-lateral', 'hamstrings-medial', 'gastrocnemius', 'soleus'],
+  },
+  equipment: ['counter'],
+  position: 'standing',
+  dose: 'reps',
+  precautions: ['balance', 'knee-load'],
+  how: {
+    start: { en: 'Standing with both hands on a kitchen counter or a heavy table, feet hip-width apart, the weight even on both, a chair behind.' },
+    movement: { en: 'The hips go back and both knees bend a little, the trunk leaning forward slightly with a straight back, then hips and knees straighten together.' },
+    ranges: {
+      'knee.flex': [0, 45],
+      'hip.flex': [0, 45],
+      'ankle.flex': [0, 20],
+    },
+    tempo: { en: 'About two seconds down, held three, two up.' },
+    breathing: { en: 'Breathe in going down, out coming up. Never hold the breath.' },
+    mistakes: [{ en: 'Going deep: it is a small bend.' }, { en: 'Letting the knees fall inward.' }, { en: 'Lifting the heels.' }, { en: 'Folding at the waist.' }],
+    avoid: [{ en: 'Bending past 45 degrees.' }, { en: 'Going on when it hurts under the kneecap: bend less. If it still hurts, leave it out and do the thigh squeeze lying down instead.' }, { en: 'Letting go of the counter.' }, { en: 'Doing it when dizzy.' }],
+  },
+  sources: [
+    from('wyeValley', 'The start, sitting back, the weight on the whole foot, and the knees in line with the toes, before surgery.'),
+    from('royalOrthopaedic', 'Never more than 45 degrees, and 10 times.'),
+    from('versusArthritis', 'That it suits people waiting for a joint replacement, as one of the harder ones, and 10 times.'),
+    from('southampton', 'Sitting back, and a hold of 3 seconds.'),
+    from('escamilla', 'That the load on the knee is least from 0 to 50 degrees and grows with depth.'),
+    from('kings', 'That squatting often stirs up a worn knee, so the bend is kept small.'),
+    from('otago', 'The support, the heels staying down, and the breathing.'),
+    from('calderdale', 'The chair behind, for safety (after surgery).'),
+    from('aaosKneecap', 'That squatting and rising from a chair bring on pain under a worn kneecap.'),
+    ours('The angles of hip, ankle and trunk.'),
+  ],
+  checked: null,
+  movement: 'small-knee-bend',
+};

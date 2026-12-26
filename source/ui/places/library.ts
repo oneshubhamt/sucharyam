@@ -1,10 +1,10 @@
 /**
- * Every exercise of the app, under the five components of the owner's sister (RESEARCH §2), for her to go through and
+ * Every exercise of the app, under the five components of the owner's sister (RESEARCH §2) and then breathing, for her to go through and
  * check one by one (owner, 26 Dec 2026). It is reached from the settings, so in Simple it stands behind the door: a
  * patient sees only the exercises they were given (PLAN §10).
  */
 
-import { exercisesByComponent } from '../../app/library.ts';
+import { exercisesByHeading } from '../../app/library.ts';
 import { pictureRow } from '../kit/day.ts';
 import { el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
@@ -19,9 +19,9 @@ export const library: Screen = {
     target.append(
       el('a', { class: 'back', id: 'library-back', href: view.href('settings') }, [words['settings.back']]),
       heading(words['library.title']),
-      ...exercisesByComponent().flatMap(({ component, exercises }) => [
-        el('h2', { id: `component-${component}` }, [words[`library.${component}`]]),
-        el('ul', { class: 'list day-list', 'aria-labelledby': `component-${component}` }, exercises.map((exercise) =>
+      ...exercisesByHeading().flatMap(({ heading: kind, exercises }) => [
+        el('h2', { id: `kind-${kind}` }, [words[`library.${kind}`]]),
+        el('ul', { class: 'list day-list', 'aria-labelledby': `kind-${kind}` }, exercises.map((exercise) =>
           pictureRow({ id: `library-${exercise.id}`, name: inWords(exercise.name, lang), picture: pictureOf(view, exercise) }, () => {
             openInLibrary(view, exercise);
           }, { after: exercise.checked === null ? [unchecked()] : [] }))),

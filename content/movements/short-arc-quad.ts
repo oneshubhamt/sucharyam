@@ -2,7 +2,7 @@ import { movement } from './movement.ts';
 import { ARMS_AT_SIDES, BACK_BEARS, BED_VIEW, HIPS_BEAR, LIE_DOWN, LYING_TURNS, bear, legRests, lying } from './shared.ts';
 
 export const SHORT_ARC_QUAD = movement({
-  furniture: { is: 'bed', lying: 'on the back', towelUnder: 'right' },
+  furniture: { is: 'bed', lying: 'on the back', towelUnder: 'right.knee' },
   keys: [
     { name: 'heel down', travel: 2, hold: 1, effort: 0, pose: lying({ right: { 'hip.flex': 18, 'hip.rotate': 0, 'knee.flex': 52, 'ankle.flex': -8 } }) },
     { name: 'straight', travel: 1.6, hold: 5, effort: 1, pose: lying({ right: { 'hip.flex': 18, 'hip.rotate': 0, 'knee.flex': 0, 'ankle.flex': 6 } }) },

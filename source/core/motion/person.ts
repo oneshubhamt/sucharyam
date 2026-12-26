@@ -31,6 +31,15 @@ export interface Small {
   readonly grip: Readonly<Record<Side, number>>;
   /** How far the toes bend up, in degrees. */
   readonly toes: Readonly<Record<Side, number>>;
+  /** How far the belly has risen with the breath: 0 out, 1 in. */
+  readonly breath?: number;
+}
+/** How far (cm) an easy breath lifts the front of the belly at its middle, a little above the waist, and how far (cm) from there that fades out. */
+export const BELLY = { rises: 3.4, above: 2, across: 12, along: 10, front: 5 } as const;
+/** How far forward a breath has moved a place on the standing body, for each centimetre at the belly's middle. The renderer does the same (`shaders.ts`). */
+export function belliesOut([x, y, z]: Vec, middle: number): number {
+  const front = clamp(z / BELLY.front, 0, 1);
+  return Math.exp(-((x / BELLY.across) ** 2) - ((y - middle) / BELLY.along) ** 2) * front * front * (3 - 2 * front);
 }
 export const RELAXED: Small = { grip: { left: 0, right: 0 }, toes: { left: 0, right: 0 } };
 
@@ -216,6 +225,8 @@ export interface PosedPerson {
   readonly frame: Frame;
   /** Three rows of four numbers a bone, as the renderer takes them. */
   rows(): Float32Array;
+  /** The breath, as the renderer takes it: how high the belly's middle is on the standing body, and how far it has risen (cm). */
+  readonly belly: readonly [middle: number, risen: number];
   /** Where the point numbered `index` of a part is. */
   point(part: BodyPart, index: number): Vec;
 }
@@ -320,8 +331,11 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
     return now;
   };
 
+  const middleOfBelly = restOf('waist').at[1] + BELLY.above;
+  const risen = (small.breath ?? 0) * BELLY.rises;
   return {
     frame,
+    belly: [middleOfBelly, risen],
     rows() {
       const rows = new Float32Array(bones.length * 12);
       for (let index = 0; index < bones.length; index += 1) {
@@ -331,7 +345,8 @@ export function posePerson(person: Person, frame: Frame, small: Small = RELAXED)
       return rows;
     },
     point({ positions, boneIds, boneWeights }, index) {
-      const at: Vec = [positions[index * 3] ?? 0, positions[index * 3 + 1] ?? 0, positions[index * 3 + 2] ?? 0];
+      const still: Vec = [positions[index * 3] ?? 0, positions[index * 3 + 1] ?? 0, positions[index * 3 + 2] ?? 0];
+      const at = risen === 0 ? still : add(still, [0, 0, risen * belliesOut(still, middleOfBelly)]);
       let sum: Vec = [0, 0, 0];
       for (let k = index * 4; k < index * 4 + 4; k += 1) {
         const weight = boneWeights[k] ?? 0;

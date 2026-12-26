@@ -5,14 +5,15 @@ import type { Small } from '../../source/core/motion/person.ts';
 import { outward, type Arm, type Frame } from '../../source/core/motion/skeleton.ts';
 import { aboutX, add, apply, clamp, compose, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { Side } from '../../source/domain/figure.ts';
-import { HAND_SINKS, layHand, toSpot } from './flat-hand.ts';
-import { armThrough, armTo, elbowSwung, partWay, withArm } from './limbs.ts';
+import { HAND_SINKS, closeHand, layHand, toSpot } from './flat-hand.ts';
+import { armThrough, armTo, elbowSwung, handTurn, partWay, withArm } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { furthest } from './solve.ts';
 import { clearance, type Support } from './supports.ts';
 
 type ArmContact = Extract<Contact, { do: 'arm' }>;
 type HandContact = Extract<Contact, { do: 'hand' }>;
+type HoldContact = Extract<Contact, { do: 'hold' }>;
 interface Laid {
   readonly frame: Frame;
   readonly small: Small;
@@ -111,4 +112,24 @@ export function handLaid(skin: Skin, { top, handAt, slope = 0, round }: Support,
   // Flat, its fingers would stand off what curves away under them.
   const draped = furthest(hand.grip, DRAPES, (grip) => clearance(skin.points(laid, `${side}.fingers`, gripping(loose, side, grip)), top) > -HAND_SINKS);
   return { frame: laid, small: gripping(loose, side, draped) };
+}
+
+/** Closes a hand round a bar, `slid` so far (cm) along it, as far (`hold`, 0 to 1) as it has got there: on the way it is open. */
+export function handHeld(skin: Skin, { bar }: Support, { frame, small: loose }: Laid, { side, fingers, palm, swing }: HoldContact, hold: number, slid = 0): Laid {
+  if (bar === undefined) throw new Error('There is no bar here to hold.');
+  if (hold <= 0) return { frame, small: loose };
+  const mirror = ([x, y, z]: Vec): Vec => [x * outward(side), y, z];
+  const turn = handTurn(side, mirror(fingers), mirror(palm));
+  const closed = closeHand(skin, side, turn, bar.radius);
+  const wrist = subtract(add(bar.at(side), scale(bar.way, slid)), closed.bar);
+  const free = frame.arms[side];
+  const near = 1 - (1 - Math.min(1, hold / IN_PLACE)) ** 2;
+  let shift = skin.shoulderShift(frame, side);
+  let held = frame;
+  for (let i = 0; i < 4; i += 1) {
+    const arm = armTo(skin.body, free, mixVec(free.at.wrist, subtract(wrist, shift), near), partWay(free.turn.hand, turn, near ** TURN_TRAILS));
+    held = withArm(frame, side, elbowSwung(arm, side, swing, near));
+    shift = skin.shoulderShift(held, side);
+  }
+  return { frame: held, small: gripping(loose, side, closed.grip * (Math.max(0, hold - IN_PLACE) / (1 - IN_PLACE))) };
 }

@@ -9,15 +9,15 @@ import { outward, type Frame } from '../../source/core/motion/skeleton.ts';
 import { add, apply, back, cross, dot, length, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import type { LimbSegment, SegmentId } from '../../source/domain/figure-person.ts';
 import type { Body, Side } from '../../source/domain/figure.ts';
-import { along, bodyPoints, isLong, restOf, type BodyPoint } from './body-points.ts';
+import { ARMS, along, armsShare, bodyPoints, isLong, restOf, type BodyPoint } from './body-points.ts';
 import type { Surface } from './supports.ts';
 
 /** The body as the settling knows it: its lengths, and where its surface is once posed. */
 export interface Skin {
   readonly body: Body;
   points(frame: Frame, patch: Patch, small: Small): readonly Vec[];
-  /** The top of a thigh as it is, clothes and all, around a hand at `about`: how high it is at a point (x, z). */
-  lap(frame: Frame, side: Side, small: Small, about: Vec): Surface;
+  /** The top of a thigh, or of the front of someone lying on the back, as it is, clothes and all, around a hand at `about`: how high it is at a point (x, z). */
+  lap(frame: Frame, of: Side | 'front', small: Small, about: Vec): Surface;
   /** From the skeleton's shoulder to this body's own, as posed. */
   shoulderShift(frame: Frame, side: Side): Vec;
 }
@@ -154,11 +154,14 @@ const FACES_UP = 0.3;
 const CLOSE_BY = 8;
 /** A hand and what is close by reach this far (cm) from its middle. */
 const HAND_REACHES = 24;
-/** Of the trousers' own triangles on a thigh every third, which is plenty, each as three points. */
-function lapOf(person: Person, side: Side): readonly (readonly [number, number, number])[] {
-  const { trousers } = person.parts;
-  const on = new Set(bodyPoints(person).filter(({ part, carriedBy, at }) => part === 'trousers' && (carriedBy.get(`${side}.thigh`) ?? 0) >= BELONGS && along(person, `${side}.thigh`, at) > 0.12).map(({ index }) => index));
-  return Array.from({ length: trousers.triangles.length / 9 }, (_, index) => [...trousers.triangles.subarray(index * 9, index * 9 + 3)])
+/** Of the cloth's own triangles there every third, which is plenty, each as three points. */
+const lapCloth = (of: Side | 'front'): 'shirt' | 'trousers' => (of === 'front' ? 'shirt' : 'trousers');
+function lapOf(person: Person, of: Side | 'front'): readonly (readonly [number, number, number])[] {
+  const cloth = lapCloth(of);
+  const { triangles } = person.parts[cloth];
+  const isThere = ({ carriedBy, at, normal }: BodyPoint): boolean => (of === 'front' ? armsShare({ carriedBy }) < ARMS && normal[2] > 0 : (carriedBy.get(`${of}.thigh`) ?? 0) >= BELONGS && along(person, `${of}.thigh`, at) > 0.12);
+  const on = new Set(bodyPoints(person).filter((point) => point.part === cloth && isThere(point)).map(({ index }) => index));
+  return Array.from({ length: triangles.length / 9 }, (_, index) => [...triangles.subarray(index * 9, index * 9 + 3)])
     .flatMap(([a, b, c]) => (a !== undefined && b !== undefined && c !== undefined && on.has(a) && on.has(b) && on.has(c) ? [[a, b, c] as const] : []));
 }
 
@@ -168,7 +171,7 @@ export function skinOf(person: Person): Skin {
   const had = known.get(person);
   if (had !== undefined) return had;
   const patches = new Map<Patch, readonly BodyPoint[]>();
-  const laps = new Map<Side, ReturnType<typeof lapOf>>();
+  const laps = new Map<Side | 'front', ReturnType<typeof lapOf>>();
   let last: { readonly posed: PosedPerson; readonly small: Small } | null = null;
   const posedAs = (frame: Frame, small: Small): PosedPerson => {
     // One pose is asked about many times over.
@@ -183,11 +186,11 @@ export function skinOf(person: Person): Skin {
       patches.set(patch, points);
       return points.map(({ of, index }) => posed.point(of, index));
     },
-    lap(frame, side, small, about) {
+    lap(frame, of, small, about) {
       const posed = posedAs(frame, small);
-      const triangles = laps.get(side) ?? lapOf(person, side);
-      laps.set(side, triangles);
-      const corner = (index: number): Vec => posed.point(person.parts.trousers, index);
+      const triangles = laps.get(of) ?? lapOf(person, of);
+      laps.set(of, triangles);
+      const corner = (index: number): Vec => posed.point(person.parts[lapCloth(of)], index);
       const tops = triangles.flatMap(([first, second, third]) => {
         const [a, b, c] = [corner(first), corner(second), corner(third)];
         const at = scale(add(add(a, b), c), 1 / 3);

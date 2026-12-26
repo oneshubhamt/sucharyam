@@ -86,8 +86,8 @@ function isDeepIn({ shape, soft }: Piece, point: Vec): boolean {
 /** The arms are seen whole: not inside the body, its clothes, or a thing. */
 export function buriedFaults(stage: Stage, count: number): Faults {
   const { person, fitted, movement: { contacts } } = stage;
-  // A hand that rests on a thigh presses the cloth and the flesh in a little.
-  const onThigh = new Set(contacts.flatMap((contact) => (contact.do === 'hand' && contact.on === 'own thigh' ? [`${contact.side} hand`] : [])));
+  // A hand that rests on the person's own body presses the cloth and the flesh in a little.
+  const onSelf = new Set(contacts.flatMap((contact) => (contact.do === 'hand' && contact.on.startsWith('own') ? [`${contact.side} hand`] : [])));
   // Seams and handles, drawn bare, hold nothing.
   const things = fitted.pieces.filter(({ line }) => line !== undefined);
   // The body without its arms.
@@ -95,7 +95,7 @@ export function buriedFaults(stage: Stage, count: number): Faults {
   const bodyCorners = [...new Set(body.flat())];
   // Every other point is plenty.
   const arms = bareArms(person).map(({ side, name, gives, points }) => ({ name: `${side} ${name}`, gives, points: points.filter((_, index) => index % 2 === 0) }));
-  const skin = arms.flatMap(({ name, points, gives }) => points.map((point) => ({ point, gives, up: onThigh.has(name) ? LIMITS.hard : 0 })));
+  const skin = arms.flatMap(({ name, points, gives }) => points.map((point) => ({ point, gives, up: onSelf.has(name) ? LIMITS.hard : 0 })));
   return moments(stage, count).flatMap((seconds) => {
     const posed = posedAt(stage, seconds);
     const now = new Map(bodyCorners.map((point) => [point, posed.point(point.of, point.index)]));

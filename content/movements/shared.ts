@@ -20,9 +20,12 @@ export const FLAT_FOOT = ['heel', 'ball'] as const;
 export const ARMS_HANG = { 'shoulder.flex': 8, 'shoulder.rotate': -45, 'elbow.flex': 18, 'forearm.turn': 25 } as const satisfies Partial<Record<LimbAngle, number>>;
 
 /** Lying on the back: head, upper back and both whole arms bear weight, whatever the legs do. */
-export const BACK_BEARS: readonly Bearing<never>[] = [
+export const HEAD_BEARS: readonly Bearing<never>[] = [
   { part: 'head', on: 'pillow' },
   { part: 'upper back', on: 'bed' },
+];
+export const BACK_BEARS: readonly Bearing<never>[] = [
+  ...HEAD_BEARS,
   ...bear('bed', SIDES, ['elbow', 'forearm', ...FLAT_HAND]),
 ];
 export const HIPS_BEAR = bear('bed', SIDES, ['buttock']);
@@ -39,6 +42,12 @@ export const legRests = (side: Side): Contact => ({ do: 'leg', side, on: 'bed', 
 export const armsDown = (out: number, turnedIn: number): readonly Contact[] =>
   onBothSides((side) => ({ do: 'arm', side, on: 'bed', upper: [out, 0, 1], fore: [turnedIn, 0, 1], palm: 'down', sink: 1 }));
 export const ARMS_AT_SIDES = armsDown(0.52, 0.14);
+/** Lying, one hand on the belly and one on the chest: how the arms are posed, and what holds the hands and the back. */
+export const ARMS_ON_FRONT = { 'shoulder.flex': 6, 'shoulder.abduct': 24, 'elbow.flex': 100 } as const;
+export const HANDS_ON_FRONT: readonly Contact[] = [
+  { do: 'hand', side: 'right', on: 'own belly', fingers: [-1, 0, 0.35], swing: -52 },
+  { do: 'hand', side: 'left', on: 'own chest', fingers: [-1, 0, -0.3], swing: -50 },
+];
 
 /** On the back, arms at the sides and legs out straight, but for what is given. */
 export const lying = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({

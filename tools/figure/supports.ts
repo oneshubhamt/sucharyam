@@ -34,6 +34,10 @@ export interface Support {
   readonly wall?: number;
   /** Where each hand goes, on something made to be held. */
   readonly handAt?: (side: Side) => Vec;
+  /** Of what is stood on: how far ahead of the place on the floor a foot stands on it. */
+  readonly ahead?: number;
+  /** A bar to hold: where each hand is on it, which way it goes, and how thick it is (its radius). */
+  readonly bar?: { readonly at: (side: Side) => Vec; readonly way: Vec; readonly radius: number };
   /** How many degrees it slopes down forward there. */
   readonly slope?: number;
   /** Round, as a thigh is: fingers bend until they lie on it. */

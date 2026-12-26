@@ -146,7 +146,7 @@ function pullOf({ plan: { timeline }, movement: { keys } }: Stage, { at, ...pull
 
 /** A long top ends at the hip on a body that stays sitting or lying, where it would otherwise ride up or spread. */
 function hemOf({ person, movement: { furniture, keys } }: Stage): number | null {
-  if (furniture.is === 'counter' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
+  if (furniture.is === 'counter' || furniture.is === 'step' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
   return restOf(person, 'left.thigh').at[1] + (furniture.is === 'chair' ? 2 : -1);
 }
 
@@ -169,6 +169,7 @@ export function showingOf(stage: Stage): Showing {
     seconds: timeline.seconds,
     rate: count / timeline.seconds,
     track: trackOf(stage, count),
+    ...(keys.some(({ breath }) => breath !== undefined) && { breath: Array.from({ length: count }, (_, index) => between(timeline, (index * timeline.seconds) / count, ({ breath = 0 }) => breath)) }),
     works,
     view,
     ...(turns && { turns }),

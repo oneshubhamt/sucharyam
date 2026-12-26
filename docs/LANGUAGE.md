@@ -92,6 +92,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 **The run for files and reminders (26 Dec 2026):** 74 Hindi and 77 Kannada lines, 56 of them new; the rest name the app or were reworded. Hindi: one serious fault and nine small ones; Kannada: fourteen small ones, where one thing had two words (a copy, to bring back, to delete). Both judges of each language caught every planted fault, eight in Hindi and seven in Kannada, five of them subtle in each. The last readers found four and seven small faults, repaired as proposed. One line was written after that (`copy.unreadable`) and went through the small review with two Kannada lines repaired last; each judge caught all of the planted faults, two and three, and kept ours. That reviewer still doubts one thing: "remove the study details" does not say *from this phone*.
 
+**The run for the last eleven exercises of set A (26 Dec 2026):** 52 lines in Hindi and 51 in Kannada. Here each reviewer took both languages, one after the other. The reader and the critic found real faults in our drafts: in Hindi "without being pulled by the railing", a heel lifted "from behind", "sit down" for "do it sitting"; in Kannada two names that read as massaging the knee and the heel by hand, and "a little tight is enough" for a firm squeeze. Six English lines were unclear and were put right. Both judges caught all seven planted faults in each language, five of them subtle. They chose the same version for 19 of 27 Hindi pairs and 18 of 21 Kannada ones; the session settled the rest. The last reader understood every line as meant and found four small faults: three repaired as proposed, the fourth is below.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
@@ -110,6 +112,9 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `simple.day.listen` | ಮಾಡುವ ವಿಧಾನ ಕೇಳಿ | Beside the loudspeaker, is ಕೇಳಿ "listen" or "ask"? `simple.teaching.listen` says ಆಲಿಸಿ, which can only be "listen" but is stiffer: which one for both? |
 | `library.stretch` | स्ट्रेचिंग | खिंचाव, as in the names of the two stretches; alone, could it be heard as a strain? |
 | `library.cardio` | साँस और दिल की कसरत; ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ | Could it be heard as exercise for heart patients? |
+| the buttocks | ಪೃಷ್ಠ | A word from newspapers; the everyday ones are coarse. What would a physiotherapist in Udupi say? |
+| the buttocks and the hips | कूल्हे for both | Is it plain in "Buttock squeeze" that the seat is meant? |
+| a dizzy spell | चक्कर आए तो कसरत रोक दें | चक्कर आए तो रुक जाएँ |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
 ## Exercises (from package S.2c)

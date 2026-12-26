@@ -122,6 +122,22 @@ describe('the check', () => {
     sees(balanceFaults(spoiled('sit-to-stand', { middle: { 'pelvis.tilt': 0, 'spine.flex': 0 } })), /ahead of the heel/u);
   });
 
+  it('sees a foot off the step it should stand on, and one in it', () => {
+    const climbs = spoiled('low-step-up', {});
+    const { step } = climbs.fitted.supports;
+    assert.ok(step !== undefined);
+    const moved = (by: number): Stage => ({ ...climbs, fitted: { ...climbs.fitted, supports: { ...climbs.fitted.supports, step: { ...step, top: (x, z) => { const top = step.top(x, z); return top === null ? null : top + by; } } } } });
+    assert.deepEqual(restFaults(climbs, 1), []);
+    sees(restFaults(moved(-3), 1), /^right\.(?:heel|ball) is .* off the step/u);
+    sees(restFaults(moved(5), 1), /^right\.(?:heel|ball) is .* in the step/u);
+  });
+
+  it('sees weight behind the feet, unless hands that never let go carry it', () => {
+    const lifts = spoiled('chair-push-up', {});
+    assert.deepEqual(balanceFaults(lifts), []);
+    sees(balanceFaults({ ...lifts, movement: { ...lifts.movement, bears: lifts.movement.bears.filter(({ on }) => on !== 'arm rests') } }), /ahead of the heel/u);
+  });
+
   it('sees a stretch too slight to see, one that is not held, and one that shows no pull', () => {
     const stretch = spoiled('calf-stretch', {});
     const { pull, ...pulled } = stretch.movement;
