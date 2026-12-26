@@ -2,6 +2,8 @@
 
 **Building does not wait for these** (owner, 22 Dec 2026). The app goes on with a sensible stand-in, marked as such, and changes when the answer comes. **What does wait is real people's use:** the "before" column says what an item must come before. This is the one list of what waits on people; every session reads it, reminds the owner of what matters next, and moves an item to "Done" when its answer is in the app.
 
+**The owner's sister has all of hers on one page** (26 Dec 2026): [What SwasthOS needs from you](https://claude.ai/artifact/Bn4HsYHoz5Wq4QY775YD5J), which the owner shares with her. It holds items 2 to 5, 9 to 11, 17, 22 to 24, 31 and 39, and says what comes later. She ticks or writes, copies her answers, and sends them; they are taken in by [BUILD §3](BUILD.md), "When an answer comes". When an item changes here, change the page too.
+
 ## You can do these now
 
 | | What | Who | Meanwhile, the app has | Before |
