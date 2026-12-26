@@ -35,6 +35,7 @@ A wrong exercise can hurt someone. In this order:
 | D | Muscles that touch are told apart by a thin paler line. One group that works as one (the calf) is one shape |
 | | A yellow glow never comes near skin colour, or clothes look like bare skin. Nothing is lit over a woman's breast |
 | | Pressed together, two trouser legs still show the line between them |
+| | **No part of the body may be seen to stop** (owner, 26 Dec 2026), in any exercise, from any side, however near. Skin goes far up inside a trouser leg and down inside a collar, and ends against the cloth: a trouser leg and a sleeve are closed inside, like an armpit, so that nobody looks into a hollow body. Cloth is cut shorter only where there is skin behind it. A new garment is made with the skin under it |
 
 ### The hands
 
@@ -115,6 +116,8 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| **A foot apart from its leg** (26 Dec; the owner): a gap at the ankle in the sitting back-of-thigh stretch and the knee straightening over a roll, when turned and seen from near | To keep the files small, skin under the clothes had been cut away close to their edges; then one trouser leg was shortened over a heel on the floor. Every check looked at whole poses from the exercise's own view | No part of the body may be seen to stop. A figure that can be turned is looked at turned, and near | `openingFaults` |
+| Slits under the jaw, and a sleeve that showed the pillow through the body (26 Dec; found while mending that) | Two pieces of skin had been joined badly; a sleeve was open inside | The same | `openingFaults` |
 | Nobody liked the faces (26 Dec; the owner and the owner's sister) | Small glossy eyes with white on both sides, hair like a cap with a torn edge, age drawn as lines; judged large, never as small as they are used | "Faces and hair" | eyes |
 | The stretch's arrow and the movement's seemed "from different universes" (26 Dec; the owner) | Each was drawn, then thinned, by itself: two weights, two heads, two kinds of line | One arrow, whatever it says | `arrows.test.ts` for its shape; eyes |
 | **Sitting down, the arrow was at the head and pointed back** (24 Dec; a critic). Someone who follows it falls back into the chair | It was drawn where there was room | The arrow is at the part that leads | eyes |
@@ -139,7 +142,7 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 ## 5. What the computer checks, and what it cannot
 
-On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; speed, holds and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
+On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; skin that stops in the open, or shows through cloth; speed, holds and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
 
 **It cannot tell** whether an exercise is right for a patient, whether a pose looks natural, whether the right muscles are named, or whether an arrow misleads. That is for eyes, and for the owner's sister.
 

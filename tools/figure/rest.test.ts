@@ -9,6 +9,7 @@ import { PERSON_IDS } from '../../source/domain/figure-person.ts';
 import { groundFaults } from './ground.ts';
 import { insideOf, type Triangle } from './inside.ts';
 import type { Faults } from './limits.ts';
+import { openingFaults } from './openings.ts';
 import { balanceFaults, playedFaults, speedFaults, stretchFaults } from './pace.ts';
 import { personFor } from './people.ts';
 import { buriedFaults, crossedFaults, gripFaults, lapFaults, restFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
@@ -38,6 +39,7 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
           ...balanceFaults(stage),
           ...playedFaults(stage, shown, MOMENTS),
           ...groundFaults(stage, shown),
+          ...openingFaults(stage, shown, MOMENTS),
         ], []);
       });
     }
@@ -139,6 +141,12 @@ describe('the check', () => {
     sees(groundFaults(walking, { ...shown, goesBack: (shown.goesBack ?? 0) * 0.9 }), /foot slips/u);
     const early: Movement['contacts'] = walking.movement.contacts.map((contact) => (contact.do === 'walk' ? { ...contact, down: 0.53 } : contact));
     sees(groundFaults(walking, showingOf(stageOf(walking.person, { ...walking.movement, contacts: early }))), /off the ground it stands on/u);
+  });
+
+  it('sees a leg that stops inside a trouser leg cut too short', () => {
+    const lifting = spoiled('straight-leg-raise', {});
+    assert.deepEqual(openingFaults(lifting, { hem: null }, 1), []);
+    sees(openingFaults(lifting, { hem: null, cuffs: { side: 'left', at: 45 } }, 1), /^the skin of the left\.shank stops in the open/u);
   });
 
   it('tells inside from outside, with a side of a box missing too', () => {

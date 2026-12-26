@@ -356,7 +356,9 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
         number('strands', !plain && how.part === 'hair' ? 1 : 0);
         number('faced', plain || how.face === undefined || how.face === null ? 0 : how.face === 'head' ? 1 : 2);
         number('inside', how.cloth === true ? 1 : 0);
-        number('hem', (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs?.at : null) ?? 0);
+        const cutAt = (shirt ? scene.hem : how.part === 'trousers' ? scene.cuffs?.at : null) ?? 0;
+        // The outline goes on past the cut by its own width, and so closes round it.
+        number('hem', cutAt === 0 || edge ? cutAt : cutAt - (grown * scene.tall) / height);
         number('hemOf', shirt || scene.cuffs === undefined ? 0 : legOf(scene.cuffs.side));
         vector('band', plain ? [0, 0, 0, 0] : shirt ? [...colourOf(look.band), 1.1] : how.part === 'shoes' ? [...colourOf(SHOES.sole), SOLE_SHOWS] : [0, 0, 0, 0]);
         vector('placket', !plain && shirt && look.opens ? [features.joints.neck[1] - NECK_OPENS, 0, 0, 1] : [0, 0, 0, 0]);

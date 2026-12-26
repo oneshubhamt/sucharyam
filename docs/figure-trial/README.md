@@ -16,6 +16,7 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not 
 |---|---|
 | `bodies/` | The four people's bodies, faces and clothes: healthy proportions, closer sleeves, straight trousers. `NOTES.md` says what changed and what is still a little wrong |
 | `face/` | The heads, faces, ears and hair as they are now (26 Dec 2026), laid over what `bodies/` makes; newer than its `face.py` and the hair in its `wear.py`. `make.py` builds them, `face.mts` looks at a head. `male-older-face-no-moustache.webp` is the older man's face without his moustache: only that picture differs. `NOTES.md` says what is still weak |
+| `seams/` | Run last, on what `face/` makes: `seams.py` grows the skin in under the clothes, ends it against them and fills slits (26 Dec 2026); it needs the bodies' `.npz` files from `bodies/hands.py`. `near.mts` shows any joint of any exercise from near and from any side |
 | `glow/` | Where the clothes glow, taken from the flesh of the man's own muscles (BodyParts3D). `GLOW.md` says how, what was held back on purpose, and what is still wrong |
 | `one/` | The ten movements, written as key poses, and what settles each body on what holds it, with its checks: gaps, sinking, joint speed, and weight over the feet. Read `NOTES.md` first |
 | `bake/` | `pack-app.mts` writes the people into `content/figure/`. What wrote the movements, and the movements in `one/`, are now `content/movements/` and `tools/figure/` (`npm run figure:movements`). **After new people, run that too:** `tools/figure/write.test.ts` fails until it is |

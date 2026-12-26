@@ -4,6 +4,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Whole at every seam (26 Dec 2026; the owner),** on `working`. The owner saw a foot apart from its leg in two exercises. The skin under the clothes ended just inside them, so a gap showed at the ankles whenever the figure was turned or came near, for all four people, and small ones at sleeves, collars and under the jaw. The skin now goes up to 23 cm into the trouser legs and down into the collar, and ends against the cloth; sleeves and trouser legs are closed inside; the slits are filled. A shortened trouser leg has a whole outline. A new check, `tools/figure/openings.ts`, looks at every place where skin ends, in all 18 exercises and all four people, at every `npm run check`: it finds 53 to 101 such places on each of the bodies as they were, and none now. Each person's file is about 2.5 % larger. The tool is `seams/` in the trial's `clothed.tar.gz`. [FIGURE](FIGURE.md) §3 and §4 have the rule.
+
 **New faces (26 Dec 2026; the owner's choice),** on `working`. The owner and the owner's sister did not like the first ones. Two agents each designed all four people anew, one with very few marks and one warmer and more natural; a critic who saw only pictures preferred the second, which was then put right on nine points, and the owner chose it. Heads, faces, ears and hair are new; the bodies, clothes, joints and the glow are as they were.
 
 - *The older man has a moustache,* which the owner has not spoken of; without it only his face's picture changes ([figure-trial](figure-trial/README.md)).
