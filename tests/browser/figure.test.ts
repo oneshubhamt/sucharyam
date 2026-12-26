@@ -145,7 +145,8 @@ describe('the moving figure', () => {
         await page.locator(PLAYER).getByRole('button').focus();
         await every(apart);
         if (apart === 300) {
-          await page.waitForSelector('.figure-player .figure-stills canvas', { timeout: SLOW_MACHINE });
+          // Of this one: the other figure on the page may turn to its pictures first.
+          await page.waitForSelector(`${PLAYER} >> .figure-stills canvas`, { timeout: SLOW_MACHINE });
           assert.ok(await page.evaluate(() => document.activeElement?.matches('.figure-stills') === true), 'whoever was on its button is on the pictures now');
         }
         // It needs some twenty pictures to see how the phone does, and a machine with no graphics chip takes its time over them.

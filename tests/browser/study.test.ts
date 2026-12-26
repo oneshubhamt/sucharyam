@@ -291,6 +291,9 @@ describe('the study setup', () => {
       });
       assert.equal(top, 'setup-change', 'nothing covers what is pressed');
       await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerup', { isPrimary: true })));
+      await page.waitForTimeout(300);
+      assert.equal(await page.locator('#undo').count(), 0, 'on a busy phone the tap comes a while after the finger lifts: the line waits for it');
+      await page.evaluate(() => window.dispatchEvent(new MouseEvent('click')));
       await page.waitForSelector('#undo');
     }, PHONE);
   });

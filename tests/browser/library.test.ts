@@ -40,6 +40,24 @@ describe('the library of exercises', () => {
     });
   }
 
+  it('keeps the place of the moving figure while it comes, so that nothing below it moves under a finger', async () => {
+    await journey(async (context) => {
+      const page = await firstRun(context, 'en');
+      await throughDoor(page, 'library');
+      await page.evaluate(() => {
+        new MutationObserver(() => {
+          const place = document.querySelector('.figure-place');
+          if (place === null) return;
+          const heights = new Set((document.body.dataset['heights'] ?? '').split(' ').filter(Boolean));
+          document.body.dataset['heights'] = [...heights.add(String(Math.round(place.getBoundingClientRect().height)))].join(' ');
+        }).observe(document.body, { subtree: true, childList: true });
+      });
+      await page.tap('#library-bridge');
+      await page.waitForSelector('.figure-place canvas');
+      assert.match((await page.getAttribute('body', 'data-heights')) ?? '', /^\d+$/u, 'one height throughout');
+    }, PHONE);
+  });
+
   it('goes through them all, one after another, and ends at the list', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');

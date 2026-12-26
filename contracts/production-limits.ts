@@ -43,6 +43,7 @@ export const PRODUCTION_LIMITS = {
   studyKeysMax: 4,
   keptDatabasesMax: 100,
   databaseOpenTimeoutMs: 2500,
+  tapAfterLiftMs: 1000,
   databaseOpenAttempts: 2,
   workerKeepMaxPaths: 500,
   updateCheckMinMs: 3_600_000,
@@ -218,6 +219,12 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   keptDatabasesMax: {
     unit: 'entries',
     reason: 'Each time a saved copy is put back, what was there before is kept (DATA §2). That happens a few times in a life; a longer list was not written by this app.',
+  },
+  tapAfterLiftMs: {
+    unit: 'milliseconds',
+    reason:
+      'After a finger lifts, nothing is drawn anew until its tap has arrived, or for this long where none comes. A busy ' +
+      'phone sends the tap later than the lift (0.3 seconds were seen), and a button drawn anew in between never gets it.',
   },
   databaseOpenTimeoutMs: {
     unit: 'milliseconds',

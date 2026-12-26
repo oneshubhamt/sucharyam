@@ -21,6 +21,7 @@
  * - **The day:** a new day is shown when it starts, at 04:00, even if the app has been open all night.
  */
 
+import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { paintFromSettings } from '../core/first-paint.ts';
 import { RULES } from '../core/rules.ts';
 import { NO_PROGRAMME, type ProgrammeReading } from '../app/programme.ts';
@@ -192,7 +193,9 @@ export class AppShell {
     };
     for (const using of ['focusin', 'click']) this.parts.container.addEventListener(using, use, true);
     let release: (() => void) | null = null;
+    let lifted: ReturnType<typeof setTimeout> | undefined;
     const begin = (): void => {
+      clearTimeout(lifted);
       if (release !== null) return;
       this.released = new Promise((done) => {
         release = done;
@@ -208,14 +211,22 @@ export class AppShell {
     const end = (): void => {
       const done = release;
       release = null;
-      // The tap itself comes just after the finger or key lifts, so what waited goes after the tap.
+      clearTimeout(lifted);
+      // What waited goes after whatever the press itself does.
       if (done !== null) setTimeout(done);
     };
-    // A press may end without a lift: a menu opened, or the browser took the gesture over to scroll.
-    for (const ending of ['pointerup', 'pointercancel', 'contextmenu', 'blur']) window.addEventListener(ending, end);
+    // The tap comes after the finger or key lifts: on a busy phone long enough after for something to be drawn between them.
+    const lift = (): void => {
+      clearTimeout(lifted);
+      lifted = setTimeout(end, PRODUCTION_LIMITS.tapAfterLiftMs);
+    };
+    window.addEventListener('pointerup', lift);
     window.addEventListener('keyup', (event) => {
-      if (event.key === ' ') end();
+      if (event.key === ' ') lift();
     });
+    // A press may end without a tap: a menu opened, or the browser took the gesture over to scroll.
+    for (const ending of ['pointercancel', 'contextmenu', 'blur']) window.addEventListener(ending, end);
+    window.addEventListener('click', end, true);
   }
 
   /** Reads the settings, the study setup, the programme and its reminders again, as stored, and draws everything from them. */
