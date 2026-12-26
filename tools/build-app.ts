@@ -311,11 +311,9 @@ export interface BuildOptions {
   readonly outDir: string;
   /** Which address it is for; the family's, unless said. */
   readonly edition?: Edition;
-  /** For trying out: plans nobody has checked can be given, and the app says so. Never staged for anyone. */
-  readonly trial?: true;
 }
 
-export async function buildApp({ root = ROOT, outDir, edition = RELEASE_CONFIG.editions.family, trial }: BuildOptions): Promise<BuildResult> {
+export async function buildApp({ root = ROOT, outDir, edition = RELEASE_CONFIG.editions.family }: BuildOptions): Promise<BuildResult> {
   const out = path.resolve(root, outDir);
   const place = relativeTo(root, out);
   invariant(place === 'dist' || place.startsWith('dist/') || place.startsWith('.tmp/'), `Refusing to build into ${place}: use dist or .tmp/.`);
@@ -347,7 +345,7 @@ export async function buildApp({ root = ROOT, outDir, edition = RELEASE_CONFIG.e
   const page = shell
     .replace(MARKERS.title, () => escapeHtml(edition.name))
     .replace(MARKERS.boot, () => `<script>${boot}</script>`)
-    .replace(MARKERS.install, () => (trial === true ? `<meta name="trial" content="yes" />\n    ${installHead(edition.name)}` : installHead(edition.name)))
+    .replace(MARKERS.install, () => installHead(edition.name))
     .replace(MARKERS.styles, () => `<link rel="stylesheet" href="${stylesheet}" />`)
     .replace(MARKERS.entry, () => `<script type="module" src="${entry}"></script>`);
   validatePage(page, boot);

@@ -5,7 +5,7 @@
 
 import { exerciseOf, planOf } from '../../app/library.ts';
 import { doneOn, type GivenAnswer } from '../../app/programme.ts';
-import { mayBeGiven, programmeDay, type Occurrence, type ProgrammeDay } from '../../core/programme.ts';
+import { programmeDay, type Occurrence, type ProgrammeDay } from '../../core/programme.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
 import type { Plan, PlanItem } from '../../domain/plan.ts';
@@ -38,8 +38,7 @@ export function nowOf(view: ScreenView): Now | 'unknown' | null {
   if (held || view.study.held) return 'unknown';
   if (programme === null) return null;
   const plan = planOf(programme.plan.id, programme.plan.version);
-  // Nobody is shown a plan nobody has checked, however it came here.
-  if (plan === undefined || programme.level > plan.levels.length || !(view.trial || mayBeGiven(plan, exerciseOf))) return 'unknown';
+  if (plan === undefined || programme.level > plan.levels.length) return 'unknown';
   const day = programmeDay(plan, programme, view.today, week, view.study.setup?.operationDay);
   const found = day.phase === 'on' ? day.due.map((one) => ({ ...one, exercise: exerciseOf(one.item.exercise.id, one.item.exercise.version) })) : [];
   const due = found.filter((one): one is Due => one.exercise !== undefined);
@@ -52,8 +51,8 @@ export function unknownDay(target: HTMLElement, view: ScreenView): void {
   target.append(heading(view.words['simple.day-strip']), line(view.words['day.held'], 'caution'));
 }
 
-/** What every screen of a programme begins with in a copy of the app that is only for trying out. */
-export const trialLine = ({ trial, words }: ScreenView): readonly HTMLElement[] => (trial ? [el('p', { class: 'trial' }, [words['day.trial']])] : []);
+/** Stands above an exercise until a physiotherapist has checked it (owner, 26 Dec 2026): it is shown all the same. */
+export const uncheckedLine = ({ checked }: Exercise, { words }: ScreenView): readonly HTMLElement[] => (checked === null ? [el('p', { class: 'unchecked' }, [words['day.unchecked']])] : []);
 
 /** How much is asked for, such as "10 times, 3 sets"; nothing where the presentation shows no numbers. */
 export function doseLine({ dose }: PlanItem, { dose: unit }: Exercise, { words, preset }: ScreenView): readonly HTMLElement[] {
@@ -124,9 +123,9 @@ export function badPain(view: ScreenView, { plan }: Now): string | null {
   return after.length === 0 ? null : after.map(({ occ }) => occ).join(' ');
 }
 
-/** What to do when the pain is bad, in the words written for it. */
+/** What to do when the pain is bad, in the words written for it; until they are, it says that they are not. */
 export const badPainMessage = ({ lang, words }: ScreenView, plan: Plan): HTMLElement =>
-  el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [inWords(plan.badPain.message, lang)])]);
+  el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [plan.badPain.words === null ? words['day.pain.unwritten'] : inWords(plan.badPain.words.message, lang)])]);
 
 /** The eleven numbers, the two ends across the whole width with their words. */
 export function painNumbers({ words }: ScreenView, chosen: number | null, answer: (value: number) => void): readonly BigAnswer[] {

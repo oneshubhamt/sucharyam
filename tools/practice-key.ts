@@ -1,5 +1,5 @@
 /**
- * A key for trying the study's file out (`npm run trial`, the browser journeys), made afresh each time and used by no
+ * A key for trying the study's file out in the browser journeys, made afresh each time and used by no
  * patient: with it a copy of the app can make the file before the researcher has made her own.
  */
 

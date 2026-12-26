@@ -14,7 +14,7 @@ import { exerciseOf } from '../source/app/library.ts';
 import type { Frame } from '../source/core/motion/skeleton.ts';
 import { momentAt, readTrack } from '../source/core/motion/showing.ts';
 import { back, compose, degrees, type Turn } from '../source/core/motion/space.ts';
-import { mayBePrescribed, type Exercise, type Range } from '../source/domain/exercise.ts';
+import type { Exercise, Range } from '../source/domain/exercise.ts';
 import { PERSON_IDS } from '../source/domain/figure-person.ts';
 import { SIDES, type JointAngle } from '../source/domain/figure.ts';
 import { MUSCLE_IDS } from '../source/domain/muscles.ts';
@@ -73,11 +73,9 @@ describe('the exercise library', () => {
     assert.equal(exerciseOf('no-such-exercise'), undefined);
   });
 
-  it('keeps an exercise nobody has checked out of plans, and refuses one without a source', () => {
+  it('are refused without a source, or without a movement that shows them', () => {
     const [exercise] = EVERY;
     assert.ok(exercise !== undefined);
-    assert.equal(mayBePrescribed({ ...exercise, checked: null }), false);
-    assert.equal(mayBePrescribed({ ...exercise, checked: { by: 'A physiotherapist', on: '2026-12-22' } }), true);
     assert.deepEqual(faultsOf({ ...exercise, sources: [] }), ['it has no source']);
     assert.deepEqual(faultsOf({ ...exercise, movement: 'no-such-movement' }), ['no movement shows it']);
   });

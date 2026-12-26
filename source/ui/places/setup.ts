@@ -12,10 +12,9 @@
  * a failed save) never loses it. It goes when the setup it began from has changed, or on Back.
  */
 
-import { exerciseOf, latestPlans } from '../../app/library.ts';
+import { latestPlans } from '../../app/library.ts';
 import { changeLevel, doneOn, markSupervised, removeProgramme, saveProgramme } from '../../app/programme.ts';
 import { OPTIONAL_LOGS, removeStudySetup, saveStudySetup } from '../../app/study.ts';
-import { mayBeGiven } from '../../core/programme.ts';
 import { checkStudyDraft, operationBounds, type StudyDraft, type StudyField } from '../../core/study.ts';
 import type { Plan } from '../../domain/plan.ts';
 import type { StudySetupEntry } from '../../domain/study-setup.ts';
@@ -41,9 +40,6 @@ interface Editing {
 }
 
 let editing: Editing | null = null;
-
-/** The latest version of each plan that may be given to someone; in a copy only for trying out, any. */
-const givable = (view: ScreenView): readonly Plan[] => latestPlans().filter((plan) => view.trial || mayBeGiven(plan, exerciseOf));
 
 /** Whether today's exercises were supervised, which can be said once one is done. */
 function supervision(view: ScreenView): HTMLElement {
@@ -86,9 +82,7 @@ function programmeCard(view: ScreenView, now: ReturnType<typeof nowOf>): HTMLEle
   const title = words['setup.programme'];
   if (now === 'unknown') return card('programme', title, [line(words['day.held'], 'caution')]);
   if (now === null || programme === null) {
-    const plans = givable(view);
-    if (plans.length === 0) return card('programme', title, [el('p', { class: 'muted' }, [words['setup.programme.none']])]);
-    return card('programme', title, plans.flatMap(({ id, version, name }) => [
+    return card('programme', title, latestPlans().flatMap(({ id, version, name }) => [
       el('p', {}, [inWords(name, lang)]),
       ...(canWrite ? [action('primary', [words['setup.programme.give']], () => {
         void view.act('undo.programme', saveProgramme({ plan: { id, version }, level: 1, from: view.today }));

@@ -31,7 +31,6 @@
     "icons": "node tests/browser/icons-run.ts",
     "stage": "node build/stage-firebase.mts",
     "launch": "node build/launch.mts",
-    "trial": "node build/trial.mts",
     "reader": "node build/reader.mts",
     "words": "node build/words.mts",
     "figure:movements": "node build/figure-movements.mts",

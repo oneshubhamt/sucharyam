@@ -5,8 +5,8 @@
  * label, held to the word limit. Cheer is Lively; confetti only when the whole day is kept (DECISIONS,
  * 1 Dec 2026).
  *
- * On a phone set up for the study, three things differ (RESEARCH §2, `FOR_STUDY`). They follow from the
- * study setup, so nothing more is stored (rule 5).
+ * For the study, four things differ (RESEARCH §2, `FOR_STUDY`). They follow from the study setup and from which app this
+ * is, so nothing more is stored (rule 5).
  */
 
 import { RULES } from '../../core/rules.ts';
@@ -28,7 +28,7 @@ export const SIMPLE: Preset = {
   input: { stepper: false, quickLog: false, voice: false },
 };
 
-/** What a study setup changes: the doses are shown, celebration is calm, and the door names who it is for. */
+/** What the study changes: the doses are shown, celebration is calm, and the door names who it is for. */
 export const FOR_STUDY = {
   numbers: 'simple',
   cheer: 'gentle',

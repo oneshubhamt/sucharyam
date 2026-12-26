@@ -45,8 +45,6 @@ export interface ScreenView {
   /** The reminders the phone's calendar was given. */
   readonly reminders: readonly Ring[];
   readonly files: FileWays;
-  /** Whether this copy of the app is for trying out, where a plan nobody has checked can be given (`npm run trial`). */
-  readonly trial: boolean;
   /** The day it is for this person (PLAN §9: from 04:00). */
   readonly today: IsoDay;
   /** Whether the person's data may be changed here: a newer version's database is only read. */

@@ -19,12 +19,12 @@ export async function passes(page: Page, where: string, scale: number = RULES.si
   assert.deepEqual(findings, [], `${where}:\n${listed(findings)}`);
 }
 
-/** A first run in `lang`, as Simple. */
+/** A first run in `lang`, as Simple, which the study's app doesn't ask about. */
 export async function firstRun(context: BrowserContext, lang: Language, options: AppOptions = {}): Promise<Page> {
   const page = await openApp(context, options);
   await page.tap(`#first-run-${lang}`);
-  await screen(page, 'first-run-who');
-  await page.tap('#first-run-simple');
+  await page.waitForSelector('#first-run-simple, main[data-screen="today"]');
+  if ((await page.locator('#first-run-simple').count()) > 0) await page.tap('#first-run-simple');
   await screen(page, 'today');
   return page;
 }

@@ -4,13 +4,13 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { PLANS } from '../content/plans.ts';
-import { exerciseOf, planOf } from '../source/app/library.ts';
-import { mayBeGiven } from '../source/core/programme.ts';
+import { exerciseOf, latestPlans, planOf } from '../source/app/library.ts';
 import type { Exercise } from '../source/domain/exercise.ts';
 import { isLibraryId } from '../source/domain/library-id.ts';
 import { occurrenceKey } from '../source/domain/occurrence.ts';
 import type { Plan, PlanItem } from '../source/domain/plan.ts';
 import { dayText } from '../source/domain/time.ts';
+import { notReady, planGaps } from '../tools/readiness.ts';
 
 const DAY = dayText(Temporal.PlainDate.from('2026-12-23'));
 
@@ -47,19 +47,17 @@ describe('the plans', () => {
     }
   });
 
-  it('can be given to someone only once every exercise is checked and the words for bad pain are written', () => {
+  it('say what is missing before a patient may have them: a check of every exercise, and the words for bad pain', () => {
     const plan = planOf('before-surgery');
     const exercise = exerciseOf('sit-to-stand');
     assert.ok(plan !== undefined && exercise !== undefined);
     const checked = (): Exercise => ({ ...exercise, checked: { by: 'A physiotherapist', on: '2027-01-10' } });
-    const worded: Plan = { ...plan, badPain: { ...plan.badPain, written: { by: 'A physiotherapist', on: '2027-01-10' } } };
-    assert.equal(mayBeGiven(worded, checked), true);
-    assert.equal(mayBeGiven(plan, checked), false, 'no words for bad pain');
-    assert.equal(mayBeGiven(worded, () => exercise), false, 'an unchecked exercise');
-    assert.equal(mayBeGiven(worded, () => undefined), false, 'an exercise the library does not have');
-  });
-
-  it('none can be given today: nobody has checked an exercise', () => {
-    assert.deepEqual(PLANS.flat().filter((plan) => mayBeGiven(plan, exerciseOf)), []);
+    const worded: Plan = { ...plan, badPain: { ...plan.badPain, words: { message: { en: 'Words' }, by: 'A physiotherapist', on: '2027-01-10' } } };
+    assert.deepEqual(planGaps([worded], checked), []);
+    assert.deepEqual(planGaps([plan], checked), ['No words for bad pain in the plan before-surgery.']);
+    assert.match(planGaps([worded], () => exercise).join(), /^\d+ exercises no physiotherapist has checked: ankle-pumps, /u);
+    assert.equal(planGaps([worded], () => undefined).length, 1, 'an exercise the library does not have is not a checked one');
+    // Which of these hold today changes as people answer; that they are asked for does not.
+    assert.deepEqual(notReady('study').filter((one) => planGaps(latestPlans(), exerciseOf).includes(one)), planGaps(latestPlans(), exerciseOf));
   });
 });

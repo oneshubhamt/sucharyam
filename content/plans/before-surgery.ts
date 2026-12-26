@@ -7,7 +7,7 @@ const threeDays = (id: string, exercise: string, sets: number, each: number): Pl
 /**
  * A stand-in for the study's programme, from the draft in docs/PREHAB_DRAFT.md and only with exercises already drawn. The
  * owner's sister decides the exercises, the doses, the levels and the words for bad pain (docs/LEDGER.md); until then
- * nobody can be given it (`mayBeGiven`), and it is there to build and try the screens with. Every level holds her five
+ * it is there for her to try and correct, and each exercise says that nobody has checked it. Every level holds her five
  * components (docs/RESEARCH.md), and a day goes through them in this order: range of motion, strengthening, balance, the
  * walk, and the stretches while warm.
  */
@@ -48,5 +48,5 @@ export const BEFORE_SURGERY: Plan = {
       daily('calf-stretch-3', 'calf-stretch', 2, 30),
     ],
   ],
-  badPain: { from: 7, message: { en: 'The physiotherapist’s words go here: what to do now, and whom to call.' }, written: null },
+  badPain: { from: 7, words: null },
 };

@@ -167,7 +167,6 @@ async function showPerson(app: App, started: Ready): Promise<void> {
       notices: started.notices,
       updates: app.updates,
       bringBack: wayBack(app, { device: started.device, lost: [started.profile.id] }, async () => session.settled()),
-      trial: document.querySelector('meta[name="trial"]') !== null,
       report: (where, error) => {
         report(app, where, error);
       },

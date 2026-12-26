@@ -161,6 +161,9 @@ Newest last. Reversals are marked.
 | 26 Dec 2026 | **The researcher makes her own keys, in the reader,** on her own computer; only the public line comes here (session). Nobody else ever holds a private key, Claude included |
 | 26 Dec 2026 | **A day's reminders go to the calendar at 10 in the morning,** or at 8, 16 and 18 where the plan has parts of the day, until someone says better; they end the day before the operation (session; [LEDGER](LEDGER.md), item 22) |
 | 26 Dec 2026 | **In the study's spreadsheet each question has one answer,** the last one given, from the last file of each patient's records by the phone's own count, not its clock (session, after a review). For that the file carries the random id of those records, which names nobody |
+| 26 Dec 2026 | **One app, and no copy for trying out** (owner): SwasthOS and Sucharyam give any exercise, with a line above one that no physiotherapist has checked, taken away as the owner's sister checks each. *Reverses* the refusal of 22 Dec (`mayBeGiven`) and the trial copy of 23 Dec. The owner asks whether all is proper before a patient has it; `npm run stage` lists what is missing (session) |
+| 26 Dec 2026 | **SwasthOS is finished first, for the owner's sister to use and correct; the gym and food wait** (owner). She is at the start of her study, and its ethics review is about three months away |
+| 26 Dec 2026 | **SwasthOS has the patients' presentation alone** (session): Gym and Everything would open empty places there. Whoever opens it chooses a language and is in |
 
 What is still open is in the [LEDGER](LEDGER.md).
 

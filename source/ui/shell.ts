@@ -60,8 +60,6 @@ export interface ShellParts {
   readonly updates: Updates;
   /** Bringing back a saved copy in this person's place. */
   readonly bringBack: BringBack;
-  /** Whether this copy is for trying out (`npm run trial`). */
-  readonly trial: boolean;
   readonly report: (where: string, error: unknown) => void;
 }
 
@@ -347,7 +345,6 @@ export class AppShell {
         makeExport: async () => this.parts.session.makeExport(this.today),
         bringBack: this.parts.bringBack,
       },
-      trial: this.parts.trial,
       today: this.today,
       canWrite: this.parts.session.canWrite,
       href: hashOf,

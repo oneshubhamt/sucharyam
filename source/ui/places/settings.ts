@@ -81,26 +81,28 @@ export const settings: Screen = {
         },
       }),
       textSize(view),
-      choiceGroup({
-        name: 'presentation',
-        legend: words['settings.who'],
-        variant: 'cards',
-        arrows: 'move',
-        options: PRESET_ORDER.map((id) => {
-          const preset = PRESETS[id];
-          return {
-            value: id,
-            label: [icon(preset.icon), el('strong', {}, [words[preset.name]]), el('span', { class: 'muted' }, [words[preset.line]])],
-          };
+      ...(PRESET_ORDER.length === 1 ? [] : [
+        choiceGroup({
+          name: 'presentation',
+          legend: words['settings.who'],
+          variant: 'cards',
+          arrows: 'move',
+          options: PRESET_ORDER.map((id) => {
+            const preset = PRESETS[id];
+            return {
+              value: id,
+              label: [icon(preset.icon), el('strong', {}, [words[preset.name]]), el('span', { class: 'muted' }, [words[preset.line]])],
+            };
+          }),
+          chosen: now.presentation,
+          disabled: !canWrite,
+          onChoose: (id) => {
+            const scale = PRESETS[id].scale;
+            void view.act('undo.presentation', choosePresentation(id, scale), { presentation: id, scale });
+          },
         }),
-        chosen: now.presentation,
-        disabled: !canWrite,
-        onChoose: (id) => {
-          const scale = PRESETS[id].scale;
-          void view.act('undo.presentation', choosePresentation(id, scale), { presentation: id, scale });
-        },
-      }),
-      el('p', { class: 'muted' }, [words['settings.who.line']]),
+        el('p', { class: 'muted' }, [words['settings.who.line']]),
+      ]),
       choiceGroup({
         name: 'figure',
         legend: words['settings.figure'],

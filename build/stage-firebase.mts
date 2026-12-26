@@ -5,9 +5,12 @@
  *
  * - every change is committed, so the staged app is the commit it names;
  * - `npm audit` finds nothing in the lockfile (a release check; it needs the network).
+ *
+ * At the end it says what is still missing before anyone but a tester may use it (`tools/readiness.ts`).
  */
 
 import { spawnSync } from 'node:child_process';
+import { notReady } from '../tools/readiness.ts';
 import { STAGE_FOLDER, stageFirebase } from '../tools/stage.ts';
 import { HOSTING_TARGETS, RELEASE_CONFIG } from '../release.config.ts';
 import { isOneOf } from '../source/domain/choices.ts';
@@ -30,9 +33,11 @@ const audit = spawnSync('npm audit', { cwd: ROOT, encoding: 'utf8', shell: true 
 if (audit.status !== 0) stop(`npm audit found something, or could not reach the network:\n${audit.stdout}${audit.stderr}`);
 
 const { built } = await stageFirebase(STAGE_FOLDER, run('git', ['rev-parse', 'HEAD']).stdout.trim(), target);
-const { name, studyKeys } = RELEASE_CONFIG.editions[target];
-if (target === 'study' && studyKeys.length === 0) console.warn("The study has no key yet (release.config.ts), so this copy cannot make the study's file: for trying out only, not for patients.");
+const { name } = RELEASE_CONFIG.editions[target];
+const missing = notReady(target);
 console.log(`${name} ${built.release} is staged in ${STAGE_FOLDER}/ (${String(built.files.length)} files) for the ${target}'s address, https://${RELEASE_CONFIG.projects[target]}.web.app.
 
 Try it here first:   npm run launch
-Deploy it by hand:   cd ${STAGE_FOLDER}, then: firebase deploy --only hosting`);
+Deploy it by hand:   cd ${STAGE_FOLDER}, then: firebase deploy --only hosting
+
+${missing.length === 0 ? 'Nothing the repository knows of is missing. See docs/LEDGER.md for what only people can say.' : `Not yet for patients, nor for the owner's mother:\n${missing.map((one) => `- ${one}`).join('\n')}`}`);

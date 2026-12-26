@@ -3,7 +3,6 @@
  * programme and what they recorded, never stored.
  */
 
-import { mayBePrescribed, type Exercise } from '../domain/exercise.ts';
 import type { SessionState } from '../domain/exercise-session.ts';
 import { itemOfOccurrence, occurrenceKey } from '../domain/occurrence.ts';
 import type { Dose, Plan, PlanItem } from '../domain/plan.ts';
@@ -69,15 +68,6 @@ export function programmeDay<A extends Answer>(plan: Plan, { level, from }: Prog
       return { occ, item, answer: week.find((answer) => answer.occ === occ) ?? null };
     });
   return { phase: 'on', due, next: due.find(({ answer }) => answer === null) ?? null };
-}
-
-/**
- * Whether a plan may be given to anyone (owner, 22 Dec 2026): a physiotherapist has checked every exercise in it, and
- * what to do when the pain is bad is written.
- */
-export function mayBeGiven(plan: Plan, exerciseOf: (id: string, version: number) => Exercise | undefined): boolean {
-  const shown = plan.levels.flat().map(({ exercise }) => exerciseOf(exercise.id, exercise.version));
-  return plan.badPain.written !== null && shown.every((exercise) => exercise !== undefined && mayBePrescribed(exercise));
 }
 
 /** How many sets "partly" can have been: fewer than were asked for. With one set there is nothing to count, so it is not asked. */

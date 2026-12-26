@@ -72,18 +72,6 @@ export async function keptForOffline(page: Page): Promise<void> {
   );
 }
 
-/** Makes it a copy for trying out: only there can a programme that nobody has checked be shown. */
-export async function trying(context: BrowserContext): Promise<void> {
-  await context.addInitScript(() => {
-    // What `npm run trial` writes in the page.
-    document.addEventListener('readystatechange', () => {
-      const meta = document.createElement('meta');
-      meta.name = 'trial';
-      document.head.append(meta);
-    }, { once: true });
-  });
-}
-
 /** Milliseconds between pictures on a phone that draws the moving figure with ease. */
 export const KEEPS_UP = 33;
 

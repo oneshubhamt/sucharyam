@@ -718,8 +718,8 @@ main[data-screen='today']:has(> .day-top) { padding-block-start: var(--space-2);
 .picture-place .figure-picture { aspect-ratio: 4 / 3; }
 .picture-place > .figure-words, .picture-place .figure-stills > .figure-words { inline-size: 100%; aspect-ratio: 4 / 3; margin: 0; }
 
-/* Said on every screen of a copy only for trying out. */
-.trial { margin: 0; color: var(--caution); font-size: var(--text-sm); }
+/* Above an exercise nobody has checked yet. */
+.unchecked { margin: var(--space-2) 0 0; color: var(--caution); font-size: var(--text-sm); }
 
 /* What can be pressed next stays in reach, with every answer in it; where the letters leave a screen too few lines for that, it comes after what is to be read. */
 .reach { container-type: inline-size; position: sticky; inset-block-end: min(0px, (100dvh - 28rem) * 99); z-index: 1; display: grid; gap: var(--space-2); margin: var(--space-4) calc(-1 * var(--space-side)) 0; padding: var(--space-2) var(--space-side) var(--space-3); background: var(--canvas); }

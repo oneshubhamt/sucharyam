@@ -20,7 +20,7 @@ import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { buildReader } from '../../tools/build-reader.ts';
 import { makeScratchDir } from '../../tools/repo.ts';
-import { chromiumOnly, keptForOffline, trying } from './engine.ts';
+import { chromiumOnly, keptForOffline } from './engine.ts';
 import type { Step } from './harness.ts';
 import { counter, journey, makePerson, openApp, openHarness, rootOf, run } from './pages.ts';
 import { firstRun, passes, PHONE, screen, throughDoor } from './phone.ts';
@@ -266,7 +266,6 @@ describe('a saved copy', () => {
 
 /** A patient's phone, set up and with some answers. */
 async function patient(context: BrowserContext, lang: Language, origin: string): Promise<Page> {
-  await trying(context);
   const page = await firstRun(context, lang, { origin });
   await throughDoor(page, 'setup');
   await page.fill('#study-code', 'TKR-012');
@@ -363,16 +362,15 @@ describe("the study's copy of the app", () => {
         };
         await look();
         await page.tap(`#first-run-${lang}`);
-        await screen(page, 'first-run-who');
-        assert.equal(await page.locator('#first-run-copy').count(), 0);
-        await look();
-        await page.tap('#first-run-simple');
+        // Nobody is asked who it is for: it is for patients.
         await screen(page, 'today');
         await look();
+        assert.equal(await page.textContent('#family-door'), wordsFor(lang)['simple.study-door']);
         await page.tap('#family-door');
         await page.tap('#door-open');
         await screen(page, 'settings');
         assert.equal(await page.locator('#settings-files').count(), 0, 'nothing to save until it is set up for the study');
+        assert.equal(await page.locator('input[name="presentation"]').count(), 0);
         await look();
         await page.tap('#settings-setup');
         await screen(page, 'setup');

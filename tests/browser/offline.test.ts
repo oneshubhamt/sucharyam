@@ -22,7 +22,7 @@ import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { DRAWING, ICON_FILES } from '../../tools/icons.ts';
 import { ROOT } from '../../tools/repo.ts';
 import { drawIcon } from './draw-icon.ts';
-import { ENGINE, chromiumOnly, goOffline, keptForOffline, openAddress, trying, untilKept } from './engine.ts';
+import { ENGINE, chromiumOnly, goOffline, keptForOffline, openAddress, untilKept } from './engine.ts';
 import { serveVersions } from './versions.ts';
 
 const versions = await serveVersions();
@@ -142,7 +142,6 @@ describe('opening offline', () => {
 
   it('has the moving pictures of the whole programme, and of no other, on the phone once it says so', async () => {
     await journey(async (context) => {
-      await trying(context);
       const page = await firstVisit(context, 'hi', 'simple');
       await page.click('#family-door');
       await page.click('#door-open');

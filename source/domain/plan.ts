@@ -54,8 +54,7 @@ export interface Plan extends LibraryVersion {
    */
   readonly badPain: {
     readonly from: number;
-    readonly message: Words;
-    /** Who wrote it and when, or null while it is a stand-in: then nobody can be given the plan (`mayBeGiven`). */
-    readonly written: { readonly by: string; readonly on: string } | null;
+    /** With who wrote them and when; null until they are written, which the screen then says. */
+    readonly words: { readonly message: Words; readonly by: string; readonly on: string } | null;
   };
 }

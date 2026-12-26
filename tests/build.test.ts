@@ -169,13 +169,6 @@ describe('the built app', () => {
     assert.match(css, /\[data-theme=['"]?dark['"]?\][^{]*\{[^}]*--accent:#5cc8b0/u, 'the dark accent');
   });
 
-  it('is for someone, not for trying out, unless it is asked for: only then can an unchecked plan be given', async () => {
-    assert.doesNotMatch(page, /name="trial"/u);
-    const trial = await buildApp({ outDir: '.tmp/build-trial', trial: true });
-    assert.match(fs.readFileSync(path.join(trial.outDir, 'index.html'), 'utf8'), /<meta name="trial" content="yes" \/>/u);
-    assert.notEqual(trial.release, first.release);
-  });
-
   it('refuses to build anywhere but dist or .tmp', async () => {
     await assert.rejects(buildApp({ outDir: 'source' }), /Refusing to build/u);
   });

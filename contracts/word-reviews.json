@@ -181,9 +181,9 @@
       "blind": "2026-12-22"
     },
     "simple.day-cards.line": {
-      "en": "Coming soon",
-      "text": "कसरत जल्द यहाँ दिखेगी",
-      "blind": "2026-12-22"
+      "en": "Nothing here yet",
+      "text": "अभी यहाँ कुछ नहीं",
+      "blind": "2026-12-26"
     },
     "simple.done": {
       "en": "Done",
@@ -380,10 +380,15 @@
       "text": "सिर्फ़ नंबर लिखें, जैसे 21500।",
       "blind": "2026-12-23"
     },
-    "day.trial": {
-      "en": "Only to test the app, not for real use.",
-      "text": "यह सिर्फ़ ऐप आज़माने के लिए है, असली इस्तेमाल के लिए नहीं।",
-      "blind": "2026-12-23"
+    "day.unchecked": {
+      "en": "No physiotherapist has checked this exercise yet.",
+      "text": "इस कसरत को अभी तक किसी फ़िज़ियोथेरेपिस्ट ने चेक नहीं किया है।",
+      "blind": "2026-12-26"
+    },
+    "day.pain.unwritten": {
+      "en": "This is not written yet. The physiotherapist will say here what to do, and whom to call.",
+      "text": "यह अभी लिखा नहीं गया है। क्या करना है और किसे फ़ोन करना है, यह फ़िज़ियोथेरेपिस्ट की तरफ़ से यहाँ लिखा जाएगा।",
+      "blind": "2026-12-26"
     },
     "dose.reps": {
       "en": "{…} times",
@@ -528,11 +533,6 @@
     "setup.programme": {
       "en": "Exercise programme",
       "text": "कसरत का प्रोग्राम",
-      "blind": "2026-12-23"
-    },
-    "setup.programme.none": {
-      "en": "None can be given yet: a physiotherapist has to check the exercises first.",
-      "text": "अभी कोई प्रोग्राम नहीं दिया जा सकता। पहले किसी फ़िज़ियोथेरेपिस्ट को कसरतें जाँचनी होंगी।",
       "blind": "2026-12-23"
     },
     "setup.programme.give": {
@@ -1888,9 +1888,9 @@
       "blind": "2026-12-22"
     },
     "simple.day-cards.line": {
-      "en": "Coming soon",
-      "text": "ವ್ಯಾಯಾಮಗಳು ಸದ್ಯದಲ್ಲೇ ಬರಲಿವೆ",
-      "blind": "2026-12-22"
+      "en": "Nothing here yet",
+      "text": "ಇಲ್ಲಿ ಇನ್ನೂ ಏನೂ ಇಲ್ಲ",
+      "blind": "2026-12-26"
     },
     "simple.done": {
       "en": "Done",
@@ -2087,10 +2087,15 @@
       "text": "ಸಂಖ್ಯೆ ಮಾತ್ರ ಬರೆಯಿರಿ, ಉದಾಹರಣೆಗೆ 21500.",
       "blind": "2026-12-23"
     },
-    "day.trial": {
-      "en": "Only to test the app, not for real use.",
-      "text": "ಆ್ಯಪ್ ಪರೀಕ್ಷೆಗೆ ಮಾತ್ರ, ನಿಜವಾದ ಬಳಕೆಗೆ ಅಲ್ಲ.",
-      "blind": "2026-12-23"
+    "day.unchecked": {
+      "en": "No physiotherapist has checked this exercise yet.",
+      "text": "ಈ ವ್ಯಾಯಾಮವನ್ನು ಇನ್ನೂ ಯಾವ ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಕೂಡ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+      "blind": "2026-12-26"
+    },
+    "day.pain.unwritten": {
+      "en": "This is not written yet. The physiotherapist will say here what to do, and whom to call.",
+      "text": "ಇದನ್ನು ಇನ್ನೂ ಬರೆದಿಲ್ಲ. ಏನು ಮಾಡಬೇಕು, ಯಾರಿಗೆ ಫೋನ್ ಮಾಡಬೇಕು ಎಂದು ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಇಲ್ಲಿ ಬರೆಯುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
     },
     "dose.reps": {
       "en": "{…} times",
@@ -2235,11 +2240,6 @@
     "setup.programme": {
       "en": "Exercise programme",
       "text": "ವ್ಯಾಯಾಮದ ಯೋಜನೆ",
-      "blind": "2026-12-23"
-    },
-    "setup.programme.none": {
-      "en": "None can be given yet: a physiotherapist has to check the exercises first.",
-      "text": "ಸದ್ಯಕ್ಕೆ ಯಾವುದನ್ನೂ ಕೊಡಲು ಆಗುವುದಿಲ್ಲ: ಮೊದಲು ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ವ್ಯಾಯಾಮಗಳನ್ನು ಪರಿಶೀಲಿಸಬೇಕು.",
       "blind": "2026-12-23"
     },
     "setup.programme.give": {

@@ -18,7 +18,7 @@ A wrong exercise can hurt someone. In this order:
 4. **Weight is somewhere real:** over the feet when off a seat; shoulder blades, buttocks and heels on the bed. Hands that steady someone touch what steadies them, *before* the weight comes.
 5. **The lit muscles are those at work at that moment,** lowering included, from the exercise's sources; blue is only for a stretch.
 6. **Automatic checks** on all four people (§5), **then fresh eyes** that see only pictures: one as a physiotherapist who opens sources, one as an illustrator. Whoever made it does not judge it.
-7. **Then the owner's sister, in person.** Until she has checked an exercise it is marked unchecked, and no patient's plan nor the owner's mother's can hold it. Checks and agents never stand in for her.
+7. **Then the owner's sister, in person.** Until she has checked an exercise the app says so above its name (owner, 26 Dec 2026), and no patient, nor the owner's mother, is given the app with it. Checks and agents never stand in for her.
 
 ## 3. Principles
 

@@ -6,7 +6,7 @@
  * - An answer can be taken back at once, and changed or taken back later; a second tap answers nothing, on whichever
  *   screen it lands, and nor does one on a page drawn yesterday.
  * - What was said is shown before it is saved, and stays what was said when more is said meanwhile.
- * - Nobody can be given a programme that nobody has checked, but in a copy for trying out.
+ * - An exercise nobody has checked can be given, and says so.
  */
 
 import assert from 'node:assert/strict';
@@ -16,7 +16,6 @@ import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
-import { trying } from './engine.ts';
 import type { Step } from './harness.ts';
 import { journey, makeNewer, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
 import { passes, PHONE, screen } from './phone.ts';
@@ -30,7 +29,6 @@ const PATIENT: Step = { op: 'create', kind: 'study-setup', content: { code: 'TKR
 
 /** Someone on the programme, and their phone opened on that Wednesday. */
 async function onProgramme(context: BrowserContext, lang: Language, patient: boolean): Promise<{ readonly page: Page; readonly profile: string }> {
-  await trying(context);
   const harness = await openHarness(context);
   const profile = await makePerson(harness, { name: 'Maa', lang, presentation: 'simple', theme: 'auto', scale: RULES.simpleScale });
   assert.equal((await run(harness, profile, patient ? [PROGRAMME, PATIENT] : [PROGRAMME])).status, 'written');
@@ -350,17 +348,8 @@ async function toSetup(context: BrowserContext): Promise<Page> {
 }
 
 describe('giving a programme', () => {
-  it('is refused while nobody has checked its exercises', async () => {
+  it('can be done, moved on a level, and taken away; an exercise nobody has checked says so above its name', async () => {
     await journey(async (context) => {
-      const page = await toSetup(context);
-      assert.equal(await page.textContent('#programme p'), wordsFor('en')['setup.programme.none']);
-      assert.equal(await page.locator('#programme button').count(), 0);
-    }, STILL);
-  });
-
-  it('can be tried in a copy for trying out, moved on a level, and taken away; every screen of it says so', async () => {
-    await journey(async (context) => {
-      await trying(context);
       const page = await toSetup(context);
       await page.tap('#give-before-surgery');
       await page.waitForSelector('#level-more');
@@ -374,7 +363,8 @@ describe('giving a programme', () => {
         location.hash = '#/today';
       });
       await page.waitForSelector('#answer-done');
-      assert.equal(await page.textContent('.trial'), wordsFor('en')['day.trial']);
+      assert.equal(await page.textContent('.unchecked + h1'), 'Ankle pumps');
+      assert.equal(await page.textContent('.unchecked'), wordsFor('en')['day.unchecked']);
       await page.tap('#answer-done');
       await page.waitForSelector('#said-undo');
       await page.goBack();

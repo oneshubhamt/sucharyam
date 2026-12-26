@@ -82,13 +82,10 @@ export interface Exercise {
     readonly avoid: readonly Words[];
   };
   readonly sources: readonly Source[];
-  /** Who checked it and when, or null while nobody has: then it says so, and no plan for a patient or the owner's mother may hold it (`mayBePrescribed`). */
+  /** Who checked it and when, or null while nobody has: then the screen says so above it (owner, 26 Dec 2026). */
   readonly checked: { readonly by: string; readonly on: string } | null;
   /** The exercise this one varies; it inherits nothing from it. */
   readonly variantOf?: string;
   /** The movement the figure shows, by its name in `content/figure/showings.ts`: versions that change only words share one. */
   readonly movement: string;
 }
-
-/** Whether a plan written for someone else may hold it (owner, 22 Dec 2026). */
-export const mayBePrescribed = ({ checked }: Exercise): boolean => checked !== null;

@@ -17,7 +17,7 @@ import { button, el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { dayName } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
-import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, trialLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
 import type { ScreenView } from './screen.ts';
 
 type Step =
@@ -102,7 +102,7 @@ function exerciseStep(target: HTMLElement, view: ScreenView, now: Now, due: Due)
     });
   target.append(
     top(view, now, due),
-    ...trialLine(view),
+    ...uncheckedLine(exercise, view),
     heading(inWords(exercise.name, lang)),
     ...doseLine(item, exercise, view),
     movingFigure(view, exercise),
@@ -176,7 +176,6 @@ function painStep(target: HTMLElement, view: ScreenView, now: Now): void {
   const { words } = view;
   target.append(
     top(view, now, null),
-    ...trialLine(view),
     ...(now.due.length === 0 ? [calmCard(words['simple.day.rest'], [words['simple.day.rest.line']], 'simple')] : []),
     heading(words['simple.pain.ask']),
     bigAnswers(words['simple.pain.ask'], painNumbers(view, null, (value) => {
@@ -190,7 +189,7 @@ function painStep(target: HTMLElement, view: ScreenView, now: Now): void {
 }
 
 function badPainStep(target: HTMLElement, view: ScreenView, now: Now, bad: string): void {
-  target.append(top(view, now, null), ...trialLine(view), heading(view.words['simple.pain.today']), badPainMessage(view, now.plan), goOnButton(view, now.next, () => {
+  target.append(top(view, now, null), heading(view.words['simple.pain.today']), badPainMessage(view, now.plan), goOnButton(view, now.next, () => {
     read = bad;
   }));
 }
@@ -200,7 +199,6 @@ function finished(target: HTMLElement, view: ScreenView, now: Now): void {
   const rest = now.due.length === 0;
   target.append(
     top(view, now, null),
-    ...trialLine(view),
     calmCard(heading(words[rest ? 'simple.day.rest' : 'simple.day.finished']), rest ? [words['simple.day.rest.line']] : [], rest ? 'simple' : 'check'),
     ...(badPain(view, now) !== null ? [badPainMessage(view, now.plan)] : []),
     ...(logsSteps(view) && view.programme.steps === null && view.canWrite ? [list([row({ id: 'finished-steps', label: words['simple.steps.last'], href: view.href('day') })])] : []),
@@ -223,7 +221,6 @@ export function exerciseDay(target: HTMLElement, view: ScreenView): boolean {
   if (now.phase !== 'on') {
     target.append(
       top(view, now, null),
-      ...trialLine(view),
       calmCard(heading(words[now.phase === 'over' ? 'simple.day.over' : 'simple.day.starts']), now.phase === 'over' ? [] : [dayName(from, lang)], 'simple'),
     );
     return true;

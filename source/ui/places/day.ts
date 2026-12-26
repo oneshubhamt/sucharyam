@@ -15,7 +15,7 @@ import { icon } from '../kit/icons.ts';
 import { dayName, dayRange, localeOf } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
 import { facesQuestion, goOn, openExercise, setsQuestion, setsToChoose, shownOf, skipPain } from './exercise-day.ts';
-import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOf, painNumbers, painToday, pictureOf, trialLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOf, painNumbers, painToday, pictureOf, unknownDay, type Due, type Now } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** What is being answered again: an occurrence, the day's pain or last week's steps, as far as they are typed; and the day it is of. */
@@ -132,7 +132,6 @@ function wholeDay(target: HTMLElement, view: ScreenView, now: Now, open: (of: st
   target.append(
     heading(words['simple.day-strip']),
     el('div', { class: 'day-date' }, [el('p', {}, [dayName(today, lang)])]),
-    ...trialLine(view),
     ...(badPain(view, now) !== null ? [badPainMessage(view, now.plan)] : []),
     ...(now.phase === 'on' && now.due.length === 0 ? [el('p', { class: 'muted' }, [words['simple.day.rest.line']])] : []),
     dayList(now.due.map((due) => {

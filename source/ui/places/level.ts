@@ -7,7 +7,7 @@ import { itemsAt } from '../../core/programme.ts';
 import { exerciseOf } from '../../app/library.ts';
 import { el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
-import { inWords, nowOf, pictureOf, trialLine, unknownDay } from './programme.ts';
+import { inWords, nowOf, pictureOf, unknownDay } from './programme.ts';
 import type { Screen } from './screen.ts';
 
 export const level: Screen = {
@@ -29,7 +29,6 @@ export const level: Screen = {
     target.append(
       el('a', { class: 'back', id: 'level-back', href: view.href('day') }, [icon('back'), words['simple.day-strip']]),
       heading(words['simple.level.title']),
-      ...trialLine(view),
       el('p', {}, [words['day.level.line']]),
       el('ol', { class: 'levels' }, now.plan.levels.map((_, index) => {
         const number = index + 1;

@@ -4,6 +4,13 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**One app, for the owner's sister to try (26 Dec 2026; the owner),** on `working`. The first step of what is left of S.2c.
+
+- *No copy for trying out any more.* Any exercise can be given, in SwasthOS and in Sucharyam. Above the name of one that no physiotherapist has checked stands a line that says so; it goes once `checked` is filled in. Where her words for bad pain will stand, the app says that they are not written.
+- *In place of the lock,* `npm run stage` ends with a list of what is missing before a patient may have the app (`tools/readiness.ts`). It stops nothing.
+- *SwasthOS opens on the patients' screens* once a language is chosen. It no longer asks who it is for, since the other two answers led to empty places, and its door reads "For the physio" from the start.
+- *Words:* three lines in each language, through the small review. Both judges caught all three planted faults given them. The Hindi line about the check was changed for a writer's; the others stayed. Both critics said the same of the line for bad pain: it is right only while she looks the app over, and must not reach a patient.
+
 **Files and reminders (S.2b; 26 Dec 2026),** on `working`. What waits on people: [LEDGER](LEDGER.md) items 11, 22, 30 and 37 to 39.
 
 - *One word per address.* The app's name is set when a copy is made: SwasthOS on the study's, Sucharyam on the family's. A test reads both staged copies whole and finds neither name in the other's.

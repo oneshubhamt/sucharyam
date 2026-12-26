@@ -14,7 +14,7 @@ const MONDAY = on('2026-12-21');
 const WEDNESDAY = on('2026-12-23');
 
 const item = (id: string, repeat: Repeat): PlanItem => ({ id, slot: 'any-time', exercise: { id: 'sit-to-stand', version: 1 }, dose: { sets: 3, each: 10 }, repeat });
-const planOf = (...levels: readonly (readonly PlanItem[])[]): Plan => ({ id: 'a-plan', version: 1, name: { en: 'A plan' }, by: 'A test', levels, badPain: { from: 7, message: { en: 'Words' }, written: null } });
+const planOf = (...levels: readonly (readonly PlanItem[])[]): Plan => ({ id: 'a-plan', version: 1, name: { en: 'A plan' }, by: 'A test', levels, badPain: { from: 7, words: null } });
 const answer = (id: string, day: IsoDay, state: SessionState): Answer => ({ occ: occurrenceKey(id, day, 'any-time'), day, state });
 
 /** The ids of what is due, or the phase if nothing can be. */
