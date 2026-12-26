@@ -515,7 +515,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     dayMarks(things.map(([name, mark]) => ({ name, mark })), words['simple.day-strip'], marks),
     dayList(things.map(([name, mark], index) => ({ id: `thing-${String(index)}`, name, mark, picture: figureStills({ exercise: shown, person: 'female-older', description: '' }, 'main').element, ...(index < 3 ? { change: words['simple.day.change'] } : {}), onSelect: nothing })), marks),
     saidCard({ name: s.heel, what: marks.partly, shape: markShape('partly') }, { label: words['undo.button'], run: nothing }),
-    live<number | null>(null, (chosen, set) => numberLine({ id: 'pain', label: words['simple.pain.ask'], last: 10, ends: [words['simple.pain.none'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave: set })),
+    live<number | null>(null, (chosen, set) => numberLine({ id: 'pain', label: words['day.pain.ask'], last: 10, means: [words['simple.pain.none'], words['simple.pain.moderate'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave: set })),
     calmCard(words['simple.day.finished'], [words['simple.day.rest.line']], 'simple'),
   ]);
 

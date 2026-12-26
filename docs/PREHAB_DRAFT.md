@@ -549,7 +549,7 @@ Deep breathing (26) is in none of the five, so it is left out of the study's pro
 
 1. Under each of your five components, which exercises stay, at what dose, and how many a day? In which order, and should the patient see the five names? For the aerobic part, is walking enough, or also something seated for those who cannot walk far?
 2. Is it the same programme for everyone, or does each patient start at a level she chooses and move up (she asked for progression, 22 Dec 2026)? What is the rule for moving up, and who does it? The study's "same for every patient" may need one or the other.
-3. On the daily 0 to 10 pain question: its exact words, when it is asked, from which number her message comes up, and what else changes that day?
+3. On the daily 0 to 10 pain question: your words are in (26 Dec 2026). Do you have a Hindi and a Kannada wording that studies already use? When is it asked, from which number her message comes up, and what else changes that day?
 4. Her message for when the pain is bad: what to do, and whom to call.
 5. How long before surgery does it start, and does it change as the date comes near?
 6. Both legs or the sore leg only? And if both knees are bad?

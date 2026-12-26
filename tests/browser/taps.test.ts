@@ -3,7 +3,7 @@
  * Chromium with the CPU slowed four times, as on a phone. For each kind of control the app has, from the
  * tap (its event's time) to the first frame after the page shows its answer: a first-run button (the
  * next step), a tab (its screen drawn, fetched the first time), a setting (the look changed) and Undo
- * (the undo line answered). Each is tapped three times in fresh pages and the middle time counts; the
+ * (the undo line answered). Each is tapped seven times in fresh pages and the middle time counts; the
  * slowest control is judged against the budget, by the budget harness's own `judge`.
  */
 
@@ -18,7 +18,8 @@ import { journey, makePerson, openApp, openHarness } from './pages.ts';
 
 const OWNER: NewPerson = { name: 'Owner', lang: 'en', presentation: 'everything', theme: 'auto', scale: 1 };
 const PHONE_SLOWDOWN = 4;
-const TRIES = 3;
+/** Enough that a moment when the computer is busy with something else does not decide: a tap waits for whole frames, so its times come in steps. */
+const TRIES = 7;
 
 /** Slows the page's CPU as on a phone. */
 async function slowed(context: BrowserContext, page: Page): Promise<void> {

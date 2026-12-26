@@ -38,6 +38,8 @@ export const COLOUR_ROLES = {
   'heat-2': 'the heatmap: some',
   'heat-3': 'the heatmap: a lot',
   'heat-4': 'the heatmap: the most',
+  'scale-least': 'the pain scale at 0; the same in light and dark, since it is a measuring instrument',
+  'scale-most': 'the pain scale at 10',
   scrim: 'the veil behind a sheet',
   shadow: 'the soft shadow of what floats (the tab bar on wide screens)',
 } as const;
@@ -73,6 +75,8 @@ export const LIGHT: Palette = {
   'heat-2': '#8ccbbb',
   'heat-3': '#3f9f8a',
   'heat-4': '#0f6b5c',
+  'scale-least': '#efece7',
+  'scale-most': '#1d1b19',
   scrim: 'rgb(20 18 16 / 0.4)',
   shadow: 'rgb(20 18 16 / 0.08)',
 };
@@ -105,6 +109,8 @@ export const DARK: Palette = {
   'heat-2': '#2b7062',
   'heat-3': '#3f9f8a',
   'heat-4': '#6fd6bf',
+  'scale-least': '#efece7',
+  'scale-most': '#1d1b19',
   scrim: 'rgb(0 0 0 / 0.55)',
   shadow: 'rgb(0 0 0 / 0.35)',
 };

@@ -116,7 +116,7 @@ describe('a day of exercises', () => {
       await journey(async (context) => {
         const words = wordsFor(lang);
         const { page, profile } = await onProgramme(context, lang, true);
-        assert.equal(await heading(page), words['simple.pain.ask'], 'the pain comes first');
+        assert.equal(await heading(page), words['day.pain.ask'], 'the pain comes first');
         await passes(page, 'the pain');
         await givePain(page, 3);
 

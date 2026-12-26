@@ -4,6 +4,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Her pain question and scale (26 Dec 2026; the owner's sister, by the owner),** on `working`. She sent the printed scale and the question. The app now asks it in her words, over a band from pale to dark grey with "Moderate pain" under 5 and "Worst possible pain" under 10 ([RESEARCH](RESEARCH.md) §2, 13); it is answered as before, picked and then saved. The band is the same in light and dark. Three new or changed lines in Hindi and Kannada went through the small blind review ([LANGUAGE](LANGUAGE.md)). Looked at from 320 to 1440 px, light and dark, in the three languages. Not tried by a patient, nor on a real phone. A size name that did not exist had silently kept the words under the line from shrinking on narrow phones; a test now asks that every name the stylesheets use has a value.
+
 **Set A is drawn whole (26 Dec 2026; the owner),** on `working`. The first batch of the exercises still to be drawn: heel on a roll, buttock squeeze, heel press, lying leg slide, arm push-up in a chair, small knee bend, side leg lift, leg back and heel lift behind (standing), low step-up, belly breathing. With them all 26 exercises of set A are in the app, in three languages, each marked as not checked. **None was added to the study's plan:** that is the owner's sister's to decide.
 
 - *Drafted from named sources,* about fifty, each opened: NHS hospitals, the NIH, Versus Arthritis, the AAOS, Otago, and trials read whole or in their abstracts. They stand once in `content/exercises/sources.ts`; each exercise says what each gave it, and under "No source found" what is ours.
@@ -15,6 +17,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 - *Hindi and Kannada:* 52 and 51 lines, the full blind review ([LANGUAGE](LANGUAGE.md)).
 
 **Whole at every seam (26 Dec 2026; the owner),** on `working`. The owner saw a foot apart from its leg in two exercises. The skin under the clothes ended just inside them, so a gap showed at the ankles whenever the figure was turned or came near, for all four people, and small ones at sleeves, collars and under the jaw. The skin now goes up to 23 cm into the trouser legs and down into the collar, and ends against the cloth; sleeves and trouser legs are closed inside; the slits are filled. A shortened trouser leg has a whole outline. A new check, `tools/figure/openings.ts`, looks at every place where skin ends, in all 18 exercises and all four people, at every `npm run check`: it finds 53 to 101 such places on each of the bodies as they were, and none now. Each person's file is about 2.5 % larger. The tool is `seams/` in the trial's `clothed.tar.gz`. [FIGURE](FIGURE.md) §3 and §4 have the rule.
+
+- *The tap-speed test takes the middle of seven tries, not three.* It failed once on GitHub, at 104 ms of 100, on the first opening of a tab. The code before and after was equally quick (57 to 69 ms, 14 tries each, twice); the limit is unchanged.
 
 **New faces (26 Dec 2026; the owner's choice),** on `working`. The owner and the owner's sister did not like the first ones. Two agents each designed all four people anew, one with very few marks and one warmer and more natural; a critic who saw only pictures preferred the second, which was then put right on nine points, and the owner chose it. Heads, faces, ears and hair are new; the bodies, clothes, joints and the glow are as they were.
 

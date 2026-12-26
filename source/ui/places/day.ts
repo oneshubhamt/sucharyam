@@ -72,7 +72,7 @@ function changePain(target: HTMLElement, view: ScreenView, close: () => void): v
   const { words } = view;
   target.append(
     back(view, close),
-    heading(words['simple.pain.ask']),
+    heading(words['day.pain.ask']),
     painLine(view, painToday(view), (value) => {
       view.say(recordMeasure('pain', value, view.today));
       close();
