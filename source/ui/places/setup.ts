@@ -2,7 +2,7 @@
  * Set up for someone else (PLAN §5; STATUS, package S.1), behind the For family door: the study's own
  * fields on a patient's phone (RESEARCH §2). The study code, the operation date if the exercises are
  * timed to it, and which optional logs are on. The language and the text size are in settings, one step
- * back; above them the exercise programme, which patients and the owner's mother share. Reminders join with S.2b.
+ * back; above them the exercise programme and its reminders, which patients and the owner's mother share.
  *
  * Once saved it is shown to be read over, with one big way on: hand over the phone, which closes the door. Before
  * that it asks two things encryption cannot give (SECURITY §3): that the phone has a screen lock, and that the app
@@ -27,6 +27,7 @@ import { fullDate } from '../kit/locale.ts';
 import { card, line, list, row } from '../kit/surfaces.ts';
 import type { TextKey } from '../kit/words/words.ts';
 import { inWords, nowOf, savePictures } from './programme.ts';
+import { remindersCard } from './reminders.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** Each optional log's name; a log `content/` adds without one does not compile. */
@@ -80,9 +81,8 @@ function picturesLine(view: ScreenView, plan: Plan): HTMLElement {
 }
 
 /** The programme: giving one, moving it on a level, and taking it away. */
-function programmeCard(view: ScreenView): HTMLElement {
+function programmeCard(view: ScreenView, now: ReturnType<typeof nowOf>): HTMLElement {
   const { words, lang, canWrite, programme: { programme } } = view;
-  const now = nowOf(view);
   const title = words['setup.programme'];
   if (now === 'unknown') return card('programme', title, [line(words['day.held'], 'caution')]);
   if (now === null || programme === null) {
@@ -308,7 +308,10 @@ export const setup: Screen = {
         body.push(line(words['setup.held'], 'caution'));
       } else {
         if (!view.canWrite) body.push(line(words['settings.readOnly'], 'caution'));
-        if (editing === null || stored === null) body.push(programmeCard(view));
+        if (editing === null || stored === null) {
+          const now = nowOf(view);
+          body.push(programmeCard(view, now), ...(now === 'unknown' ? [] : remindersCard(view, now)));
+        }
         if (stored !== null && editing === null) {
           body.push(
             ...saved(view, stored, () => {

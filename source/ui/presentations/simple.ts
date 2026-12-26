@@ -33,4 +33,5 @@ export const FOR_STUDY = {
   numbers: 'simple',
   cheer: 'gentle',
   door: 'simple.study-door',
+  files: 'files.study',
 } as const satisfies Partial<Preset>;

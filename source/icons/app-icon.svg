@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Sucharyam: a person, moving, inside the ring of their day. Everything drawn on the ground stays
+  <!-- The app's icon: a person, moving, inside the ring of their day. Everything drawn on the ground stays
        within the middle circle (radius 204) that a phone may crop a maskable icon to. -->
   <rect width="512" height="512" rx="116" fill="#0f6b5c" />
   <circle cx="256" cy="256" r="178" fill="none" stroke="#8fe0cc" stroke-width="24" stroke-linecap="round" stroke-dasharray="839 280" transform="rotate(-90 256 256)" />

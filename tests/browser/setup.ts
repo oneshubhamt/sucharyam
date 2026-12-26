@@ -117,7 +117,7 @@ export async function sealerOf(browser: FakeBrowser, profile: ProfileId): Promis
   const database = await rawOpen(browser, personDatabaseName(profile));
   const sealer = await openKey(browser.tab(), database, profile);
   database.close();
-  assert.ok(sealer !== null, 'the key works');
+  assert.ok(sealer !== null && sealer !== 'newer', 'the key works');
   return sealer;
 }
 

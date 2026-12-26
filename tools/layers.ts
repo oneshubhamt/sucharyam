@@ -29,10 +29,10 @@ export type Layer =
 
 /**
  * The entry layer: the files the build bundles (the early boot script and the app's entry), the
- * composition root the entry loads once Temporal is there, the Temporal fallback, and the kit
- * gallery's entry, which only the development-only gallery build bundles.
+ * composition root the entry loads once Temporal is there, the Temporal fallback, the kit
+ * gallery's entry, which only the development-only gallery build bundles, and the entry of the study's reader, a page of its own.
  */
-export const ENTRIES = ['source/main.ts', 'source/boot.ts', 'source/root.ts', 'source/temporal-fallback.ts', 'source/gallery.ts'] as const;
+export const ENTRIES = ['source/main.ts', 'source/boot.ts', 'source/root.ts', 'source/temporal-fallback.ts', 'source/gallery.ts', 'source/reader.ts'] as const;
 
 const DIRECTORY_LAYERS: readonly (readonly [string, Layer])[] = [
   ['contracts/', 'contracts'],

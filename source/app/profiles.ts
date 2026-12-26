@@ -11,7 +11,7 @@ import { clampScale } from '../core/first-paint.ts';
 import type { Language, PresentationId, Theme } from '../domain/choices.ts';
 import { latestOf } from '../domain/envelope.ts';
 import { PROFILE, type ProfileEntry } from '../domain/profile.ts';
-import { makeProfileId } from '../domain/profile-id.ts';
+import { makeProfileId, type ProfileId } from '../domain/profile-id.ts';
 import { FIRST_FIGURE, type SettingValues } from '../domain/settings.ts';
 import type { DeviceStore, PersonStore, ReadTx, StoragePort } from '../domain/store.ts';
 import { instantText, type TimeZoneId } from '../domain/time.ts';
@@ -37,12 +37,14 @@ export async function readName(tx: ReadTx): Promise<{ readonly name: string | nu
   return { name: latestOf(entries)?.name ?? null, held: held > 0 };
 }
 
+/** Makes a person and gives them the device. `instead`: those whose data could not be opened, in whose place they come. */
 export async function createProfile(
   storage: StoragePort,
   device: DeviceStore,
   input: NewProfile,
   made: Temporal.Instant,
   random: (bytes: number) => string,
+  instead: readonly ProfileId[] = [],
 ): Promise<MadeProfile> {
   const id = makeProfileId(random(16));
   const settings: SettingValues = {
@@ -54,7 +56,7 @@ export async function createProfile(
     figure: FIRST_FIGURE,
   };
   const person = await storage.createPerson(id, device.device, { name: input.name, settings, at: instantText(made) });
-  await device.addProfile(id, true);
+  await device.takeOver(id, instead);
   storage.keepStartupTheme(settings.theme);
   return { profile: { id, name: input.name }, person };
 }

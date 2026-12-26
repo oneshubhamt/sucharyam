@@ -5,7 +5,11 @@
  * In the device database's `device` store:
  * - `device`: this installation's device id and when it was first used;
  * - `active`: which profile is in use on this device;
- * - `persistence`: whether the browser agreed to keep the data, once it has been asked. It alone may be absent.
+ * - `persistence`: whether the browser agreed to keep the data, once it has been asked;
+ * - `kept`: whose databases were kept when others took their place (a saved copy brought back, a fresh start), so
+ *   that the person can go back to one. Nothing deletes them.
+ *
+ * The last two may be absent.
  *
  * In its `profiles` store, one line for each person whose data lives on this device: their random id and
  * nothing else. The list belongs to the device, not to anyone's library.
@@ -21,7 +25,8 @@
  */
 
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
-import { guarded, literal, object, wholeNumber } from './codec.ts';
+import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
+import { guarded, list, literal, object, wholeNumber } from './codec.ts';
 import { DEVICE_ID_CODEC, type DeviceId } from './device-id.ts';
 import { readEntry, type Reading } from './kinds.ts';
 import { PROFILE_ID_CODEC, type ProfileId } from './profile-id.ts';
@@ -70,6 +75,18 @@ export interface CounterMarker {
   readonly value: number;
 }
 
+/** Someone whose database was kept when another took its place, and when that was. */
+export interface KeptDatabase {
+  readonly profile: ProfileId;
+  readonly at: IsoInstant;
+}
+
+export interface KeptMarker {
+  readonly key: 'kept';
+  readonly v: typeof FORMATS.kept.current;
+  readonly databases: readonly KeptDatabase[];
+}
+
 /** A line of the device's list of people. */
 export interface ListedProfile {
   readonly id: ProfileId;
@@ -92,6 +109,12 @@ const COUNTER_CODEC = object({
   value: wholeNumber(0, Number.MAX_SAFE_INTEGER),
 });
 
+const KEPT_CODEC = object({
+  key: literal('kept'),
+  v: literal(FORMATS.kept.current),
+  databases: list(object({ profile: PROFILE_ID_CODEC, at: ISO_INSTANT_CODEC }), PRODUCTION_LIMITS.keptDatabasesMax),
+});
+
 const LISTED_CODEC = object({ id: PROFILE_ID_CODEC, v: literal(FORMATS.listed.current) });
 
 export function readDeviceMarker(raw: unknown): Reading<DeviceMarker> {
@@ -104,6 +127,10 @@ export function readActiveMarker(raw: unknown): Reading<ActiveMarker> {
 
 export function readPersistenceMarker(raw: unknown): Reading<PersistenceMarker> {
   return readEntry(FORMATS.persistence, PERSISTENCE_CODEC, raw, 'persistence');
+}
+
+export function readKeptMarker(raw: unknown): Reading<KeptMarker> {
+  return readEntry(FORMATS.kept, KEPT_CODEC, raw, 'kept');
 }
 
 export function readLibraryMarker(raw: unknown): Reading<LibraryMarker> {

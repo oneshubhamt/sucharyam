@@ -4,6 +4,7 @@
  * something floats above the page.
  */
 
+import { inGroups } from '../../domain/copy-code.ts';
 import { button, el, type Child } from './dom.ts';
 import { icon, type IconName } from './icons.ts';
 
@@ -108,3 +109,7 @@ export function sheet(title: string, closeLabel: string, children: readonly Chil
     close,
   };
 }
+
+/** Digits to be written down by hand, in groups of four. */
+export const digits = (id: string, shown: string): HTMLElement =>
+  el('p', { class: 'digits num', id }, inGroups(shown).split(' ').map((group) => el('span', {}, [`${group} `])));

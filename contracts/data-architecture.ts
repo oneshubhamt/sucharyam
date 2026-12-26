@@ -46,7 +46,7 @@ export const DATA_ARCHITECTURE = {
   device: {
     class: 'device-only',
     home: { in: 'indexeddb', database: 'device', store: 'device' },
-    holds: "The active profile, the device id, and the browser's answer when asked to keep the data",
+    holds: "The active profile, the device id, the browser's answer when asked to keep the data, and whose databases were kept when a saved copy took their place",
   },
   records: {
     class: 'canonical',

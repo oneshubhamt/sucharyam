@@ -19,8 +19,14 @@ export type StudyCode = string & { readonly [STUDY_CODE]: true };
 
 const CODE_FORM = /^[A-Z0-9]+(?:-[A-Z0-9]+)*$/u;
 
+/** What a spreadsheet takes for a date: DEC-12, 12-MAY, JAN2026. */
+const MONTH_FORM =
+  /^(?:\d+-?)?(?:JAN(?:UARY)?|FEB(?:RUARY)?|MAR(?:CH)?|APR(?:IL)?|MAY|JUNE?|JULY?|AUG(?:UST)?|SEPT?(?:EMBER)?|OCT(?:OBER)?|NOV(?:EMBER)?|DEC(?:EMBER)?)(?:-?\d+)*$/u;
+
 export function isStudyCode(value: unknown): value is StudyCode {
   if (typeof value !== 'string' || value.length > PRODUCTION_LIMITS.studyCodeMaxChars || !CODE_FORM.test(value)) return false;
+  // A spreadsheet would read 007 as 7, 1E5 as 100000 and 1-2 as a date.
+  if (!/[A-Z]/u.test(value) || !Number.isNaN(Number(value)) || MONTH_FORM.test(value)) return false;
   const digits = value.replace(/\D/gu, '').length;
   return digits >= 1 && digits <= PRODUCTION_LIMITS.studyCodeMaxDigits;
 }

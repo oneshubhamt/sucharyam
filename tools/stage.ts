@@ -39,7 +39,7 @@ export async function stageFirebase(folder: string, commit: string, target: Host
   invariant(place === STAGE_FOLDER || place.startsWith('.tmp/'), `Refusing to stage into ${place}: use ${STAGE_FOLDER} or .tmp/.`);
   fs.rmSync(stage, { recursive: true, force: true });
 
-  const built = await buildApp({ outDir: path.join(stage, 'public') });
+  const built = await buildApp({ outDir: path.join(stage, 'public'), edition: RELEASE_CONFIG.editions[target] });
   fs.writeFileSync(path.join(stage, 'firebase.json'), json(firebaseConfig(built, target)), 'utf8');
   fs.writeFileSync(path.join(stage, '.firebaserc'), json(firebaseProjects(target)), 'utf8');
   fs.writeFileSync(path.join(stage, 'release.json'), json({ release: built.release, commit, project: RELEASE_CONFIG.projects[target], files: built.files }), 'utf8');

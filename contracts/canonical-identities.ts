@@ -84,6 +84,9 @@ export const CACHES = {
   app: 'sucharyam.app-',
 } as const satisfies Readonly<Record<string, string>>;
 
+/** The address, within the app, at which its service worker answers with the reminders for a phone's calendar. Nothing is kept there. */
+export const CALENDAR_ADDRESS = 'reminders.ics';
+
 export const LOCAL_STORAGE_KEYS = {
   /** `light` or `dark`, if the person chose one: a page can read nothing else before its first paint. */
   theme: 'sucharyam.theme',

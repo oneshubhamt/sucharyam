@@ -23,4 +23,4 @@ const served = await serveFolder(path.join(stage, 'public'), { port: PORT, rules
   console.error(`Port ${String(PORT)} could not be opened; is the launcher already running? ${String(error)}`);
   process.exit(1);
 });
-console.log(`Sucharyam: ${served.origin}/  Stop with Ctrl+C.`);
+console.log(`Staged app: ${served.origin}/  Stop with Ctrl+C.`);

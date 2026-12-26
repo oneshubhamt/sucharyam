@@ -26,6 +26,13 @@ export function readStorageHealth(environment: StorageEnvironment): LocalReading
   }
 }
 
+/** The highest change counter this device is known to have reached in anyone's database, so that a new one goes on from there. */
+export function highestSaved(environment: StorageEnvironment, device: DeviceId): number {
+  const reading = readStorageHealth(environment);
+  if (reading.status !== 'read' || reading.value.device !== device) return 0;
+  return Math.max(0, ...Object.values(reading.value.profiles).map(({ counter }) => counter));
+}
+
 /** Records a good write of `counter` to `profile`'s database. Returns whether the marker was written. */
 export function noteGoodWrite(
   environment: StorageEnvironment,

@@ -8,7 +8,10 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
+import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { HOSTING_TARGETS, RELEASE_CONFIG } from '../release.config.ts';
+import { fromBase64 } from '../source/data/files/bytes.ts';
+import { publicKeyOf } from '../source/data/files/hpke.ts';
 import { firebaseConfig, firebaseProjects, headerRules, headersFor, rulesOf } from '../tools/hosting.ts';
 import { ROOT, listFirstPartyFiles, makeScratchDir } from '../tools/repo.ts';
 import { filesUnder, stageFirebase } from '../tools/stage.ts';
@@ -60,6 +63,29 @@ describe('the staged folder', () => {
 
   it('never answers a missing file with the page', () => {
     assert.ok(!read('firebase.json').includes('rewrites'));
+  });
+});
+
+describe("each address's copy", () => {
+  it('has its own name everywhere, and nowhere the other one', async () => {
+    const study = await stageFirebase(path.join(scratch, 'study'), COMMIT, 'study');
+    for (const [stage, own, other] of [
+      [folder, 'Sucharyam', 'SwasthOS'],
+      [study.folder, 'SwasthOS', 'Sucharyam'],
+    ] as const) {
+      // The addresses and the storage's own names are in small letters; the app's name never is.
+      const texts = filesUnder(stage).filter((file) => /\.(?:html|js|css|json|svg|webmanifest|txt)$/u.test(file)).map((file) => [file, fs.readFileSync(path.join(stage, file), 'utf8')] as const);
+      assert.deepEqual(texts.filter(([, text]) => text.includes(other)).map(([file]) => file), []);
+      for (const file of ['public/index.html', 'public/manifest.webmanifest', 'public/service-worker.js']) assert.ok(texts.some(([name, text]) => name === file && text.includes(own)), file);
+    }
+  });
+
+  it('makes its files for keys that are keys, and for no more than a file may hold', async () => {
+    const { studyKeys } = RELEASE_CONFIG.editions.study;
+    assert.ok(studyKeys.length <= PRODUCTION_LIMITS.studyKeysMax);
+    assert.equal(new Set(studyKeys).size, studyKeys.length);
+    for (const key of studyKeys) await publicKeyOf(crypto.subtle, fromBase64(key));
+    assert.deepEqual(RELEASE_CONFIG.editions.family.studyKeys, []);
   });
 });
 

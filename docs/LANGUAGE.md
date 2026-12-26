@@ -90,6 +90,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 **The run for the seven new exercises (24 Dec 2026):** 44 lines in each language: the names, descriptions and steps of seven exercises, the minutes of a walk, and two lines of the setup. The first round found serious faults in our own drafts: in Kannada "the next knee" for the front knee, "in front of the chair" for forward on it, and "take off the clothes" for taking the cloth away; in Hindi a bare "bend" that didn't say where. Thirteen English lines were unclear too and were rewritten first. All four judges caught all seven planted faults. One judge counted the Hindi descriptions wrong for being written as "doing", not "someone does"; that is the form every description in the app has, so it stays, for the native reader to say. The last Hindi reader found that the chair was to be put behind only after the hands were on the counter: the chair now comes first, in all three languages. That reader's two smaller repairs were taken as proposed and not read again by another. Left open: चिकना कपड़ा ("smooth cloth") can also mean a greasy one.
 
+**The run for files and reminders (26 Dec 2026):** 74 Hindi and 77 Kannada lines, 56 of them new; the rest name the app or were reworded. Hindi: one serious fault and nine small ones; Kannada: fourteen small ones, where one thing had two words (a copy, to bring back, to delete). Both judges of each language caught every planted fault, eight in Hindi and seven in Kannada, five of them subtle in each. The last readers found four and seven small faults, repaired as proposed. One line was written after that (`copy.unreadable`) and went through the small review with two Kannada lines repaired last; each judge caught all of the planted faults, two and three, and kept ours. That reviewer still doubts one thing: "remove the study details" does not say *from this phone*.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
@@ -102,6 +104,9 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `place.food` | ಆಹಾರ | ಊಟ |
 | `place.more` | ಇತರೆ | ಇತರ |
 | `start.choose` | ನಿಮ್ಮ ಹೆಸರು ಆರಿಸಿ | Sucharyam ಬಳಸುತ್ತಿರುವವರು ಯಾರು? |
+| `export.check` | ಪರಿಶೀಲನೆಯ ನಂಬರ್ | ತಾಳೆ ನೋಡುವ ನಂಬರ್ |
+| `setup.remove` | ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆದುಹಾಕಿ | Could it be heard as leaving the study? |
+| `export.no-key`, `reminders.google`, `reminders.line`; `copy.not-opened`, `copy.enter.line`, `start.again.line` | the first three in Kannada, the others in Hindi, as they stand | The judges chose differently |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
 ## Exercises (from package S.2c)

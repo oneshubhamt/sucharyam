@@ -155,6 +155,12 @@ Newest last. Reversals are marked.
 | 24 Dec 2026 | **This app is the super app, Sucharyam; the study's app is a subset of it, called SwasthOS** (owner), with the same branding and design, copied into a repository of its own, `swasthos`, which exists and is empty. Everything is built and corrected here. *Session:* the copy is made once, at the pilot (S.3), from a tested commit, never kept up by hand in two places. *Open:* whether that repository, now public, should be private first |
 | 24 Dec 2026 | **Patients see the name SwasthOS** (owner), no longer Sucharyam, everywhere in the study's app. The app says its name in one word per address, made in S.2b, since reminders and files carry it (session) |
 | 24 Dec 2026 | **The documents are brought into step** (owner, after a full reading). *Settled where two disagreed:* the saved file is the family's, not the study patients', whose export is their copy; both Hindi and Kannada wait for a native reader before anyone is given them. `CHANGELOG.md` is gone, as it repeated HISTORY and this page; what only it held is in HISTORY |
+| 26 Dec 2026 | **Both files are text files,** `.txt` (session): a web page can share those from a phone, and not `.json` or a kind of our own |
+| 26 Dec 2026 | **A saved copy comes back as a new person,** in a database of their own, which then takes the place of the one before; that one is kept, never deleted (session). So a half-finished restore changes nothing, and going back is the same step. Removing what is kept waits until someone needs the room |
+| 26 Dec 2026 | **The study's app offers no saved copies at all,** and the family's app offers the study's file only on a phone set up for the study (session, from the owner's rule of 22 and 24 Dec) |
+| 26 Dec 2026 | **The researcher makes her own keys, in the reader,** on her own computer; only the public line comes here (session). Nobody else ever holds a private key, Claude included |
+| 26 Dec 2026 | **A day's reminders go to the calendar at 10 in the morning,** or at 8, 16 and 18 where the plan has parts of the day, until someone says better; they end the day before the operation (session; [LEDGER](LEDGER.md), item 22) |
+| 26 Dec 2026 | **In the study's spreadsheet each question has one answer,** the last one given, from the last file of each patient's records by the phone's own count, not its clock (session, after a review). For that the file carries the random id of those records, which names nobody |
 
 What is still open is in the [LEDGER](LEDGER.md).
 

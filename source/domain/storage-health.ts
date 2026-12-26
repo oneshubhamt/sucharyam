@@ -65,16 +65,17 @@ export function encodeStorageHealth(marker: StorageHealthMarker): string {
   return JSON.stringify({ v: marker.v, device: marker.device, profiles });
 }
 
-/** The marker after a good write of `counter` to `profile`'s database. */
+/**
+ * The marker after a good write of `counter` to `profile`'s database. It keeps so many lines: each saved copy brought back
+ * adds one, and the least used go first.
+ */
 export function recordGoodWrite(
   marker: StorageHealthMarker | null,
   device: DeviceId,
   profile: ProfileId,
   counter: number,
 ): StorageHealthMarker {
-  return {
-    v: STORAGE_HEALTH_FORMAT.current,
-    device,
-    profiles: { ...marker?.profiles, [profile]: { counter } },
-  };
+  const others = Object.entries(marker?.profiles ?? {}).filter(([id]) => id !== profile);
+  const kept = others.sort(([, a], [, b]) => b.counter - a.counter).slice(0, PRODUCTION_LIMITS.storageHealthMaxProfiles - 1);
+  return { v: STORAGE_HEALTH_FORMAT.current, device, profiles: { ...Object.fromEntries(kept), [profile]: { counter } } };
 }

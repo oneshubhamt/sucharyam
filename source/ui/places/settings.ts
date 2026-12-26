@@ -5,6 +5,7 @@
  */
 
 import { stepScale } from '../../core/first-paint.ts';
+import { fileOf } from '../../app/files.ts';
 import { changeScale, choosePresentation, setSetting } from '../../app/commands.ts';
 import { THEMES, type Language, type Theme } from '../../domain/choices.ts';
 import { choiceGroup } from '../kit/choice.ts';
@@ -17,6 +18,7 @@ import { backFromSettings, hasDoor } from '../kit/routes.ts';
 import { PERSON_IDS } from '../../domain/figure-person.ts';
 import type { TextKey } from '../kit/words/words.ts';
 import { PRESET_ORDER, PRESETS } from '../presentations/presets.ts';
+import { labelOf } from './registry.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 const THEME_NAMES: { readonly [K in Theme]: TextKey } = { auto: 'theme.auto', light: 'theme.light', dark: 'theme.dark' };
@@ -51,12 +53,12 @@ export const settings: Screen = {
       heading(words['settings.title']),
     );
     if (!canWrite) target.append(line(words['settings.readOnly'], 'caution'));
-    if (hasDoor(view.preset)) {
-      const code = view.study.setup?.code;
-      target.append(
-        list([row({ id: 'settings-setup', icon: 'simple', label: words['setup.title'], detail: code ?? words['setup.row.line'], href: view.href('setup') })]),
-      );
-    }
+    const file = fileOf(view.study);
+    const rows = [
+      ...(hasDoor(view.preset) ? [row({ id: 'settings-setup', icon: 'simple', label: words['setup.title'], detail: view.study.setup?.code ?? words['setup.row.line'], href: view.href('setup') })] : []),
+      ...(file === null ? [] : [row({ id: 'settings-files', icon: 'file', label: words[labelOf('files', view.preset)], detail: words[file === 'study' ? 'files.study.line' : 'files.copy.line'], href: view.href('files') })]),
+    ];
+    if (rows.length > 0) target.append(list(rows));
     target.append(
       choiceGroup({
         name: 'lang',

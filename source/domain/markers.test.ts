@@ -41,6 +41,16 @@ describe('markers and the list of people', () => {
 });
 
 describe('the storage-health marker', () => {
+  it('stays readable however often a copy is brought back, and never drops the one just saved', () => {
+    let marker = recordGoodWrite(null, DEVICE, MAA, 900);
+    for (let at = 0; at < 40; at += 1) marker = recordGoodWrite(marker, DEVICE, makeProfileId(at.toString(16).padStart(32, '0')), at + 1);
+    const read = decodeStorageHealth(encodeStorageHealth(marker));
+    assert.ok(read.status === 'read');
+    assert.equal(Object.keys(read.value.profiles).length, 32);
+    assert.equal(read.value.profiles[MAA]?.counter, 900);
+    assert.equal(read.value.profiles[makeProfileId('27'.padStart(32, '0'))]?.counter, 40);
+  });
+
   it('round-trips, and records each good write against its profile', () => {
     const first = recordGoodWrite(null, DEVICE, MAA, 3);
     const both = recordGoodWrite(first, DEVICE, PAPA, 1);

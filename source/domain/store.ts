@@ -10,13 +10,18 @@
 
 import type { ChangeNotice } from './change-notice.ts';
 import type { Theme } from './choices.ts';
+import type { CopyCode } from './copy-code.ts';
 import type { DeviceId } from './device-id.ts';
 import type { Envelope } from './envelope.ts';
+import type { FileReading } from './file-outline.ts';
 import type { Held, KindDeclaration } from './kinds.ts';
 import type { LocalReading } from './local-marker.ts';
+import type { KeptDatabase } from './markers.ts';
 import type { ProfileId } from './profile-id.ts';
+import type { Entries, SavedPerson } from './saved-person.ts';
 import type { SettingEntry, SettingKey, SettingValues } from './settings.ts';
 import type { StorageHealthMarker } from './storage-health.ts';
+import type { StudyExport } from './study-export.ts';
 import type { IsoDay, IsoInstant } from './time.ts';
 
 /** Why the data layer refused to do something. Each says where, never what anyone wrote. */
@@ -57,6 +62,8 @@ export interface SettingsSnapshot {
 
 /** Reading a person's data as it stood at one moment. */
 export interface ReadTx {
+  /** This device: what an entry's version vector names it by. */
+  readonly device: DeviceId;
   /** The entry with this id, or `null` if there is none. A held entry refuses (`held`), rather than read as absent. */
   get<E extends Envelope>(kind: KindDeclaration<E>, id: string): Promise<E | null>;
   /** Every readable entry of a kind, or of a fact kind on one day. */
@@ -118,6 +125,13 @@ export interface Written<R> {
   readonly counter: number | null;
 }
 
+/** Everything in a person's database at one moment: what can be read, and what cannot. */
+export interface Everything extends Entries {
+  readonly held: readonly Held[];
+  /** This device's change counter then. */
+  readonly counter: number;
+}
+
 /** Counts per kind, for diagnostics; held entries are listed by where they are, never what they hold. */
 export interface Census {
   readonly counts: Readonly<Record<string, number>>;
@@ -134,6 +148,7 @@ export interface PersonStore {
   read<R>(reader: (tx: ReadTx) => Promise<R>): Promise<R>;
   /** Runs a command under the person's write lock; its writes are made in one strict-durability transaction. */
   write<R>(command: Command<R>): Promise<Written<R>>;
+  everything(): Promise<Everything>;
   census(): Promise<Census>;
   /** This device's change counter in the database. */
   counter(): Promise<number>;
@@ -151,6 +166,8 @@ export interface DeviceState {
   readonly fresh: boolean;
   /** Lines of the list this version cannot read. */
   readonly held: number;
+  /** Whose databases were kept when others took their place, the latest first. */
+  readonly kept: readonly KeptDatabase[];
 }
 
 /** Whether the browser keeps this site's data until the person clears it (`navigator.storage.persist()`). */
@@ -160,8 +177,14 @@ export interface DeviceStore {
   readonly device: DeviceId;
   readonly access: 'read-write' | 'read-only';
   state(): Promise<DeviceState>;
-  /** Adds a profile to the list and, if asked, makes it the active one, in one transaction. */
-  addProfile(profile: ProfileId, makeActive: boolean): Promise<void>;
+  /** Puts back on the list someone whose database is there. */
+  addProfile(profile: ProfileId): Promise<void>;
+  /**
+   * Makes `next` the one using this device, on the list if they were not, in place of `instead`, who go off it. Their
+   * databases stay as they are and are remembered as kept, so the same way leads back. Refused (`stale`) if someone
+   * else is there by now, from another tab. All in one transaction.
+   */
+  takeOver(next: ProfileId, instead: readonly ProfileId[]): Promise<void>;
   setActive(profile: ProfileId): Promise<void>;
   /** Asks the browser once to keep this site's data, and remembers its answer. It never fails: nothing of a person's hangs on it. */
   ensurePersistence(): Promise<PersistenceState>;
@@ -182,14 +205,38 @@ export type Opening<S> =
   | { readonly status: 'read-only'; readonly store: S; readonly layout: number }
   /** The database is not there. For a person listed on the device, the browser removed it. */
   | { readonly status: 'missing' }
+  /** It is there, but its key is gone or does not work, as when a phone was set up again from a backup: nothing in it can be read. */
+  | { readonly status: 'no-key' }
   /** It is there, but something it must hold is missing or unreadable: start-up stops plainly. */
   | { readonly status: 'damaged'; readonly why: string }
-  /** Laid out by an older version this one has no upgrade for; left exactly as it is. */
+  /** Laid out by an older version this one has no upgrade for, or marked by a newer one; left exactly as it is. */
   | { readonly status: 'old-layout'; readonly layout: number }
   /** Another tab holds an old connection open, or the browser did not answer in time. */
   | { readonly status: 'blocked' }
   /** IndexedDB itself cannot be used here (a private window, a blocked site, an error). */
   | { readonly status: 'unavailable'; readonly why: string };
+
+/** One of the app's files, ready to be given to the phone. */
+export interface SealedFile {
+  readonly text: string;
+  /** The digits that tell it from any other (`checkNumber`). */
+  readonly check: string;
+}
+
+/** A saved copy that is whole, and waits for its code. */
+export interface LockedCopy {
+  /** What it holds, once `code` opens it; `null` if it does not. */
+  open(code: CopyCode): Promise<FileReading<SavedPerson> | null>;
+}
+
+/** The files that leave the phone, and saved copies that come back (SECURITY §4). */
+export interface FilesPort {
+  newCode(): CopyCode;
+  lockCopy(person: SavedPerson, code: CopyCode): Promise<SealedFile>;
+  readCopy(text: string): Promise<FileReading<LockedCopy>>;
+  /** Seals a study's file, for whoever holds one of these keys to open. */
+  sealExport(content: StudyExport, keys: readonly string[]): Promise<SealedFile>;
+}
 
 /** Everything the app needs from storage, implemented by `data/` and handed over by the composition root. */
 export interface StoragePort {
@@ -197,6 +244,12 @@ export interface StoragePort {
   openPerson(profile: ProfileId, device: DeviceId): Promise<Opening<PersonStore>>;
   /** Creates a person's database whole, with their key, name and settings, in its one upgrade transaction; refuses one that exists. */
   createPerson(profile: ProfileId, device: DeviceId, first: FirstEntries): Promise<PersonStore>;
+  /**
+   * Makes a person's database from a saved copy, whole or not at all, under an id that is not in use here; then `adopt`
+   * puts it to use. If that fails, the database is taken away again.
+   */
+  restorePerson(profile: ProfileId, device: DeviceId, saved: Entries, adopt: () => Promise<void>): Promise<void>;
+  readonly files: FilesPort;
   readHealth(): LocalReading<StorageHealthMarker>;
   /** Keeps light or dark, if one was chosen, for the next page to open in. */
   keepStartupTheme(theme: Theme): void;

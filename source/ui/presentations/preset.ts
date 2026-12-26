@@ -19,6 +19,8 @@ export interface Preset extends Presentation {
   readonly labels: Readonly<Partial<Record<PlaceId, TextKey>>>;
   /** Where there is no tab bar, what the door to the settings is called. */
   readonly door?: TextKey;
+  /** What the screen of files is called, where it is not a saved copy. */
+  readonly files?: TextKey;
   /** The heading of Today, where it is not the place's own name. */
   readonly todayHeading?: TextKey;
 }

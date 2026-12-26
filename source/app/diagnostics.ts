@@ -6,6 +6,7 @@
  */
 
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
+import { EDITION } from '../domain/edition.ts';
 import type { Census, PersistenceState } from '../domain/store.ts';
 import { StorageRefused } from '../domain/store.ts';
 import { instantText, type IsoInstant } from '../domain/time.ts';
@@ -57,7 +58,7 @@ export interface DiagnosticsInput {
 /** The text that Copy diagnostics puts on the clipboard. */
 export function diagnosticsText(input: DiagnosticsInput): string {
   const lines = [
-    'Sucharyam diagnostics',
+    `${EDITION.name} diagnostics`,
     `Release: ${input.release}`,
     `Written: ${instantText(input.at)}`,
     `Device: ${input.device === null ? 'unknown' : `${input.device.type} · ${input.device.browser}`}`,

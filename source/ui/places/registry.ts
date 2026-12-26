@@ -84,6 +84,14 @@ export const SCREENS: { readonly [K in ScreenId]: ScreenEntry } = {
     needs: ['records'],
     load: async () => (await import('./setup.ts')).setup,
   },
+  files: {
+    // On a phone set up for a study, the study's own (`labelOf`).
+    label: 'files.copy',
+    icon: 'settings',
+    // The study's setup, which says which file it is.
+    needs: ['records'],
+    load: async () => (await import('./files.ts')).files,
+  },
 };
 
 /** What a screen needs: its own needs, and for Today those of the sections the presentation shows. */
@@ -96,5 +104,6 @@ export function needsOf(screen: ScreenId, today: readonly SectionId[]): readonly
 /** A screen's name in a presentation: the preset's own name for it, else the screen's. */
 export function labelOf(screen: ScreenId, preset: Preset): TextKey {
   if (screen === 'family') return preset.door ?? SCREENS.family.label;
+  if (screen === 'files') return preset.files ?? SCREENS.files.label;
   return (isOneOf(PLACE_IDS, screen) ? preset.labels[screen] : undefined) ?? SCREENS[screen].label;
 }

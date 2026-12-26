@@ -9,10 +9,14 @@
  *   The Temporal fallback is kept at once by a browser that lacks Temporal, which cannot start without it.
  * - **A new version waits** until every window of the old one has closed, or the page asks it to take
  *   over because the person chose to update. The first version ever installed takes over at once.
+ * - **Reminders:** at one address it makes the file that a phone's calendar takes (`core/reminders.ts`), from the times in
+ *   the address and nothing else. An iPhone offers to add only a file that comes from an address.
  * - **Taking over** keeps one version back, so another tab still showing it can load its screens.
  */
 
-import { CACHES } from '../../contracts/canonical-identities.ts';
+import { CACHES, CALENDAR_ADDRESS } from '../../contracts/canonical-identities.ts';
+import { calendarText, readCalendarQuery } from '../core/reminders.ts';
+import { EDITION } from '../domain/edition.ts';
 import { readWorkerMessage } from '../domain/worker-message.ts';
 
 declare const self: ServiceWorkerGlobalScope;
@@ -95,6 +99,14 @@ async function answer(event: FetchEvent, url: string): Promise<Response> {
   return fetched;
 }
 
+/** The reminders the address asks for, or an answer that there are none. */
+function calendar(query: string): Response {
+  const asked = readCalendarQuery(query);
+  if (asked === null) return new Response(null, { status: 404 });
+  const headers = { 'Content-Type': 'text/calendar; charset=utf-8', 'Content-Disposition': `inline; filename="${EDITION.name}.ics"`, 'X-Content-Type-Options': 'nosniff' };
+  return new Response(calendarText(asked, EDITION.name, new Date().toISOString(), () => crypto.randomUUID()), { headers });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(install());
 });
@@ -106,6 +118,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+  if (url.href.startsWith(`${ROOT}${CALENDAR_ADDRESS}`)) {
+    event.respondWith(calendar(url.search));
+    return;
+  }
   url.search = '';
   url.hash = '';
   // Every address of the app is the one page (`#/today`), so opening it is asking for the page.

@@ -25,6 +25,11 @@ export const RULES = {
   stillBelowPictures: 5,
   dayStartHour: 4,
   operationMaxDaysAway: 365,
+  reminderAnyTimeHour: 10,
+  reminderMorningHour: 8,
+  reminderAfternoonHour: 16,
+  reminderEveningHour: 18,
+  reminderMinutes: 10,
 } as const;
 
 export type RuleId = keyof typeof RULES;
@@ -118,5 +123,30 @@ export const RULE_NOTES: { readonly [K in RuleId]: RuleNote } = {
       'An operation date further off than a year is a slip in the year, not a plan: the study’s exercises are for the weeks ' +
       'before surgery. A date already past is accepted, so a setup can still be corrected after the operation.',
     source: 'Package S.1, from RESEARCH §2; to confirm with the owner’s sister',
+  },
+  reminderAnyTimeHour: {
+    unit: 'hours after midnight, by the clock',
+    reason: 'Mid-morning, for exercises that suit any time: after breakfast and medicines, and before the day is spent. Only what is offered: whoever sets the phone up asks the person, and changes it.',
+    source: 'Session decision (25 Dec 2026); the study’s times are the owner’s sister’s to say (LEDGER, item 22)',
+  },
+  reminderMorningHour: {
+    unit: 'hours after midnight, by the clock',
+    reason: 'After getting up, and before most people go out. Only what is offered: whoever sets the phone up asks the person, and changes it.',
+    source: 'Session decision (25 Dec 2026); the study’s times are the owner’s sister’s to say (LEDGER, item 22)',
+  },
+  reminderAfternoonHour: {
+    unit: 'hours after midnight, by the clock',
+    reason: 'After the midday meal and rest. Only what is offered: whoever sets the phone up asks the person, and changes it.',
+    source: 'Session decision (25 Dec 2026); the study’s times are the owner’s sister’s to say (LEDGER, item 22)',
+  },
+  reminderEveningHour: {
+    unit: 'hours after midnight, by the clock',
+    reason: 'Before the evening meal. Only what is offered: whoever sets the phone up asks the person, and changes it.',
+    source: 'Session decision (25 Dec 2026); the study’s times are the owner’s sister’s to say (LEDGER, item 22)',
+  },
+  reminderMinutes: {
+    unit: 'minutes',
+    reason: 'How long the reminder stands in the calendar. It only has to be seen there; the calendar needs an end.',
+    source: 'Session decision (25 Dec 2026)',
   },
 };

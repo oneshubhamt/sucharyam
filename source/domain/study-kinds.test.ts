@@ -22,7 +22,11 @@ function refused(kind: AnyKind, content: Readonly<Record<string, unknown>>): str
 
 describe('a study code', () => {
   it('is a few capitals and a number, in parts joined by hyphens', () => {
-    for (const code of ['TKR-012', 'P7', '042', 'SHR-26-041', 'A1B2C3']) assert.ok(isStudyCode(code), code);
+    for (const code of ['TKR-012', 'P7', 'MARY-1', 'SHR-26-041', 'A1B2C3']) assert.ok(isStudyCode(code), code);
+  });
+
+  it('is never one that a spreadsheet would take for a number or a date', () => {
+    for (const code of ['042', '1E5', '1-2', '26-041', 'DEC-12', '12-MAY', 'JAN2026', 'MARCH-1']) assert.ok(!isStudyCode(code), code);
   });
 
   it('is never a name, a phone number, a hospital number, or anything untidy', () => {

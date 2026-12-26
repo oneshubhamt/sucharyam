@@ -12,14 +12,14 @@ import { PLACE_IDS, type PlaceId } from '../../domain/presentation.ts';
 import { isOneOf } from '../../domain/choices.ts';
 
 /**
- * Every screen: the places a tab bar can hold; settings, which every presentation reaches; and in Simple, where
+ * Every screen: the places a tab bar can hold; settings and the files, which every presentation reaches; and in Simple, where
  * settings sit behind the For family door, the whole day, the level, the page at the door and "set up for someone else".
  */
-export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'day', 'level', 'family', 'setup'] as const;
+export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'day', 'level', 'family', 'setup', 'files'] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
 /** The screens behind the door: reached only through its page (`family`). */
-export const BEHIND_DOOR = ['settings', 'setup'] as const satisfies readonly ScreenId[];
+export const BEHIND_DOOR = ['settings', 'setup', 'files'] as const satisfies readonly ScreenId[];
 
 /** What routing needs to know of a presentation: one without a tab bar has the door instead. */
 export interface Reach {
@@ -53,11 +53,11 @@ export function homeOf(reach: Reach): ScreenId {
   return reach.places[0] ?? 'today';
 }
 
-/** The screens a presentation reaches: its places, Today (every presentation has a day), settings, and Simple's own where it has a door. */
+/** The screens a presentation reaches: its places, Today (every presentation has a day), settings with what they lead to, and Simple's own where it has a door. */
 export function reachable(reach: Reach): readonly ScreenId[] {
   const screens: ScreenId[] = [...reach.places];
   if (!screens.includes('today')) screens.unshift('today');
-  screens.push('settings');
+  screens.push('settings', 'files');
   if (hasDoor(reach)) screens.push('day', 'level', 'family', 'setup');
   return screens;
 }
@@ -79,9 +79,9 @@ export function resolve(hash: string, reach: Reach, open: boolean): Resolved {
   return { screen: homeOf(reach), replace: true };
 }
 
-/** The tab marked as the current one: the screen's own, or More for settings where the tab bar has it. */
+/** The tab marked as the current one: the screen's own, or More for settings and the files where the tab bar has it. */
 export function tabFor(screen: ScreenId, reach: Reach): PlaceId | null {
-  if (screen === 'settings') return reach.places.includes('more') ? 'more' : null;
+  if (screen === 'settings' || screen === 'files') return reach.places.includes('more') ? 'more' : null;
   return isOneOf(PLACE_IDS, screen) && reach.places.includes(screen) ? screen : null;
 }
 

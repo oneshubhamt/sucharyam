@@ -1,6 +1,6 @@
 # How health data is protected
 
-Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). §3 is built; the files of §4 come with package S.2b.
+Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:** strong encryption of health data at rest and in transit, for patients and family alike; the exercise library and the app's other shared files do not need it (owner, 22 Dec 2026). **How,** below, is this session's design, corrected after an independent review set out to break it (22 Dec 2026). §3 and §4 are built.
 
 ## 1. In short
 
@@ -52,7 +52,7 @@ Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:*
 
 **The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written. A key that is weaker, or that could be taken out, is refused like a wrong one.
 
-- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says the records are damaged. It never makes a new key for a database that exists. Saying which it is, and offering to restore a saved file, come with the saved file (S.2b), on the family's phones; a study phone has nothing to restore, and is set up again. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
+- **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says so in words of its own ("The app can no longer unlock the saved data"). It never makes a new key for a database that exists. It offers, on the family's address, to bring back a saved copy, and everywhere to start again; what was there stays on the phone, untouched (S.2b). A study phone has nothing to restore, and is set up again. A key made by a newer version is not a lost one: the app then asks to be updated. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
 
 **The write path** ([DATA §2](DATA.md)). A database's transaction ends once anything else is waited for, and Web Crypto has to be waited for. So a command:
 
@@ -71,7 +71,9 @@ If the check fails, or a read finds that something moved, it starts again once, 
 
 **Why now:** no one's records exist yet, so nothing has to be converted.
 
-## 4. Files that leave the phone (package S.2b)
+## 4. Files that leave the phone (built, package S.2b)
+
+**What the files have in common** (`source/domain/file-outline.ts`, `source/data/files/`). Each is a text file, `.txt`, since phones share those from a web page and not files of a kind of our own. It is one line of JSON with sorted names: which file it is and its format (`file`, `v`), what is needed to open it, a `nonce`, the encrypted content (`sealed`), and `sum`, the SHA-256 of all the rest. Bytes are in standard base64. Everything readable is bound to the content. The sum is there so that a damaged file is told from a wrong code before anyone types one; it protects from accidents, and the encryption from people. A file from a newer version says so and changes nothing.
 
 **The saved file (family, not study patients,** whose export at each visit is their safety copy).
 
@@ -79,22 +81,24 @@ If the check fails, or a read finds that something moved, it starts again once, 
 - **The app makes the code: 20 digits, in five groups of four,** the same on every keyboard and in every language. Codes people choose can be guessed; this one cannot in practice, stretched as below.
 - **One code per person, not per file,** shown to write down at the first save, and shown again whenever asked behind the For family door. Whoever can open that can read the records anyway.
 - **If the phone and the code are both lost, the file cannot be opened,** by anyone. The app says so at the first save.
-- *Format:* PBKDF2-SHA-256 at 600,000 rounds with a random salt for each file, then AES-256-GCM. The header holds the format and these settings, is bound to the content, and says nothing about the person; the file's name is only the app's name and the date.
+- *Format:* `rounds` and `salt`, then as above: PBKDF2-SHA-256 at 600,000 rounds with a random salt for each file, then AES-256-GCM. Fewer rounds than that are refused, and so are more than ten million, which would only hang the phone. The file's name is only the app's name and the date.
+- **The code is in the file's content too,** as one of the person's records, so whoever brings a copy back keeps the same code.
 
 **The study's export.**
 
 - Encrypted to the researcher's **public key,** which is part of the study's app. The patient types nothing, and nobody who gets the file can open it, the patient included.
 - **Two keys can open it:** hers, and a spare kept sealed by her guide, if the guide agrees. If the only key were lost, the study's data would be too.
-- **She opens it on her computer,** with a copy of the reader kept there, not from the web address, so a stolen login cannot reach her key. The app makes the key's passphrase; the key is never stored by the browser, and never comes into this repository or any chat.
+- **She opens it on her computer,** with a copy of the reader kept there, not from the web address, so a stolen login cannot reach her key. The reader is one HTML file (`npm run reader`), whose own policy lets it reach no network. It works in Chrome, Edge and Firefox, not in Safari, which gives a page opened from a file no encryption.
+- **She makes her keys in the reader.** It gives a key file, locked like a saved copy with 20 digits of its own, and, once that is saved, one line for the app, the public key, which is no secret and goes into `release.config.ts`. The key is never stored by the browser, and never comes into this repository or any chat. Until there is a public key, the app says that the file cannot be made yet.
 - **The reader distrusts the file:** its contents pass the same checks as stored records, and no cell of the spreadsheet can start a formula.
-- **Mix-ups matter more than forgers.** Inside, beside the sessions themselves, are the study code, the phone's id, the export's number, the number of sessions and the first and last day. The phone and the reader both show an **eight-digit check number,** which she writes on the case record form. The reader warns when a code comes from another phone, a number goes back, or earlier sessions have changed.
+- **Mix-ups matter more than forgers.** Inside, beside the sessions and measurements themselves and what the plan asked for in each, are the study code, the phone's id, the random id of the patient's records on it, the export's number (how many times that phone has saved), the number of sessions, the first and last day, and how many entries the phone could not read. The operation's date is not in it. The phone and the reader both show an **eight-digit check number,** worked out from the sum, which she writes on the case record form. The reader warns when a code comes from two phones; when a code was corrected, or a phone was set up again; when dates and numbers disagree, as after a wrong clock; when answers of days that were already over have changed; and when something could not be read or is not known. It takes the last file of each patient's records, by its number, so that no answer is in the spreadsheet twice; one that was taken back and given again stands as it was last given.
 - **Rehearsed before the first patient** ([LEDGER](LEDGER.md), item 37): a file from a real phone, opened with each of the two keys.
 - **The spreadsheet itself is then hers to protect,** and is the likeliest leak of all. Her protocol says where it is kept.
-- *Format:* a random key for the file, wrapped for each reader by HPKE's base mode (RFC 9180: P-256, HKDF-SHA-256, AES-256-GCM), written down so that another program can read it.
+- *Format:* a random key for the file, wrapped for each reader by HPKE's base mode (RFC 9180: P-256, HKDF-SHA-256, AES-256-GCM) and listed in `keys`, each with its key's `id`. No browser has HPKE, so it is written out over Web Crypto (`hpke.ts`), and held to the standard's own example by a test.
 
 ## 5. The app itself
 
-- Everything is served from its own address over HTTPS, with a policy that lets it load nothing else ([BUILD §2](BUILD.md)). A test fails if that is loosened. A policy does not stop a link: **a calendar reminder on Android passes its text to Google** ([PLAN §11](PLAN.md)), so a reminder names the app and nothing about health, exercise or the study.
+- Everything is served from its own address over HTTPS, with a policy that lets it load nothing else ([BUILD §2](BUILD.md)). A test fails if that is loosened. A policy does not stop a link: **a calendar reminder on Android passes its text to Google** ([PLAN §11](PLAN.md)), so a reminder names the app and nothing about health, exercise or the study. **What it does give away:** that this account uses SwasthOS, at what time, and the day the reminders end, which is the day before the operation. Whether that is acceptable is asked in the [LEDGER](LEDGER.md), item 39.
 - No analytics, no error reports sent out, no accounts. The diagnostics page shows counts and formats, never content.
 - One dependency (Temporal's fallback), pinned.
 - A lost code or key is never answered with a back door.

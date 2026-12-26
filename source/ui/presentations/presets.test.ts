@@ -74,9 +74,9 @@ describe('the presets', () => {
     for (const preset of [PRESETS.simple, presetFor('simple', SET_UP)]) assert.ok(preset.door?.startsWith(SIMPLE_PREFIX) === true);
   });
 
-  it('change on a phone set up for the study only in Simple: doses shown, calm, and the door named for the physio (RESEARCH §2)', () => {
-    const { numbers, cheer, door, ...rest } = presetFor('simple', SET_UP);
-    assert.deepEqual([numbers, cheer, door], ['simple', 'gentle', 'simple.study-door']);
+  it('change on a phone set up for the study only in Simple: doses shown, calm, the door named for the physio, and the study’s own file (RESEARCH §2)', () => {
+    const { numbers, cheer, door, files, ...rest } = presetFor('simple', SET_UP);
+    assert.deepEqual([numbers, cheer, door, files], ['simple', 'gentle', 'simple.study-door', 'files.study']);
     const { numbers: _numbers, cheer: _cheer, door: _door, ...preset } = PRESETS.simple;
     assert.deepEqual(rest, preset, 'everything else is the presentation the owner’s mother has');
     for (const id of PRESENTATION_IDS) assert.equal(presetFor(id, NO_STUDY), PRESETS[id], `${id} with no setup`);

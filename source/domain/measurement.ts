@@ -50,11 +50,14 @@ export const MEASUREMENT = declareFact({
   sync: { key: 'id', fingerprint: 'fields-and-time', shard: 'month', conflict: 'laterWins', tombstones: true, send: 'settle' },
 });
 
+export const MEASURE_UNITS = ['steps', 'points'] as const;
+/** What one value covers: the measurement's day, or the week that ends on it. */
+export const MEASURE_COVERS = ['day', 'week'] as const;
+
 /** What `content/` says of a measure. */
 export interface MeasureDeclaration {
-  readonly unit: 'steps' | 'points';
-  /** What one value covers: the measurement's day, or the week that ends on it. */
-  readonly covers: 'day' | 'week';
+  readonly unit: (typeof MEASURE_UNITS)[number];
+  readonly covers: (typeof MEASURE_COVERS)[number];
   /** The bounds of a value; one outside them is a slip of the finger, not a measurement. */
   readonly min: number;
   readonly max: number;

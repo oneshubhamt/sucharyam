@@ -9,8 +9,9 @@ import type { AnyKind } from '../domain/kinds.ts';
 import type { StoragePort } from '../domain/store.ts';
 import { openDeviceDatabase } from './device-database.ts';
 import type { StorageEnvironment } from './environment.ts';
+import { filesOver } from './files/files.ts';
 import { Notices } from './notices.ts';
-import { createPersonDatabase, openPersonDatabase } from './person-database.ts';
+import { createPersonDatabase, openPersonDatabase, restorePersonDatabase } from './person-database.ts';
 import { keepStartupTheme } from './startup-theme.ts';
 import { readStorageHealth } from './storage-health.ts';
 
@@ -27,6 +28,8 @@ export function createStorage(environment: StorageEnvironment, kinds: readonly A
     openDevice: () => openDeviceDatabase(environment, notices),
     openPerson: (profile, device) => openPersonDatabase(context, profile, device),
     createPerson: (profile, device, first) => createPersonDatabase(context, profile, device, first),
+    restorePerson: (profile, device, saved, adopt) => restorePersonDatabase(context, profile, device, saved, adopt),
+    files: filesOver(environment, kinds),
     readHealth: () => readStorageHealth(environment),
     keepStartupTheme: (theme) => {
       keepStartupTheme(theme, environment.localStorage);

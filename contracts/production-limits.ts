@@ -17,6 +17,7 @@ export const PRODUCTION_LIMITS = {
   occurrenceKeyMaxChars: 120,
   libraryIdMaxChars: 64,
   libraryVersionMax: 9999,
+  exerciseNameMaxChars: 120,
   planLevelsMax: 20,
   sessionSetsMax: 100,
   sessionEachMax: 100_000,
@@ -30,6 +31,17 @@ export const PRODUCTION_LIMITS = {
   sealedTagBytes: 16,
   codeBytes: 12,
   keyBits: 256,
+  copyCodeDigits: 20,
+  codeRounds: 600_000,
+  codeRoundsMax: 10_000_000,
+  codeSaltBytes: 16,
+  checkNumberDigits: 8,
+  fileMaxBytes: 100_000_000,
+  fileEntriesMax: 1_000_000,
+  downloadAddressMs: 60_000,
+  savedCounterMax: 1_000_000_000_000,
+  studyKeysMax: 4,
+  keptDatabasesMax: 100,
   databaseOpenTimeoutMs: 2500,
   databaseOpenAttempts: 2,
   workerKeepMaxPaths: 500,
@@ -85,6 +97,10 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   libraryVersionMax: {
     unit: 'count',
     reason: 'A checked exercise or plan gets a new version when it changes, a handful of times in its life. A larger number was not written by this app.',
+  },
+  exerciseNameMaxChars: {
+    unit: 'chars',
+    reason: "In the study's file, for the spreadsheet: three times the longest name in the library. Anything longer was not written by this app.",
   },
   planLevelsMax: {
     unit: 'count',
@@ -152,6 +168,56 @@ export const LIMIT_NOTES: { readonly [K in LimitId]: LimitNote } = {
   keyBits: {
     unit: 'bits',
     reason: 'AES-256 (owner, 22 Dec 2026: strong encryption at rest).',
+  },
+  copyCodeDigits: {
+    unit: 'digits',
+    reason:
+      'The code that opens a saved copy (SECURITY §4): twenty random digits, in five groups of four. That is 66 bits, which, stretched as ' +
+      'below, nobody can try through; and digits are the same on every keyboard and in every language.',
+  },
+  codeRounds: {
+    unit: 'count',
+    reason:
+      'How often PBKDF2-SHA-256 stretches a code: what OWASP asks for. A phone takes a second or so, once for each file; whoever ' +
+      'guesses pays it for every guess.',
+  },
+  codeRoundsMax: {
+    unit: 'count',
+    reason: 'A later version may stretch more, and its files still open here. More than this was not written by the app, and would hold the phone up for minutes.',
+  },
+  codeSaltBytes: {
+    unit: 'bytes',
+    reason: 'A random salt for each file, 128 bits as NIST SP 800-132 asks, so that nothing worked out for one file helps with another.',
+  },
+  checkNumberDigits: {
+    unit: 'digits',
+    reason:
+      "The check number of a study file (SECURITY §4), written by hand on the patient's form. Eight digits tell any two of a " +
+      "study's files apart but for one chance in a hundred million, and are short enough to copy without a slip.",
+  },
+  fileMaxBytes: {
+    unit: 'bytes',
+    reason: 'A heavy year in a file is about 6 MB. One of more than 100 MB was not written by this app, and reading it could stop a phone.',
+  },
+  downloadAddressMs: {
+    unit: 'milliseconds',
+    reason: 'The browser reads a file it saves after the tap, and a slow phone takes a while over a large one; then its memory is given back.',
+  },
+  savedCounterMax: {
+    unit: 'count',
+    reason: 'A saved copy whose counters stand higher was not written by this app: a thousand saves a day for a million years are fewer. Near the last whole number there is, a person brought back could save nothing more.',
+  },
+  fileEntriesMax: {
+    unit: 'entries',
+    reason: 'A heavy year is about 11,000 entries (`tools/budgets.ts`), so a million is more than a lifetime. A longer list was not written by this app.',
+  },
+  studyKeysMax: {
+    unit: 'entries',
+    reason: "A study file opens with the researcher's key and a spare (SECURITY §4). Room for two more, should another researcher join.",
+  },
+  keptDatabasesMax: {
+    unit: 'entries',
+    reason: 'Each time a saved copy is put back, what was there before is kept (DATA §2). That happens a few times in a life; a longer list was not written by this app.',
   },
   databaseOpenTimeoutMs: {
     unit: 'milliseconds',

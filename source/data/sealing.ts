@@ -1,6 +1,6 @@
 /**
- * Encrypting a person's entries, and their key (SECURITY §3): the one module that touches Web Crypto. What is
- * stored, what is bound to it and how it is padded are in `domain/sealed.ts`.
+ * Encrypting a person's entries, and their key (SECURITY §3). Beside this only `files/` touches Web Crypto, for the
+ * files that leave the phone. What is stored, what is bound to it and how it is padded are in `domain/sealed.ts`.
  *
  * Nothing here may be waited for while a transaction that writes is open: Safari would end it. So entries are
  * sealed before one is opened (`commit.ts` is given finished bytes), and opened after what was read has arrived.
@@ -11,7 +11,7 @@ import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
 import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { guarded, isPlainObject, literal, object } from '../domain/codec.ts';
 import type { Envelope } from '../domain/envelope.ts';
-import { canonicalJson } from '../domain/kinds.ts';
+import { canonicalJson, isNewer } from '../domain/kinds.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
 import {
   bindingText,
@@ -173,10 +173,11 @@ export async function makeKey(environment: StorageEnvironment, profile: ProfileI
   return { sealer, marker: { key: KEY, v: KEY_FORMAT.current, id, sealing, coding, proof: { kind, sealed } } };
 }
 
-/** The person's key as stored, or `null` if it is not there, cannot be read or does not work. */
-export async function openKey(environment: StorageEnvironment, database: IDBDatabase, profile: ProfileId): Promise<Sealer | null> {
+/** The person's key as stored; `newer` if a newer version of the app wrote it, or `null` if it is not there, cannot be read or does not work. */
+export async function openKey(environment: StorageEnvironment, database: IDBDatabase, profile: ProfileId): Promise<Sealer | 'newer' | null> {
   try {
     const raw = await readOne(database.transaction(STORES.meta, 'readonly').objectStore(STORES.meta), KEY);
+    if (isNewer(KEY_FORMAT, raw)) return 'newer';
     const marker = KEY_CODEC.decode(raw, KEY);
     if (!marker.ok) return null;
     const { id, proof, ...keys } = marker.value;

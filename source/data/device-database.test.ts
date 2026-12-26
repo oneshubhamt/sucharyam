@@ -58,14 +58,14 @@ describe('the device database', () => {
     other.onNotice((notice) => heard.push(notice));
     const opening = await storage.openDevice();
     assert.ok(opening.status === 'open');
-    await opening.store.addProfile(MAA, true);
-    await opening.store.addProfile(PAPA, false);
+    await opening.store.takeOver(MAA, []);
+    await opening.store.addProfile(PAPA);
     const state = await opening.store.state();
     assert.deepEqual([...state.profiles].sort(), [PAPA, MAA]);
     assert.equal(state.active, MAA);
     await opening.store.setActive(PAPA);
     assert.equal((await opening.store.state()).active, PAPA);
-    await assert.rejects(opening.store.addProfile(MAA, false), 'a profile is never added twice');
+    await assert.rejects(opening.store.addProfile(MAA), 'a profile is never added twice');
     await settle();
     assert.deepEqual(heard, [
       { v: 1, database: 'device' },
@@ -79,7 +79,7 @@ describe('the device database', () => {
     const storage = createStorage(browser.tab());
     const opening = await storage.openDevice();
     assert.ok(opening.status === 'open');
-    await opening.store.addProfile(MAA, true);
+    await opening.store.takeOver(MAA, []);
     await rawDevicePut(browser, 'device', { key: 'active', v: 1, profile: PAPA, at: AT });
     await rawDevicePut(browser, 'profiles', { id: 'a newer spelling', v: 2 });
     const state = await opening.store.state();
@@ -93,7 +93,7 @@ describe('the device database', () => {
     const browser = new FakeBrowser();
     const opening = await createStorage(browser.tab()).openDevice();
     assert.ok(opening.status === 'open');
-    await opening.store.addProfile(MAA, true);
+    await opening.store.takeOver(MAA, []);
     const database = await rawOpen(browser, DATABASES.device.name);
     const stored = await readAll(database.transaction('profiles', 'readonly').objectStore('profiles'));
     database.close();
@@ -128,7 +128,7 @@ describe('the device database', () => {
     assert.ok(again.status === 'read-only');
     assert.equal(again.store.device, first.store.device);
     await assert.rejects(
-      again.store.addProfile(MAA, true),
+      again.store.takeOver(MAA, []),
       (error: unknown) => error instanceof StorageRefused && error.reason === 'read-only',
     );
   });

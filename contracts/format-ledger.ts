@@ -26,6 +26,8 @@ export interface FormatLedger {
   readonly kinds: Readonly<Record<string, FormatEntry>>;
   /** Format numbers of the operational markers in the device and meta stores. */
   readonly markers: Readonly<Record<string, FormatEntry>>;
+  /** The files that leave the phone (SECURITY §4), and the researcher's key file. */
+  readonly files: Readonly<Record<string, FormatEntry>>;
   /** The localStorage storage-health marker: the recovery marker (DATA §2). */
   readonly storageHealth: FormatEntry;
   /** The message other tabs receive over `BroadcastChannel` when something changed. */
@@ -44,6 +46,8 @@ export const FORMAT_LEDGER = {
     programme: { current: 1, readable: [1] },
     session: { current: 1, readable: [1] },
     measurement: { current: 1, readable: [1] },
+    'copy-code': { current: 1, readable: [1] },
+    reminders: { current: 1, readable: [1] },
   },
   markers: {
     device: { current: 1, readable: [1] },
@@ -53,6 +57,12 @@ export const FORMAT_LEDGER = {
     counter: { current: 1, readable: [1] },
     key: { current: 1, readable: [1] },
     listed: { current: 1, readable: [1] },
+    kept: { current: 1, readable: [1] },
+  },
+  files: {
+    'saved-copy': { current: 1, readable: [1] },
+    'study-export': { current: 1, readable: [1] },
+    'study-key': { current: 1, readable: [1] },
   },
   storageHealth: { current: 1, readable: [1] },
   changeNotice: { current: 1, readable: [1] },

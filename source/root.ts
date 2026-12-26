@@ -12,28 +12,35 @@
  * 3. What start-up found is shown: the person's app (`ui/shell.ts`), the first run, a choice of person,
  *    or a plain line saying what went wrong. After a first run or a choice, start-up runs again, so the
  *    app always starts the one way.
- * 4. When another tab changes this person's data, the screen that needs it is drawn again.
+ * 4. When another tab changes this person's data, the screen that needs it is drawn again; when it puts a saved copy in
+ *    their place, this one starts again as whoever is there now.
  * 5. Once something is on screen, the app's files are kept for offline use, and a new version, when one
  *    is ready, is offered in one line (`app/updates.ts`).
  */
 
+import type { Language } from './domain/choices.ts';
+import type { ProfileId } from './domain/profile-id.ts';
 import type { DeviceStore } from './domain/store.ts';
 import { timeZoneOf } from './domain/time.ts';
 import { paintFromSettings, type FirstPaint } from './core/first-paint.ts';
+import { bringBackWith, unlessMovedOn, type BringBack } from './app/bring-back.ts';
 import { ErrorLog } from './app/diagnostics.ts';
+import { bringsBack } from './app/files.ts';
 import { createProfile } from './app/profiles.ts';
 import { Session } from './app/session.ts';
-import { startUp, type StartUp } from './app/start-up.ts';
+import { startUp, type Lost, type StartUp } from './app/start-up.ts';
 import { Updates } from './app/updates.ts';
 import { storageFeatures } from './data/capabilities.ts';
 import { browserEnvironment, type StorageEnvironment } from './data/environment.ts';
 import { createStorage, type Storage } from './data/storage.ts';
 import { browserFeatures, missingFeatures } from './ui/kit/capabilities.ts';
 import { applyFirstPaint, readFirstPaint } from './ui/kit/first-paint.ts';
+import { hashOf } from './ui/kit/routes.ts';
 import { wordsFor } from './ui/kit/words/words.ts';
+import { bringBack } from './ui/bring-back.ts';
 import { showFirstRun } from './ui/first-run.ts';
 import { AppShell } from './ui/shell.ts';
-import { showChoose, showCleared, showError, showSettingsProblem, showStopped, showUnsupported } from './ui/start-screens.ts';
+import { showBringBack, showChoose, showCleared, showError, showSettingsProblem, showStopped, showUnsupported, type WaysOn } from './ui/start-screens.ts';
 import { showUpdateLine } from './ui/update-line.ts';
 
 interface App {
@@ -58,6 +65,11 @@ function retry(): void {
   window.location.reload();
 }
 
+function retryOnToday(): void {
+  window.location.hash = hashOf('today');
+  retry();
+}
+
 /** Starts again from the device's database, after the device's list changed (a first run, a choice). */
 function again(app: App, device: DeviceStore): void {
   device.close();
@@ -66,29 +78,60 @@ function again(app: App, device: DeviceStore): void {
   });
 }
 
-function firstRun(app: App, device: DeviceStore): void {
+/** Bringing back a saved copy in place of `instead`; the page then starts again, on that person's day. */
+function wayBack(app: App, { device, lost: instead }: Lost, settled: () => Promise<void> = async () => Promise.resolve()): BringBack {
+  return bringBackWith({ storage: app.storage, device, instead, random: app.environment.randomHex, settled, startAgain: retryOnToday });
+}
+
+/** The same as start-up offers it, where nobody's data is open. */
+function offerCopy(app: App, lost: Lost, lang: Language): HTMLElement | null {
+  if (!bringsBack) return null;
+  return bringBack({
+    words: wordsFor(lang),
+    lang,
+    way: wayBack(app, lost),
+    replaces: false,
+    report: (where, error) => {
+      report(app, where, error);
+    },
+  });
+}
+
+/** The ways on where someone's data is gone or will not open. */
+const waysOn = (app: App, lost: Lost): WaysOn => ({
+  copy: offerCopy(app, lost, app.firstPaint.lang),
+  startAgain: () => {
+    firstRun(app, lost.device, lost.lost);
+  },
+});
+
+/** The first run, or a fresh start in place of `instead`, whose data is gone or will not open. */
+function firstRun(app: App, device: DeviceStore, instead: readonly ProfileId[] = []): void {
   applyFirstPaint(app.page, app.firstPaint);
   showFirstRun({
     page: app.page,
     container: app.container,
     firstPaint: app.firstPaint,
+    bringBack: bringsBack
+      ? (lang, back) => {
+          const copy = offerCopy(app, { device, lost: instead }, lang);
+          if (copy !== null) showBringBack(app.container, wordsFor(lang), copy, back);
+        }
+      : null,
     create: async (lang, preset, name) => {
       try {
-        // Another tab may have been set up since this one opened: its person is opened here too, not a second made.
-        const { profiles, held } = await device.state();
-        if (profiles.length + held > 0) {
-          again(app, device);
-          return;
-        }
-        const timeZone = timeZoneOf(Temporal.Now.timeZoneId());
-        const made = await createProfile(
-          app.storage,
-          device,
-          { name, lang, presentation: preset.id, timeZone, scale: preset.scale },
-          app.environment.now(),
-          app.environment.randomHex,
-        );
-        made.person.close();
+        await unlessMovedOn(device, instead, async () => {
+          const timeZone = timeZoneOf(Temporal.Now.timeZoneId());
+          const made = await createProfile(
+            app.storage,
+            device,
+            { name, lang, presentation: preset.id, timeZone, scale: preset.scale },
+            app.environment.now(),
+            app.environment.randomHex,
+            instead,
+          );
+          made.person.close();
+        });
       } catch (error) {
         report(app, 'first run', error);
         throw error;
@@ -123,6 +166,7 @@ async function showPerson(app: App, started: Ready): Promise<void> {
       profile: started.profile,
       notices: started.notices,
       updates: app.updates,
+      bringBack: wayBack(app, { device: started.device, lost: [started.profile.id] }, async () => session.settled()),
       trial: document.querySelector('meta[name="trial"]') !== null,
       report: (where, error) => {
         report(app, where, error);
@@ -138,8 +182,19 @@ async function showPerson(app: App, started: Ready): Promise<void> {
     .then(retry, (error: unknown) => {
       report(app, 'open again', error);
     });
+  const leaveIfReplaced = async (): Promise<void> => {
+    if ((await started.device.state()).profiles.includes(started.profile.id)) return;
+    await session.settled();
+    retry();
+  };
   app.storage.onNotice((notice) => {
-    if (notice.database !== 'person' || notice.profile !== started.profile.id) return;
+    if (notice.database === 'device') {
+      leaveIfReplaced().catch((error: unknown) => {
+        report(app, 'open again', error);
+      });
+      return;
+    }
+    if (notice.profile !== started.profile.id) return;
     if (!notice.stores.includes('settings') && !shell.needsAny(notice.stores)) return;
     shell.follow().catch((error: unknown) => {
       report(app, 'follow', error);
@@ -207,13 +262,11 @@ async function show(app: App, started: StartUp): Promise<void> {
       return;
     case 'cleared':
       applyFirstPaint(app.page, app.firstPaint);
-      showCleared(app.container, words, () => {
-        firstRun(app, started.device);
-      });
+      showCleared(app.container, words, waysOn(app, started));
       return;
     case 'stopped':
       applyFirstPaint(app.page, app.firstPaint);
-      showStopped(app.container, words, started.reason, retry);
+      showStopped(app.container, words, started.reason, retry, started.over === null ? null : waysOn(app, started.over));
       return;
   }
 }

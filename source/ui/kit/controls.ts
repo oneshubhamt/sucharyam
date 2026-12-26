@@ -96,7 +96,7 @@ export interface FieldOptions {
   readonly hint?: string;
   /** What is wrong with the value, said below the field and read with it. */
   readonly problem?: string;
-  readonly type?: 'text' | 'search' | 'date';
+  readonly type?: 'text' | 'search' | 'date' | 'time';
   /** The first and last dates a date field offers. */
   readonly min?: string;
   readonly max?: string;
@@ -106,7 +106,7 @@ export interface FieldOptions {
   readonly onInput: (value: string) => void;
 }
 
-/** A text or date field with its label above it, an optional hint and what is wrong below; a search field has its icon. */
+/** A text, date or time field with its label above it, an optional hint and what is wrong below; a search field has its icon. */
 export function field(options: FieldOptions): HTMLElement {
   const hintId = options.hint === undefined ? undefined : `${options.id}-hint`;
   const problemId = options.problem === undefined ? undefined : `${options.id}-problem`;

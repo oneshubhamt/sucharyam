@@ -252,14 +252,19 @@ async function rawText(name: string, only?: readonly string[]): Promise<readonly
 
 const harness: Harness = {
   async makePerson(person) {
+    const store = await deviceStore();
+    const { profiles } = await store.state();
     const made = await createProfile(
       storage,
-      await deviceStore(),
+      store,
       { ...person, timeZone: timeZoneOf('Asia/Kolkata') },
       environment.now(),
       (bytes) => environment.randomHex(bytes),
+      profiles,
     );
     made.person.close();
+    // The app has no way yet to add someone beside others (PLAN §5), so they are put back on the list here.
+    for (const profile of profiles) await store.addProfile(profile);
     return made.profile.id;
   },
 

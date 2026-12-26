@@ -24,6 +24,8 @@ export interface FirstRunParts {
   readonly firstPaint: FirstPaint;
   /** Makes the profile; the app then starts as it does on any later start. */
   readonly create: (lang: Language, preset: Preset, name: string) => Promise<void>;
+  /** Offers to bring back a saved copy instead, where this copy of the app has them; `back` returns here. */
+  readonly bringBack: ((lang: Language, back: () => void) => void) | null;
 }
 
 /**
@@ -38,6 +40,7 @@ async function fetchLetters(): Promise<void> {
 }
 
 export function showFirstRun(parts: FirstRunParts): void {
+  const { bringBack } = parts;
   const main = el('main', { id: 'screen', 'data-screen': 'first-run-language' });
   parts.container.classList.remove('with-tabs');
   parts.container.replaceChildren(main);
@@ -89,6 +92,12 @@ export function showFirstRun(parts: FirstRunParts): void {
       heading(words['firstRun.who']),
       el('div', { class: 'picks' }, cards),
       status,
+      ...(bringBack === null ? [] : [button({ class: 'button quiet', id: 'first-run-copy' }, [words['copy.bring']], () => {
+        bringBack(lang, () => {
+          parts.container.replaceChildren(main);
+          focusHeading(main);
+        });
+      })]),
     );
     focusHeading(main);
   };

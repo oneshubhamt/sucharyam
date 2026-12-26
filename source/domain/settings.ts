@@ -109,6 +109,9 @@ export function readSetting<K extends SettingKey>(key: K, raw: unknown): Reading
   return readEntry(SETTING_FORMAT, settingEntryCodec(key), raw, `setting.${key}`);
 }
 
+/** Whether an entry is a setting; its value has been checked by its codec. */
+export const isSettingEntry = (entry: Envelope): entry is SettingEntry => entry.kind === 'setting' && isSettingKey(entry.id);
+
 /** Whether a stored setting is the one under `key`. */
 export function isSettingFor<K extends SettingKey>(entry: SettingEntry, key: K): entry is SettingEntry<K> {
   return entry.id === key;

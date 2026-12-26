@@ -16,21 +16,17 @@ import type { BrowserContext, Page } from 'playwright';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
-import { audit, listed } from './audit-run.ts';
 import { trying } from './engine.ts';
 import type { Step } from './harness.ts';
 import { journey, makeNewer, makePerson, openApp, openedEntries, openHarness, run } from './pages.ts';
+import { passes, PHONE, screen } from './phone.ts';
 
 /** With still pictures: a machine without a graphics chip draws the moving figure so slowly that a journey takes minutes. */
-const PHONE = { hasTouch: true, isMobile: true, reducedMotion: 'reduce', viewport: { width: 390, height: 844 } } as const;
+const STILL = { ...PHONE, reducedMotion: 'reduce' } as const;
 /** A Wednesday, when everything of the first level is due. */
 const WEDNESDAY = '2026-12-23T04:00:00Z';
 const PROGRAMME: Step = { op: 'create', kind: 'programme', content: { plan: { id: 'before-surgery', version: 1 }, level: 1, from: '2026-12-21' } };
 const PATIENT: Step = { op: 'create', kind: 'study-setup', content: { code: 'TKR-012', logs: ['weekly-steps'] } };
-
-async function screen(page: Page, name: string): Promise<void> {
-  await page.waitForSelector(`main[data-screen="${name}"]`);
-}
 
 /** Someone on the programme, and their phone opened on that Wednesday. */
 async function onProgramme(context: BrowserContext, lang: Language, patient: boolean): Promise<{ readonly page: Page; readonly profile: string }> {
@@ -108,11 +104,6 @@ async function pressableAtOnce(page: Page, pressed: string, comes: string): Prom
   }, [pressed, comes] as const);
 }
 
-async function passes(page: Page, where: string): Promise<void> {
-  const findings = await audit(page, RULES.simpleScale);
-  assert.deepEqual(findings, [], `${where}:\n${listed(findings)}`);
-}
-
 const heading = async (page: Page): Promise<string | null> => page.textContent('main h1');
 
 describe('a day of exercises', () => {
@@ -177,7 +168,7 @@ describe('a day of exercises', () => {
           ['pain', 3, '2026-12-23'],
           ['weekly-steps', 21_500, '2026-12-20'],
         ]);
-      }, PHONE);
+      }, STILL);
     });
 
     it(`of the owner's mother, with no numbers and the three faces: ${lang}`, async () => {
@@ -198,7 +189,7 @@ describe('a day of exercises', () => {
         await tap(page, '#answer-partly');
         await page.waitForSelector('#pain-lot');
         assert.equal(await page.locator('.big-answers.sets').count(), 0, 'nor a number of sets asked for');
-      }, PHONE);
+      }, STILL);
     });
   }
 
@@ -222,7 +213,7 @@ describe('a day of exercises', () => {
       await again.close();
       const tomorrow = await openApp(context, { from: '2026-12-24T04:00:00Z' });
       await tomorrow.waitForSelector('#pain-0');
-    }, PHONE);
+    }, STILL);
   });
 });
 
@@ -245,7 +236,7 @@ describe('an answer', () => {
       await tap(page, '#change-open');
       await page.waitForSelector('#exercise-ankle-pumps .mark.next');
       await areStored(context, profile, []);
-    }, PHONE);
+    }, STILL);
   });
 
   it('is not given by the second tap of a double tap', async () => {
@@ -254,7 +245,7 @@ describe('an answer', () => {
       assert.deepEqual(await pressableAtOnce(page, '#pain-8', '#bad-pain'), []);
       assert.deepEqual(await pressableAtOnce(page, '#go-on', '#answer-done'), []);
       await areStored(context, profile, [['pain', 8, '2026-12-23']]);
-    }, PHONE);
+    }, STILL);
   });
 
   it('is not given by a double tap on the way to its exercise', async () => {
@@ -265,7 +256,7 @@ describe('an answer', () => {
       assert.deepEqual(await pressableAtOnce(page, '#go-on', '#answer-done'), []);
       await tap(page, '#answer-done');
       await areStored(context, profile, [['ankle-pumps:2026-12-23:any-time', 'done', null, null]]);
-    }, PHONE);
+    }, STILL);
   });
 
   it('is shown at once while the phone is slow to save it, and so is what is said next', async () => {
@@ -289,7 +280,7 @@ describe('an answer', () => {
         ['pain', 3, '2026-12-23'],
       ]);
       assert.equal(await heading(page), next, 'nothing changed under the finger');
-    }, PHONE);
+    }, STILL);
   });
 
   it('is not written down for yesterday on a page left open overnight, its figure moving', async () => {
@@ -327,7 +318,7 @@ describe('when it matters most', () => {
       await tap(again, '#pain-8');
       await tap(again, '#go-on');
       await again.waitForSelector('main[data-screen="today"] #bad-pain');
-    }, PHONE);
+    }, STILL);
   });
 
   it('nothing is asked for while the setup, with its operation day, cannot be read', async () => {
@@ -341,7 +332,7 @@ describe('when it matters most', () => {
       const again = await openApp(context, { from: WEDNESDAY });
       await again.waitForSelector('main[data-screen="today"] .caution');
       assert.equal(await again.locator('main button').count(), 0);
-    }, PHONE);
+    }, STILL);
   });
 });
 
@@ -364,7 +355,7 @@ describe('giving a programme', () => {
       const page = await toSetup(context);
       assert.equal(await page.textContent('#programme p'), wordsFor('en')['setup.programme.none']);
       assert.equal(await page.locator('#programme button').count(), 0);
-    }, PHONE);
+    }, STILL);
   });
 
   it('can be tried in a copy for trying out, moved on a level, and taken away; every screen of it says so', async () => {
@@ -393,6 +384,6 @@ describe('giving a programme', () => {
       await page.waitForSelector('#supervised[aria-checked="true"]');
       await page.tap('#programme-remove');
       await page.waitForSelector('#give-before-surgery');
-    }, PHONE);
+    }, STILL);
   });
 });

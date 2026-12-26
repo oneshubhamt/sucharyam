@@ -133,7 +133,7 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
 
   Nothing is stored until a presentation is chosen. The profile is then made with that language and presentation, the presentation's text size, the device's light or dark and time zone, and the name "Me" (मैं), which can be changed later. Nothing else is asked (§4).
 - **Settings basics** (package 1.3): language, light or dark, text size (in steps of an eighth), and who it is for; from package S.2a, also who shows the exercises (the woman or the man, older or younger; the older woman until someone chooses). Simple or Detailed joins when Detailed is in the app (§10). Each change shows at once, is saved behind it, and can be undone for a few seconds. With a keyboard, the arrow keys move between the presentations and Space or Enter chooses, so none is passed through on the way to another. Moving to another presentation also gives its text size.
-- **"Set up for someone else"** (its first part built in package S.1): a screen behind the For family door. You pick Simple at first run or in settings, then fill it in and press "Hand over the phone", which returns to the day and closes the door. It holds the study's fields first (its code, the operation date, the optional logs; [RESEARCH](RESEARCH.md)); above them the exercise programme (built in S.2a): giving one, its level, whether today's exercises were supervised, and taking it away. Reminders join with S.2b, for patients and the mother alike (owner, 22 Dec 2026).
+- **"Set up for someone else"** (its first part built in package S.1): a screen behind the For family door. You pick Simple at first run or in settings, then fill it in and press "Hand over the phone", which returns to the day and closes the door. It holds the study's fields first (its code, the operation date, the optional logs; [RESEARCH](RESEARCH.md)); above them the exercise programme (built in S.2a): giving one, its level, whether today's exercises were supervised, and taking it away. Under the programme are the reminders (S.2b), for patients and the mother alike (owner, 22 Dec 2026).
 - **The For family door:** in the Simple presentation, settings sit behind a small "For family" door at the very bottom. It is a quiet link. **How it is guarded (package S.1):** it opens a page of its own, with one line ("This changes the app"), a big "Back to my day" and a quiet "Open settings". The door closes again on Today, so neither the phone's back button nor an old address leads into the settings. It is two taps, not a lock (no passwords, above): nothing to remember, and it works by touch, keyboard and screen reader. On a phone set up for the study it reads "For the physio". Whether it also needs a long press is decided with your mother in phase 2.
 - Anyone can be moved to another presentation from settings. Giving someone one more screen, and changing Cheer or how many numbers appear, come with the screens and features they change (they are additions to the settings, not a change of format).
 
@@ -370,16 +370,16 @@ The data shapes are specified in [DATA](DATA.md) when phase 5 begins.
 
 ## 11. Reminders
 
-**To be built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
+**Built in package S.2b, for patients as well as the mother** (owner, 22 Dec 2026; first planned for phase 2): a programme that is forgotten cannot help, or be studied.
 
-**A reminder says nothing about health:** on Android its text goes to Google Calendar, and calendars show on the lock screen. It names the app only (SwasthOS on a patient's phone): no exercise, physiotherapy, knee or study ([SECURITY §5](SECURITY.md)).
+**A reminder says nothing about health:** on Android its text goes to Google Calendar, and calendars show on the lock screen. It names the app only (SwasthOS on a patient's phone): no exercise, physiotherapy, knee or study. On Android Google also learns the day it ends, the day before the operation ([SECURITY §5](SECURITY.md); [LEDGER](LEDGER.md), item 39).
 
 **Simple but effective.** A web app cannot ring while it is closed without a server, so reminders live in the phone's own calendar.
 
-- **"Add reminders" at setup** (usually by family, in "set up for someone else") turns each slot time into a repeating calendar event with an alert:
-  - **iPhone and iPad:** one calendar file holding every slot, each repeating daily, imported in one tap.
+- **"Add to the calendar" at setup** (usually by family, in "set up for someone else") turns the time of each part of the day that has exercises into a daily calendar event with an alert, up to the day before the operation where there is a date. The times start at 10 in the morning for a programme without parts of the day, else 8, 16 and 18 (session; [LEDGER](LEDGER.md), item 22):
+  - **iPhone and iPad:** one calendar file holding every slot, each repeating daily, imported in one tap. An app on an iPhone's home screen only offers a calendar file that comes from an address, so the service worker answers at one (`reminders.ics`), on the phone itself.
   - **Android:** one "Add to Google Calendar" link per slot, which opens the calendar ready to save with the daily repeat. Google Calendar's Android app does not open calendar files directly.
-- **A slot's time changes:** the app says "update the reminders" and offers the same step again.
+- **A slot's time changes,** or the programme ends: the app says that the calendar still has the old reminder, to be deleted there, and offers the same step again. It cannot change the calendar itself.
 - **While the app is open:** the due slot leads Today. That is the in-app reminder.
 - **Fallback:** phone alarms set by family.
 - **Checked on real phones:** an Android phone and an iPhone in the pilot (S.3), and the mother's own in package 2.1.
@@ -443,12 +443,12 @@ None of these is lost; each is built when a real need appears.
 | **Hindu calendar and fasting days** | A programme of its own, much later but certain. Below. |
 | Print | — |
 
-### Save and restore, by hand (package S.2b; owner, 22 Dec 2026)
+### Save and restore, by hand (built, package S.2b; owner, 22 Dec 2026)
 
 Until automatic backups exist, a lost phone or a cleared browser would lose everything. So everyone in the family can keep a copy before they rely on the app. **Patients in the study do not get this file:** their export, taken at each visit, is their copy ([SECURITY §4](SECURITY.md)).
 
 - **Save** writes one file with everything the app holds about the person, and hands it to the phone's share sheet, to keep where the family chooses. The app sends it nowhere. In Simple it is behind the For family door.
-- **Restore** puts a file back, on the same phone or a new one. The whole file is checked before anything changes. It replaces what is there and never merges; where there are records already, it says so, asks, and keeps a copy to go back to ([DATA §2](DATA.md)).
+- **Restore** puts a file back, on the same phone or a new one: from the settings, at the first run, and where the browser has removed the data or it will not open. The whole file is checked before anything changes. It replaces what is there and never merges; where there are records already, it says so, asks, and keeps a copy to go back to ([DATA §2](DATA.md)).
 - **It is not the study's export,** which is a spreadsheet for reading and restores nothing.
 - **It is always encrypted** (owner, 22 Dec 2026; before, it was not to be). The app makes one code of 20 digits for the person, to write down, and shows it again behind the For family door. How, and what happens if it is lost, is in [SECURITY §4](SECURITY.md).
 

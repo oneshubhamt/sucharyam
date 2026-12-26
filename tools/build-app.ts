@@ -12,6 +12,7 @@ import { compileFunction } from 'node:vm';
 import { build, type BuildOptions as BundlerOptions, type Metafile, type Plugin } from 'esbuild';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { RELEASE_CONFIG } from '../release.config.ts';
+import type { Edition } from '../source/domain/edition.ts';
 import { DARK, LIGHT, tokensCss } from '../source/ui/kit/tokens.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { ROOT, relativeTo } from './repo.ts';
@@ -37,6 +38,14 @@ const tokensPlugin: Plugin = {
     builder.onLoad({ filter: /.*/, namespace: 'tokens' }, () => ({ contents: tokensCss(), loader: 'css' }));
   },
 };
+
+/** Puts one address's edition in place of the family's (`source/domain/edition.ts`), so that nothing of the other is in the copy. */
+export const editionPlugin = (edition: Edition): Plugin => ({
+  name: 'edition',
+  setup(builder) {
+    builder.onLoad({ filter: /[\\/]source[\\/]domain[\\/]edition\.ts$/ }, () => ({ contents: `export const EDITION = ${JSON.stringify(edition)};`, loader: 'js' }));
+  },
+});
 
 /**
  * How the app's modules and stylesheet are bundled, shared with the kit gallery's build so the gallery
@@ -154,12 +163,12 @@ function manifestIcon(src: string, size: number, purpose: 'any' | 'maskable'): o
 }
 
 /** What the browser needs to install the app (BUILD §2), its words from the word list and colours from the tokens. */
-export function manifestText(): string {
+export function manifestText(name: string): string {
   return `${JSON.stringify(
     {
       id: './',
-      name: en['app.name'],
-      short_name: en['app.name'],
+      name,
+      short_name: name,
       description: en['app.description'],
       lang: 'en',
       dir: 'ltr',
@@ -178,12 +187,12 @@ export function manifestText(): string {
 }
 
 /** The lines of the page's head that installing needs; Safari on an iPhone reads its own, not the manifest's. */
-function installHead(): string {
+function installHead(name: string): string {
   return [
     `<link rel="manifest" href="${MANIFEST_FILE}" />`,
     `<link rel="icon" type="image/svg+xml" href="${ICONS.svg}" />`,
     `<link rel="apple-touch-icon" href="${ICONS.apple}" />`,
-    `<meta name="apple-mobile-web-app-title" content="${escapeHtml(en['app.name'])}" />`,
+    `<meta name="apple-mobile-web-app-title" content="${escapeHtml(name)}" />`,
     `<meta name="theme-color" media="(prefers-color-scheme: light)" content="${LIGHT.canvas}" />`,
     `<meta name="theme-color" media="(prefers-color-scheme: dark)" content="${DARK.canvas}" />`,
   ].join('\n    ');
@@ -195,10 +204,11 @@ interface WorkerBundle {
 }
 
 /** The service worker's code, without the list of files, which `buildApp` puts at its top. */
-async function bundleWorker(root: string): Promise<WorkerBundle> {
+async function bundleWorker(root: string, edition: Edition): Promise<WorkerBundle> {
   const result = await build({
     absWorkingDir: root,
     entryPoints: [WORKER_ENTRY],
+    plugins: [editionPlugin(edition)],
     bundle: true,
     write: false,
     format: 'iife',
@@ -299,11 +309,13 @@ export interface BuildOptions {
   readonly root?: string;
   /** Where to write, inside the repository: `dist`, or a folder in it, or a scratch directory under `.tmp/`. */
   readonly outDir: string;
+  /** Which address it is for; the family's, unless said. */
+  readonly edition?: Edition;
   /** For trying out: plans nobody has checked can be given, and the app says so. Never staged for anyone. */
   readonly trial?: true;
 }
 
-export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Promise<BuildResult> {
+export async function buildApp({ root = ROOT, outDir, edition = RELEASE_CONFIG.editions.family, trial }: BuildOptions): Promise<BuildResult> {
   const out = path.resolve(root, outDir);
   const place = relativeTo(root, out);
   invariant(place === 'dist' || place.startsWith('dist/') || place.startsWith('.tmp/'), `Refusing to build into ${place}: use dist or .tmp/.`);
@@ -313,6 +325,7 @@ export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Pr
   const result = await build({
     absWorkingDir: root,
     ...KIT_BUNDLING,
+    plugins: [...KIT_BUNDLING.plugins, editionPlugin(edition)],
     entryPoints: { main: APP_ENTRY, base: STYLES_ENTRY },
     splitting: true,
     minify: true,
@@ -332,9 +345,9 @@ export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Pr
     invariant(shell.split(marker).length === 2, `${SHELL} must hold ${marker} exactly once.`);
   }
   const page = shell
-    .replace(MARKERS.title, () => escapeHtml(en['app.name']))
+    .replace(MARKERS.title, () => escapeHtml(edition.name))
     .replace(MARKERS.boot, () => `<script>${boot}</script>`)
-    .replace(MARKERS.install, () => (trial === true ? `<meta name="trial" content="yes" />\n    ${installHead()}` : installHead()))
+    .replace(MARKERS.install, () => (trial === true ? `<meta name="trial" content="yes" />\n    ${installHead(edition.name)}` : installHead(edition.name)))
     .replace(MARKERS.styles, () => `<link rel="stylesheet" href="${stylesheet}" />`)
     .replace(MARKERS.entry, () => `<script type="module" src="${entry}"></script>`);
   validatePage(page, boot);
@@ -342,7 +355,7 @@ export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Pr
     fs.mkdirSync(path.join(out, 'icons'), { recursive: true });
     fs.copyFileSync(path.join(root, ICONS_FOLDER, path.basename(icon)), path.join(out, icon));
   }
-  fs.writeFileSync(path.join(out, MANIFEST_FILE), manifestText(), 'utf8');
+  fs.writeFileSync(path.join(out, MANIFEST_FILE), manifestText(edition.name), 'utf8');
 
   // What the service worker keeps. The shell and every screen at once, so a screen never opened before
   // still opens offline, or after a newer version has replaced its file on the host. Fonts when used.
@@ -358,7 +371,7 @@ export async function buildApp({ root = ROOT, outDir, trial }: BuildOptions): Pr
   for (const file of [MANIFEST_FILE, ICONS.svg]) kept.push({ ...listed(file), keep: 'now' });
 
   // The fingerprint covers every byte of the app and its worker, so any change is a new version.
-  const { code: workerCode, inputs: workerInputs } = await bundleWorker(root);
+  const { code: workerCode, inputs: workerInputs } = await bundleWorker(root, edition);
   const fingerprint = createHash('sha256')
     .update(JSON.stringify([RELEASE_CONFIG.release, page, kept, workerCode]))
     .digest('hex')

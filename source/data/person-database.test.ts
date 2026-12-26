@@ -122,6 +122,12 @@ describe("opening a person's database", () => {
     }
   });
 
+  it('is not taken for damaged when a newer version wrote one of its markers', async () => {
+    const { browser, storage, device, profile } = await withPerson();
+    await rawPut(browser, profile, 'meta', [{ key: 'counter', v: 2, value: 'x' }]);
+    assert.equal((await storage.openPerson(profile, device.device)).status, 'old-layout');
+  });
+
   it('stops plainly, changes nothing and makes no key when the key is gone, spoilt, of the wrong type or not theirs', async () => {
     const other = await withPerson();
     const theirs = await keyMarkerOf(other);
@@ -153,8 +159,7 @@ describe("opening a person's database", () => {
         return undefined;
       });
       const opening = await createStorage({ ...browser.tab(), subtle }, TEST_KINDS).openPerson(profile, device.device);
-      assert.ok(opening.status === 'damaged', what);
-      assert.match(opening.why, /key/u, what);
+      assert.equal(opening.status, what === 'in a newer format' ? 'old-layout' : 'no-key', what);
       assert.ok(!made.includes('generateKey') && !made.includes('encrypt'), `${what}: no key is made`);
       assert.equal(await snapshotAll(browser), before, `${what}: nothing is changed`);
     }
@@ -163,11 +168,11 @@ describe("opening a person's database", () => {
   it('takes no key that works but is weaker than the app makes, or could be taken out', async () => {
     const cases: readonly (readonly [string, CryptoKey, CryptoKey, string])[] = [
       ['as the app makes them', await aes(256, false), await hmac('SHA-256', 256, false), 'open'],
-      ['a sealing key that can be taken out', await aes(256, true), await hmac('SHA-256', 256, false), 'damaged'],
-      ['a short sealing key', await aes(128, false), await hmac('SHA-256', 256, false), 'damaged'],
-      ['a coding key that can be taken out', await aes(256, false), await hmac('SHA-256', 256, true), 'damaged'],
-      ['a short coding key', await aes(256, false), await hmac('SHA-256', 8, false), 'damaged'],
-      ['an old hash', await aes(256, false), await hmac('SHA-1', 256, false), 'damaged'],
+      ['a sealing key that can be taken out', await aes(256, true), await hmac('SHA-256', 256, false), 'no-key'],
+      ['a short sealing key', await aes(128, false), await hmac('SHA-256', 256, false), 'no-key'],
+      ['a coding key that can be taken out', await aes(256, false), await hmac('SHA-256', 256, true), 'no-key'],
+      ['a short coding key', await aes(256, false), await hmac('SHA-256', 8, false), 'no-key'],
+      ['an old hash', await aes(256, false), await hmac('SHA-1', 256, false), 'no-key'],
     ];
     for (const [what, sealing, coding, expected] of cases) {
       const opened = await withPerson();
@@ -194,7 +199,7 @@ describe("opening a person's database", () => {
     });
     try {
       const opening = await createStorage(browser.tab(), TEST_KINDS).openPerson(profile, device.device);
-      assert.equal(opening.status, 'damaged');
+      assert.equal(opening.status, 'no-key');
     } finally {
       Reflect.set(FakeIDBObjectStore.prototype, 'get', original);
     }

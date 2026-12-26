@@ -9,13 +9,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { build } from 'esbuild';
 import type { Browser } from 'playwright';
+import { RELEASE_CONFIG, type HostingTarget } from '../../release.config.ts';
 import { buildApp, type BuildResult } from '../../tools/build-app.ts';
 import { headerRules } from '../../tools/hosting.ts';
 import { ROOT, makeScratchDir, relativeTo } from '../../tools/repo.ts';
+import { practiceKey } from '../../tools/practice-key.ts';
 import { serveFolder } from '../../tools/serve.ts';
 import { launchBrowser } from './engine.ts';
 
 export interface Site {
+  /** What the study's file is made for here, and its code: for the reader. */
+  readonly key: Awaited<ReturnType<typeof practiceKey>>;
   readonly origin: string;
   readonly browser: Browser;
   readonly built: BuildResult;
@@ -23,11 +27,12 @@ export interface Site {
   close(): Promise<void>;
 }
 
-/** Builds the app (and the harness page, `harness.html`), serves it, and launches the browser. */
-export async function serveSite(name: string): Promise<Site> {
+/** Builds the app as one address has it, with a practice key, and the harness page, `harness.html`; serves it, and launches the browser. */
+export async function serveSite(name: string, target: HostingTarget = 'family'): Promise<Site> {
   const scratch = makeScratchDir(name);
   const site = path.join(scratch, 'site');
-  const built = await buildApp({ outDir: relativeTo(ROOT, site) });
+  const key = await practiceKey();
+  const built = await buildApp({ outDir: relativeTo(ROOT, site), edition: { ...RELEASE_CONFIG.editions[target], studyKeys: [key.publicLine] } });
   await build({
     absWorkingDir: ROOT,
     entryPoints: ['tests/browser/harness.ts'],
@@ -48,6 +53,7 @@ export async function serveSite(name: string): Promise<Site> {
   const browser = await launchBrowser();
 
   return {
+    key,
     origin: served.origin,
     browser,
     built,

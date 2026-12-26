@@ -31,6 +31,7 @@ import { heldAs, isNewer, readKind, type AnyKind, type Held, type KindDeclaratio
 import type { ProfileId } from '../domain/profile-id.ts';
 import { codeText, hex } from '../domain/sealed.ts';
 import {
+  isSettingEntry,
   isSettingKey,
   readSetting,
   settingCodec,
@@ -46,6 +47,7 @@ import {
   type Census,
   type Change,
   type Command,
+  type Everything,
   type Listing,
   type PersonStore,
   type ReadTx,
@@ -142,6 +144,7 @@ class Batch {
 class Reader implements ReadTx {
   /** Whether a read found that the data had changed since the first. What was read then holds no more, whatever was made of it. */
   moved = false;
+  readonly device: DeviceId;
   protected readonly owner: IdbPersonStore;
   private readonly pending: ReadonlyMap<string, Pending>;
   /** The change counter every read must find; `null` until the first has found one. */
@@ -149,6 +152,7 @@ class Reader implements ReadTx {
 
   constructor(owner: IdbPersonStore, counter: number | null, pending: ReadonlyMap<string, Pending>) {
     this.owner = owner;
+    this.device = owner.device;
     this.counter = counter;
     this.pending = pending;
   }
@@ -456,6 +460,12 @@ export class IdbPersonStore implements PersonStore {
     return judge(plain);
   }
 
+  /** Holds an entry of a kind this version does not have: a newer version's if it opens, and otherwise a damaged one. */
+  private async openUnknown(store: PersonStoreName, raw: unknown): Promise<Extract<Reading<Envelope>, { readonly status: 'held' }>> {
+    const opens = (await this.sealer.openEntry(store, raw)) !== null;
+    return { status: 'held', held: { ...heldAs(raw, opens ? 'unknown-kind' : 'unreadable', null), kind: null } };
+  }
+
   /** Asks for something in one read transaction. All of it must be asked for at once: nothing else is waited for in between. */
   async look<T>(stores: readonly string[], ask: (transaction: IDBTransaction) => Promise<T>): Promise<T> {
     this.assertOpen();
@@ -482,25 +492,36 @@ export class IdbPersonStore implements PersonStore {
     });
   }
 
-  async census(): Promise<Census> {
-    const raws = await this.look(PERSON_STORES, async (transaction) =>
-      Promise.all(PERSON_STORES.map(async (store) => (await readAll(transaction.objectStore(store))).map((raw) => ({ store, raw })))),
+  async everything(): Promise<Everything> {
+    const [counter, raws] = await this.look([...PERSON_STORES, STORES.meta], async (transaction) =>
+      Promise.all([
+        counterIn(transaction, this.sealer.id),
+        Promise.all(PERSON_STORES.map(async (store) => (await readAll(transaction.objectStore(store))).map((raw) => ({ store, raw })))),
+      ]),
     );
+    if (counter === null) throw movedOn();
     const names = new Map(await Promise.all(this.kinds.map(async ({ kind }) => [hex(await this.sealer.code(codeText('kind', kind))), kind] as const)));
     const readings = await Promise.all(
       raws.flat().map(async ({ store, raw }) => {
         const { id, kind: code }: Readonly<Record<string, unknown>> = isPlainObject(raw) ? raw : {};
         const kind = code instanceof Uint8Array ? names.get(hex(code)) : undefined;
         const reads = this.readsOf(store, kind ?? '', String(id));
-        return reads === null ? { status: 'held' as const, held: { ...heldAs(raw, 'unknown-kind', null), kind: null } } : this.open(reads, raw);
+        return { store, reading: reads === null ? await this.openUnknown(store, raw) : await this.open(reads, raw) };
       }),
     );
-    const counts: Record<string, number> = {};
-    const held: Held[] = [];
-    for (const reading of readings) {
+    const [records, facts, settings, held]: [Envelope[], Envelope[], SettingEntry[], Held[]] = [[], [], [], []];
+    for (const { store, reading } of readings) {
       if (reading.status === 'held') held.push(reading.held);
-      else counts[reading.entry.kind] = (counts[reading.entry.kind] ?? 0) + 1;
+      else if (isSettingEntry(reading.entry)) settings.push(reading.entry);
+      else (store === STORES.facts ? facts : records).push(reading.entry);
     }
+    return { records, facts, settings, held, counter };
+  }
+
+  async census(): Promise<Census> {
+    const { records, facts, settings, held } = await this.everything();
+    const counts: Record<string, number> = {};
+    for (const { kind } of [...records, ...facts, ...settings]) counts[kind] = (counts[kind] ?? 0) + 1;
     return { counts, held };
   }
 

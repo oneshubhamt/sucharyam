@@ -608,6 +608,31 @@ button.row:focus-visible {
   font-weight: var(--weight-strong);
 }
 
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.stack > :is(p, .field, .list, .stack) {
+  justify-self: stretch;
+  margin: 0;
+}
+
+/* The reader's line for the app: one long word. */
+.public-line {
+  overflow-wrap: anywhere;
+}
+
+/* A code or a check number, to be copied by hand: large, in groups that never break. */
+.digits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-strong);
+}
+
 .row-of-actions {
   display: flex;
   flex-wrap: wrap;

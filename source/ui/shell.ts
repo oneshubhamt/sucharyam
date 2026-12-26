@@ -24,11 +24,14 @@
 import { paintFromSettings } from '../core/first-paint.ts';
 import { RULES } from '../core/rules.ts';
 import { NO_PROGRAMME, type ProgrammeReading } from '../app/programme.ts';
+import type { BringBack } from '../app/bring-back.ts';
+import { fileOf } from '../app/files.ts';
 import { NO_STUDY } from '../app/study.ts';
 import type { Session } from '../app/session.ts';
 import type { StartNotice } from '../app/start-up.ts';
 import type { Updates } from '../app/updates.ts';
 import type { ProfileEntry } from '../domain/profile.ts';
+import type { Ring } from '../domain/reminders.ts';
 import type { SettingValues } from '../domain/settings.ts';
 import { StorageRefused, type Command } from '../domain/store.ts';
 import type { StudyReading } from '../domain/study-setup.ts';
@@ -55,6 +58,8 @@ export interface ShellParts {
   readonly notices: readonly StartNotice[];
   /** Says when a new version is ready, and moves to it when asked. */
   readonly updates: Updates;
+  /** Bringing back a saved copy in this person's place. */
+  readonly bringBack: BringBack;
   /** Whether this copy is for trying out (`npm run trial`). */
   readonly trial: boolean;
   readonly report: (where: string, error: unknown) => void;
@@ -81,6 +86,7 @@ export class AppShell {
   private reading = 0;
   private study: StudyReading = NO_STUDY;
   private programme: ProgrammeReading = NO_PROGRAMME;
+  private reminders: readonly Ring[] = [];
   /** The day last drawn: once a later one starts, the screen is drawn again. */
   private today: IsoDay;
   private dayTimer: ReturnType<typeof setTimeout> | undefined;
@@ -128,7 +134,8 @@ export class AppShell {
 
   /** Draws the shell and the screen the address names, and follows the address from then on. */
   async start(): Promise<void> {
-    [this.study, this.programme] = await Promise.all([this.parts.session.study(), this.parts.session.programme(this.today)]);
+    const { session } = this.parts;
+    [this.study, this.programme, this.reminders] = await Promise.all([session.study(), session.programme(this.today), session.reminders()]);
     this.stored = { settings: this.settings, programme: this.programme };
     this.parts.container.replaceChildren(this.noticesArea, this.main, this.door, this.foot, this.tabs);
     this.applyLook();
@@ -213,13 +220,13 @@ export class AppShell {
     });
   }
 
-  /** Reads the settings, the study setup and the programme again, as stored, and draws everything from them. */
+  /** Reads the settings, the study setup, the programme and its reminders again, as stored, and draws everything from them. */
   async follow(): Promise<void> {
     this.reading += 1;
     const { reading } = this;
     const { session } = this.parts;
     const today = session.today(this.settings.timeZone);
-    const [settings, study, programme] = await Promise.all([session.settings(), session.study(), session.programme(today)]);
+    const [settings, study, programme, reminders] = await Promise.all([session.settings(), session.study(), session.programme(today), session.reminders()]);
     await this.untilReleased();
     // While a change is being saved, what is stored is older than what is shown; its own save follows it here.
     if (settings === null || this.saving > 0 || reading !== this.reading) return;
@@ -227,6 +234,7 @@ export class AppShell {
     this.settings = settings;
     this.study = study;
     this.programme = programme;
+    this.reminders = reminders;
     this.today = today;
     this.applyLook();
     this.drawChrome();
@@ -332,6 +340,13 @@ export class AppShell {
       profile: this.parts.profile,
       study: this.study,
       programme: this.programme,
+      reminders: this.reminders,
+      files: {
+        copyCode: async () => this.parts.session.copyCode(),
+        makeCopy: async () => this.parts.session.makeCopy(this.today),
+        makeExport: async () => this.parts.session.makeExport(this.today),
+        bringBack: this.parts.bringBack,
+      },
       trial: this.parts.trial,
       today: this.today,
       canWrite: this.parts.session.canWrite,
@@ -353,6 +368,7 @@ export class AppShell {
           this.redraw();
         });
       },
+      report: this.parts.report,
       redraw: () => {
         this.redraw();
       },
@@ -523,13 +539,26 @@ export class AppShell {
               this.drawNotices();
               focusHeading(this.main);
             },
-          });
+          }, key === 'notice.persistence' ? this.keepingSafe() : undefined);
           shown.dataset['notice'] = key;
           return shown;
         }),
     ]);
     // Lines already there are left alone: drawing them anew above what is being read moves the page in Safari.
     if (drawn.innerHTML !== this.noticesArea.innerHTML) this.noticesArea.replaceChildren(...drawn.childNodes);
+  }
+
+  /** What can be done about data that the browser may clear: a file, made on the screen it leads to. */
+  private keepingSafe(): { readonly label: string; readonly id: string; readonly onAct: () => void } | undefined {
+    const file = fileOf(this.study);
+    if (file === null || this.screen === 'files') return undefined;
+    return {
+      label: this.words[file === 'study' ? 'files.make' : 'copy.save'],
+      id: 'keep-safe',
+      onAct: () => {
+        window.location.hash = hashOf('files');
+      },
+    };
   }
 
   private drawTabs(): void {

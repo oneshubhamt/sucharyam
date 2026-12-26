@@ -10,8 +10,13 @@ import { StorageRefused, type Change, type Command, type DeviceStore, type Persi
 import type { StudyReading } from '../domain/study-setup.ts';
 import type { IsoDay, TimeZoneId } from '../domain/time.ts';
 import { dayOf, nextDayStart } from '../core/day.ts';
+import type { CopyCode } from '../domain/copy-code.ts';
+import { EDITION } from '../domain/edition.ts';
+import type { Ring } from '../domain/reminders.ts';
 import type { ErrorLog } from './diagnostics.ts';
+import { keepCopyCode, makeCopy, makeExport, readable, readCopyCode, type MadeExport, type MadeFile } from './files.ts';
 import { readProgramme, type ProgrammeReading } from './programme.ts';
+import { readReminders } from './reminders.ts';
 import { readStudy } from './study.ts';
 import { revertCommand, UndoKeeper } from './undo.ts';
 
@@ -84,6 +89,31 @@ export class Session {
   /** The study setup as stored now, if there is one. */
   async study(): Promise<StudyReading> {
     return this.parts.person.read(readStudy);
+  }
+
+  /** The reminders the phone's calendar was given. */
+  async reminders(): Promise<readonly Ring[]> {
+    return this.parts.person.read(readReminders);
+  }
+
+  /** The code of this person's saved copies, or null until the first is made. */
+  async copyCode(): Promise<CopyCode | null> {
+    return readCopyCode(this.parts.person);
+  }
+
+  /** A saved copy of everything, and the code that opens it, made with the first. */
+  async makeCopy(day: IsoDay): Promise<MadeFile & { readonly code: CopyCode }> {
+    const { storage, person, now } = this.parts;
+    await readable(person);
+    const { result: code } = await this.write(keepCopyCode(storage.files.newCode()));
+    return { ...(await makeCopy(storage, person, code, now(), day)), code };
+  }
+
+  /** The study's file, for its researcher alone. */
+  async makeExport(day: IsoDay): Promise<MadeExport> {
+    await this.settled();
+    const { storage, person, now } = this.parts;
+    return makeExport(storage, person, EDITION.studyKeys, now(), day);
   }
 
   /** The programme and this week's answers, as stored now. */

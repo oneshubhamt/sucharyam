@@ -8,14 +8,17 @@
 
 import { DATABASES, LOCKS, STORES } from '../../contracts/canonical-identities.ts';
 import { FORMAT_LEDGER } from '../../contracts/format-ledger.ts';
+import { PRODUCTION_LIMITS } from '../../contracts/production-limits.ts';
 import { describeDevice, makeDeviceId, type DeviceId } from '../domain/device-id.ts';
 import {
   readActiveMarker,
   readDeviceMarker,
+  readKeptMarker,
   readListedProfile,
   readPersistenceMarker,
   type ActiveMarker,
   type DeviceMarker,
+  type KeptMarker,
   type ListedProfile,
   type PersistenceMarker,
 } from '../domain/markers.ts';
@@ -38,6 +41,8 @@ import type { Notices } from './notices.ts';
 
 const DEVICE_STORES: readonly StoreName[] = DATABASES.device.stores;
 const LAYOUT = FORMAT_LEDGER.layouts.device;
+
+const lineOf = (id: ProfileId): ListedProfile => ({ id, v: FORMAT_LEDGER.markers.listed.current });
 
 class IdbDeviceStore implements DeviceStore {
   readonly device: DeviceId;
@@ -71,9 +76,10 @@ class IdbDeviceStore implements DeviceStore {
   async state(): Promise<DeviceState> {
     this.assertOpen();
     const transaction = this.database.transaction([STORES.profiles, STORES.device], 'readonly');
-    const [rawProfiles, rawActive] = await Promise.all([
+    const [rawProfiles, rawActive, rawKept] = await Promise.all([
       readAll(transaction.objectStore(STORES.profiles)),
       readOne(transaction.objectStore(STORES.device), 'active'),
+      readOne(transaction.objectStore(STORES.device), 'kept'),
     ]);
     const profiles: ProfileId[] = [];
     let held = 0;
@@ -85,14 +91,49 @@ class IdbDeviceStore implements DeviceStore {
     // An active marker that cannot be read names no profile: nothing is guessed from it.
     const active = rawActive === undefined ? null : readActiveMarker(rawActive);
     const activeProfile = active?.status === 'read' && profiles.includes(active.entry.profile) ? active.entry.profile : null;
-    return { device: this.device, profiles, active: activeProfile, fresh: this.fresh, held };
+    const kept = readKeptMarker(rawKept);
+    return { device: this.device, profiles, active: activeProfile, fresh: this.fresh, held, kept: kept.status === 'read' ? kept.entry.databases : [] };
   }
 
-  async addProfile(profile: ProfileId, makeActive: boolean): Promise<void> {
-    const line: ListedProfile = { id: profile, v: FORMAT_LEDGER.markers.listed.current };
+  async addProfile(profile: ProfileId): Promise<void> {
     await this.write((transaction) => {
-      transaction.objectStore(STORES.profiles).add(line);
-      if (makeActive) transaction.objectStore(STORES.device).put(this.activeMarker(profile));
+      transaction.objectStore(STORES.profiles).add(lineOf(profile));
+    });
+  }
+
+  async takeOver(next: ProfileId, instead: readonly ProfileId[]): Promise<void> {
+    let refused: StorageRefused | null = null;
+    const at = instantText(this.environment.now());
+    const taking = this.write((transaction) => {
+      const [people, device] = [transaction.objectStore(STORES.profiles), transaction.objectStore(STORES.device)];
+      const refuse = (reason: 'stale' | 'held', why: string): void => {
+        refused = new StorageRefused(reason, why);
+        abortQuietly(transaction);
+      };
+      const listed = people.getAllKeys();
+      const request: IDBRequest<unknown> = device.get('kept');
+      request.addEventListener('success', () => {
+        const reading = request.result === undefined ? null : readKeptMarker(request.result);
+        if (listed.result.length > 0 && !listed.result.includes(next) && !instead.some((profile) => listed.result.includes(profile))) {
+          refuse('stale', 'Someone else has taken their place already.');
+          return;
+        }
+        if (reading?.status === 'held') {
+          refuse('held', 'The list of kept databases cannot be read, so nobody took their place.');
+          return;
+        }
+        const others = instead.filter((profile) => profile !== next);
+        const before = (reading?.entry.databases ?? []).filter(({ profile }) => profile !== next && !others.includes(profile));
+        const databases = [...others.map((profile) => ({ profile, at })), ...before].slice(0, PRODUCTION_LIMITS.keptDatabasesMax);
+        const kept: KeptMarker = { key: 'kept', v: FORMAT_LEDGER.markers.kept.current, databases };
+        for (const profile of others) people.delete(profile);
+        people.put(lineOf(next));
+        device.put(this.activeMarker(next));
+        if (databases.length > 0 || reading !== null) device.put(kept);
+      });
+    });
+    await taking.catch((error: unknown) => {
+      throw refused ?? error;
     });
   }
 

@@ -13,49 +13,17 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
-import { RULES } from '../../source/core/rules.ts';
-import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
+import { LANGUAGES } from '../../source/domain/choices.ts';
 import { SETTING_KEYS } from '../../source/domain/settings.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
-import { audit, listed } from './audit-run.ts';
 import { journey, makeNewer, openApp, openedEntries, openHarness, rootOf } from './pages.ts';
-
-const PHONE = { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } as const;
-
-async function screen(page: Page, name: string): Promise<void> {
-  await page.waitForSelector(`main[data-screen="${name}"]`);
-}
-
-async function passes(page: Page, where: string): Promise<void> {
-  const findings = await audit(page, RULES.simpleScale);
-  assert.deepEqual(findings, [], `${where}:\n${listed(findings)}`);
-}
-
-/** A first run in `lang`, as Simple. */
-async function firstRun(context: BrowserContext, lang: Language): Promise<Page> {
-  const page = await openApp(context);
-  await page.tap(`#first-run-${lang}`);
-  await screen(page, 'first-run-who');
-  await page.tap('#first-run-simple');
-  await screen(page, 'today');
-  return page;
-}
+import { firstRun, passes, PHONE, screen, throughDoor } from './phone.ts';
 
 /** Answers what is asked before the phone is handed over, and hands it over. */
 async function handOver(page: Page, still: readonly string[] = ['lock', 'icon']): Promise<void> {
   for (const check of still) await page.tap(`#handover-${check}`);
   await page.tap('#setup-handover');
   await screen(page, 'today');
-}
-
-/** From the day, through the door, to the study setup. */
-async function toSetup(page: Page): Promise<void> {
-  await page.tap('#family-door');
-  await screen(page, 'family');
-  await page.tap('#door-open');
-  await screen(page, 'settings');
-  await page.tap('#settings-setup');
-  await screen(page, 'setup');
 }
 
 /** A day some way off, as a date field takes it. */
@@ -85,7 +53,7 @@ describe("setting up a patient's phone", () => {
         assert.equal(await page.textContent('#family-door'), words['simple.family'], 'no study yet: the family’s door');
         await passes(page, 'the day');
 
-        await toSetup(page);
+        await throughDoor(page, 'setup');
         assert.equal(await page.textContent('main h1'), words['setup.title']);
         await page.fill('#study-code', 'tkr 012');
         const operation = await dayFrom(page, 21);
@@ -179,7 +147,7 @@ describe('the door', () => {
   it('is closed again once the phone is handed over: neither back nor an address leads into the settings', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-012');
       await page.tap('#setup-save');
       await handOver(page);
@@ -225,7 +193,7 @@ describe('the study setup', () => {
         Reflect.set(navigator, 'standalone', true);
       });
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-012');
       await page.tap('#setup-save');
       assert.equal(await page.getAttribute('#handover-icon', 'aria-checked'), 'true');
@@ -236,7 +204,7 @@ describe('the study setup', () => {
   it('says what is wrong beside its field, goes there, and saves nothing', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'Sunita');
       await page.fill('#operation-day', await dayFrom(page, 900));
       await page.tap('#setup-save');
@@ -253,7 +221,7 @@ describe('the study setup', () => {
   it('keeps what is being typed when another tab changes something, and Back lets it go', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-0');
       const other = await openApp(context);
       await other.tap('#family-door');
@@ -273,7 +241,7 @@ describe('the study setup', () => {
   it('can be changed, and taken away with undo; the door follows', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-012');
       await page.tap('#setup-save');
       await page.tap('#setup-change');
@@ -298,7 +266,7 @@ describe('the study setup', () => {
   it('keeps a tap that is under way when the undo line comes up over it', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-012');
       await page.evaluate(() => {
         // The finger goes down on Change in the moment it appears, before the undo line does.
@@ -330,7 +298,7 @@ describe('the study setup', () => {
   it("shows a newer version's setup as held, and offers no way to write over it", async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
-      await toSetup(page);
+      await throughDoor(page, 'setup');
       await page.fill('#study-code', 'TKR-012');
       await page.tap('#setup-save');
       await page.waitForSelector('#study-saved');
@@ -339,7 +307,7 @@ describe('the study setup', () => {
       const harness = await openHarness(context);
       await makeNewer(harness, profile ?? '', 'records', String(setup?.['id']));
       const later = await openApp(context);
-      await toSetup(later);
+      await throughDoor(later, 'setup');
       assert.match((await later.textContent('.line.caution')) ?? '', /newer version/u);
       for (const id of ['#study-code', '#setup-save', '#setup-change', '#setup-remove']) assert.equal(await later.locator(id).count(), 0, id);
     }, PHONE);

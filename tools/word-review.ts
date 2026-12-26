@@ -11,6 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { EXERCISES } from '../content/exercises.ts';
 import { PLANS } from '../content/plans.ts';
+import { HOSTING_TARGETS, RELEASE_CONFIG } from '../release.config.ts';
+import { EDITION } from '../source/domain/edition.ts';
 import type { Words } from '../source/domain/exercise.ts';
 import { en } from '../source/ui/kit/words/en.ts';
 import { hi } from '../source/ui/kit/words/hi.ts';
@@ -23,6 +25,9 @@ export type ReviewedLanguage = (typeof REVIEWED_LANGUAGES)[number];
 /** `blind`: independent AI reviewers. `reader`: a native reader. `listeners`: older speakers, on the screens. */
 export const ROUNDS = ['blind', 'reader', 'listeners'] as const;
 export type Round = (typeof ROUNDS)[number];
+
+/** How a line shows the app's name, whichever address it is at. */
+const NAMES = `{${HOSTING_TARGETS.map((target) => RELEASE_CONFIG.editions[target].name).join(' | ')}}`;
 
 export const LEDGER_FILE = 'contracts/word-reviews.json';
 
@@ -91,7 +96,7 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'settings.larger': 'Button that makes the text larger; shown as a plus sign, its words read aloud by a screen reader.',
   'settings.who': 'Label over the three choices Gym, Everything, Simple: which kind of person the app is for.',
   'settings.who.line': 'A line under those choices: what changing them does. "Today" is the name of the app’s first screen.',
-  'settings.readOnly': 'A line shown when an older copy of the app meets data saved by a newer one. "Sucharyam" is the app.',
+  'settings.readOnly': 'A line shown when an older copy of the app meets data saved by a newer one. The name in braces is the app’s.',
   'setup.': 'The screen where a physiotherapist, or family, sets up the app on someone else’s phone. The study is a research study of patients before a knee operation. The reader is a busy professional, or a grown-up child.',
   'setup.title': 'Heading of that screen, and the link to it.',
   'setup.row.line': 'A line under the link to that screen: what is filled in there.',
@@ -145,10 +150,67 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'simple.level.here': 'Under the level the patient is on now. AT MOST FOUR WORDS.',
   'simple.level.next': 'Under the level that comes after it. AT MOST FOUR WORDS.',
   'simple.level.before': 'Under a level already behind them. AT MOST FOUR WORDS.',
+  'files.': 'The screen from which files leave this phone. For the physiotherapist who looks after a patient’s phone, or a grown-up of any age, often a son or daughter looking after a parent’s phone.',
+  'files.copy': 'Heading of that screen for a family, and the link to it from the settings: a file that holds a copy of everything the person recorded, in case the phone is lost or broken.',
+  'files.copy.line': 'A line under that link: what can be done there. "Bring one back": put what is in a saved copy on this phone again.',
+  'files.study': 'Heading of that screen on a patient’s phone, and the link to it: a file with what the patient recorded, which the physiotherapist sends to the researcher.',
+  'files.study.line': 'A line under that link.',
+  'files.make': 'Big button that makes the file.',
+  'files.working': 'In place of a button’s words for a second or two, while the app works. Please wait.',
+  'files.send': 'Big button once the file is made: the phone then asks where to send it or keep it (WhatsApp, email, Drive).',
+  'files.failed': 'A line when making the file did not work.',
+  'files.newer': 'A line when an older copy of the app meets things saved by a newer one, so that no file can be made. The name in braces is the app’s.',
+  'files.left-out': 'A line under a file that was made: some of what is saved could not be read, so the file lacks it. {…} is a number. "Thing" is anything recorded, such as an answer.',
+  'export.': 'On that screen, about the file for the study. The reader is the physiotherapist who collects it from a patient’s phone.',
+  'export.line': 'A line above the button, on what is in the file. "It" is the file; the study code stands for the patient.',
+  'export.check': 'Label over a number of 8 digits, made from the file. If the file changes on its way, the researcher sees another number.',
+  'export.check.line': 'Under that number. The "study form" is the paper form that the researcher keeps for each patient.',
+  'export.answers': 'Label beside a number: how many exercises the patient has answered (Done, Did some, Not today).',
+  'export.days': 'Label beside the first and the last day that the file covers.',
+  'export.no-key': 'In place of the button, in a copy of the app that was built without the researcher’s key (what lets only the researcher open the file).',
+  'export.no-setup': 'In place of the button, when the study’s details have not been filled in on this phone.',
+  'copy.': 'On that screen, about saving a copy of everything a person recorded, or bringing one back. A grown-up of any age, often a son or daughter; perhaps on a new phone after the old one was lost.',
+  'copy.save': 'Heading over making the file, and a button that leads there from a line which says that the browser may delete the app’s data.',
+  'copy.save.line': 'Under that heading. "Its code" is a number of 20 digits that the app gives.',
+  'copy.code': 'Label over that number.',
+  'copy.code.line': 'Under that number. "Keep it safe": somewhere it will be found again, and away from the file.',
+  'copy.code.show': 'Quiet button that shows the number again, when a copy was already saved before.',
+  'copy.bring': 'Heading, and a button at the first run: put what is in a saved copy on this phone.',
+  'copy.choose': 'Button that opens the phone’s own list of files, to pick the saved copy.',
+  'copy.enter': 'Label of a text field for the 20-digit number.',
+  'copy.enter.line': 'Under that field: which number is meant.',
+  'copy.enter.wrong': 'Beside that field, when too few or too many digits were typed.',
+  'copy.open': 'Button after the number is typed. It opens the file, and shows whose it is.',
+  'copy.not-opened': 'Beside that field, when the number has 20 digits but is not the one for this file.',
+  'copy.other': 'A line when the chosen file is something else. The name in braces is the app’s.',
+  'copy.newer': 'A line when the file was made by a newer version of the app than this one. The name in braces is the app’s.',
+  'copy.unreadable': 'Said when the phone could not read the chosen file at all, for example because it is still in the cloud and not yet on the phone.',
+  'copy.damaged': 'A line when part of the file is missing or changed. The second sentence reassures: what is on this phone is as it was.',
+  'copy.name': 'Label beside the name of the person whose copy it is.',
+  'copy.saved': 'Label beside the date and time at which the copy was made.',
+  'copy.replaces': 'A line above the last button, when this phone already has something recorded. "It" is the copy.',
+  'copy.put': 'The last button: everything in the copy is now put on this phone.',
+  'copy.put.failed': 'A line when that did not work. The second sentence reassures.',
+  'copy.kept': 'Heading over what was on this phone before a copy took its place.',
+  'copy.kept.on': 'Under that heading, beside the button to go back to it. {…} is a date and time: when a copy took its place.',
+  'copy.kept.go': 'That button. What is on the phone now is kept in the same way.',
+  'reminders.': 'A card where family, or a physiotherapist, sets daily reminders for a patient or a parent. The phone’s own calendar app does the ringing, not this app.',
+  'reminders.title': 'Heading of that card.',
+  'reminders.line': 'Under that heading. It shows only the app’s name so that nobody who sees the phone learns of the exercises.',
+  'reminders.any-time': 'Label of a field for a time of day, when there is one reminder a day.',
+  'reminders.morning': 'Label of a field for a time of day: the reminder for the morning.',
+  'reminders.afternoon': 'Label of a field for a time of day: the reminder for the afternoon.',
+  'reminders.evening': 'Label of a field for a time of day: the reminder for the evening.',
+  'reminders.add': 'Button that opens the phone’s calendar with the reminder filled in; the person still has to save it there.',
+  'reminders.given': 'A line once that button was pressed.',
+  'reminders.changed': 'A line once the time was changed after the reminder had been put in the calendar: that one does not change by itself.',
+  'reminders.google': 'A line on Android phones only. Google Calendar is an app.',
+  'reminders.over': 'A line when the person no longer has exercises, but the reminder is still in the calendar.',
+  'reminders.deleted': 'Button under that line: the reader says that they have deleted the reminder in the calendar.',
   'day.': 'A line on the same large screens, for the same readers.',
   'day.level': 'The name of a level, with its number: a link and a heading.',
   'day.level.line': 'A line under the levels. "Physio" is their physiotherapist, spoken of with respect.',
-  'day.held': 'A line in place of the day, shown when an older copy of the app meets exercises saved by a newer one. "Sucharyam" is the app.',
+  'day.held': 'A line in place of the day, shown when an older copy of the app meets exercises saved by a newer one. The name in braces is the app’s.',
   'day.trial': 'A small line at the top of every such screen in a copy of the app that the makers use for trying things out: nobody has checked these exercises, so nobody should follow them.',
   'day.steps.wrong': 'Under the field for the steps they walked last week, when what was written there is not a number.',
   'dose.': 'How much of an exercise to do, in large type under its name; {…} is a number. As a physiotherapist would say it.',
@@ -181,14 +243,17 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'undo.failed': 'Shown when a change could not be taken back, because the same thing was changed again meanwhile.',
   'undo.presentation': 'After changing whom the app is for: other screens are now shown.',
   'save.failed': 'A line at the foot of the screen when something could not be saved.',
-  'start.': 'A whole screen shown when the app cannot open as usual. The reader may be worried about losing what they wrote. Calm, exact, no blame. "Sucharyam" is the app.',
+  'start.': 'A whole screen shown when the app cannot open as usual. The reader may be worried about losing what they wrote. Calm, exact, no blame. The name in braces is the app’s.',
   'start.choose': 'Heading over a list of the family members who use the app on this device: press your name.',
   'start.cleared': 'Heading: the browser itself deleted what was saved on this device.',
+  'start.copy.line': 'A line on that screen: the reader may have saved a copy of everything in a file before.',
   'start.again': 'Button: begin afresh.',
+  'start.again.line': 'Under a heading that says the saved data cannot be opened, above the button "Start again". Nothing is deleted.',
+  'start.stopped.no-key': 'What was saved is locked with a key that this browser held, and the key is gone. No key in the everyday sense, and nothing the reader did wrong.',
   'start.stopped.blocked': 'The app is open in another browser tab, which has to be closed first.',
   'start.stopped.missing': 'What was saved cannot be found.',
   'start.retry': 'Button.',
-  'notice.': 'A line at the top of the screen while what it says holds. "Sucharyam" is the app.',
+  'notice.': 'A line at the top of the screen while what it says holds. The name in braces is the app’s.',
   'notice.persistence': 'A line telling whoever looks after the phone that the browser may delete the app’s data when space runs low.',
   'notice.close': 'Small button that closes that line.',
   'notice.update': 'A line with a button: a new version of the app has arrived.',
@@ -217,8 +282,14 @@ export function contextOf(key: string): string | undefined {
   return best === undefined ? undefined : CONTEXTS[best];
 }
 
+/** A line that stands for one thing in other words than for several shows both. The app has one name at each address, so a line that holds it shows both names. */
 function shown(word: string | ((value: string) => string)): string {
-  return typeof word === 'string' ? word : word('{…}');
+  const text = ((): string => {
+    if (typeof word === 'string') return word;
+    const [one, any] = [word('1'), word('{…}')];
+    return one === any.replaceAll('{…}', '1') ? any : `${one} / ${any}`;
+  })();
+  return text.replaceAll(EDITION.name, NAMES);
 }
 
 /**

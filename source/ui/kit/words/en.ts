@@ -8,9 +8,11 @@
  * 2–3); each goes when its screen arrives.
  */
 
+import { EDITION } from '../../../domain/edition.ts';
+
 export const en = {
-  /** The app's name: the same for everyone and in every language (DECISIONS, 7 Dec 2026). */
-  'app.name': 'Sucharyam',
+  /** The app's name: one word for each address, the same in every language (DECISIONS, 24 Dec 2026). */
+  'app.name': EDITION.name,
   // Shown by the browser when it offers to install the app.
   'app.description': 'Meals, exercise and the day’s plan, for each person in the family. Works offline.',
 
@@ -107,7 +109,7 @@ export const en = {
   // Lines of the same day that take a value or say more than Simple's few words.
   'day.level': (n: string) => `Level ${n}`,
   'day.level.line': 'Your physio decides when you move on.',
-  'day.held': 'A newer version of Sucharyam saved these exercises. Update the app to see them.',
+  'day.held': `A newer version of ${EDITION.name} saved these exercises. Update the app to see them.`,
   'day.steps.wrong': 'Write only the number, such as 21500.',
   'day.trial': 'Only to test the app, not for real use.',
   'dose.reps': (n: string) => `${n} times`,
@@ -138,7 +140,7 @@ export const en = {
   'figure.female': 'A younger woman',
   'figure.male': 'A younger man',
   'settings.credit': 'How the muscles lie is made from',
-  'settings.readOnly': "A newer version of Sucharyam saved this person's data. Update the app to change settings.",
+  'settings.readOnly': `A newer version of ${EDITION.name} saved this person's data. Update the app to change settings.`,
 
   // Set up for someone else (PLAN §5), with the study's own fields (RESEARCH §2).
   'setup.title': 'Set up for someone else',
@@ -171,8 +173,65 @@ export const en = {
   'setup.pictures.saving': 'Saving the exercise pictures on this phone. Stay connected to the internet.',
   'setup.handover': 'Hand over the phone',
   'setup.none': 'None',
-  'setup.held': 'A newer version of Sucharyam saved this setup. Update the app to see it or change it.',
+  'setup.held': `A newer version of ${EDITION.name} saved this setup. Update the app to see it or change it.`,
   'log.weekly-steps': 'Steps each week',
+
+  // The files that leave the phone (SECURITY §4): the study's, and for the family a saved copy and bringing one back (PLAN §14).
+  'files.copy': 'Saved copy',
+  'files.copy.line': 'Keep everything in a file, or bring everything back from one.',
+  'files.study': 'File for the study',
+  'files.study.line': 'What was recorded here, for the researcher.',
+  'files.make': 'Make the file',
+  'files.working': 'One moment',
+  'files.send': 'Send or save the file',
+  'files.failed': 'The file could not be made. Try again.',
+  'files.newer': `A newer version of ${EDITION.name} saved some of this. Update the app, then try again.`,
+  'files.left-out': (n: string) => (n === '1' ? 'One thing saved here could not be read, so it is not in the file.' : `${n} things saved here could not be read, so they are not in the file.`),
+  'export.line': 'It holds the study code, never a name. Only the researcher can open it.',
+  'export.check': 'Check number',
+  'export.check.line': 'Write this number on the study form.',
+  'export.answers': 'Exercises answered',
+  'export.days': 'Days',
+  'export.no-key': 'The file cannot be made yet: the app does not have the researcher’s key.',
+  'export.no-setup': 'Set this phone up for the study first.',
+  'copy.save': 'Save a copy',
+  'copy.save.line': 'The file holds everything saved here, and only its code opens it. Keep the file somewhere other than this phone.',
+  'copy.code': 'The code for the file',
+  'copy.code.line': 'Write it down and keep it safe. Without it, nobody can open the file.',
+  'copy.code.show': 'Show the code',
+  'copy.bring': 'Bring back a saved copy',
+  'copy.choose': 'Choose the file',
+  'copy.enter': 'Write the code',
+  'copy.enter.line': 'The 20 digits that were written down when the copy was saved.',
+  'copy.enter.wrong': 'The code has 20 digits. Check that all of them are here.',
+  'copy.open': 'Open the file',
+  'copy.not-opened': 'This code does not open the file. Check every digit.',
+  'copy.other': `This is not a copy saved by ${EDITION.name}.`,
+  'copy.newer': `A newer version of ${EDITION.name} saved this copy. Update the app, then try again.`,
+  'copy.unreadable': 'The file could not be read. Save it on this phone or computer first, then choose it again.',
+  'copy.damaged': 'This file is damaged and cannot be brought back. Nothing here was changed.',
+  'copy.name': 'Name',
+  'copy.saved': 'Saved',
+  'copy.replaces': 'This copy takes the place of what is here now. What is here now is kept, so you can go back to it.',
+  'copy.put': 'Bring it back',
+  'copy.put.failed': 'It could not be brought back. Nothing here was changed.',
+  'copy.kept': 'What was here before',
+  'copy.kept.on': (day: string) => `Kept: ${day}`,
+  'copy.kept.go': 'Go back to this',
+
+  // Reminders in the phone's calendar (PLAN §11).
+  'reminders.title': 'Reminders',
+  'reminders.line': "Once added, the phone's calendar rings every day at this time. It shows only the app's name.",
+  'reminders.any-time': 'Time',
+  'reminders.morning': 'Morning',
+  'reminders.afternoon': 'Afternoon',
+  'reminders.evening': 'Evening',
+  'reminders.add': 'Add to the calendar',
+  'reminders.given': 'Sent to the calendar. Check that it was saved there.',
+  'reminders.changed': 'The calendar still has the old reminder. Delete it there, then add this one.',
+  'reminders.google': 'Google Calendar may ring some minutes early. You can change that in the reminder there.',
+  'reminders.over': 'The reminder in the calendar is not needed any more. Delete it there.',
+  'reminders.deleted': 'I have deleted it',
 
   // The undo line at the foot of the screen (DATA §1).
   'undo.button': 'Undo',
@@ -190,27 +249,31 @@ export const en = {
   'save.failed': 'Not saved. Try again.',
 
   // What start-up found (DATA §2).
-  'start.choose': 'Who is using Sucharyam?',
+  'start.choose': `Who is using ${EDITION.name}?`,
   'start.cleared': 'The browser removed the data saved here',
   'start.cleared.line':
-    'What was recorded on this device is gone, and there is no copy to bring back yet. Plans written by family come back with the app.',
+    'What was recorded on this device is gone. Plans written by family come back with the app.',
+  'start.copy.line': 'If you saved a copy, you can bring everything back from it.',
   'start.again': 'Start again',
-  'start.stopped': 'Sucharyam cannot open its data',
+  'start.again.line': 'If you start again, what is saved here now stays on this device, but you will not see it.',
+  'start.stopped': `${EDITION.name} cannot open its data`,
   'start.stopped.damaged': 'The saved data is damaged. Nothing was changed.',
+  'start.stopped.no-key':
+    'The app can no longer unlock the saved data. This can happen when a phone is set up again from a backup. The app has changed nothing.',
   'start.stopped.old-layout': 'The saved data is laid out in a way this version cannot read. Nothing was changed.',
-  'start.stopped.blocked': 'Another Sucharyam tab is holding the data. Close it, then try again.',
-  'start.stopped.unavailable': 'This browser does not let Sucharyam save anything here, as in a private window.',
+  'start.stopped.blocked': `Another ${EDITION.name} tab is holding the data. Close it, then try again.`,
+  'start.stopped.unavailable': `This browser does not let ${EDITION.name} save anything here. This can happen in a private window.`,
   'start.stopped.missing': 'The saved data is not there.',
-  'start.error': 'Something went wrong while Sucharyam was starting.',
+  'start.error': `Something went wrong while ${EDITION.name} was starting.`,
   'start.retry': 'Try again',
-  'start.held': 'A newer version of Sucharyam saved these settings. Update the app to open them.',
-  'start.incomplete': 'Some of these settings are missing, so Sucharyam cannot show them.',
+  'start.held': `A newer version of ${EDITION.name} saved these settings. Update the app to open them.`,
+  'start.incomplete': `Some of these settings are missing, so ${EDITION.name} cannot show them.`,
 
   // Lines at the top of the screen, while what they say holds.
-  'notice.read-only': 'A newer version of Sucharyam saved this data. Update the app to make changes.',
-  'notice.device-read-only': "A newer version of Sucharyam saved this device's list of people. Update the app.",
+  'notice.read-only': `A newer version of ${EDITION.name} saved this data. Update the app to make changes.`,
+  'notice.device-read-only': `A newer version of ${EDITION.name} saved this device's list of people. Update the app.`,
   'notice.behind': 'This device holds older data than it last saved: the browser may have put back an old copy.',
-  'notice.persistence': "The browser may clear Sucharyam's data when the device runs short of space.",
+  'notice.persistence': `The browser may clear ${EDITION.name}'s data when the device runs short of space.`,
   'notice.close': 'Close',
   'notice.update': 'A new version is ready.',
   'notice.update.apply': 'Update',
@@ -223,7 +286,7 @@ export const en = {
   'kit.search': 'Search',
 
   // The start-up capability check (BUILD §2).
-  'unsupported.title': 'This browser cannot run Sucharyam',
+  'unsupported.title': `This browser cannot run ${EDITION.name}`,
   'unsupported.missing': (names: string) => `It lacks ${names}.`,
-  'unsupported.update': 'Update the browser, or open Sucharyam in another one.',
+  'unsupported.update': `Update the browser, or open ${EDITION.name} in another one.`,
 } as const;

@@ -7,13 +7,13 @@ import { describe, it } from 'node:test';
 import { LOCAL_STORAGE_KEYS } from '../../contracts/canonical-identities.ts';
 import { isPlainObject } from '../domain/codec.ts';
 import { KINDS } from '../domain/kinds-table.ts';
-import type { ProfileId } from '../domain/profile-id.ts';
+import { makeProfileId, type ProfileId } from '../domain/profile-id.ts';
 import { instantText, timeZoneOf } from '../domain/time.ts';
 import { transactionDone } from '../data/idb.ts';
 import { createStorage } from '../data/storage.ts';
 import { personDatabaseName } from '../data/person-database.ts';
 import { FakeBrowser } from '../../tests/browser/fake-browser.ts';
-import { plant, rawAll, rawDelete, rawOpen, rawPut, snapshotAll, watchedSubtle, withPerson } from '../../tests/browser/setup.ts';
+import { SETTINGS, plant, rawAll, rawDelete, rawOpen, rawPut, snapshotAll, watchedSubtle, withPerson } from '../../tests/browser/setup.ts';
 import { createProfile } from './profiles.ts';
 import { startUp } from './start-up.ts';
 
@@ -66,11 +66,13 @@ async function addPapa(browser: FakeBrowser): Promise<ProfileId> {
   const storage = createStorage(browser.tab());
   const opening = await storage.openDevice();
   assert.ok(opening.status === 'open');
-  const input = { name: 'Papa', lang: 'en', presentation: 'everything', timeZone: KOLKATA } as const;
-  const made = await createProfile(storage, opening.store, input, browser.clock.now, () => '0a1b2c3d4e5f60718293a4b5c6d7e8f9');
-  made.person.close();
+  const id = makeProfileId('0a1b2c3d4e5f60718293a4b5c6d7e8f9');
+  const settings = { ...SETTINGS, lang: 'en', presentation: 'everything', timeZone: KOLKATA } as const;
+  (await storage.createPerson(id, opening.store.device, { name: 'Papa', settings, at: instantText(browser.clock.now) })).close();
+  await opening.store.addProfile(id);
+  await opening.store.setActive(id);
   opening.store.close();
-  return made.profile.id;
+  return id;
 }
 
 describe('start-up', () => {
@@ -133,12 +135,12 @@ describe('start-up', () => {
     assert.deepEqual(started.profiles.map(({ id }) => id).sort(), [profile, papa].sort());
   });
 
-  it('never says cleared of a database that is there but damaged, whether or not it is on the list', async () => {
+  it('never says cleared of a database that is there but has lost its key, whether or not it is on the list', async () => {
     const { browser, profile } = await withPerson(KINDS);
     await rawDelete(browser, profile, 'meta', 'key');
     const started = await startUp(createStorage(browser.tab()));
     assert.ok(started.status === 'stopped', started.status);
-    assert.deepEqual([started.where, started.reason], ['person', 'damaged']);
+    assert.deepEqual([started.where, started.reason], ['person', 'no-key']);
   });
 
   it('notices a database that holds fewer saves than this device last made', async () => {
@@ -179,7 +181,7 @@ describe('start-up', () => {
     const subtle = watchedSubtle((method) => assert.fail(`nothing can be done without the key, but ${method} was tried`));
     const started = await startUp(createStorage({ ...browser.tab(), subtle }));
     assert.ok(started.status === 'stopped', started.status);
-    assert.deepEqual([started.where, started.reason], ['person', 'damaged']);
+    assert.deepEqual([started.where, started.reason], ['person', 'no-key']);
     assert.match(started.detail, /key/u);
     assert.equal(await snapshotAll(browser), before);
   });
@@ -233,7 +235,7 @@ describe('start-up', () => {
     await rawDelete(browser, papa, 'meta', 'key');
     const none = await startUp(createStorage(browser.tab()));
     assert.ok(none.status === 'stopped', none.status);
-    assert.deepEqual([none.where, none.reason], ['person', 'damaged']);
+    assert.deepEqual([none.where, none.reason], ['person', 'no-key']);
   });
 
   it('asks who is using the app when several profiles are listed and none is active', async () => {

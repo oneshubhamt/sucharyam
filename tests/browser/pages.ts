@@ -49,9 +49,9 @@ export async function journey(
   }
 }
 
-export async function openHarness(context: BrowserContext): Promise<Page> {
+export async function openHarness(context: BrowserContext, origin = site.origin): Promise<Page> {
   const page = await context.newPage();
-  await openAddress(page, `${site.origin}/harness.html`);
+  await openAddress(page, `${origin}/harness.html`);
   await page.waitForFunction(() => 'harness' in window);
   return page;
 }
@@ -61,6 +61,8 @@ export interface AppOptions {
   readonly without?: readonly string[];
   /** The address to open, such as `#/settings`. */
   readonly hash?: string;
+  /** Another copy of the app than this file's `site`. */
+  readonly origin?: string;
   /**
    * The moment the page's clock starts at; the test then moves it on (`page.clock`). The page is left to the
    * fallback for Temporal, which reads that clock: the browser's own Temporal reads the computer's.
@@ -95,7 +97,7 @@ export async function openApp(context: BrowserContext, options: AppOptions = {})
     (error) => error.message,
     () => null,
   );
-  await openAddress(page, `${site.origin}/${options.hash ?? ''}`);
+  await openAddress(page, `${options.origin ?? site.origin}/${options.hash ?? ''}`);
   const started = page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined).then(() => null);
   const problem = await Promise.race([started, threw]);
   if (problem !== null) assert.fail(`The page threw while starting: ${problem}`);

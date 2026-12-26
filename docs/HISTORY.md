@@ -4,6 +4,21 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Files and reminders (S.2b; 26 Dec 2026),** on `working`. What waits on people: [LEDGER](LEDGER.md) items 11, 22, 30 and 37 to 39.
+
+- *One word per address.* The app's name is set when a copy is made: SwasthOS on the study's, Sucharyam on the family's. A test reads both staged copies whole and finds neither name in the other's.
+- *A saved copy* (family): one text file, locked with 20 digits the app makes. It is checked whole, every entry by its own codec, then made into a new person beside the one there, who is kept and can be gone back to. It can be brought back from the settings, at the first run, and where the data is gone or will not open.
+- *The study's file:* sealed to the researcher's public key by HPKE (RFC 9180), written out over the browser's own encryption and held to the standard's example. **The reader** (`npm run reader`) is one page kept on her computer: she makes her keys in it, opens the files, is told what does not agree, and saves one spreadsheet. `npm run trial -- study` makes a copy with a practice key.
+- *Reminders:* a calendar file from an address the service worker answers, or a link for Google's calendar on Android; daily, ending the day before the operation.
+
+*The attack.* One agent tried over 120 damaged, cut, forged and newer files: none changed anything. It found one way to lose sight of a person's records (two tabs restoring at once left one of them on no list) and seventeen smaller faults. Put right: two tabs; copies whose counters left no room for another save; a restore that failed late and left its database behind; a damaged code record that stopped every copy; the storage marker that became unreadable after 32 restores; reminders taken for given on a phone whose calendar had none; codes and check numbers a spreadsheet would read as numbers; full-width signs that could start a formula; a calendar file that gave a wrong time of making.
+
+*The fresh review* found no way to lose records, and one real fault in the spreadsheet: an answer taken back and given again stood twice, and the phone was said to have been cleared. Each question now has one answer, by the phone's own count. Also put right: a file the phone could not read was called damaged; a copy that lacked something did not say so when it was brought back; the plan's start date and the logs were in the study's file though nothing read them; codes such as DEC-12, which Excel makes a date; the reader showed the public line before the key was saved; and the journey from phone to spreadsheet now carries real answers.
+
+*Left as it is:* a copy older than the last reminders, put back on the same phone, may say that the calendar has the older times. What a restore keeps cannot be removed yet. On Android, Google learns the day the reminders end ([LEDGER](LEDGER.md), item 39).
+
+*The words:* 74 Hindi and 77 Kannada lines, reviewed blind ([LANGUAGE](LANGUAGE.md)). *Not tried:* a real phone, a real calendar, a real spreadsheet program.
+
 **The documents brought into step (24 Dec 2026; the owner asked for a full reading),** on `working`. Documents only. Every document was read whole, then checked for dead links, missing sections and commands that do not exist.
 
 - *They disagreed about:* who gets the saved file (the family; not study patients), whether Hindi too waits for a native reader (it does), how patients give their pain (0 to 10), and what the study's app is (SwasthOS, a part of this one, under its own name).

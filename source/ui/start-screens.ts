@@ -9,10 +9,12 @@ import type { StopReason } from '../app/start-up.ts';
 import type { ProfileEntry } from '../domain/profile.ts';
 import type { ProfileId } from '../domain/profile-id.ts';
 import { button, el, heading } from './kit/dom.ts';
+import { card } from './kit/surfaces.ts';
 import type { TextKey, WordList } from './kit/words/words.ts';
 
 const STOPPED: { readonly [K in StopReason]: TextKey } = {
   damaged: 'start.stopped.damaged',
+  'no-key': 'start.stopped.no-key',
   'old-layout': 'start.stopped.old-layout',
   blocked: 'start.stopped.blocked',
   unavailable: 'start.stopped.unavailable',
@@ -51,17 +53,38 @@ export function showChoose(container: HTMLElement, words: WordList, profiles: re
   ]);
 }
 
-/** The browser removed data that existed here; until backups exist there is nothing to restore from. */
-export function showCleared(container: HTMLElement, words: WordList, startAgain: () => void): void {
+/** The ways on where a person's data is gone or will not open. */
+export interface WaysOn {
+  readonly startAgain: () => void;
+  /** Bringing back a saved copy, where this copy of the app has them. */
+  readonly copy: HTMLElement | null;
+}
+
+const copyCard = (words: WordList, copy: HTMLElement | null): readonly HTMLElement[] =>
+  copy === null ? [] : [card('copy-bring', words['copy.bring'], [line(words['start.copy.line']), copy])];
+
+/** The browser removed data that existed here. */
+export function showCleared(container: HTMLElement, words: WordList, { startAgain, copy }: WaysOn): void {
   show(container, 'cleared', words, 'start.cleared', [
     line(words['start.cleared.line']),
-    button({ class: 'button primary', id: 'start-again' }, [words['start.again']], startAgain),
+    ...copyCard(words, copy),
+    button({ class: copy === null ? 'button primary' : 'button secondary', id: 'start-again' }, [words['start.again']], startAgain),
   ]);
 }
 
-/** A database could not be opened; nothing was changed. */
-export function showStopped(container: HTMLElement, words: WordList, reason: StopReason, retry: () => void): void {
-  show(container, 'stopped', words, 'start.stopped', [line(words[STOPPED[reason]]), button({ class: 'button primary', id: 'retry' }, [words['start.retry']], retry)]);
+/** A database could not be opened; nothing was changed. `on` is there where it will not open however often it is tried. */
+export function showStopped(container: HTMLElement, words: WordList, reason: StopReason, retry: () => void, on: WaysOn | null): void {
+  show(container, 'stopped', words, 'start.stopped', [
+    line(words[STOPPED[reason]]),
+    button({ class: 'button primary', id: 'retry' }, [words['start.retry']], retry),
+    ...(on === null ? [] : [...copyCard(words, on.copy), line(words['start.again.line']), button({ class: 'button quiet', id: 'start-again' }, [words['start.again']], on.startAgain)]),
+  ]);
+}
+
+/** Bringing back a saved copy on a phone that has nothing yet. */
+export function showBringBack(container: HTMLElement, words: WordList, copy: HTMLElement, back: () => void): void {
+  show(container, 'bring-back', words, 'copy.bring', [copy]);
+  container.querySelector('main')?.prepend(button({ class: 'back', id: 'bring-back-back' }, [words['firstRun.back']], back));
 }
 
 /** Start-up itself failed. */
