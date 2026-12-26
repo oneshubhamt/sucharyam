@@ -146,7 +146,7 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
 3. **"My day",** at the top left, is the whole day as a list, each thing with its picture and its mark. An answer can be changed there, or taken back. The day's pain, last week's steps, the level and what to read about the operation (one short page to a topic, which can be heard as the steps can; [RESEARCH §4](RESEARCH.md)) are below it.
 4. **A patient gives the day's pain first,** so that what to do about bad pain comes before any exercise. It can be skipped, and taken away later. **When the pain is bad,** hers or the mother's worst face, that message takes the whole screen until "Next exercise" is pressed, and again if the app is opened anew.
 5. **For a moment after each screen comes, taps are passed over,** so the second of a double tap answers nothing. A tap on a page left open since yesterday answers nothing either: the new day is drawn first.
-6. When all is answered it says "That is all today", and no more: no praise, no blame.
+6. When all is answered it says "That is all today", and no more: no praise, no blame. *For your mother there is a little more, once it is built: Cheer, below.*
 
 Which screen she is on is not stored: opening the app begins with what is still to be done.
 
@@ -177,7 +177,7 @@ Which screen she is on is not stored: opening the app begins with what is still 
 - **Sizes:** base text about 20–22 px, main buttons 56–64 px tall, one action per card, high contrast.
 - **No numbers** unless the family turns them on.
 - **Dates and times** in Hindi via the browser's `hi-IN` formatting. Digits as she reads best ([LEDGER](LEDGER.md)).
-- **Cheer: Lively.** A tick pops and a kind word appears; confetti only when the whole day is kept. *Not built:* the exercise day ends calmly for everyone (6, above); whether she still wants more is asked in package 2.1.
+- **Cheer: Lively.** A tick pops and a kind word appears; confetti only when the whole day is kept. For her, not for patients, whose day ends calmly (owner, 26 Dec 2026). *Not built yet: it comes with package 2.1.* A day not wholly kept ends as in 6, above, without a word about it; nothing moves for whoever asks for less motion.
 - **Reminders:** §11.
 - **Done means she used it unaided.**
 - **Shared with patients** (owner, 16 Dec 2026): the owner's sister's patients use the same presentation for their prescribed exercises, in English, Hindi or Kannada, set up by her as family sets it up for the mother (§10, "The owner's sister's study"). Its exercise part is built first, in packages S.1 and S.2a to S.2c. **The mother starts straight after them, in package 2.1, with a few exercises and a walk** (owner, 22 Dec 2026); the rest of phase 2 adds the food slots and choices.

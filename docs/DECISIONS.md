@@ -173,6 +173,7 @@ Newest last. A row that was later reversed or changed says so, in italics; whoev
 | 26 Dec 2026 | **Rules are read before the work they are for** (owner), in layers and with room for judgement: "What to read" and "The rule books" in AGENTS.md |
 | 26 Dec 2026 | **Exercises are made in moderate batches** (owner), a size a session can finish, about ten at most. Set A is in three languages; the others stay in English until their wording is settled (owner) |
 | 26 Dec 2026 | **The documents are consolidated** (owner: "consolidate and bring the docs in consonance"). A live document says what holds now; what held before is marked here; how it went is in HISTORY ([BUILD §3](BUILD.md)). The prehab draft no longer repeats how each exercise is done: the app's entries hold it |
+| 26 Dec 2026 | **The owner's mother sees a kind word, and confetti when her whole day is kept** (owner), as decided on 1 Dec; patients' days end calmly. Built in package 2.1 |
 
 What is still open is in the [LEDGER](LEDGER.md).
 
