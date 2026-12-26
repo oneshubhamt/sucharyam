@@ -4,10 +4,12 @@
  */
 
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { COLOUR_ROLES, CONTRAST, CONTRAST_PAIRS, DARK, LIGHT, MOTION, TYPE, contrast, luminance, tokensCss } from './tokens.ts';
 
 const THEMES = { light: LIGHT, dark: DARK } as const;
+const names = (text: string, pattern: RegExp): readonly string[] => [...text.matchAll(pattern)].map(([, name = '']) => name);
 
 describe('design tokens', () => {
   it('gives every colour role a value in both themes, and nothing else', () => {
@@ -67,6 +69,13 @@ describe('design tokens', () => {
     assert.ok(css.includes(":root[data-theme='dark']{"), 'dark, chosen');
     assert.ok(css.includes(`:root:is(:lang(hi),:lang(kn)){--leading:${String(TYPE.leading.bodyIndic)};`), 'Hindi and Kannada get more room between lines');
     assert.ok(css.includes(`:root:lang(kn){--font:${TYPE.familyKannada}}`), 'a Kannada page takes the characters both Noto files claim from the Kannada one');
+  });
+
+  it('has a value for every name the stylesheets use: a rule with an unknown one is dropped without a word', () => {
+    const sheets = ['base.css', 'components.css'].map((name) => fs.readFileSync(new URL(name, import.meta.url), 'utf8')).join('\n');
+    const setByScript = ['--steps', '--second'];
+    const given = new Set([...names(tokensCss() + sheets, /(--[\w-]+)\s*:/gu), ...setByScript]);
+    assert.deepEqual(names(sheets, /var\((--[\w-]+)\)/gu).filter((name) => !given.has(name)), []);
   });
 
   it('stills every motion for those who ask for less', () => {

@@ -92,6 +92,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 
 **The run for files and reminders (26 Dec 2026):** 74 Hindi and 77 Kannada lines, 56 of them new; the rest name the app or were reworded. Hindi: one serious fault and nine small ones; Kannada: fourteen small ones, where one thing had two words (a copy, to bring back, to delete). Both judges of each language caught every planted fault, eight in Hindi and seven in Kannada, five of them subtle in each. The last readers found four and seven small faults, repaired as proposed. One line was written after that (`copy.unreadable`) and went through the small review with two Kannada lines repaired last; each judge caught all of the planted faults, two and three, and kept ours. That reviewer still doubts one thing: "remove the study details" does not say *from this phone*.
 
+**The run for the pain question and scale (26 Dec 2026):** three lines in each language, by the small review: two writers, a reader-back, and a judge who was also the critic. Each judge caught all three planted faults ("slight" for moderate, "more than before" for the worst, "how often" or "how long" for how much). The Hindi stayed as drafted. In Kannada our question had an ending set apart from its digit, which is a spelling fault, and our end of the scale did not say "possible"; both were replaced by a reviewer's line. If a voice ever reads the question, it must say ಸೊನ್ನೆಯಿಂದ for 0ಯಿಂದ.
+
 **Where the reviewers did not agree, for the native reader first:**
 
 | Line | Kept | Also proposed |
@@ -108,6 +110,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `setup.remove` | ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆದುಹಾಕಿ | Could it be heard as leaving the study? |
 | `export.no-key`, `reminders.google`, `reminders.line`; `copy.not-opened`, `copy.enter.line`, `start.again.line` | the first three in Kannada, the others in Hindi, as they stand | The judges chose differently |
 | `simple.day.listen` | ಮಾಡುವ ವಿಧಾನ ಕೇಳಿ | Beside the loudspeaker, is ಕೇಳಿ "listen" or "ask"? `simple.teaching.listen` says ಆಲಿಸಿ, which can only be "listen" but is stiffer: which one for both? |
+| `simple.pain.worst`, under 10 on the pain scale | सबसे ज़्यादा दर्द; ಆಗಬಹುದಾದ ಅತಿ ಹೆಚ್ಚು ನೋವು | सबसे ज़्यादा संभव दर्द ("possible" said outright, but it can be heard as "most likely"); ಅತಿ ಹೆಚ್ಚು ನೋವು. Ask what 10 means to them |
+| `day.pain.ask` | 0 से 10 के बीच बताएँ, आज आपको कितना दर्द है? | आज आपको कितना दर्द है, 0 से 10 के बीच? (the judge found both equally good) |
 | `library.stretch` | स्ट्रेचिंग | खिंचाव, as in the names of the two stretches; alone, could it be heard as a strain? |
 | `library.cardio` | साँस और दिल की कसरत; ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ | Could it be heard as exercise for heart patients? |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |

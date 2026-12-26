@@ -173,7 +173,7 @@ function painStep(target: HTMLElement, view: ScreenView, now: Now): void {
   target.append(
     top(view, now, null),
     ...(now.due.length === 0 ? [calmCard(words['simple.day.rest'], [words['simple.day.rest.line']], 'simple')] : []),
-    heading(words['simple.pain.ask']),
+    heading(words['day.pain.ask']),
     painLine(view, null, (value) => {
       view.say(recordMeasure('pain', value, view.today));
     }),

@@ -275,11 +275,6 @@
       "text": "अभी बाक़ी है",
       "blind": "2026-12-23"
     },
-    "simple.pain.ask": {
-      "en": "How much pain today?",
-      "text": "आज कितना दर्द है?",
-      "blind": "2026-12-23"
-    },
     "simple.pain.today": {
       "en": "Pain today",
       "text": "आज का दर्द",
@@ -290,10 +285,15 @@
       "text": "दर्द नहीं",
       "blind": "2026-12-23"
     },
+    "simple.pain.moderate": {
+      "en": "Moderate pain",
+      "text": "मध्यम दर्द",
+      "blind": "2026-12-26"
+    },
     "simple.pain.worst": {
-      "en": "Worst pain",
+      "en": "Worst possible pain",
       "text": "सबसे ज़्यादा दर्द",
-      "blind": "2026-12-23"
+      "blind": "2026-12-26"
     },
     "simple.pain.any": {
       "en": "Any pain?",
@@ -403,6 +403,11 @@
     "day.unchecked": {
       "en": "No physiotherapist has checked this exercise yet.",
       "text": "इस कसरत को अभी तक किसी फ़िज़ियोथेरेपिस्ट ने चेक नहीं किया है।",
+      "blind": "2026-12-26"
+    },
+    "day.pain.ask": {
+      "en": "How much pain do you have today, on a scale of 0 to 10?",
+      "text": "0 से 10 के बीच बताएँ, आज आपको कितना दर्द है?",
       "blind": "2026-12-26"
     },
     "day.pain.unwritten": {
@@ -2052,11 +2057,6 @@
       "text": "ಇನ್ನೂ ಮಾಡಬೇಕಿದೆ",
       "blind": "2026-12-23"
     },
-    "simple.pain.ask": {
-      "en": "How much pain today?",
-      "text": "ಇವತ್ತು ಎಷ್ಟು ನೋವಿದೆ?",
-      "blind": "2026-12-23"
-    },
     "simple.pain.today": {
       "en": "Pain today",
       "text": "ಇವತ್ತಿನ ನೋವು",
@@ -2067,10 +2067,15 @@
       "text": "ನೋವಿಲ್ಲ",
       "blind": "2026-12-23"
     },
+    "simple.pain.moderate": {
+      "en": "Moderate pain",
+      "text": "ಮಧ್ಯಮ ನೋವು",
+      "blind": "2026-12-26"
+    },
     "simple.pain.worst": {
-      "en": "Worst pain",
-      "text": "ಅತಿ ಹೆಚ್ಚು ನೋವು",
-      "blind": "2026-12-23"
+      "en": "Worst possible pain",
+      "text": "ಆಗಬಹುದಾದ ಅತಿ ಹೆಚ್ಚು ನೋವು",
+      "blind": "2026-12-26"
     },
     "simple.pain.any": {
       "en": "Any pain?",
@@ -2180,6 +2185,11 @@
     "day.unchecked": {
       "en": "No physiotherapist has checked this exercise yet.",
       "text": "ಈ ವ್ಯಾಯಾಮವನ್ನು ಇನ್ನೂ ಯಾವ ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಕೂಡ ಪರಿಶೀಲಿಸಿಲ್ಲ.",
+      "blind": "2026-12-26"
+    },
+    "day.pain.ask": {
+      "en": "How much pain do you have today, on a scale of 0 to 10?",
+      "text": "0ಯಿಂದ 10ರವರೆಗಿನ ಅಳತೆಯಲ್ಲಿ, ಇವತ್ತು ನಿಮಗೆ ಎಷ್ಟು ನೋವಿದೆ?",
       "blind": "2026-12-26"
     },
     "day.pain.unwritten": {

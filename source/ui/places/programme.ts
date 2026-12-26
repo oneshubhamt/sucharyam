@@ -154,8 +154,8 @@ export function badPain(view: ScreenView, { plan }: Now): string | null {
 export const badPainMessage = ({ lang, words }: ScreenView, plan: Plan): HTMLElement =>
   el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [plan.badPain.words === null ? words['day.pain.unwritten'] : inWords(plan.badPain.words.message, lang)])]);
 
-/** The 0 to 10 scale, as physiotherapists print it: a line with its numbers, and words at the two ends. */
+/** The 0 to 10 scale, as the owner's sister gave it: a band with its numbers, and words under 0, 5 and 10. */
 export const painLine = ({ words }: ScreenView, chosen: number | null, onSave: (value: number) => void): HTMLElement =>
-  numberLine({ id: 'pain', label: words['simple.pain.ask'], last: 10, ends: [words['simple.pain.none'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave });
+  numberLine({ id: 'pain', label: words['day.pain.ask'], last: 10, means: [words['simple.pain.none'], words['simple.pain.moderate'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave });
 
 export const idOf = ({ item }: { readonly item: PlanItem }): string => `exercise-${item.id}`;
