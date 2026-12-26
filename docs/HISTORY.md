@@ -4,6 +4,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The pain on a graduated line (26 Dec 2026; the owner's sister, by the owner),** on `working`. The eleven buttons looked like a phone's keypad; the scale is now drawn as it is printed (`source/ui/kit/number-line.ts`), and answered in two steps, picked and saved, because a finger easily lands one mark off. No new words. Looked at from 320 to 820 px, at Simple's letters and at twice the size, light and dark, in the three languages. Not tried by a patient, nor on a real phone.
+
 **One arrow for everything (26 Dec 2026; the owner's note),** on `working`. The stretch's arrow and the movement's looked as if from different universes: one a bold round line, the other a thin one with an open head. There is now one arrow (`source/ui/art/figure/arrows.ts`), a slender stroke that swells into its head: once, in green, for the way to move; twice, back to back, smaller and in the stretch's blue, for a pull. It also bends as the part beside it travels, worked out from the joint's own way. The rule is in [FIGURE §3](FIGURE.md). Looked at in twelve exercises, light, dark and mirrored; the still pictures are drawn again. The faces, which the owner and the owner's sister do not like, are being designed anew.
 
 **The library of exercises (26 Dec 2026; the owner),** on `working`. The second step of what is left of S.2c.

@@ -111,7 +111,9 @@ export function auditPage(options: AuditOptions): Finding[] {
     if (node instanceof HTMLAnchorElement && node.parentElement?.tagName === 'P') continue; // a link inside a sentence
     const label = node instanceof HTMLInputElement ? node.labels?.[0] : undefined;
     const box = (label !== undefined && label.contains(node) ? label : node).getBoundingClientRect();
-    if (box.width < options.minTarget - 0.5 || box.height < options.minTarget - 0.5) {
+    // The steps of a number line touch each other, and what is picked counts only once it is saved: WCAG 2.2's 24 px (2.5.8) across.
+    const across = node.closest('.number-line .steps-line') === null ? options.minTarget : 24;
+    if (box.width < across - 0.5 || box.height < options.minTarget - 0.5) {
       findings.push({ check: 'target', where: describeNode(node), detail: `${box.width.toFixed(1)} × ${box.height.toFixed(1)} px` });
     }
     if (node.classList.contains('button') && box.height < options.minTarget * options.scale - 1) {

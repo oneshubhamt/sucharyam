@@ -11,8 +11,9 @@ import type { Exercise, Words } from '../../domain/exercise.ts';
 import type { Plan, PlanItem } from '../../domain/plan.ts';
 import type { Saving } from '../../app/pictures.ts';
 import type { FigurePlayer } from '../art/figure/player.ts';
-import type { BigAnswer, DayMark, MarkNames } from '../kit/day.ts';
+import type { DayMark, MarkNames } from '../kit/day.ts';
 import { el, heading } from '../kit/dom.ts';
+import { numberLine } from '../kit/number-line.ts';
 import { line } from '../kit/surfaces.ts';
 import type { ScreenView } from './screen.ts';
 
@@ -130,18 +131,8 @@ export function badPain(view: ScreenView, { plan }: Now): string | null {
 export const badPainMessage = ({ lang, words }: ScreenView, plan: Plan): HTMLElement =>
   el('section', { class: 'card message', id: 'bad-pain', 'aria-labelledby': 'bad-pain-title' }, [el('h2', { id: 'bad-pain-title' }, [words['simple.pain.read']]), el('p', {}, [plan.badPain.words === null ? words['day.pain.unwritten'] : inWords(plan.badPain.words.message, lang)])]);
 
-/** The eleven numbers, the two ends across the whole width with their words. */
-export function painNumbers({ words }: ScreenView, chosen: number | null, answer: (value: number) => void): readonly BigAnswer[] {
-  return Array.from({ length: 11 }, (_, value) => ({
-    id: `pain-${String(value)}`,
-    label: String(value),
-    ...(value === 0 ? { means: words['simple.pain.none'] } : {}),
-    ...(value === 10 ? { means: words['simple.pain.worst'] } : {}),
-    ...(chosen === null ? {} : { chosen: value === chosen }),
-    run: () => {
-      answer(value);
-    },
-  }));
-}
+/** The 0 to 10 scale, as physiotherapists print it: a line with its numbers, and words at the two ends. */
+export const painLine = ({ words }: ScreenView, chosen: number | null, onSave: (value: number) => void): HTMLElement =>
+  numberLine({ id: 'pain', label: words['simple.pain.ask'], last: 10, ends: [words['simple.pain.none'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave });
 
 export const idOf = ({ item }: { readonly item: PlanItem }): string => `exercise-${item.id}`;

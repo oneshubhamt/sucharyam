@@ -80,6 +80,12 @@ async function tap(page: Page, selector: string): Promise<void> {
   await page.tap(selector);
 }
 
+/** Gives the day's pain on its line: picked, then saved. */
+async function givePain(page: Page, value: number): Promise<void> {
+  await tap(page, `#pain-${String(value)}`);
+  await tap(page, '#pain-save');
+}
+
 /** Presses `pressed`, and says what of the new page could be pressed as soon as `comes` is there: in the page itself, however slow the machine is. */
 async function pressableAtOnce(page: Page, pressed: string, comes: string): Promise<readonly string[]> {
   await page.waitForSelector(pressed);
@@ -112,7 +118,7 @@ describe('a day of exercises', () => {
         const { page, profile } = await onProgramme(context, lang, true);
         assert.equal(await heading(page), words['simple.pain.ask'], 'the pain comes first');
         await passes(page, 'the pain');
-        await tap(page, '#pain-3');
+        await givePain(page, 3);
 
         await page.waitForSelector('#answer-done');
         assert.equal(await page.textContent('.dose'), words['dose.reps']('20'), 'the dose is shown');
@@ -194,7 +200,7 @@ describe('a day of exercises', () => {
   it('goes on where it was when the app is opened again, and is a new day the next morning', async () => {
     await journey(async (context) => {
       const { page, profile } = await onProgramme(context, 'en', true);
-      await tap(page, '#pain-0');
+      await givePain(page, 0);
       await page.waitForSelector('#answer-done');
       const first = await heading(page);
       await tap(page, '#answer-done');
@@ -237,10 +243,32 @@ describe('an answer', () => {
     }, STILL);
   });
 
+  it('is a pain only once it is saved, and can be put right before that', async () => {
+    await journey(async (context) => {
+      const { page, profile } = await onProgramme(context, 'en', true);
+      await page.waitForSelector('#pain-0');
+      assert.equal(await page.locator('.number-line :checked').count(), 0, 'nothing is picked beforehand');
+      assert.equal(await page.isVisible('#pain-save'), false);
+      await tap(page, '#pain-6');
+      await tap(page, '#pain-3');
+      await page.keyboard.press('ArrowRight');
+      assert.equal(await page.textContent('.number-line .picked'), '4');
+      await passes(page, 'the pain, picked');
+      await areStored(context, profile, []);
+      await tap(page, '#pain-save');
+      await page.waitForSelector('#answer-done');
+      await areStored(context, profile, [['pain', 4, '2026-12-23']]);
+      await tap(page, '#my-day');
+      await tap(page, '#day-pain');
+      assert.equal(await page.isChecked('#pain-4'), true, 'what was given is there to be changed');
+    }, STILL);
+  });
+
   it('is not given by the second tap of a double tap', async () => {
     await journey(async (context) => {
       const { page, profile } = await onProgramme(context, 'en', true);
-      assert.deepEqual(await pressableAtOnce(page, '#pain-8', '#bad-pain'), []);
+      await tap(page, '#pain-8');
+      assert.deepEqual(await pressableAtOnce(page, '#pain-save', '#bad-pain'), []);
       assert.deepEqual(await pressableAtOnce(page, '#go-on', '#answer-done'), []);
       await areStored(context, profile, [['pain', 8, '2026-12-23']]);
     }, STILL);
@@ -262,7 +290,7 @@ describe('an answer', () => {
       const { page, profile } = await onProgramme(context, 'en', true);
       await page.waitForSelector('#pain-3');
       const letGo = await holdSaves(page);
-      await tap(page, '#pain-3');
+      await givePain(page, 3);
       await tap(page, '#answer-done');
       await tap(page, '#go-on');
       await tap(page, '#answer-partly');
@@ -300,7 +328,7 @@ describe('when it matters most', () => {
   it('the message for bad pain comes whole, before anything else, until it is read; and again if the pain is said anew', async () => {
     await journey(async (context) => {
       const { page, profile } = await onProgramme(context, 'en', true);
-      await tap(page, '#pain-9');
+      await givePain(page, 9);
       await page.waitForSelector('#bad-pain');
       await areStored(context, profile, [['pain', 9, '2026-12-23']]);
       await page.close();
@@ -309,11 +337,11 @@ describe('when it matters most', () => {
       await tap(again, '#go-on');
       await tap(again, '#my-day');
       await tap(again, '#day-pain');
-      await tap(again, '#pain-2');
+      await givePain(again, 2);
       await again.waitForSelector('#day-pain');
       assert.equal(await again.locator('#bad-pain').count(), 0);
       await tap(again, '#day-pain');
-      await tap(again, '#pain-8');
+      await givePain(again, 8);
       await tap(again, '#go-on');
       await again.waitForSelector('main[data-screen="today"] #bad-pain');
     }, STILL);

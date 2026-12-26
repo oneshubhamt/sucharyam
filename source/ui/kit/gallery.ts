@@ -14,10 +14,11 @@ import { figurePlayer, figureStills } from '../art/figure/player.ts';
 import { band, barChart, heatmap, lineChart, ring, sparkline, weekStrip, type StripDay } from './charts/charts.ts';
 import { choiceGroup } from './choice.ts';
 import { action, chip, field, stepper, toggle } from './controls.ts';
-import { bigAnswers, calmCard, dayList, dayMarks, markShape, saidCard, type DayMark } from './day.ts';
+import { calmCard, dayList, dayMarks, markShape, saidCard, type DayMark } from './day.ts';
 import { el, type Child } from './dom.ts';
 import { icon, ICON_NAMES } from './icons.ts';
 import { localeOf } from './locale.ts';
+import { numberLine } from './number-line.ts';
 import { badge, card, line, list, row, sheet } from './surfaces.ts';
 import { COLOUR_ROLES, CONTRAST_PAIRS, DARK, LIGHT, TYPE, contrast, type ColourRole } from './tokens.ts';
 import { wordsFor } from './words/words.ts';
@@ -483,7 +484,7 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     dayMarks(things.map(([name, mark]) => ({ name, mark })), words['simple.day-strip'], marks),
     dayList(things.map(([name, mark], index) => ({ id: `thing-${String(index)}`, name, mark, picture: figureStills({ exercise: shown, person: 'female-older', description: '' }, 'main').element, ...(index < 3 ? { change: words['simple.day.change'] } : {}), onSelect: nothing })), marks),
     saidCard({ name: s.heel, what: marks.partly, shape: markShape('partly') }, { label: words['undo.button'], run: nothing }),
-    live<number | null>(null, (chosen, set) => bigAnswers(words['simple.pain.ask'], [0, 1, 2, 3, 10].map((value) => ({ id: `pain-${String(value)}`, label: String(value), ...(value === 0 ? { means: words['simple.pain.none'] } : {}), ...(value === 10 ? { means: words['simple.pain.worst'] } : {}), chosen: value === chosen, run: () => { set(value); } })), 'numbers')),
+    live<number | null>(null, (chosen, set) => numberLine({ id: 'pain', label: words['simple.pain.ask'], last: 10, ends: [words['simple.pain.none'], words['simple.pain.worst']], chosen, save: words['setup.save'], onSave: set })),
     calmCard(words['simple.day.finished'], [words['simple.day.rest.line']], 'simple'),
   ]);
 

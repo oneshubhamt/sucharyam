@@ -15,7 +15,7 @@ import { icon } from '../kit/icons.ts';
 import { dayName, dayRange, localeOf } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
 import { facesQuestion, goOn, openExercise, setsQuestion, setsToChoose, shownOf, skipPain } from './exercise-day.ts';
-import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOf, painNumbers, painToday, pictureOf, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOf, painLine, painToday, pictureOf, unknownDay, type Due, type Now } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** What is being answered again: an occurrence, the day's pain or last week's steps, as far as they are typed; and the day it is of. */
@@ -73,10 +73,10 @@ function changePain(target: HTMLElement, view: ScreenView, close: () => void): v
   target.append(
     back(view, close),
     heading(words['simple.pain.ask']),
-    bigAnswers(words['simple.pain.ask'], painNumbers(view, painToday(view), (value) => {
+    painLine(view, painToday(view), (value) => {
       view.say(recordMeasure('pain', value, view.today));
       close();
-    }), 'numbers'),
+    }),
     action('quiet', [words['simple.pain.skip']], () => {
       skipPain(view);
       view.say(recordMeasure('pain', null, view.today));

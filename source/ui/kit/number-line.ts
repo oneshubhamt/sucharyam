@@ -1,0 +1,47 @@
+/**
+ * A line with a mark and a number for each step, as a pain scale is printed: one is picked by a tap, shown large, and
+ * given only when it is saved, since on a phone the steps lie closer together than a fingertip is wide. Nothing is
+ * picked beforehand and nothing is dragged, for both draw answers towards where they start. Beneath it is a set of
+ * radio buttons, so the arrow keys and a screen reader work as they do for any choice.
+ */
+
+import { action } from './controls.ts';
+import { el } from './dom.ts';
+
+export interface NumberLineOptions {
+  /** Its name; the steps are `id-0` and on, and the button that gives the answer is `id-save`. */
+  readonly id: string;
+  readonly label: string;
+  /** The last number: it begins at 0. */
+  readonly last: number;
+  /** What the two ends stand for. */
+  readonly ends: readonly [first: string, last: string];
+  readonly chosen: number | null;
+  readonly save: string;
+  readonly onSave: (value: number) => void;
+}
+
+export function numberLine({ id, label, last, ends, chosen, save, onSave }: NumberLineOptions): HTMLElement {
+  let picked = chosen;
+  const large = el('p', { class: 'picked num', 'aria-hidden': 'true' });
+  const give = action('primary big', [save], () => {
+    if (picked !== null) onSave(picked);
+  }, { id: `${id}-save` });
+  const line = el('div', { class: 'steps-line', role: 'radiogroup', 'aria-label': label }, Array.from({ length: last + 1 }, (_, value) => {
+    const means = value === 0 ? ends[0] : value === last ? ends[1] : null;
+    const input = el('input', { type: 'radio', name: id, id: `${id}-${String(value)}`, checked: value === chosen, 'aria-label': means === null ? undefined : `${String(value)}, ${means}` });
+    input.addEventListener('change', () => {
+      picked = value;
+      show();
+    });
+    return el('label', {}, [input, el('span', { class: 'num' }, [String(value)])]);
+  }));
+  line.style.setProperty('--steps', String(last + 1));
+  const show = (): void => {
+    large.textContent = picked === null ? '' : String(picked);
+    line.style.setProperty('--picked', String(picked ?? 0));
+    give.disabled = picked === null;
+  };
+  show();
+  return el('div', { class: 'number-line' }, [el('div', { class: 'ends', 'aria-hidden': 'true' }, [el('span', {}, [ends[0]]), large, el('span', {}, [ends[1]])]), line, give]);
+}

@@ -80,7 +80,7 @@ export function saidCard(said: { readonly name: string; readonly what: string; r
 export interface BigAnswer {
   readonly id: string;
   readonly label: string;
-  /** Beside a number: what it stands for. Such an answer takes the whole width. */
+  /** Beside it: what it stands for, or that it is the one chosen. Such an answer takes the whole width. */
   readonly means?: string;
   /** Whether it takes the whole width without one. */
   readonly wide?: true;
@@ -89,8 +89,8 @@ export interface BigAnswer {
   readonly run: () => void;
 }
 
-/** Large answers to press: numbers in rows of three, or as many as fit, faces or words one below the other. One tap answers. */
-export function bigAnswers(label: string, answers: readonly BigAnswer[], layout: 'numbers' | 'sets' | 'rows'): HTMLElement {
+/** Large answers to press: numbers side by side, as many as fit, faces or words one below the other. One tap answers. */
+export function bigAnswers(label: string, answers: readonly BigAnswer[], layout: 'sets' | 'rows'): HTMLElement {
   return el(
     'div',
     { class: `big-answers ${layout}`, role: 'group', 'aria-label': label },

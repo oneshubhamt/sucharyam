@@ -17,7 +17,7 @@ import { button, el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { dayName } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
-import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, stepsOf, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painLine, painToday, pictureOf, savePictures, stepsOf, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
 import type { ScreenView } from './screen.ts';
 
 type Step =
@@ -178,9 +178,9 @@ function painStep(target: HTMLElement, view: ScreenView, now: Now): void {
     top(view, now, null),
     ...(now.due.length === 0 ? [calmCard(words['simple.day.rest'], [words['simple.day.rest.line']], 'simple')] : []),
     heading(words['simple.pain.ask']),
-    bigAnswers(words['simple.pain.ask'], painNumbers(view, null, (value) => {
+    painLine(view, null, (value) => {
       view.say(recordMeasure('pain', value, view.today));
-    }), 'numbers'),
+    }),
     action('quiet', [words['simple.pain.skip']], () => {
       skipPain(view);
       move(view, NEXT);
