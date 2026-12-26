@@ -101,6 +101,8 @@ export const en = {
   'simple.level.here': 'You are here',
   'simple.level.next': 'Comes next',
   'simple.level.before': 'Before',
+  'simple.teaching.title': 'About the operation',
+  'simple.teaching.listen': 'Hear this page',
   // The door at the foot of the day, and what stands behind it before the settings.
   'simple.family': 'For family',
   'simple.study-door': 'For the physio',
@@ -115,6 +117,7 @@ export const en = {
   'day.steps.wrong': 'Write only the number, such as 21500.',
   'day.unchecked': 'No physiotherapist has checked this exercise yet.',
   'day.pain.unwritten': 'This is not written yet. The physiotherapist will say here what to do, and whom to call.',
+  'day.teaching.unwritten': 'This page is not written yet. The physiotherapist will write it.',
   'dose.reps': (n: string) => `${n} times`,
   'dose.time': (n: string) => `${n} seconds`,
   'dose.minutes': (n: string) => (n === '1' ? `${n} minute` : `${n} minutes`),

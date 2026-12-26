@@ -142,6 +142,18 @@ describe('a day of exercises', () => {
         await screen(page, 'level');
         await passes(page, 'the level');
         await tap(page, '#level-back');
+        await tap(page, '#day-teaching');
+        await screen(page, 'teaching');
+        await passes(page, 'what to read about the operation');
+        await tap(page, '.row >> nth=0');
+        await screen(page, 'lesson');
+        assert.equal(await page.textContent('.unchecked'), words['day.teaching.unwritten']);
+        await passes(page, 'a page about the operation');
+        await tap(page, '#lesson-next');
+        await page.goBack();
+        await screen(page, 'teaching');
+        await tap(page, '.row >> nth=-1');
+        await tap(page, '#lesson-end');
         for (let left = 4; left > 0; left -= 1) {
           await tap(page, '#go-on');
           await tap(page, '#answer-done');

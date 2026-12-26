@@ -49,4 +49,10 @@ export const BEFORE_SURGERY: Plan = {
     ],
   ],
   badPain: { from: 7, words: null },
+  // The topics of her design of November 2026 (docs/RESEARCH.md §2, 4). Whether there is any teaching, on what, and all of its text are hers.
+  teaching: [
+    { id: 'operation-day', title: { en: 'The day of the operation', hi: 'ऑपरेशन का दिन', kn: 'ಆಪರೇಷನ್ ದಿನ' }, text: null },
+    { id: 'in-hospital', title: { en: 'In hospital, after the operation', hi: 'ऑपरेशन के बाद, अस्पताल में', kn: 'ಆಪರೇಷನ್ ನಂತರ, ಆಸ್ಪತ್ರೆಯಲ್ಲಿ' }, text: null },
+    { id: 'pain-and-moving', title: { en: 'Pain, and moving the knee', hi: 'दर्द, और घुटने को हिलाना', kn: 'ನೋವು, ಮತ್ತು ಮೊಣಕಾಲು ಆಡಿಸುವುದು' }, text: null },
+  ],
 };

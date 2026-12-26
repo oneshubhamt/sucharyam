@@ -7,7 +7,7 @@
  */
 
 import { RULES } from '../../core/rules.ts';
-import { button } from './dom.ts';
+import { button, el } from './dom.ts';
 import { icon } from './icons.ts';
 
 export interface ListenWords {
@@ -76,4 +76,10 @@ export function listenButton(lines: readonly HTMLElement[], sounds: readonly str
     else void say();
   });
   return control;
+}
+
+/** A page to read, a paragraph at a time, with the loudspeaker beside its heading where every paragraph has its sound. */
+export function reading(title: HTMLElement, paragraphs: readonly string[], sounds: readonly string[] | null, words: ListenWords): HTMLElement {
+  const lines = paragraphs.map((text) => el('p', {}, [text]));
+  return el('div', { class: 'reading' }, [el('div', { class: 'with-voice' }, [title, ...(sounds === null ? [] : [listenButton(lines, sounds, words)])]), ...lines]);
 }

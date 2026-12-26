@@ -17,7 +17,7 @@ import { action, chip, field, stepper, toggle } from './controls.ts';
 import { calmCard, dayList, dayMarks, markShape, saidCard, type DayMark } from './day.ts';
 import { el, type Child } from './dom.ts';
 import { icon, ICON_NAMES } from './icons.ts';
-import { listenButton } from './listen.ts';
+import { listenButton, reading } from './listen.ts';
 import { localeOf } from './locale.ts';
 import { numberLine } from './number-line.ts';
 import { badge, card, line, list, row, sheet } from './surfaces.ts';
@@ -99,6 +99,7 @@ const SPECIMENS_EN = {
   stripLabel: 'This week: kept four days, partly one, today to come',
   icons: 'Icons',
   listen: 'Steps that can be heard',
+  reading: 'A page that can be heard',
   listenLines: ['Sit tall.', 'Straighten one knee.', 'Lower it slowly.'],
   figure: 'The figure',
   figurePlays: 'Sit to stand, playing',
@@ -180,6 +181,7 @@ const SPECIMENS_HI: Specimens = {
   stripLabel: 'यह हफ़्ता: चार दिन पूरे, एक दिन कुछ, आज बाक़ी',
   icons: 'चिह्न',
   listen: 'सुने जा सकने वाले चरण',
+  reading: 'सुना जा सकने वाला पेज',
   listenLines: ['सीधे बैठें।', 'एक घुटना सीधा करें।', 'धीरे से नीचे लाएँ।'],
   figure: 'व्यायाम के चित्र',
   figurePlays: 'कुर्सी से उठना-बैठना, चलते हुए',
@@ -257,6 +259,7 @@ const SPECIMENS_KN: Specimens = {
   stripLabel: 'ಈ ವಾರ: ನಾಲ್ಕು ದಿನ ಪೂರ್ತಿ, ಒಂದು ದಿನ ಸ್ವಲ್ಪ, ಇಂದು ಬಾಕಿ',
   icons: 'ಚಿಹ್ನೆಗಳು',
   listen: 'ಕೇಳಬಹುದಾದ ಹಂತಗಳು',
+  reading: 'ಕೇಳಿಸಿಕೊಳ್ಳಬಹುದಾದ ಪುಟ',
   listenLines: ['ನೇರವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ.', 'ಒಂದು ಮೊಣಕಾಲು ನೇರ ಮಾಡಿ.', 'ನಿಧಾನವಾಗಿ ಕೆಳಗಿಳಿಸಿ.'],
   figure: 'ವ್ಯಾಯಾಮದ ಚಿತ್ರಗಳು',
   figurePlays: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ಚಲಿಸುವ ಚಿತ್ರ',
@@ -518,6 +521,8 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
 
   const said = s.listenLines.map((text) => el('li', {}, [text]));
   const listen = section('listen', s.listen, [listenButton(said, said.map((_, index) => tone(330 + 110 * index)), { hear: words['simple.day.listen'], stop: words['simple.day.listen.stop'] }), el('ol', { class: 'steps' }, said)]);
+  const text = [s.intro, s.contrastLine];
+  const read = section('reading', s.reading, [reading(el('h3', {}, [s.sample]), text, text.map((_, index) => tone(330 + 110 * index)), { hear: words['simple.teaching.listen'], stop: words['simple.day.listen.stop'] })]);
 
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);
 
@@ -532,6 +537,6 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
   document.title = s.title;
   document.head.append(el('style', {}, [GALLERY_CSS]));
   root.replaceChildren(
-    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, day, listen, charts, type, colours, pairs, muscles, icons]),
+    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, day, listen, read, charts, type, colours, pairs, muscles, icons]),
   );
 }

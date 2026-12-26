@@ -7,21 +7,14 @@ import { itemsAt } from '../../core/programme.ts';
 import { exerciseOf } from '../../app/library.ts';
 import { el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
-import { inWords, nowOf, pictureOf, unknownDay } from './programme.ts';
+import { inWords, nowOnPage, pictureOf } from './programme.ts';
 import type { Screen } from './screen.ts';
 
 export const level: Screen = {
   render(target, view) {
     const { words, lang } = view;
-    const now = nowOf(view);
-    if (now === 'unknown') {
-      unknownDay(target, view);
-      return;
-    }
-    if (now === null) {
-      view.go('today');
-      return;
-    }
+    const now = nowOnPage(target, view);
+    if (now === null) return;
     const place = (number: number): string => {
       if (number === now.level) return words['simple.level.here'];
       return number < now.level ? words['simple.level.before'] : words['simple.level.next'];

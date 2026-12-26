@@ -1,12 +1,13 @@
 /**
  * The library of sounds (PLAN §10): `content/sounds/<language>/<key>.mp3`, one for each different step, whichever exercises
- * share it. This says what is still to be made, writes the app's list of what there is, and finds steps that say the same in
+ * share it, and for each paragraph of the teaching. This says what is still to be made, writes the app's list of what there is, and finds steps that say the same in
  * slightly other words, which are cheaper and calmer as one.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { EXERCISES } from '../content/exercises.ts';
+import { PLANS } from '../content/plans.ts';
 import { soundKey } from '../source/core/sounds.ts';
 import { LANGUAGES, type Language } from '../source/domain/choices.ts';
 import { ROOT } from './repo.ts';
@@ -14,9 +15,10 @@ import { ROOT } from './repo.ts';
 const FOLDER = path.join(ROOT, 'content', 'sounds');
 export const SOUND_INDEX = path.join(FOLDER, 'files.ts');
 
-/** Every different step of the library, by the key of its sound. */
+/** Every different line that is read aloud, by the key of its sound: the steps of the library and the paragraphs of the teaching. */
 export function wordings(lang: Language): ReadonlyMap<string, string> {
-  return new Map(EXERCISES.flat().flatMap(({ steps }) => steps.flatMap(({ [lang]: words }) => (words === undefined ? [] : [[soundKey(words), words] as const]))));
+  const lines = [...EXERCISES.flat().flatMap(({ steps }) => steps), ...PLANS.flat().flatMap(({ teaching }) => teaching.flatMap(({ text }) => text?.paragraphs ?? []))];
+  return new Map(lines.flatMap(({ [lang]: words }) => (words === undefined ? [] : [[soundKey(words), words] as const])));
 }
 
 /** The keys of the sounds there are. */

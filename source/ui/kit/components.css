@@ -712,13 +712,17 @@ main[data-screen='today']:has(> .day-top) { padding-block-start: var(--space-2);
 .steps li::marker { color: var(--accent); font-weight: var(--weight-strong); }
 
 /* The one that a voice is saying. */
-.steps .speaking { background: var(--accent-soft); box-shadow: 0 0 0 var(--space-1) var(--accent-soft); border-radius: var(--radius-sm); color: var(--accent-ink); }
+.steps .speaking, .reading > .speaking { background: var(--accent-soft); box-shadow: 0 0 0 var(--space-1) var(--accent-soft); border-radius: var(--radius-sm); color: var(--accent-ink); }
 /* Brought into sight, it comes to stand above the answers that stay in reach. */
-.steps li { scroll-margin-block-end: 11rem; }
+.steps li, .reading > p { scroll-margin-block-end: 11rem; }
 
 /* The figure's place keeps its size before the figure comes, so nothing below it moves. */
 .figure-place .figure-picture { aspect-ratio: 4 / 3; max-block-size: 45dvh; }
-.figure-place > .figure-words { display: grid; place-content: center; margin: 0; aspect-ratio: 4 / 3; max-block-size: 45dvh; text-align: center; }
+.figure-place .figure-words { display: grid; place-content: center; margin: 0; aspect-ratio: 4 / 3; max-block-size: 45dvh; text-align: center; }
+/* Two still pictures side by side, for those who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .figure-place .figure-words { aspect-ratio: 8 / 3; }
+}
 .thumb { flex: none; inline-size: 4.25rem; overflow: hidden; border-radius: var(--radius-sm); }
 .picture-place .figure-picture { aspect-ratio: 4 / 3; }
 .picture-place > .figure-words, .picture-place .figure-stills > .figure-words { inline-size: 100%; aspect-ratio: 4 / 3; margin: 0; }
@@ -1216,6 +1220,9 @@ h1 + .big-answers { margin-block-start: var(--space-4); }
 .with-voice:has(.figure-toggle) > .listen { inset-inline-end: calc(var(--size-touch) * 0.8); }
 /* Still pictures are too small to share: there it ends the line above them. */
 .with-voice:has(.figure-stills) > .listen { inset-block-end: 100%; }
+.reading > .with-voice > .listen { inset-block: 0 auto; }
+.read-on { display: grid; margin-block-start: var(--space-5); }
+.reading > .with-voice:has(> .listen) > :first-child { padding-inline-end: var(--size-touch); }
 .listen.speaking > .icon { background: var(--accent); color: var(--on-accent); }
 /* Drawn beforehand, on light: the whole row of moments, or beside a name only the second. */
 .figure-picture.figure-drawn { aspect-ratio: auto; object-fit: contain; border-radius: var(--radius-sm); background: #fbf9f5; }

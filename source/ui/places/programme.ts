@@ -49,6 +49,17 @@ export function nowOf(view: ScreenView): Now | 'unknown' | null {
   return { plan, level: programme.level, phase: day.phase, due, next: due.find(({ answer }) => answer === null) ?? null };
 }
 
+/** What someone's programme is, for a page that is only of it; elsewhere than on a programme the page says so, or gives way to Today. */
+export function nowOnPage(target: HTMLElement, view: ScreenView): Now | null {
+  const now = nowOf(view);
+  if (now === 'unknown') {
+    unknownDay(target, view);
+    return null;
+  }
+  if (now === null) view.go('today');
+  return now;
+}
+
 /** Draws in place of a day this version cannot show. */
 export function unknownDay(target: HTMLElement, view: ScreenView): void {
   target.append(heading(view.words['simple.day-strip']), line(view.words['day.held'], 'caution'));
@@ -110,7 +121,7 @@ export function exerciseShown(view: ScreenView, exercise: Exercise, under: reado
     return calm ? figureStills(options) : figurePlayer(options, { play: words['figure.play'], pause: words['figure.pause'] });
   });
   const steps = exercise.steps.map((one) => el('li', {}, [inWords(one, lang)]));
-  const sounds = soundsOf(exercise, lang);
+  const sounds = soundsOf(exercise.steps, lang);
   const place = el('div', { class: 'exercise' }, [
     ...uncheckedLine(exercise, view),
     heading(inWords(exercise.name, lang)),

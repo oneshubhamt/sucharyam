@@ -25,7 +25,7 @@ import { KEEPS_UP, launchBrowser, openAddress, pictureEvery } from './engine.ts'
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
-const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'day', 'listen', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
+const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'day', 'listen', 'reading', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
 const CHARTS: Readonly<Record<string, number>> = { 'line-chart': 1, 'bar-chart': 1, sparkline: 1, strip: 1, ring: 3, band: 2, heatmap: 1 };
 const PHONE = { width: 390, height: 844 };
 
@@ -207,6 +207,15 @@ describe('the kit gallery', () => {
     await page.locator('#gallery-listen').evaluate((section) => { section.remove(); });
     await page.waitForTimeout(800);
     assert.equal(await place.getAttribute('aria-label'), 'Hear the steps');
+    await page.close();
+  });
+
+  it('says a page paragraph by paragraph, in the same way', async () => {
+    const { page } = await open({ theme: 'light', lang: 'en', scale: RULES.textScaleMin });
+    const button = page.locator('#gallery-reading button');
+    assert.equal(await button.getAttribute('aria-label'), 'Hear this page');
+    await button.click();
+    for (const index of [1, 2]) await page.waitForSelector(`#gallery-reading .reading > p:nth-of-type(${String(index)}).speaking`);
     await page.close();
   });
 

@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { EXERCISES } from '../content/exercises.ts';
+import { PLANS } from '../content/plans.ts';
 import { LANGUAGES } from '../source/domain/choices.ts';
 import { indexFile, made, nearlyAlike, SOUND_INDEX, wordings } from '../tools/sounds.ts';
 
 describe('the library of sounds', () => {
-  it('gives every different step a key of its own', () => {
+  it('gives every different line a key of its own', () => {
     for (const lang of LANGUAGES) {
-      const texts = new Set(EXERCISES.flat().flatMap(({ steps }) => steps.flatMap(({ [lang]: words }) => words ?? [])));
+      const texts = new Set([...EXERCISES.flat().flatMap(({ steps }) => steps), ...PLANS.flat().flatMap(({ teaching }) => teaching.flatMap(({ text }) => text?.paragraphs ?? []))].flatMap(({ [lang]: words }) => words ?? []));
       assert.equal(wordings(lang).size, texts.size, lang);
     }
   });

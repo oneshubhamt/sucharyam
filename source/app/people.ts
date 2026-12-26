@@ -83,9 +83,9 @@ const pictures = new Pictures({
   anotherChance: async () => first([window, 'online'], [document, 'visibilitychange']),
 });
 
-/** Puts every exercise of the plan, on all its levels, on the phone as this person does it: moving, where the phone `draws` the figure; and the sounds of its steps. */
+/** Puts every exercise of the plan, on all its levels, on the phone as this person does it: moving, where the phone `draws` the figure; and the sounds of its steps and its teaching. */
 export function savePictures(person: PersonId, plan: Plan, lang: Language, draws: boolean): Saving {
   const exercises = plan.levels.flat().flatMap(({ exercise }) => exerciseOf(exercise.id, exercise.version) ?? []);
-  const files = [...new Set(exercises.flatMap((exercise) => [addressOf(exercise.movement, person, draws ? 'moving' : 'still'), ...(soundsOf(exercise, lang) ?? [])]))];
+  const files = [...new Set(exercises.flatMap((exercise) => [addressOf(exercise.movement, person, draws ? 'moving' : 'still'), ...(soundsOf(exercise.steps, lang) ?? [])]).concat(plan.teaching.flatMap(({ text }) => soundsOf(text?.paragraphs ?? [], lang) ?? [])))];
   return pictures.save(draws ? [shapeOf(person), faceOf(person), ...files] : files);
 }

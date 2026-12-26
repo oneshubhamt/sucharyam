@@ -143,7 +143,7 @@ interface Presentation {          // source/domain/presentation.ts; the presets 
 
 1. **The app opens on what is to be done now:** the exercise's name, the figure doing it, its steps, and three answers that stay in reach: **Done**, **Did some**, **Not today**.
 2. **One tap answers it.** A short stop says what was said, with Undo beside it, asks what belongs there (after "Did some", how many sets; for the mother, the three faces), and shows what comes next. Everything but "Next exercise" can be passed by.
-3. **"My day",** at the top left, is the whole day as a list, each thing with its picture and its mark. An answer can be changed there, or taken back. The day's pain, last week's steps and the level are below it.
+3. **"My day",** at the top left, is the whole day as a list, each thing with its picture and its mark. An answer can be changed there, or taken back. The day's pain, last week's steps, the level and what to read about the operation (one short page to a topic, which can be heard as the steps can; [RESEARCH §4](RESEARCH.md)) are below it.
 4. **A patient gives the day's pain first,** so that what to do about bad pain comes before any exercise. It can be skipped, and taken away later. **When the pain is bad,** hers or the mother's worst face, that message takes the whole screen until "Next exercise" is pressed, and again if the app is opened anew.
 5. **For a moment after each screen comes, taps are passed over,** so the second of a double tap answers nothing. A tap on a page left open since yesterday answers nothing either: the new day is drawn first.
 6. When all is answered it says "That is all today", and no more: no praise, no blame.

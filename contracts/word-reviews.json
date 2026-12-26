@@ -345,6 +345,16 @@
       "text": "पिछला लेवल",
       "blind": "2026-12-23"
     },
+    "simple.teaching.title": {
+      "en": "About the operation",
+      "text": "ऑपरेशन के बारे में",
+      "blind": "2026-12-26"
+    },
+    "simple.teaching.listen": {
+      "en": "Hear this page",
+      "text": "यह पेज सुनें",
+      "blind": "2026-12-26"
+    },
     "simple.family": {
       "en": "For family",
       "text": "घरवालों के लिए",
@@ -398,6 +408,11 @@
     "day.pain.unwritten": {
       "en": "This is not written yet. The physiotherapist will say here what to do, and whom to call.",
       "text": "यह अभी लिखा नहीं गया है। क्या करना है और किसे फ़ोन करना है, यह फ़िज़ियोथेरेपिस्ट की तरफ़ से यहाँ लिखा जाएगा।",
+      "blind": "2026-12-26"
+    },
+    "day.teaching.unwritten": {
+      "en": "This page is not written yet. The physiotherapist will write it.",
+      "text": "यह पेज अभी लिखा नहीं गया है। यह फ़िज़ियोथेरेपिस्ट की तरफ़ से लिखा जाएगा।",
       "blind": "2026-12-26"
     },
     "dose.reps": {
@@ -1209,6 +1224,21 @@
       "en": "Before knee surgery",
       "text": "घुटने के ऑपरेशन से पहले",
       "blind": "2026-12-23"
+    },
+    "lesson.title.The day of the operation": {
+      "en": "The day of the operation",
+      "text": "ऑपरेशन का दिन",
+      "blind": "2026-12-26"
+    },
+    "lesson.title.In hospital, after the operation": {
+      "en": "In hospital, after the operation",
+      "text": "ऑपरेशन के बाद, अस्पताल में",
+      "blind": "2026-12-26"
+    },
+    "lesson.title.Pain, and moving the knee": {
+      "en": "Pain, and moving the knee",
+      "text": "दर्द, और घुटने को हिलाना",
+      "blind": "2026-12-26"
     },
     "exercise.name.Ankle pumps": {
       "en": "Ankle pumps",
@@ -2092,6 +2122,16 @@
       "text": "ಹಿಂದಿನ ಹಂತ",
       "blind": "2026-12-23"
     },
+    "simple.teaching.title": {
+      "en": "About the operation",
+      "text": "ಆಪರೇಷನ್ ಬಗ್ಗೆ",
+      "blind": "2026-12-26"
+    },
+    "simple.teaching.listen": {
+      "en": "Hear this page",
+      "text": "ಈ ಪುಟವನ್ನು ಆಲಿಸಿ",
+      "blind": "2026-12-26"
+    },
     "simple.family": {
       "en": "For family",
       "text": "ಕುಟುಂಬದವರಿಗೆ",
@@ -2145,6 +2185,11 @@
     "day.pain.unwritten": {
       "en": "This is not written yet. The physiotherapist will say here what to do, and whom to call.",
       "text": "ಇದನ್ನು ಇನ್ನೂ ಬರೆದಿಲ್ಲ. ಏನು ಮಾಡಬೇಕು, ಯಾರಿಗೆ ಫೋನ್ ಮಾಡಬೇಕು ಎಂದು ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಇಲ್ಲಿ ಬರೆಯುತ್ತಾರೆ.",
+      "blind": "2026-12-26"
+    },
+    "day.teaching.unwritten": {
+      "en": "This page is not written yet. The physiotherapist will write it.",
+      "text": "ಈ ಪುಟವನ್ನು ಇನ್ನೂ ಬರೆದಿಲ್ಲ. ಇದನ್ನು ಫಿಸಿಯೋಥೆರಪಿಸ್ಟ್ ಬರೆಯುತ್ತಾರೆ.",
       "blind": "2026-12-26"
     },
     "dose.reps": {
@@ -2956,6 +3001,21 @@
       "en": "Before knee surgery",
       "text": "ಮೊಣಕಾಲಿನ ಆಪರೇಷನ್‌ಗೆ ಮೊದಲು",
       "blind": "2026-12-23"
+    },
+    "lesson.title.The day of the operation": {
+      "en": "The day of the operation",
+      "text": "ಆಪರೇಷನ್ ದಿನ",
+      "blind": "2026-12-26"
+    },
+    "lesson.title.In hospital, after the operation": {
+      "en": "In hospital, after the operation",
+      "text": "ಆಪರೇಷನ್ ನಂತರ, ಆಸ್ಪತ್ರೆಯಲ್ಲಿ",
+      "blind": "2026-12-26"
+    },
+    "lesson.title.Pain, and moving the knee": {
+      "en": "Pain, and moving the knee",
+      "text": "ನೋವು, ಮತ್ತು ಮೊಣಕಾಲು ಆಡಿಸುವುದು",
+      "blind": "2026-12-26"
     },
     "exercise.name.Ankle pumps": {
       "en": "Ankle pumps",

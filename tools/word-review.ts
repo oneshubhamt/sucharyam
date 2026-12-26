@@ -123,6 +123,8 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'simple.day.': 'The screens of a day of exercises. AT MOST FOUR WORDS.',
   'simple.day.listen': 'The name, for a screen reader, of a button that shows only a loudspeaker, on the picture of an exercise. Pressed, a voice reads the steps aloud, one after another: how to do the exercise. AT MOST FOUR WORDS.',
   'simple.day.listen.stop': 'The same button while the voice speaks. Pressed, the voice stops; pressed once more, it goes on from the step it was at. AT MOST FOUR WORDS.',
+  'simple.teaching.title': 'A row at the foot of the patient’s own day, and the large heading of the page it opens: a few short pages to read about the coming knee operation. AT MOST FOUR WORDS.',
+  'simple.teaching.listen': 'The name, for a screen reader, of a button that shows only a loudspeaker, beside the heading of a page about the operation. Pressed, a voice reads the page aloud: the person listens, and asks nothing. AT MOST FOUR WORDS.',
   'simple.day.how': 'Read aloud by a screen reader only: the name of the numbered steps of an exercise.',
   'simple.day.did': 'A small question over three buttons (Done, Did some, Not today), under an exercise being shown. AT MOST FOUR WORDS.',
   'simple.day.next': 'The big button that goes on to the next exercise, and the small heading over that exercise’s name. AT MOST FOUR WORDS.',
@@ -222,6 +224,7 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'day.held': 'A line in place of the day, shown when an older copy of the app meets exercises saved by a newer one. The name in braces is the app’s.',
   'day.unchecked': 'A small line above the name of an exercise which is being shown, until a physiotherapist has checked it: read by the person exercising, and by the physiotherapist who goes through them. Plain, not alarming.',
   'day.pain.unwritten': 'In a card headed "Read this", shown when the pain is bad, in place of the physiotherapist’s own words, which are still to come. "This" is those words. To call: by phone.',
+  'day.teaching.unwritten': 'On a page about the coming operation, in place of its text, until the physiotherapist has written it.',
   'day.steps.wrong': 'Under the field for the steps they walked last week, when what was written there is not a number.',
   'dose.': 'How much of an exercise to do, in large type under its name; {…} is a number. As a physiotherapist would say it.',
   'dose.reps': 'How many times to repeat the movement.',
@@ -243,6 +246,8 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'setup.programme.with': 'Label of a switch: the physiotherapist (or family member) speaks. They were present while this person did today’s exercises, and supervised them.',
   'setup.programme.with.line': 'Under that switch while it cannot be used, since no exercise of today has been answered yet.',
   'setup.programme.remove': 'Quiet button: this person no longer has this set of exercises. What they recorded stays.',
+  'lesson.title.': 'The name of a short page about the coming knee operation, in a list of such pages and as its large heading. Read by a patient over 60 who waits for it: plain, calm, nothing frightening.',
+  'lesson.text.': 'A paragraph of a short page about the coming knee operation, read at home by a patient over 60 who waits for it, or heard. In the words of the physiotherapist: say exactly the same.',
   'plan.name.': 'The name of a set of exercises, for patients waiting for a knee operation. Read by the physiotherapist who gives it.',
   'exercise.name.': 'The name of an exercise, in very large letters over a moving picture of it, and in a list. For an older person or a patient over 60: short, saying what the body does, in words they would say. Not the medical name, and not the English one unless people really say it.',
   'exercise.description.': 'Read aloud by a screen reader in place of the moving picture: what the person in it is doing. Not an instruction.',
@@ -315,7 +320,13 @@ function libraryLines(lang: ReviewedLanguage): Line[] {
     if (before !== undefined && before.text !== text) throw new Error(`"${words.en}" is said in two ways in ${lang}.`);
     if (before === undefined) lines.set(key, { key, en: words.en, text, ...(of === undefined ? {} : { of }) });
   };
-  for (const { name } of PLANS.flatMap((versions) => versions.slice(-1))) add('plan.name', name);
+  for (const { name, teaching } of PLANS.flatMap((versions) => versions.slice(-1))) {
+    add('plan.name', name);
+    for (const { title, text } of teaching) {
+      add('lesson.title', title);
+      for (const paragraph of text?.paragraphs ?? []) add('lesson.text', paragraph, title.en);
+    }
+  }
   for (const { name, description, steps } of EXERCISES.flatMap((versions) => versions.slice(-1))) {
     add('exercise.name', name);
     add('exercise.description', description, name.en);

@@ -13,9 +13,9 @@ import { isOneOf } from '../../domain/choices.ts';
 
 /**
  * Every screen: the places a tab bar can hold; settings and the files, and the library of exercises, which every presentation reaches; and in Simple, where
- * settings sit behind the For family door, the whole day, the level, the page at the door and "set up for someone else".
+ * settings sit behind the For family door, the whole day, the level, the teaching, the page at the door and "set up for someone else".
  */
-export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'day', 'level', 'family', 'setup', 'files', 'library', 'exercise'] as const;
+export const SCREEN_IDS = [...PLACE_IDS, 'settings', 'day', 'level', 'teaching', 'lesson', 'family', 'setup', 'files', 'library', 'exercise'] as const;
 export type ScreenId = (typeof SCREEN_IDS)[number];
 
 /** The screens behind the door: reached only through its page (`family`). */
@@ -58,7 +58,7 @@ export function reachable(reach: Reach): readonly ScreenId[] {
   const screens: ScreenId[] = [...reach.places];
   if (!screens.includes('today')) screens.unshift('today');
   screens.push('settings', 'files', 'library', 'exercise');
-  if (hasDoor(reach)) screens.push('day', 'level', 'family', 'setup');
+  if (hasDoor(reach)) screens.push('day', 'level', 'teaching', 'lesson', 'family', 'setup');
   return screens;
 }
 

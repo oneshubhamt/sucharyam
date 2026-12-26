@@ -42,6 +42,15 @@ export interface PlanItem {
   readonly repeat: Repeat;
 }
 
+/** One page of teaching before the operation (RESEARCH §2, 4), in the words of the owner's sister, as `badPain` is. */
+export interface Lesson {
+  /** Lowercase words joined by hyphens, once in the whole plan. */
+  readonly id: string;
+  readonly title: Words;
+  /** With who wrote it and when; null until it is written, which its page then says. Each paragraph is short: it is read aloud as one. */
+  readonly text: { readonly paragraphs: readonly Words[]; readonly by: string; readonly on: string } | null;
+}
+
 export interface Plan extends LibraryVersion {
   readonly name: Words;
   /** Who wrote it, for whoever gives it. */
@@ -57,4 +66,6 @@ export interface Plan extends LibraryVersion {
     /** With who wrote them and when; null until they are written, which the screen then says. */
     readonly words: { readonly message: Words; readonly by: string; readonly on: string } | null;
   };
+  /** What to read about the operation, in order; none where there is nothing to teach. */
+  readonly teaching: readonly Lesson[];
 }

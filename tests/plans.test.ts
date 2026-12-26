@@ -34,6 +34,9 @@ describe('the plans', () => {
         const items = plan.levels.flat();
         assert.equal(new Set(items.map(({ id }) => id)).size, items.length, plan.id);
         for (const item of items) assert.deepEqual(faultsOf(item), [], `${plan.id}: ${item.id}`);
+        const lessons = plan.teaching.map(({ id }) => id);
+        assert.ok(lessons.every(isLibraryId) && new Set(lessons).size === lessons.length, plan.id);
+        for (const { id, title, text } of plan.teaching) assert.ok([title, ...(text?.paragraphs ?? [])].every(({ hi, kn }) => hi !== undefined && kn !== undefined) && text?.paragraphs.length !== 0, `${plan.id}: ${id}`);
       }
     }
   });
@@ -47,14 +50,21 @@ describe('the plans', () => {
     }
   });
 
-  it('say what is missing before a patient may have them: a check of every exercise, and the words for bad pain', () => {
+  it('say what is missing before a patient may have them: a check of every exercise, the words for bad pain, and the teaching', () => {
     const plan = planOf('before-surgery');
     const exercise = exerciseOf('sit-to-stand');
     assert.ok(plan !== undefined && exercise !== undefined);
-    const checked = (): Exercise => ({ ...exercise, checked: { by: 'A physiotherapist', on: '2027-01-10' } });
-    const worded: Plan = { ...plan, badPain: { ...plan.badPain, words: { message: { en: 'Words' }, by: 'A physiotherapist', on: '2027-01-10' } } };
+    const written = { by: 'A physiotherapist', on: '2027-01-10' };
+    const checked = (): Exercise => ({ ...exercise, checked: written });
+    const worded: Plan = {
+      ...plan,
+      badPain: { ...plan.badPain, words: { message: { en: 'Words' }, ...written } },
+      teaching: plan.teaching.map((page) => ({ ...page, text: { paragraphs: [{ en: 'Words' }], ...written } })),
+    };
     assert.deepEqual(planGaps([worded], checked), []);
-    assert.deepEqual(planGaps([plan], checked), ['No words for bad pain in the plan before-surgery.']);
+    assert.deepEqual(planGaps([{ ...plan, teaching: worded.teaching }], checked), ['No words for bad pain in the plan before-surgery.']);
+    assert.deepEqual(planGaps([{ ...worded, teaching: plan.teaching.map((page) => ({ ...page, text: null })) }], checked), [`${String(plan.teaching.length)} pages about the operation not written in the plan before-surgery: ${plan.teaching.map(({ id }) => id).join(', ')}.`]);
+    assert.deepEqual(planGaps([{ ...worded, teaching: [] }], checked), [], 'she may want none');
     assert.match(planGaps([worded], () => exercise).join(), /^\d+ exercises no physiotherapist has checked: ankle-pumps, /u);
     assert.equal(planGaps([worded], () => undefined).length, 1, 'an exercise the library does not have is not a checked one');
     // Which of these hold today changes as people answer; that they are asked for does not.

@@ -1,7 +1,7 @@
 /**
  * My day (PLAN §6): everything of the day in one list, in Simple. A thing still to be done opens; one already answered
  * can be answered again, or taken back, on a page of its own with every answer in sight. Below them the day's pain,
- * where it is asked, last week's steps, where they are written down, and the level.
+ * where it is asked, last week's steps, where they are written down, the level, and what to read about the operation.
  */
 
 import { canBe, recordAnswer, recordMeasure, takeBackAnswer, type Said } from '../../app/programme.ts';
@@ -15,7 +15,7 @@ import { icon } from '../kit/icons.ts';
 import { dayName, dayRange, localeOf } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
 import { facesQuestion, goOn, openExercise, setsQuestion, setsToChoose, shownOf, skipPain } from './exercise-day.ts';
-import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOf, painLine, painToday, pictureOf, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, idOf, inWords, logsSteps, markNames, markOf, nowOnPage, painLine, painToday, pictureOf, type Due, type Now } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 /** What is being answered again: an occurrence, the day's pain or last week's steps, as far as they are typed; and the day it is of. */
@@ -128,6 +128,7 @@ function wholeDay(target: HTMLElement, view: ScreenView, now: Now, open: (of: st
     ...(asksDaily(view) && canWrite ? [row({ id: 'day-pain', label: words['simple.pain.today'], ...(pain === null ? {} : { value: String(pain) }), onSelect: () => { open('pain'); } })] : []),
     ...(logsSteps(view) && canWrite ? [row({ id: 'day-steps', label: words['simple.steps.last'], ...(steps === null ? {} : { value: new Intl.NumberFormat(localeOf(lang)).format(steps.value) }), onSelect: () => { open('steps'); } })] : []),
     ...(now.plan.levels.length > 1 ? [row({ id: 'day-level', label: words['day.level'](String(now.level)), href: view.href('level') })] : []),
+    ...(now.plan.teaching.length > 0 ? [row({ id: 'day-teaching', label: words['simple.teaching.title'], href: view.href('teaching') })] : []),
   ];
   target.append(
     heading(words['simple.day-strip']),
@@ -155,15 +156,8 @@ function wholeDay(target: HTMLElement, view: ScreenView, now: Now, open: (of: st
 
 export const day: Screen = {
   render(target, view) {
-    const now = nowOf(view);
-    if (now === 'unknown') {
-      unknownDay(target, view);
-      return;
-    }
-    if (now === null) {
-      view.go('today');
-      return;
-    }
+    const now = nowOnPage(target, view);
+    if (now === null) return;
     if (changing?.on !== view.today) changing = null;
     const turn = (of: string | null): void => {
       changing = of === null ? null : { of, on: view.today };

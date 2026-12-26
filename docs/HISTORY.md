@@ -4,6 +4,19 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Pages about the operation, still empty (26 Dec 2026; the owner),** on `working`. The fourth step of what is left of S.2c.
+
+- *Where:* "About the operation", below the exercises in My day, before the programme begins and after it ends too. It lists the topics, each a short page, and from each the next is one tap away.
+- *What:* the three topics of the November design of the owner's sister ([RESEARCH §4](RESEARCH.md)). None is written: each page says so, and `npm run stage` lists them. They belong to the plan (`teaching` in `source/domain/plan.ts`), so a plan without any shows no row. Nothing is stored about who read what.
+- *Heard as the steps are:* a written page has the same loudspeaker beside its heading, once every paragraph has its sound; `npm run sounds` counts them with the steps. Tried with stand-in text and tones, which are not kept.
+- *Words:* six in each language, through the small review with a judge for each language. Both caught all six planted faults. The Hindi stood; in Kannada "hear this page" was changed to the writers' ಆಲಿಸಿ, and read back without a fault.
+
+**Two ways a tap could be lost (26 Dec 2026; session),** on `working`, found because one of GitHub's runs failed.
+
+- *Between the finger and the tap:* the app draws nothing anew while something is pressed, but it took the finger's lift for the end of the press. On a busy phone the tap itself comes later, and a button drawn anew in between never got it. It now waits for the tap (`tapAfterLiftMs`).
+- *Under the finger:* while a figure was being fetched its place shrank, and all below it jumped up and back. It keeps its size now; with less motion, that of two still pictures.
+- Each has a test that fails without its repair. The other failed test of that run looked at whichever of the gallery's two figures became still first; it now looks at the one it means.
+
 **Hearing the steps, without the voices (26 Dec 2026; the owner),** on `working`. The third step of what is left of S.2c.
 
 - *A player:* a small loudspeaker beside the figure's pause reads the steps one after another, marks the one being said, brings it into sight, and goes on from it after a rest. It falls silent when the person goes on to something else. It shows only where every step has its sound, so today it shows nowhere.

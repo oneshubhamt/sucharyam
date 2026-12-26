@@ -16,6 +16,10 @@ export function planGaps(plans: readonly Plan[], find: (id: string, version: num
   const unchecked = [...new Set(shown.filter(({ checked }) => checked === null).map(({ id }) => id))];
   return [
     ...(unchecked.length === 0 ? [] : [`${String(unchecked.length)} exercises no physiotherapist has checked: ${unchecked.join(', ')}.`]),
+    ...plans.flatMap(({ id, teaching }) => {
+      const empty = teaching.filter(({ text }) => text === null);
+      return empty.length === 0 ? [] : [`${String(empty.length)} pages about the operation not written in the plan ${id}: ${empty.map((page) => page.id).join(', ')}.`];
+    }),
     ...plans.filter(({ badPain }) => badPain.words === null).map(({ id }) => `No words for bad pain in the plan ${id}.`),
   ];
 }
