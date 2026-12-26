@@ -61,7 +61,7 @@ Sessions may read, never write, any of the owner's repositories that a document 
 The full routine, the meaning of "done", the budgets and the tests are in [docs/BUILD.md](docs/BUILD.md) §3. In short:
 
 1. Read `AGENTS.md`, `docs/STATUS.md`, `docs/LEDGER.md`, and the documents your package names.
-2. For anything her patients or the owner's mother will see or do, read [docs/RESEARCH.md](docs/RESEARCH.md) too; before drawing or changing an exercise, a person or their things, [docs/FIGURE.md](docs/FIGURE.md), the figure's rule book (owner, 24 Dec 2026). Say what you will build; ask only what is truly the owner's to decide.
+2. For anything her patients or the owner's mother will see or do, read [docs/RESEARCH.md](docs/RESEARCH.md) too; before drawing or changing an exercise, a person or their things, [docs/FIGURE.md](docs/FIGURE.md), the figure's rule book (owner, 24 Dec 2026), and [docs/EXERCISE_RULES.md](docs/EXERCISE_RULES.md), the exercises' own (owner, 26 Dec 2026). Say what you will build; ask only what is truly the owner's to decide.
 3. Build, with tests beside the code.
 4. Prove it: the checks pass, and screens are looked at in screenshots at 390, 820 and 1440 px in both themes.
 5. Update `docs/STATUS.md` (what is true now), add the package's note to `docs/HISTORY.md`, commit, push to `working`.

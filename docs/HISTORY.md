@@ -4,6 +4,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**A rule book for exercises (26 Dec 2026; the owner),** [EXERCISE_RULES](EXERCISE_RULES.md), beside the figure's: whose word counts, the rules, the steps that come back, what physiotherapists have said, and what went wrong. Its first entries are what the two reviews of today found.
+
 **Four knee exercises of set C (26 Dec 2026; the owner),** on `working`: a partial wall sit; a step-down with the heel tapping to the side; a sitting knee bend helped by the other leg (after a knee replacement); sit to stand on one leg. In English, each marked as not checked, none in the study's plan. From now on batches are of a size a session finishes (owner).
 
 - *A second agent attacked them as a strict physiotherapist:* 31 findings, all but a few words of them taken. The four that mattered most: warnings the patient never saw, because they stood only in the physiotherapist's part (a slippery floor, an ordinary stair being too high, nothing to hold once up on one leg); and a figure that stood up on one leg with its arms held out while the words said to push on the arm rests. Six source lines said more, or other, than the source does; one said "a week" for "a day".

@@ -35,6 +35,7 @@ It is built in phases. [STATUS.md](STATUS.md) says where the building stands, an
 | [STATUS.md](STATUS.md) | Where the building stands now, the order of work and the work packages |
 | [LEDGER.md](LEDGER.md) | What people still have to do or check, what the app has meanwhile, and what each must come before |
 | [EXERCISES.md](EXERCISES.md) | The exercises the app comes with, and the order they are built in |
+| [EXERCISE_RULES.md](EXERCISE_RULES.md) | The exercise rule book: how an exercise is chosen, written and put right, what physiotherapists have said, the mistakes found and what each taught |
 | [FIGURE.md](FIGURE.md) | The figure's rule book: how a body, its surroundings and an exercise are animated, the mistakes made and what each taught |
 | [ANATOMY.md](ANATOMY.md) | The figure's anatomy: what is there, what is missing, and where it departs from the library and why |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof, back to the gym tracker it began as; only when a package needs it |

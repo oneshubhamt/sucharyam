@@ -188,7 +188,7 @@ The same five steps serve a whole package and each pass within it (owner, 22 Dec
 
 Word from the owner's sister, the owner's mother, a native reader or anyone else who checks is taken in the same day, in this order:
 
-1. **Record it as it was said,** with who said it and when, in its one home: [RESEARCH](RESEARCH.md) for the study, [PREHAB_DRAFT](PREHAB_DRAFT.md) for its exercises and doses, [ANATOMY](ANATOMY.md) for the figure, [LANGUAGE](LANGUAGE.md) for words, PLAN for the rest. What was said, and what a session adds to it, are kept apart: an addition is marked "session", and stays hers to change.
+1. **Record it as it was said,** with who said it and when, in its one home: [RESEARCH](RESEARCH.md) for the study, [PREHAB_DRAFT](PREHAB_DRAFT.md) for its exercises and doses, [EXERCISE_RULES §4](EXERCISE_RULES.md) for what holds for exercises altogether, [ANATOMY](ANATOMY.md) for the figure, [LANGUAGE](LANGUAGE.md) for words, PLAN for the rest. What was said, and what a session adds to it, are kept apart: an addition is marked "session", and stays hers to change.
 2. **Look for what it changes or contradicts,** in every document, in `content/` and in the code. A draft gives way to it. If it clashes with something decided earlier, say so and ask which holds.
 3. **Close its line in the [LEDGER](LEDGER.md),** or cut the line to what is still open, and add what it newly asks of people. Add a line to [DECISIONS](DECISIONS.md), and move the order of work in [STATUS](STATUS.md) if it moves.
 4. **Build it,** with a test that holds it wherever a test can. A document says a test holds something only once it does.

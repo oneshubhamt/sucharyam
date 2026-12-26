@@ -10,7 +10,7 @@
 | **D. Yoga and breathing** | Your mother, you | 22 | Alongside, the gentle ones first |
 | **E. Cardio** | Everyone | 8 | With the gym |
 
-**How they are built** (owner, 22 Dec 2026: ahead of the checks, and put right as answers come):
+**How they are built** (owner, 22 Dec 2026: ahead of the checks, and put right as answers come; the rules are in [EXERCISE_RULES](EXERCISE_RULES.md)):
 
 - Nothing waits for the figure's muscles: the movements are data, and play on whichever figure is ready. Drawing in quantity starts once the owner has approved the first figure and one exercise on it ([BUILD §3](BUILD.md), "One first piece").
 - In batches a session can finish, of about ten at most (owner, 26 Dec 2026). Each is drafted from named sources, checked by a second agent, played through on all four people, and looked at.

@@ -284,7 +284,7 @@ Simple should not depend on reading, so each exercise's steps can be played alou
 - **A slow phone** gets softer pictures once it is seen to fall behind, and still ones only where even those would come in jerks (owner, 24 Dec 2026; the numbers are in `core/rules.ts`). It is found out anew each time the app is opened.
 - **A person's body is downloaded once, and each exercise is a small file that moves it** (about 0.3 MB and 3 KB, compressed). A phone downloads the one person it shows and the exercises of its own programme, all of them while it is being set up, so they show without internet from then on; the setup says when they are there (owner, 24 Dec 2026). Quality is not given up for size; a budget only raises an alarm ([BUILD §3](BUILD.md)).
 
-**How it is drawn and moved** (owner, 24 Dec 2026): the rules for the body, hands, feet, furniture, movement, stretches, views and arrows, with every mistake made and what it taught, are in [FIGURE](FIGURE.md), the figure's rule book. It holds for Simple now and for Detailed later.
+**How it is drawn and moved** (owner, 24 Dec 2026): the rules for the body, hands, feet, furniture, movement, stretches, views and arrows, with every mistake made and what it taught, are in [FIGURE](FIGURE.md), the figure's rule book. It holds for Simple now and for Detailed later. How an exercise itself is written, and every correction to one, is in [EXERCISE_RULES](EXERCISE_RULES.md) (owner, 26 Dec 2026).
 
 The flat SVG drawing of package 1.4b-1 is gone (23 Dec 2026): it was taken out when the figure's player went in, before the try on a real phone that it was to wait for. Git keeps it.
 
