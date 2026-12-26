@@ -1,6 +1,6 @@
 # The exercises the app comes with
 
-**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Twenty-nine movements are built so far, none checked yet:** all of set A.
+**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Thirty-three movements are built so far, none checked yet:** all of set A, and four of set C (drawn ones are in **bold** in its table; in English until their wording is settled).
 
 | Set | For | How many | Built |
 |---|---|---|---|
@@ -13,7 +13,7 @@
 **How they are built** (owner, 22 Dec 2026: ahead of the checks, and put right as answers come):
 
 - Nothing waits for the figure's muscles: the movements are data, and play on whichever figure is ready. Drawing in quantity starts once the owner has approved the first figure and one exercise on it ([BUILD §3](BUILD.md), "One first piece").
-- In batches of about ten. Each is drafted from named sources, checked by a second agent, played through on all four people, and looked at.
+- In batches a session can finish, of about ten at most (owner, 26 Dec 2026). Each is drafted from named sources, checked by a second agent, played through on all four people, and looked at.
 - **Until the owner's sister has checked one, it says so.** The owner and the friend may use it in their own app, marked as not yet checked; it is never in a plan given to a patient or to the owner's mother.
 - An exercise that belongs to two sets (heel raises, cat and cow) is made once and listed once. The gym list keeps today's names, so two pairs are one movement under two names, drawn once: Glute Bridge and Bridge, Barbell Shrug and Shrug.
 
@@ -65,8 +65,8 @@ All 81 of today's gym tracker, under the same names, and 12 it lacked.
 | **Upper back** | Leaning back over a chair; Open book (lying twist); Band pull-apart | 3 |
 | **Low back and trunk** | Pelvic tilt; Knee to chest; Knee rolls; Lying on the elbows; Press-up from the elbows; Partial curl-up; Bird dog; Dead bug; Side plank; Standing back bend | 10 |
 | **Hip** | Clamshell; Single-leg bridge; Side steps with a band; Front-of-hip stretch; Figure-four stretch; Inner thigh squeeze; Inner thigh stretch; Hip hitch | 8 |
-| **Knee** | Wall sit; Step-down; Standing knee straightening with a band; Front-of-thigh stretch; Back-of-thigh stretch with a strap; Single-leg sit to stand | 6 |
-| **After knee replacement** | Heel slide with a strap; Sitting knee bend, helped by the other leg; Knee hang, lying face down | 3 |
+| **Knee** | **Wall sit; Step-down; Single-leg sit to stand** (26 Dec 2026); Standing knee straightening with a band; Front-of-thigh stretch; Back-of-thigh stretch with a strap | 6 |
+| **After knee replacement** | **Sitting knee bend, helped by the other leg** (26 Dec 2026); Heel slide with a strap; Knee hang, lying face down | 3 |
 | **Ankle and foot** | Ankle with a band, four ways; Ankle circles; Single-leg heel raise; Slow heel drop on a step; Towel scrunch; Short foot; Sole-of-foot stretch | 7 |
 | **Balance and walking** | Weight shift; Heel-to-toe walk; Stepping over; Marching on the spot; Stairs with a rail; Walking with a stick or walker | 6 |
 | **In a chair, for older people** | Seated march; Seated arm raises; Seated twist; Seated back round and arch; Seated side bend | 5 |

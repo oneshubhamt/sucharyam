@@ -76,14 +76,15 @@ function middleOfWeight({ trunk, legs, arms, body }: Frame): Vec {
 }
 
 /** Someone who rises from a seat has their weight over their feet from the moment the hips lift; or, lifted by arms that never let go, between the hands and the feet. */
-export function balanceFaults({ plan, movement: { keys, bears }, person: { body } }: Stage): Faults {
+export function balanceFaults({ plan, movement: { keys, bears, contacts }, person: { body } }: Stage): Faults {
   if (keys.every(({ seated = 1 }) => seated > 0)) return [];
   const frames = Array.from({ length: Math.ceil(plan.timeline.seconds / 0.05) }, (_, index) => settledAt(plan, index * 0.05).frame);
   const seat = frames[0]?.trunk.at.pelvis[1] ?? 0;
   const lifted = bears.some(({ on, part, lifted: off = [] }) => on === 'arm rests' && part.endsWith('hand.heel') && off.length === 0);
+  const on = contacts.find((contact) => contact.do === 'feet')?.of ?? 'left';
   return frames.flatMap((frame, index) => {
     if (frame.trunk.at.pelvis[1] < seat + 3) return [];
-    const heel = frame.legs.left.at.ankle[2] - body.foot * 0.2;
+    const heel = frame.legs[on].at.ankle[2] - body.foot * 0.2;
     const back = lifted ? Math.min(heel, frame.arms.left.at.wrist[2]) : heel;
     const weight = middleOfWeight(frame)[2];
     return weight > back + LIMITS.balance && weight < heel + body.foot - LIMITS.balance ? [] : [`the weight is ${cm(weight - heel)} ahead of the heel, ${inSeconds(index * 0.05)}`];

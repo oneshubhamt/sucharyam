@@ -93,6 +93,14 @@ import heelSlideFemaleOlder from './showings/heel-slide/female-older.json';
 import heelSlideFemaleOlderStill from './pictures/heel-slide/female-older.webp';
 import heelSlideMaleOlder from './showings/heel-slide/male-older.json';
 import heelSlideMaleOlderStill from './pictures/heel-slide/male-older.webp';
+import helpedKneeBendFemale from './showings/helped-knee-bend/female.json';
+import helpedKneeBendFemaleStill from './pictures/helped-knee-bend/female.webp';
+import helpedKneeBendMale from './showings/helped-knee-bend/male.json';
+import helpedKneeBendMaleStill from './pictures/helped-knee-bend/male.webp';
+import helpedKneeBendFemaleOlder from './showings/helped-knee-bend/female-older.json';
+import helpedKneeBendFemaleOlderStill from './pictures/helped-knee-bend/female-older.webp';
+import helpedKneeBendMaleOlder from './showings/helped-knee-bend/male-older.json';
+import helpedKneeBendMaleOlderStill from './pictures/helped-knee-bend/male-older.webp';
 import lowStepUpFemale from './showings/low-step-up/female.json';
 import lowStepUpFemaleStill from './pictures/low-step-up/female.webp';
 import lowStepUpMale from './showings/low-step-up/male.json';
@@ -165,6 +173,14 @@ import sideLegLiftFemaleOlder from './showings/side-leg-lift/female-older.json';
 import sideLegLiftFemaleOlderStill from './pictures/side-leg-lift/female-older.webp';
 import sideLegLiftMaleOlder from './showings/side-leg-lift/male-older.json';
 import sideLegLiftMaleOlderStill from './pictures/side-leg-lift/male-older.webp';
+import singleLegSitToStandFemale from './showings/single-leg-sit-to-stand/female.json';
+import singleLegSitToStandFemaleStill from './pictures/single-leg-sit-to-stand/female.webp';
+import singleLegSitToStandMale from './showings/single-leg-sit-to-stand/male.json';
+import singleLegSitToStandMaleStill from './pictures/single-leg-sit-to-stand/male.webp';
+import singleLegSitToStandFemaleOlder from './showings/single-leg-sit-to-stand/female-older.json';
+import singleLegSitToStandFemaleOlderStill from './pictures/single-leg-sit-to-stand/female-older.webp';
+import singleLegSitToStandMaleOlder from './showings/single-leg-sit-to-stand/male-older.json';
+import singleLegSitToStandMaleOlderStill from './pictures/single-leg-sit-to-stand/male-older.webp';
 import sitToStandFemale from './showings/sit-to-stand/female.json';
 import sitToStandFemaleStill from './pictures/sit-to-stand/female.webp';
 import sitToStandMale from './showings/sit-to-stand/male.json';
@@ -213,6 +229,14 @@ import standingSideLegLiftFemaleOlder from './showings/standing-side-leg-lift/fe
 import standingSideLegLiftFemaleOlderStill from './pictures/standing-side-leg-lift/female-older.webp';
 import standingSideLegLiftMaleOlder from './showings/standing-side-leg-lift/male-older.json';
 import standingSideLegLiftMaleOlderStill from './pictures/standing-side-leg-lift/male-older.webp';
+import stepDownFemale from './showings/step-down/female.json';
+import stepDownFemaleStill from './pictures/step-down/female.webp';
+import stepDownMale from './showings/step-down/male.json';
+import stepDownMaleStill from './pictures/step-down/male.webp';
+import stepDownFemaleOlder from './showings/step-down/female-older.json';
+import stepDownFemaleOlderStill from './pictures/step-down/female-older.webp';
+import stepDownMaleOlder from './showings/step-down/male-older.json';
+import stepDownMaleOlderStill from './pictures/step-down/male-older.webp';
 import straightLegRaiseFemale from './showings/straight-leg-raise/female.json';
 import straightLegRaiseFemaleStill from './pictures/straight-leg-raise/female.webp';
 import straightLegRaiseMale from './showings/straight-leg-raise/male.json';
@@ -229,6 +253,14 @@ import walkingFemaleOlder from './showings/walking/female-older.json';
 import walkingFemaleOlderStill from './pictures/walking/female-older.webp';
 import walkingMaleOlder from './showings/walking/male-older.json';
 import walkingMaleOlderStill from './pictures/walking/male-older.webp';
+import wallSitFemale from './showings/wall-sit/female.json';
+import wallSitFemaleStill from './pictures/wall-sit/female.webp';
+import wallSitMale from './showings/wall-sit/male.json';
+import wallSitMaleStill from './pictures/wall-sit/male.webp';
+import wallSitFemaleOlder from './showings/wall-sit/female-older.json';
+import wallSitFemaleOlderStill from './pictures/wall-sit/female-older.webp';
+import wallSitMaleOlder from './showings/wall-sit/male-older.json';
+import wallSitMaleOlderStill from './pictures/wall-sit/male-older.webp';
 import weightShiftFemale from './showings/weight-shift/female.json';
 import weightShiftFemaleStill from './pictures/weight-shift/female.webp';
 import weightShiftMale from './showings/weight-shift/male.json';
@@ -305,6 +337,12 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'female-older': { moving: heelSlideFemaleOlder, still: heelSlideFemaleOlderStill },
     'male-older': { moving: heelSlideMaleOlder, still: heelSlideMaleOlderStill },
   },
+  'helped-knee-bend': {
+    'female': { moving: helpedKneeBendFemale, still: helpedKneeBendFemaleStill },
+    'male': { moving: helpedKneeBendMale, still: helpedKneeBendMaleStill },
+    'female-older': { moving: helpedKneeBendFemaleOlder, still: helpedKneeBendFemaleOlderStill },
+    'male-older': { moving: helpedKneeBendMaleOlder, still: helpedKneeBendMaleOlderStill },
+  },
   'low-step-up': {
     'female': { moving: lowStepUpFemale, still: lowStepUpFemaleStill },
     'male': { moving: lowStepUpMale, still: lowStepUpMaleStill },
@@ -359,6 +397,12 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'female-older': { moving: sideLegLiftFemaleOlder, still: sideLegLiftFemaleOlderStill },
     'male-older': { moving: sideLegLiftMaleOlder, still: sideLegLiftMaleOlderStill },
   },
+  'single-leg-sit-to-stand': {
+    'female': { moving: singleLegSitToStandFemale, still: singleLegSitToStandFemaleStill },
+    'male': { moving: singleLegSitToStandMale, still: singleLegSitToStandMaleStill },
+    'female-older': { moving: singleLegSitToStandFemaleOlder, still: singleLegSitToStandFemaleOlderStill },
+    'male-older': { moving: singleLegSitToStandMaleOlder, still: singleLegSitToStandMaleOlderStill },
+  },
   'sit-to-stand': {
     'female': { moving: sitToStandFemale, still: sitToStandFemaleStill },
     'male': { moving: sitToStandMale, still: sitToStandMaleStill },
@@ -395,6 +439,12 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'female-older': { moving: standingSideLegLiftFemaleOlder, still: standingSideLegLiftFemaleOlderStill },
     'male-older': { moving: standingSideLegLiftMaleOlder, still: standingSideLegLiftMaleOlderStill },
   },
+  'step-down': {
+    'female': { moving: stepDownFemale, still: stepDownFemaleStill },
+    'male': { moving: stepDownMale, still: stepDownMaleStill },
+    'female-older': { moving: stepDownFemaleOlder, still: stepDownFemaleOlderStill },
+    'male-older': { moving: stepDownMaleOlder, still: stepDownMaleOlderStill },
+  },
   'straight-leg-raise': {
     'female': { moving: straightLegRaiseFemale, still: straightLegRaiseFemaleStill },
     'male': { moving: straightLegRaiseMale, still: straightLegRaiseMaleStill },
@@ -406,6 +456,12 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'male': { moving: walkingMale, still: walkingMaleStill },
     'female-older': { moving: walkingFemaleOlder, still: walkingFemaleOlderStill },
     'male-older': { moving: walkingMaleOlder, still: walkingMaleOlderStill },
+  },
+  'wall-sit': {
+    'female': { moving: wallSitFemale, still: wallSitFemaleStill },
+    'male': { moving: wallSitMale, still: wallSitMaleStill },
+    'female-older': { moving: wallSitFemaleOlder, still: wallSitFemaleOlderStill },
+    'male-older': { moving: wallSitMaleOlder, still: wallSitMaleOlderStill },
   },
   'weight-shift': {
     'female': { moving: weightShiftFemale, still: weightShiftFemaleStill },

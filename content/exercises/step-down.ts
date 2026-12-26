@@ -1,0 +1,62 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const STEP_DOWN: Exercise = {
+  id: 'step-down',
+  version: 1,
+  name: { en: 'Step-down, heel tap to the side' },
+  otherNames: [{ en: 'Lateral step-down' }, { en: 'Heel tap' }, { en: 'Heel dip' }],
+  description: { en: 'A person holding a rail stands on a low step on one leg, bends that knee to lower the other heel beside the step until it taps the floor, then straightens up again.' },
+  steps: [
+    { en: 'Stand beside a firm step about 8 cm high, lower than an ordinary stair, and hold a fixed rail or a kitchen counter. Put one whole foot on the step and stand up on it, the other foot in the air beside it.' },
+    { en: 'Slowly bend the knee of the leg on the step, and lower the other heel towards the floor.' },
+    { en: 'Keep that knee pointing the same way as its toes, and your hips level.' },
+    { en: 'Tap the floor lightly with the heel. Keep your weight on the step.' },
+    { en: 'Straighten the knee to come up, not pushing off from the floor. To finish, put the other foot down flat first, still holding on.' },
+  ],
+  kind: 'strength',
+  collections: ['gym', 'physio'],
+  muscles: {
+    primary: ['rectus-femoris', 'vastus-lateralis', 'vastus-medialis', 'gluteus-medius'],
+    secondary: ['gluteus-maximus'],
+    tertiary: ['hamstrings-lateral', 'hamstrings-medial', 'soleus'],
+  },
+  equipment: ['step'],
+  position: 'standing',
+  dose: 'reps',
+  precautions: ['balance', 'knee-load', 'hip-load'],
+  how: {
+    start: { en: 'Standing sideways on one low step that cannot slide, 7.5 to 12.5 cm high, the working foot whole on it, the other in the air beside it, one hand on a fixed rail or a kitchen counter. The knee is straight but not locked.' },
+    movement: { en: 'The hips go back a little, the trunk leans forward about 25 degrees with a straight back, and the working knee bends to about 50 degrees, slowly, until the other heel touches the floor lightly beside the step. The same leg straightens again. The hips stay level.' },
+    ranges: {
+      'knee.flex': [0, 60],
+      'hip.flex': [0, 65],
+      'hip.abduct': [-10, 10],
+      'ankle.flex': [0, 20],
+    },
+    tempo: { en: 'About three seconds down and two up.' },
+    breathing: { en: 'Breathe normally throughout. Never hold the breath.' },
+    mistakes: [{ en: 'Letting the hip drop on the side that goes down.' }, { en: 'Letting the knee fall inward.' }, { en: 'Putting weight on the heel that taps.' }, { en: 'Locking the knee at the top.' }],
+    avoid: [
+      { en: 'Doing it with nothing fixed to hold, or on a step that can move.' },
+      { en: 'Starting on an ordinary stair (15 cm or more).' },
+      { en: 'Starting before low step-ups are easy.' },
+      { en: 'Starting it after a knee replacement before the surgeon or physiotherapist says so.' },
+      { en: 'Going on when it hurts.' },
+      { en: 'Doing it with a knee that gives way, or after a recent fall.' },
+      { en: 'Doing it when dizzy.' },
+    ],
+  },
+  sources: [
+    from('umassStepDown', 'The sideways form: a step of 7.5 to 12.5 cm, only the heel touching the floor, the knee not locked, not pushing off, breathing normally, and stopping at any pain.'),
+    from('columbia', 'What to hold when unsteady (a rail, a counter or a wall), the light touch of the heel, the knee in line with the middle toe, and 8 to 12 times.'),
+    from('kingsKneecap', 'The hips level, the knee above the ankle and not going in towards the other, lowering slowly, and 8 to 12 times, three times a day. It steps down forward.'),
+    from('kingsAdvanced', 'The rail, going down only as far as is comfortable, and that it belongs to the last exercises after a knee replacement. It steps down forward.'),
+    from('royalWolverhampton', 'Bending the knee to 30 degrees, facing down the step, from four to five weeks after a knee replacement.'),
+    from('chinkulprasert', 'That stepping down forward puts more stress under the kneecap than stepping up, forward or sideways, in healthy adults. It did not measure stepping down sideways.'),
+    from('kings', 'That it comes late, in the third stage for a worn knee.'),
+    ours('Choosing sideways over forward; always holding on; the angles; the tempo; step-ups first; stepping off with the other foot; who should not do it.'),
+  ],
+  checked: null,
+  movement: 'step-down',
+};

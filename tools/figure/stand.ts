@@ -41,7 +41,7 @@ export function stoodAt(timeline: Timeline, supports: Supports, seconds: number)
   const now = valuesAt(timeline, seconds);
   const foot = (side: Side): Stood['feet'][Side] => {
     const value = (of: (foot: Foot) => number): number => now((key) => of(standOf(key)[side]));
-    const [high, far] = [supports.step?.top(0, supports.step.ahead ?? 0) ?? 0, supports.step?.ahead ?? 0];
+    const [high, far] = [supports.step?.top(-OUT, supports.step.ahead ?? 0) ?? 0, supports.step?.ahead ?? 0];
     return {
       at: [
         value(({ out = OUT }) => out) * outward(side),

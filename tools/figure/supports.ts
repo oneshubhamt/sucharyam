@@ -30,8 +30,10 @@ export const over = (points: readonly Vec[]): Surface => (x, z) => {
 
 export interface Support {
   readonly top: Surface;
-  /** Of a wall in front of the person, which has no top to rest on: how far forward it is (z). */
+  /** Of a wall, which has no top to rest on: how far forward it is (z). */
   readonly wall?: number;
+  /** That wall is behind the person. */
+  readonly behind?: true;
   /** Where each hand goes, on something made to be held. */
   readonly handAt?: (side: Side) => Vec;
   /** Of what is stood on: how far ahead of the place on the floor a foot stands on it. */
@@ -44,7 +46,7 @@ export interface Support {
   readonly round?: true;
 }
 /** How far the nearest of these points is from what holds them; less than nothing inside it. */
-export const gapFrom = ({ top, wall }: Support, points: readonly Vec[]): number => (wall === undefined ? clearance(points, top) : Math.min(...points.map(([, , z]) => wall - z)));
+export const gapFrom = ({ top, wall, behind }: Support, points: readonly Vec[]): number => (wall === undefined ? clearance(points, top) : Math.min(...points.map(([, , z]) => (behind === true ? z - wall : wall - z))));
 export type Supports = Readonly<Partial<Record<SupportId, Support>>>;
 
 export function supportOf(supports: Supports, id: SupportId): Support {

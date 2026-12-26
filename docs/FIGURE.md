@@ -50,6 +50,7 @@ A wrong exercise can hurt someone. In this order:
 | D | Both hands are seen, or it is clear where the hidden one is. Seen from behind, hands on a counter point outward, or the forearms hide them |
 | D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders. When only the arms lift (the push-up in a chair), the hands are beside the thighs on low arm rests, and the elbows straighten as the seat comes free |
 | D | **A hand on a rail goes with the body:** it slides along, a little ahead, and never ends behind the back |
+| D | Arms held out in front stay at chest height as the trunk leans, or a hand seems to push on the knee |
 | D | A hand on one's own belly or chest lies on it, goes with the breath, and its elbow rests low beside the body |
 
 ### Feet and shoes
@@ -120,6 +121,9 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| **The picture did the harder form than the words** (26 Dec; the critic with a physiotherapist's eye): standing up on one leg with the arms held out, while the steps said to push on the arm rests | It was drawn from the source's hardest form | People copy the picture: it shows the form to start with, hands and all | eyes |
+| One leg that read as two (26 Dec; a fresh judge): the lifted foot hidden behind the standing one, or seeming to stand on the step's edge | It was lifted 4 cm, right beside the other | A foot in the air is well clear, ahead or to the side, and is seen against the floor | eyes |
+| Two legs that push each other read as "swing both feet" (26 Dec; a fresh judge) | Seen from half in front, where the bend and the push both hide | One leg helping another is seen from the side, with the arrow at the one that pushes and the glow only at the one that works | eyes |
 | **A push-up in a chair that was half a standing up** (26 Dec; the critic with a physiotherapist's eye): the hips 15 cm up and forward over the feet | The arm rests were as high as for standing up, so the arms had no room to straighten and the legs did the work | Low arm rests, hands beside the thighs, a lift of a few centimetres straight up | `balanceFaults`, eyes |
 | **An exercise that could not be recognized** (26 Dec; a fresh judge): the buttock squeeze read as "lie flat" or "press your hand down" | The arm lay over the only muscle that works, and nothing moves | What works is in the open: the hands lie on the body, and two arrows press inwards | eyes |
 | A leg back that read as a step back, the toes on the floor (26 Dec; a fresh judge) | Only the hip went back; the foot pointed down | A foot that lifts clears the floor whole, toes too | eyes |

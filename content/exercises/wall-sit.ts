@@ -1,0 +1,60 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const WALL_SIT: Exercise = {
+  id: 'wall-sit',
+  version: 1,
+  name: { en: 'Wall sit, partial' },
+  otherNames: [{ en: 'Wall squat' }, { en: 'Wall slide' }],
+  description: { en: 'A person with their back against a wall slides down until both knees are bent halfway to a right angle, stays there, then slides back up.' },
+  steps: [
+    { en: 'Stand with your back and bottom against a wall, on a floor that is not slippery, no socks, a chair within reach. Put your feet flat, hip-width apart, about 30 cm out from the wall.' },
+    { en: 'Slide slowly down a little, as far as is comfortable: about 6 cm. Never bend your knees more than halfway to a right angle.' },
+    { en: 'Keep your knees pointing the same way as your toes.' },
+    { en: 'Hold for 5, breathing normally.' },
+    { en: 'Push through your feet and slide back up. Stand still a moment before you walk away.' },
+  ],
+  kind: 'strength',
+  collections: ['gym', 'physio'],
+  muscles: {
+    primary: ['rectus-femoris', 'vastus-lateralis', 'vastus-medialis'],
+    secondary: ['gluteus-maximus'],
+    tertiary: ['hamstrings-lateral', 'hamstrings-medial'],
+  },
+  equipment: [],
+  position: 'standing',
+  dose: 'reps',
+  precautions: ['balance', 'knee-load', 'breath-holding'],
+  how: {
+    start: { en: 'Standing with the upper back and the buttocks against a wall, feet flat, hip-width apart, the heels about 30 cm out, shoes or bare feet on a floor that is not slippery, a chair within reach.' },
+    movement: { en: 'The back slides down the wall about 6 cm, until the knees are bent about 45 degrees, or less where that is comfortable, the shins nearly upright. It stays there, then the thighs and buttocks push the body back up.' },
+    ranges: {
+      'knee.flex': [0, 50],
+      'hip.flex': [10, 50],
+      'ankle.flex': [-22, 10],
+    },
+    tempo: { en: 'About three seconds down, held five, two to three up.' },
+    breathing: { en: 'Breathe normally throughout. Never hold the breath.' },
+    mistakes: [{ en: 'Going deep: it is not a chair without a seat.' }, { en: 'Letting the knees fall inward.' }, { en: 'Knees in front of the toes, from feet too near the wall.' }, { en: 'Letting the back come off the wall.' }],
+    avoid: [
+      { en: 'Bending past 50 degrees.' },
+      { en: 'Going on when it hurts under the kneecap: bend less.' },
+      { en: 'Holding longer than 5 seconds with high blood pressure or heart trouble, unless a doctor agrees.' },
+      { en: 'Doing it in socks or on a slippery floor.' },
+      { en: 'Doing it when dizzy.' },
+    ],
+  },
+  sources: [
+    from('stGeorges', 'The back and buttocks on the wall all through, the feet out from it, sliding down as far as is comfortable, and pushing up with the buttocks.'),
+    from('oxfordKneecap', 'The feet about 30 cm out. It goes on until discomfort starts and builds up to a right angle, which we do not.'),
+    from('kingsAdvanced', 'Holds of up to 5 seconds, 10 times, three times a day (after knee replacement).'),
+    from('twinCities', 'About 45 degrees of knee bend, and holds of 3 to 5 seconds (after knee replacement).'),
+    from('wallSquat', 'That the force under the kneecap is lower from 0 to 50 degrees than deeper.'),
+    from('nhsRunners', 'The feet hip-width apart, the knees behind the toes and pointing the same way, and pushing up with the thighs and the buttocks; its own set is not for a knee already injured.'),
+    from('bradford', 'That the knees do not drift inward, and stopping above the depth that hurts.'),
+    from('wallSitPressure', 'That blood pressure and pulse rise during a held wall squat, and that the pressure falls below its starting level afterwards (25 people with slightly raised blood pressure).'),
+    ours('Never going past 50 degrees, where Oxford and St George\'s let it go deeper as pain allows; the 6 cm, which is what the figure\'s 45 degrees come to; the angles of hip and ankle; the tempo; the breathing; the chair within reach; what is said of the floor and of who asks a doctor first.'),
+  ],
+  checked: null,
+  movement: 'wall-sit',
+};

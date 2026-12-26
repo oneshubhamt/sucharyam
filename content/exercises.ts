@@ -15,6 +15,7 @@ import { HEEL_ON_A_ROLL } from './exercises/heel-on-a-roll.ts';
 import { HEEL_PRESS } from './exercises/heel-press.ts';
 import { HEEL_RAISE } from './exercises/heel-raise.ts';
 import { HEEL_SLIDE } from './exercises/heel-slide.ts';
+import { HELPED_KNEE_BEND } from './exercises/helped-knee-bend.ts';
 import { LOW_STEP_UP } from './exercises/low-step-up.ts';
 import { LYING_LEG_SLIDE } from './exercises/lying-leg-slide.ts';
 import { ONE_FOOT_IN_FRONT } from './exercises/one-foot-in-front.ts';
@@ -24,14 +25,17 @@ import { SEATED_KNEE_BEND } from './exercises/seated-knee-bend.ts';
 import { SEATED_KNEE_EXTENSION } from './exercises/seated-knee-extension.ts';
 import { SHORT_ARC_QUAD } from './exercises/short-arc-quad.ts';
 import { SIDE_LEG_LIFT } from './exercises/side-leg-lift.ts';
+import { SINGLE_LEG_SIT_TO_STAND } from './exercises/single-leg-sit-to-stand.ts';
 import { SIT_TO_STAND_WITH_HANDS } from './exercises/sit-to-stand-with-hands.ts';
 import { SIT_TO_STAND } from './exercises/sit-to-stand.ts';
 import { SMALL_KNEE_BEND } from './exercises/small-knee-bend.ts';
 import { STANDING_HEEL_LIFT } from './exercises/standing-heel-lift.ts';
 import { STANDING_LEG_BACK } from './exercises/standing-leg-back.ts';
 import { STANDING_SIDE_LEG_LIFT } from './exercises/standing-side-leg-lift.ts';
+import { STEP_DOWN } from './exercises/step-down.ts';
 import { STRAIGHT_LEG_RAISE } from './exercises/straight-leg-raise.ts';
 import { WALKING } from './exercises/walking.ts';
+import { WALL_SIT } from './exercises/wall-sit.ts';
 import { WEIGHT_SHIFT } from './exercises/weight-shift.ts';
 
 export const EXERCISES: readonly (readonly Exercise[])[] = [
@@ -64,4 +68,8 @@ export const EXERCISES: readonly (readonly Exercise[])[] = [
   [STANDING_HEEL_LIFT],
   [LOW_STEP_UP],
   [DEEP_BREATHING],
+  [WALL_SIT],
+  [STEP_DOWN],
+  [HELPED_KNEE_BEND],
+  [SINGLE_LEG_SIT_TO_STAND],
 ];

@@ -84,6 +84,16 @@ describe('the check', () => {
     sees(restFaults(moved(-6), 1), /^left\.hand\.heel is .* in the wall/u);
   });
 
+  it('sees a back off the wall behind it, and in it', () => {
+    const sits = spoiled('wall-sit', {});
+    const { wall } = sits.fitted.supports;
+    assert.ok(wall?.wall !== undefined);
+    const moved = (by: number): Stage => ({ ...sits, fitted: { ...sits.fitted, supports: { ...sits.fitted.supports, wall: { ...wall, wall: (wall.wall ?? 0) + by } } } });
+    assert.deepEqual(restFaults(sits, 1), []);
+    sees(restFaults(moved(-4), 1), /^upper back is .* off the wall/u);
+    sees(restFaults(moved(6), 1), /^upper back is .* in the wall/u);
+  });
+
   it('sees arms in the bed, and in the body', () => {
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.flex': -30 } }), 1), /is in a thing/u);
     sees(buriedFaults(spoiled('heel-slide', { without: ofArms, both: { 'shoulder.abduct': -8 } }), 1), /is in the body or its clothes/u);

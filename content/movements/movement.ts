@@ -28,11 +28,11 @@ export type Furniture =
   | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side'; readonly towelUnder?: `${Side}.${'knee' | 'heel'}`; readonly clothUnder?: Side }
   /** A chair with arm rests; `raised` by a firm cushion for standing up, with a wall behind it; with its arm rests lower and `short`, their ends beside the thighs, for arms to lift the body by; or a plain one, sat on near its front `edge`, so that a leg can reach out straight; or a cloth on the floor that slides with a foot. */
   | { readonly is: 'chair'; readonly raised?: true; readonly short?: true; readonly edge?: true; readonly clothUnder?: Side }
-  /** A kitchen counter to stand at, so much further (in centimetres) `away` than usual, or with the `hands` this far out on it, in lengths of the arm; or a wall to lean on. */
+  /** A kitchen counter to stand at, so much further (in centimetres) `away` than usual, or with the `hands` this far out on it, in lengths of the arm; or a wall to lean on with the hands, or with the back when it is `behind`. */
   | { readonly is: 'counter'; readonly away?: number; readonly hands?: number }
-  | { readonly is: 'wall' }
-  /** A step so high (in centimetres) to go up on, with a fixed rail along the left side. */
-  | { readonly is: 'step'; readonly high: number }
+  | { readonly is: 'wall'; readonly behind?: true }
+  /** A step so high (in centimetres) to go up on, with a fixed rail along the left side; or `beside` the left foot, under the right one alone, with the rail along the right side. */
+  | { readonly is: 'step'; readonly high: number; readonly beside?: true }
   /** Paving that goes back underfoot, for walking on the spot. */
   | { readonly is: 'path' };
 
@@ -97,10 +97,14 @@ export type Contact =
   | { readonly do: 'stay'; readonly by: Patch }
   /** The whole body goes with its feet, or with one `of` them, which stay where they stood in the first key pose. */
   | { readonly do: 'feet'; readonly of?: Side }
+  /** The whole body comes forward or back until these parts touch the wall behind it; it goes before the feet are planted. */
+  | { readonly do: 'lean'; readonly on: 'wall'; readonly by: readonly Patch[]; readonly sink: number }
   /** The toes stay flat while the heel lifts. */
   | { readonly do: 'toes'; readonly side: Side }
   /** A foot stays flat where it stood in the first key pose: hip, knee and ankle close on to it. One that `lifts` leaves as far as the key pose's `legDown` says; one that `goes` moves over the floor with the pose, lifted a little off it where `legDown` is less than 1: `beside` the other foot, never so near that they are in one another. */
   | { readonly do: 'plant'; readonly side: Side; readonly on: SupportId; readonly lifts?: true; readonly goes?: 'along' | 'beside' }
+  /** This leg is crossed in front of the other, the back of its ankle on the other's shin, wherever that goes. */
+  | { readonly do: 'cross'; readonly side: Side }
   | Walk
   /** Both feet stand where each key pose `stands` them, and go from one place to the next; the hips are over them, as high as the knee that bears the weight needs. */
   | { readonly do: 'stand' }
@@ -116,7 +120,7 @@ export type Contact =
   /** A hand closes round a bar that something offers it: the fingers go over it this way, and the palm faces that way. */
   | { readonly do: 'hold'; readonly side: Side; readonly on: SupportId; readonly fingers: Way; readonly palm: Way; readonly swing: number };
 
-/** Where a foot is: on the floor or the step, so far (cm) out from the middle and `ahead` of where one stands on it; `up` in the air; its heel lifted by so many degrees over toes that stay. */
+/** Where a foot is: on the floor or the step, so far (cm) out from the middle and `ahead` of where one stands on it; `up` in the air; its heel lifted by so many degrees over toes that stay, or, less than 0, its toes over a heel that stays. */
 export interface Foot {
   readonly on?: 'step';
   readonly out?: number;

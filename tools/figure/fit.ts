@@ -123,7 +123,6 @@ function heelTowel(about: number, heelOf: (lain: Settled) => readonly Vec[], lai
 }
 
 const FLOOR: Support = { top: level(0) };
-const FEET_FLAT: readonly Contact[] = [{ do: 'feet' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor' }];
 
 /** Arm rests, as they hold and as they are made. */
 interface Rests {
@@ -172,7 +171,8 @@ function fitChair({ person, contacts, keys }: Fitting, { raised, short, edge, cl
   const seat = clearance(pointsOf(SIDES.filter((side) => first.pose[`${side}.knee.flex`] > 45).map((side) => `${side}.thigh.back` as const)), FLOOR.top) + 1.6;
   const knee = seated.frame.legs.left.at.knee[2];
   // To stand up, one sits near the front, and the seat is clear of the calves all the way.
-  const risen = keys.map(({ pose }) => settle({ skin, supports: { floor: FLOOR }, contacts: FEET_FLAT }, { pose, root: start, holds: holdsOf({}), anchors: seated.anchors }).frame);
+  const feet = contacts.filter((contact) => contact.do === 'feet' || contact.do === 'plant');
+  const risen = keys.map(({ pose }) => settle({ skin, supports: { floor: FLOOR }, contacts: feet }, { pose, root: start, holds: holdsOf({}), anchors: seated.anchors }).frame);
   const calves = risen.flatMap((frame) => skin.points(frame, 'left.calf', RELAXED).filter(([, y]) => y < seat + 2));
   /** Near its front edge, no more of the thighs is over the seat than lies on it, pressed flat a little. */
   const edgeAt = (): number => {
@@ -281,10 +281,44 @@ function fitWall({ person, contacts, keys }: Fitting): Fitted {
   };
 }
 
+/** A wall to slide the back down, where the back is as the movement starts. */
+function fitWallBehind({ person, contacts, keys }: Fitting): Fitted {
+  const skin = skinOf(person);
+  const { body } = person;
+  const start: Vec = [0, body.thigh + body.shank + body.ankleHeight, 0];
+  const { frame, small } = settle({ skin, supports: { floor: FLOOR }, contacts: without(contacts, 'lean', 'hand') }, { pose: firstOf(keys).pose, root: start, holds: holdsOf({}) });
+  const leaning = contacts.flatMap((contact) => (contact.do === 'lean' ? contact.by.flatMap((patch) => skin.points(frame, patch, small)) : []));
+  const face = Math.min(...leaning.map(([, , z]) => z));
+  return { supports: { floor: FLOOR, wall: { top: () => null, wall: face, behind: true } }, pieces: wall(face, 1, 2400, 500), shades: { sticks: [] }, tiled: true, start };
+}
+
 /** A step for the whole of both feet, a little ahead of the toes; and where the hand is on its rail, in reach of where one stands below. */
 const STEP = { wide: 58, room: 5, behindHeel: 5, spare: 8 } as const;
 const RAIL = { out: 30, high: 0.5, behind: 14, beyond: 26 } as const;
-function fitStep({ person: { body } }: Fitting, { high }: Extract<Furniture, { is: 'step' }>): Fitted {
+/** A step for one foot alone, the right one: how far out from the middle its edges are, and how much longer than the foot it is at each end. */
+const STEP_BESIDE = { inner: 2.5, outer: 25, room: 5 } as const;
+/** Its rail is farther out, beyond the step, and the hand on it well ahead, so that the elbow stays in front of the back. */
+const RAIL_BESIDE = { out: 36, ahead: 24 } as const;
+function fitStepBeside({ body }: Person, high: number): Fitted {
+  const [behind, before] = [-body.foot * 0.25 - STEP_BESIDE.room, body.foot * 0.75 + STEP_BESIDE.room];
+  const [x, z] = [-(STEP_BESIDE.inner + STEP_BESIDE.outer) / 2, (behind + before) / 2];
+  const [wide, deep] = [STEP_BESIDE.outer - STEP_BESIDE.inner, before - behind];
+  const railHigh = body.height * RAIL.high + high;
+  return {
+    supports: {
+      floor: FLOOR,
+      step: { top: (at) => (at > -STEP_BESIDE.inner ? null : high), ahead: 0 },
+      rail: { top: () => null, bar: { at: (side) => [outward(side) * RAIL_BESIDE.out, railHigh, RAIL_BESIDE.ahead], way: [0, 0, 1], radius: RAIL_THICK } },
+    },
+    pieces: [...step([x, behind], high, wide, deep), ...handRail(-RAIL_BESIDE.out, railHigh, behind - 6, before + RAIL.beyond)],
+    shades: { sticks: [], pad: { middle: [x, z], half: [wide / 2, deep / 2], height: 2, blur: 5 } },
+    tiled: true,
+    start: [0, body.thigh + body.shank + body.ankleHeight, 0],
+  };
+}
+function fitStep({ person }: Fitting, { high, beside }: Extract<Furniture, { is: 'step' }>): Fitted {
+  if (beside === true) return fitStepBeside(person, high);
+  const { body } = person;
   const front = body.foot * 0.75 + STEP.room;
   const ahead = front + body.foot * 0.25 + STEP.behindHeel;
   const deep = body.foot + STEP.behindHeel + STEP.spare;
@@ -295,7 +329,7 @@ function fitStep({ person: { body } }: Fitting, { high }: Extract<Furniture, { i
       step: { top: (_, z) => (z < front ? null : high), ahead },
       rail: { top: () => null, bar: { at: (side) => [outward(side) * RAIL.out, railHigh, ahead * 0.9], way: [0, 0, 1], radius: RAIL_THICK } },
     },
-    pieces: [...step(front, high, STEP.wide, deep), ...handRail(RAIL.out, railHigh, -RAIL.behind, front + deep + RAIL.beyond)],
+    pieces: [...step([0, front], high, STEP.wide, deep), ...handRail(RAIL.out, railHigh, -RAIL.behind, front + deep + RAIL.beyond)],
     shades: { sticks: [], pad: { middle: [0, front + deep / 2], half: [STEP.wide / 2, deep / 2], height: 2, blur: 5 } },
     tiled: true,
     start: [0, body.thigh + body.shank + body.ankleHeight, 0],
@@ -314,5 +348,6 @@ export function fit(furniture: Furniture, fitting: Fitting): Fitted {
   if (furniture.is === 'chair') return fitChair(fitting, furniture);
   if (furniture.is === 'counter') return fitCounter(fitting, furniture);
   if (furniture.is === 'step') return fitStep(fitting, furniture);
-  return furniture.is === 'path' ? fitPath(fitting) : fitWall(fitting);
+  if (furniture.is === 'path') return fitPath(fitting);
+  return furniture.behind === true ? fitWallBehind(fitting) : fitWall(fitting);
 }
