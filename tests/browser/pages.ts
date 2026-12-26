@@ -44,8 +44,22 @@ export async function journey(
   try {
     await work(context);
     assert.deepEqual(problems, []);
+  } catch (error) {
+    // "Timeout exceeded" says nothing of why: what the pages reported and showed is said beside it.
+    console.warn([...problems, ...(await Promise.all(context.pages().map(shown)))].join('\n'));
+    throw error;
   } finally {
     await context.close();
+  }
+}
+
+/** What a page shows, for the log of a journey that failed. */
+async function shown(page: Page): Promise<string> {
+  const soon = { timeout: 2000 };
+  try {
+    return `${page.url()} showed (${(await page.locator('html').getAttribute('style', soon)) ?? 'no style'}):\n${await page.locator('body').innerText(soon)}`;
+  } catch {
+    return `${page.url()} did not answer`;
   }
 }
 

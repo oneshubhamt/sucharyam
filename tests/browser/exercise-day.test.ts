@@ -264,7 +264,7 @@ describe('an answer', () => {
       await tap(page, '#pain-6');
       await tap(page, '#pain-3');
       await page.keyboard.press('ArrowRight');
-      assert.equal(await page.textContent('.number-line .picked'), '4');
+      assert.equal(await page.textContent('.number-line .tag'), '4');
       await passes(page, 'the pain, picked');
       await areStored(context, profile, []);
       await tap(page, '#pain-save');
