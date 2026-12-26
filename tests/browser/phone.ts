@@ -30,7 +30,7 @@ export async function firstRun(context: BrowserContext, lang: Language, options:
 }
 
 /** From the day, through the door, to a screen that the settings lead to. */
-export async function throughDoor(page: Page, to: 'setup' | 'files'): Promise<void> {
+export async function throughDoor(page: Page, to: 'setup' | 'files' | 'library'): Promise<void> {
   await page.tap('#family-door');
   await screen(page, 'family');
   await page.tap('#door-open');

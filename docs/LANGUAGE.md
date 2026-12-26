@@ -107,6 +107,8 @@ What it found that one careful writer had not: अध्ययन की तै�
 | `export.check` | ಪರಿಶೀಲನೆಯ ನಂಬರ್ | ತಾಳೆ ನೋಡುವ ನಂಬರ್ |
 | `setup.remove` | ಸಂಶೋಧನೆಯ ವಿವರಗಳನ್ನು ತೆಗೆದುಹಾಕಿ | Could it be heard as leaving the study? |
 | `export.no-key`, `reminders.google`, `reminders.line`; `copy.not-opened`, `copy.enter.line`, `start.again.line` | the first three in Kannada, the others in Hindi, as they stand | The judges chose differently |
+| `library.stretch` | स्ट्रेचिंग | खिंचाव, as in the names of the two stretches; alone, could it be heard as a strain? |
+| `library.cardio` | साँस और दिल की कसरत; ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ | Could it be heard as exercise for heart patients? |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
 ## Exercises (from package S.2c)

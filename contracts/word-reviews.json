@@ -675,6 +675,36 @@
       "text": "हफ़्ते भर के क़दम",
       "blind": "2026-12-22"
     },
+    "library.title": {
+      "en": "Exercises",
+      "text": "कसरतें",
+      "blind": "2026-12-26"
+    },
+    "library.mobility": {
+      "en": "Range of motion",
+      "text": "जोड़ों को मोड़ना और सीधा करना",
+      "blind": "2026-12-26"
+    },
+    "library.strength": {
+      "en": "Strengthening",
+      "text": "ताकत बढ़ाना",
+      "blind": "2026-12-26"
+    },
+    "library.balance": {
+      "en": "Balance",
+      "text": "संतुलन",
+      "blind": "2026-12-26"
+    },
+    "library.cardio": {
+      "en": "Aerobic exercise",
+      "text": "साँस और दिल की कसरत",
+      "blind": "2026-12-26"
+    },
+    "library.stretch": {
+      "en": "Stretching",
+      "text": "स्ट्रेचिंग",
+      "blind": "2026-12-26"
+    },
     "files.copy": {
       "en": "Saved copy",
       "text": "सेव की हुई कॉपी",
@@ -2381,6 +2411,36 @@
       "en": "Steps each week",
       "text": "ವಾರದಲ್ಲಿ ನಡೆದ ಹೆಜ್ಜೆಗಳು",
       "blind": "2026-12-22"
+    },
+    "library.title": {
+      "en": "Exercises",
+      "text": "ವ್ಯಾಯಾಮಗಳು",
+      "blind": "2026-12-26"
+    },
+    "library.mobility": {
+      "en": "Range of motion",
+      "text": "ಕೀಲು ಆಡಿಸುವುದು",
+      "blind": "2026-12-26"
+    },
+    "library.strength": {
+      "en": "Strengthening",
+      "text": "ಸ್ನಾಯುಗಳಿಗೆ ಬಲ",
+      "blind": "2026-12-26"
+    },
+    "library.balance": {
+      "en": "Balance",
+      "text": "ಸಮತೋಲನ",
+      "blind": "2026-12-26"
+    },
+    "library.cardio": {
+      "en": "Aerobic exercise",
+      "text": "ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ",
+      "blind": "2026-12-26"
+    },
+    "library.stretch": {
+      "en": "Stretching",
+      "text": "ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು",
+      "blind": "2026-12-26"
     },
     "files.copy": {
       "en": "Saved copy",

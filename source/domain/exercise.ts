@@ -14,6 +14,10 @@ export type Collection = (typeof COLLECTIONS)[number];
 export const EXERCISE_KINDS = ['strength', 'cardio', 'yoga', 'mobility', 'balance', 'stretch', 'breathing'] as const;
 export type ExerciseKind = (typeof EXERCISE_KINDS)[number];
 
+/** The five components the owner's sister named for her study (RESEARCH §2), in the order a day goes through them. */
+export const COMPONENTS = ['mobility', 'strength', 'balance', 'cardio', 'stretch'] as const satisfies readonly ExerciseKind[];
+export type Component = (typeof COMPONENTS)[number];
+
 export const POSITIONS = ['chair', 'floor', 'lying', 'standing'] as const;
 export type Position = (typeof POSITIONS)[number];
 

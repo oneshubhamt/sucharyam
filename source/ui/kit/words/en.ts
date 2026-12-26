@@ -176,6 +176,14 @@ export const en = {
   'setup.held': `A newer version of ${EDITION.name} saved this setup. Update the app to see it or change it.`,
   'log.weekly-steps': 'Steps each week',
 
+  // The library of exercises, behind the door: the owner's sister's five components (RESEARCH §2).
+  'library.title': 'Exercises',
+  'library.mobility': 'Range of motion',
+  'library.strength': 'Strengthening',
+  'library.balance': 'Balance',
+  'library.cardio': 'Aerobic exercise',
+  'library.stretch': 'Stretching',
+
   // The files that leave the phone (SECURITY §4): the study's, and for the family a saved copy and bringing one back (PLAN §14).
   'files.copy': 'Saved copy',
   'files.copy.line': 'Keep everything in a file, or bring everything back from one.',

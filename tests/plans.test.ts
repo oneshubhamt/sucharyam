@@ -5,7 +5,7 @@ import { describe, it } from 'node:test';
 import { PRODUCTION_LIMITS } from '../contracts/production-limits.ts';
 import { PLANS } from '../content/plans.ts';
 import { exerciseOf, latestPlans, planOf } from '../source/app/library.ts';
-import type { Exercise } from '../source/domain/exercise.ts';
+import { COMPONENTS, type Exercise } from '../source/domain/exercise.ts';
 import { isLibraryId } from '../source/domain/library-id.ts';
 import { occurrenceKey } from '../source/domain/occurrence.ts';
 import type { Plan, PlanItem } from '../source/domain/plan.ts';
@@ -43,7 +43,7 @@ describe('the plans', () => {
     assert.ok(plan !== undefined);
     for (const level of plan.levels) {
       const kinds = level.map(({ exercise }) => exerciseOf(exercise.id, exercise.version)?.kind);
-      assert.deepEqual(kinds.filter((kind, index) => kind !== kinds[index - 1]), ['mobility', 'strength', 'balance', 'cardio', 'stretch']);
+      assert.deepEqual(kinds.filter((kind, index) => kind !== kinds[index - 1]), [...COMPONENTS]);
     }
   });
 

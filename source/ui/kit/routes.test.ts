@@ -21,9 +21,9 @@ describe('routes', () => {
     for (const preset of Object.values(PRESETS)) assert.equal(homeOf(preset), 'today', preset.id);
   });
 
-  it('reaches settings, and Today, from every presentation', () => {
+  it('reaches settings, the library and Today, from every presentation', () => {
     for (const preset of Object.values(PRESETS)) {
-      assert.ok(reachable(preset).includes('settings'), preset.id);
+      for (const screen of ['settings', 'library', 'exercise'] as const) assert.ok(reachable(preset).includes(screen), preset.id);
       assert.ok(reachable(preset).includes('today'), preset.id);
     }
   });
@@ -52,6 +52,7 @@ describe('routes', () => {
   it("marks settings under More where the tab bar has it, and Back leads there; else home", () => {
     assert.equal(tabFor('settings', PRESETS.everything), 'more');
     assert.equal(backFromSettings(PRESETS.everything), 'more');
+    for (const screen of ['files', 'library', 'exercise'] as const) assert.equal(tabFor(screen, PRESETS.everything), 'more', screen);
     assert.equal(tabFor('settings', PRESETS.simple), null);
     assert.equal(backFromSettings(PRESETS.simple), 'today');
     assert.equal(tabFor('food', PRESETS.gym), null);

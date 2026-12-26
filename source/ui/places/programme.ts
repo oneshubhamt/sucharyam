@@ -54,6 +54,9 @@ export function unknownDay(target: HTMLElement, view: ScreenView): void {
 /** Stands above an exercise until a physiotherapist has checked it (owner, 26 Dec 2026): it is shown all the same. */
 export const uncheckedLine = ({ checked }: Exercise, { words }: ScreenView): readonly HTMLElement[] => (checked === null ? [el('p', { class: 'unchecked' }, [words['day.unchecked']])] : []);
 
+export const stepsOf = ({ words, lang }: ScreenView, { steps }: Exercise): HTMLElement =>
+  el('ol', { class: 'steps', 'aria-label': words['simple.day.how'] }, steps.map((one) => el('li', {}, [inWords(one, lang)])));
+
 /** How much is asked for, such as "10 times, 3 sets"; nothing where the presentation shows no numbers. */
 export function doseLine({ dose }: PlanItem, { dose: unit }: Exercise, { words, preset }: ScreenView): readonly HTMLElement[] {
   if (preset.numbers === 'none') return [];

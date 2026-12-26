@@ -4,6 +4,13 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The library of exercises (26 Dec 2026; the owner),** on `working`. The second step of what is left of S.2c.
+
+- *A list of all eighteen,* under the five components, reached from the settings (in SwasthOS: For the physio, Open settings, Exercises). A mark stands beside each that nobody has checked. A patient does not come upon it: it is behind the door.
+- *A page for each:* what a patient sees (the figure, the steps, the line that nobody has checked it), and below it, in English, what the owner's sister has to judge: the start, the movement, the joint ranges in her own terms, tempo, breathing, mistakes, what to avoid, muscles, precautions and sources. One button leads on to the next.
+- *Words:* six headings in each language, through the small review. The reader-back found a true fault in our Kannada for aerobic exercise (it said breathing exercises). It and three other Kannada lines were changed, and the Hindi for the same heading. Each judge caught all four planted faults given them.
+- *Found on the way:* at the largest letters on the narrowest phone, a long Kannada word in the steps ran off the side of the screen, on the patient's page as well. Put right.
+
 **One app, for the owner's sister to try (26 Dec 2026; the owner),** on `working`. The first step of what is left of S.2c.
 
 - *No copy for trying out any more.* Any exercise can be given, in SwasthOS and in Sucharyam. Above the name of one that no physiotherapist has checked stands a line that says so; it goes once `checked` is filled in. Where her words for bad pain will stand, the app says that they are not written.

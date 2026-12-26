@@ -57,9 +57,10 @@ export const settings: Screen = {
     const rows = [
       ...(hasDoor(view.preset) ? [row({ id: 'settings-setup', icon: 'simple', label: words['setup.title'], detail: view.study.setup?.code ?? words['setup.row.line'], href: view.href('setup') })] : []),
       ...(file === null ? [] : [row({ id: 'settings-files', icon: 'file', label: words[labelOf('files', view.preset)], detail: words[file === 'study' ? 'files.study.line' : 'files.copy.line'], href: view.href('files') })]),
+      row({ id: 'settings-library', icon: 'training', label: words['library.title'], href: view.href('library') }),
     ];
-    if (rows.length > 0) target.append(list(rows));
     target.append(
+      list(rows),
       choiceGroup({
         name: 'lang',
         legend: words['settings.language'],

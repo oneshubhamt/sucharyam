@@ -33,9 +33,25 @@ export function dayMarks(items: readonly Marked[], label: string, marks: MarkNam
   );
 }
 
-export interface DayRow extends Marked {
+export interface PictureRow {
   readonly id: string;
+  readonly name: string;
   readonly picture: Child;
+}
+
+/** A thing with its picture, which can be pressed; `after` stands at its end, before an arrow if it `opens`. */
+export function pictureRow({ id, name, picture }: PictureRow, onSelect: () => void, { mark, detail, after = [], opens = true }: { readonly mark?: DayMark; readonly detail?: readonly Child[]; readonly after?: readonly Child[]; readonly opens?: boolean }): HTMLLIElement {
+  return el('li', {}, [
+    button({ class: mark === undefined ? 'row' : `row ${mark}`, id }, [
+      el('span', { class: 'thumb', 'aria-hidden': 'true' }, [picture]),
+      el('span', { class: 'row-text' }, [el('span', { class: 'row-label' }, [name]), ...(detail === undefined ? [] : [el('span', { class: 'row-detail' }, detail)])]),
+      ...after,
+      ...(opens ? [icon('chevron')] : []),
+    ], onSelect),
+  ]);
+}
+
+export interface DayRow extends Marked, PictureRow {
   /** The word that says it can be changed; without one, an arrow says that it opens. */
   readonly change?: string;
   readonly onSelect: () => void;
@@ -46,14 +62,8 @@ export function dayList(rows: readonly DayRow[], marks: MarkNames): HTMLElement 
   return el(
     'ul',
     { class: 'list day-list' },
-    rows.map(({ id, name, mark, picture, change, onSelect }) =>
-      el('li', {}, [
-        button({ class: `row ${mark}`, id }, [
-          el('span', { class: 'thumb', 'aria-hidden': 'true' }, [picture]),
-          el('span', { class: 'row-text' }, [el('span', { class: 'row-label' }, [name]), el('span', { class: 'row-detail' }, [markShape(mark), marks[mark], ...(change === undefined ? [] : [el('span', { class: 'change' }, [change])])])]),
-          ...(change === undefined ? [icon('chevron')] : []),
-        ], onSelect),
-      ]),
+    rows.map(({ mark, change, onSelect, ...thing }) =>
+      pictureRow(thing, onSelect, { mark, detail: [markShape(mark), marks[mark], ...(change === undefined ? [] : [el('span', { class: 'change' }, [change])])], opens: change === undefined }),
     ),
   );
 }

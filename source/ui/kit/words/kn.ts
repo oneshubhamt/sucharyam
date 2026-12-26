@@ -167,6 +167,13 @@ export const kn: WordList = {
   'setup.held': `ಈ ವಿವರಗಳು ${EDITION.name} ಆ್ಯಪ್‌ನ ಹೊಸ ಆವೃತ್ತಿಯಲ್ಲಿ ಸೇವ್ ಆಗಿವೆ. ನೋಡಲು ಅಥವಾ ಬದಲಿಸಲು ಆ್ಯಪ್ ಅಪ್‌ಡೇಟ್ ಮಾಡಿ.`,
   'log.weekly-steps': 'ವಾರದಲ್ಲಿ ನಡೆದ ಹೆಜ್ಜೆಗಳು',
 
+  'library.title': 'ವ್ಯಾಯಾಮಗಳು',
+  'library.mobility': 'ಕೀಲು ಆಡಿಸುವುದು',
+  'library.strength': 'ಸ್ನಾಯುಗಳಿಗೆ ಬಲ',
+  'library.balance': 'ಸಮತೋಲನ',
+  'library.cardio': 'ಹೃದಯಕ್ಕೆ ವ್ಯಾಯಾಮ',
+  'library.stretch': 'ಸ್ನಾಯು ಹಿಗ್ಗಿಸುವುದು',
+
   'files.copy': 'ಸೇವ್ ಮಾಡಿದ ಕಾಪಿ',
   'files.copy.line': 'ಎಲ್ಲವನ್ನೂ ಒಂದು ಫೈಲ್‌ನಲ್ಲಿ ಇಡಿ, ಅಥವಾ ಹಿಂದಿನ ಫೈಲ್‌ನಿಂದ ವಾಪಸ್ ತನ್ನಿ.',
   'files.study': 'ಸಂಶೋಧನೆಯ ಫೈಲ್',

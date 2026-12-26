@@ -92,6 +92,18 @@ export const SCREENS: { readonly [K in ScreenId]: ScreenEntry } = {
     needs: ['records'],
     load: async () => (await import('./files.ts')).files,
   },
+  library: {
+    label: 'library.title',
+    icon: 'training',
+    needs: ['settings'],
+    load: async () => (await import('./library.ts')).library,
+  },
+  exercise: {
+    label: 'library.title',
+    icon: 'training',
+    needs: ['settings'],
+    load: async () => (await import('./exercise.ts')).exercise,
+  },
 };
 
 /** What a screen needs: its own needs, and for Today those of the sections the presentation shows. */

@@ -443,6 +443,8 @@ describe('settings', () => {
         await page.evaluate(async () => {
           await document.fonts.ready;
         });
+        // Brought to the middle, as a person would: lower down, the tab bar lies over it.
+        await page.locator('#scale-more').evaluate((button) => { button.scrollIntoView({ block: 'center' }); });
         const box = await page.locator('#scale-more').boundingBox();
         assert.ok(box !== null);
         const taps = 5;

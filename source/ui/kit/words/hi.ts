@@ -165,6 +165,13 @@ export const hi: WordList = {
   'setup.held': `यह सेटिंग ${EDITION.name} के नए वर्ज़न में सेव हुई है। इसे देखने या बदलने के लिए ऐप अपडेट करें।`,
   'log.weekly-steps': 'हफ़्ते भर के क़दम',
 
+  'library.title': 'कसरतें',
+  'library.mobility': 'जोड़ों को मोड़ना और सीधा करना',
+  'library.strength': 'ताकत बढ़ाना',
+  'library.balance': 'संतुलन',
+  'library.cardio': 'साँस और दिल की कसरत',
+  'library.stretch': 'स्ट्रेचिंग',
+
   'files.copy': 'सेव की हुई कॉपी',
   'files.copy.line': 'सब कुछ एक फ़ाइल में रखें, या पहले की फ़ाइल से वापस लाएँ।',
   'files.study': 'रिसर्च की फ़ाइल',

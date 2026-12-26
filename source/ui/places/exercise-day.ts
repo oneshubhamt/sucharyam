@@ -17,7 +17,7 @@ import { button, el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { dayName } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
-import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painNumbers, painToday, pictureOf, savePictures, stepsOf, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
 import type { ScreenView } from './screen.ts';
 
 type Step =
@@ -106,7 +106,7 @@ function exerciseStep(target: HTMLElement, view: ScreenView, now: Now, due: Due)
     heading(inWords(exercise.name, lang)),
     ...doseLine(item, exercise, view),
     movingFigure(view, exercise),
-    el('ol', { class: 'steps', 'aria-label': words['simple.day.how'] }, exercise.steps.map((one) => el('li', {}, [inWords(one, lang)]))),
+    stepsOf(view, exercise),
   );
   if (!canWrite) return;
   target.append(

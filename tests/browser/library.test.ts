@@ -1,0 +1,91 @@
+/**
+ * The library of exercises (STATUS, package S.2c), in a real browser, on the app as it ships: the owner's sister goes
+ * through every exercise, one after another, and a patient does not come upon it.
+ */
+
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import type { Page } from 'playwright';
+import { exercisesByComponent } from '../../source/app/library.ts';
+import { RULES } from '../../source/core/rules.ts';
+import { LANGUAGES } from '../../source/domain/choices.ts';
+import { wordsFor } from '../../source/ui/kit/words/words.ts';
+import { journey, makePerson, openApp, openHarness } from './pages.ts';
+import { firstRun, passes, PHONE, screen, throughDoor } from './phone.ts';
+
+const STILL = { ...PHONE, reducedMotion: 'reduce' } as const;
+const ALL = exercisesByComponent().flatMap(({ exercises }) => exercises);
+
+const titleIs = async (page: Page, title: string): Promise<void> => {
+  await page.waitForFunction((expected) => document.querySelector('main h1')?.textContent === expected, title);
+};
+
+describe('the library of exercises', () => {
+  for (const lang of LANGUAGES) {
+    it(`lists every exercise under its component, and opens one: ${lang}`, async () => {
+      await journey(async (context) => {
+        const words = wordsFor(lang);
+        const page = await firstRun(context, lang);
+        await throughDoor(page, 'library');
+        assert.deepEqual(await page.locator('main h2').allTextContents(), exercisesByComponent().map(({ component }) => words[`library.${component}`]));
+        assert.equal(await page.locator('main ul button').count(), ALL.length);
+        assert.equal(await page.locator('.unchecked-mark').count(), ALL.filter(({ checked }) => checked === null).length);
+        await passes(page, 'the library');
+
+        await page.tap(`#library-${ALL[0]?.id ?? ''}`);
+        await screen(page, 'exercise');
+        await titleIs(page, ALL[0]?.name[lang] ?? '');
+        await passes(page, 'an exercise');
+      }, STILL);
+    });
+  }
+
+  it('goes through them all, one after another, and ends at the list', async () => {
+    await journey(async (context) => {
+      const page = await firstRun(context, 'en');
+      await throughDoor(page, 'library');
+      await page.tap(`#library-${ALL[0]?.id ?? ''}`);
+      for (const [index, { name, steps, checked }] of ALL.entries()) {
+        await titleIs(page, name.en);
+        assert.equal(await page.locator('.steps li').count(), steps.length);
+        assert.equal(await page.locator('.unchecked').count(), checked === null ? 1 : 0);
+        // A tap just after one page took another's place answers nothing (`RULES.settleSeconds`).
+        await page.waitForSelector('main:not(.settling)');
+        await page.tap(index === ALL.length - 1 ? '#library-end' : '#library-next');
+      }
+      await screen(page, 'library');
+    }, STILL);
+  });
+
+  it('goes back to the list with the phone’s own back, and stays behind the door', async () => {
+    await journey(async (context) => {
+      const page = await firstRun(context, 'en');
+      await throughDoor(page, 'library');
+      await page.tap('#library-bridge');
+      await titleIs(page, 'Bridge');
+      await page.goBack();
+      await screen(page, 'library');
+      await page.goto(`${new URL(page.url()).origin}/#/today`);
+      await screen(page, 'today');
+      for (const hash of ['#/library', '#/exercise']) {
+        await page.evaluate((address) => { location.hash = address; }, hash);
+        await screen(page, 'family');
+      }
+    }, STILL);
+  });
+
+  it('stays on a small phone with the largest text', async () => {
+    await journey(async (context) => {
+      const harness = await openHarness(context);
+      await makePerson(harness, { name: 'Maa', lang: 'kn', presentation: 'simple', theme: 'dark', scale: RULES.textScaleMax });
+      await harness.close();
+      const page = await openApp(context);
+      await screen(page, 'today');
+      await throughDoor(page, 'library');
+      await passes(page, 'the library', RULES.textScaleMax);
+      await page.tap('#library-walking');
+      await screen(page, 'exercise');
+      await passes(page, 'an exercise', RULES.textScaleMax);
+    }, { ...STILL, viewport: { width: 320, height: 640 } });
+  });
+});

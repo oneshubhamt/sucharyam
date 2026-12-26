@@ -164,6 +164,7 @@ Newest last. Reversals are marked.
 | 26 Dec 2026 | **One app, and no copy for trying out** (owner): SwasthOS and Sucharyam give any exercise, with a line above one that no physiotherapist has checked, taken away as the owner's sister checks each. *Reverses* the refusal of 22 Dec (`mayBeGiven`) and the trial copy of 23 Dec. The owner asks whether all is proper before a patient has it; `npm run stage` lists what is missing (session) |
 | 26 Dec 2026 | **SwasthOS is finished first, for the owner's sister to use and correct; the gym and food wait** (owner). She is at the start of her study, and its ethics review is about three months away |
 | 26 Dec 2026 | **SwasthOS has the patients' presentation alone** (session): Gym and Everything would open empty places there. Whoever opens it chooses a language and is in |
+| 26 Dec 2026 | **What only the checking physiotherapist reads of an exercise is in English** (session, for the owner to change): the start, movement, ranges, mistakes and sources were written in English only, so their labels are too (`source/ui/kit/words/physio.ts`). Everything a patient sees stays in all three languages. |
 
 What is still open is in the [LEDGER](LEDGER.md).
 
