@@ -53,6 +53,31 @@ describe('the library of exercises', () => {
     }, STILL);
   });
 
+  it('begins to watch a picture’s size only on a frame, never while sizes are being told', async () => {
+    await journey(async (context) => {
+      // Safari's engine calls the other an error, now and then: only when a picture's data arrives at that very moment.
+      await context.addInitScript(() => {
+        const frame = window.requestAnimationFrame.bind(window);
+        let onFrame = false;
+        window.requestAnimationFrame = (callback) => frame((time) => {
+          onFrame = true;
+          callback(time);
+          onFrame = false;
+        });
+        window.ResizeObserver = class extends ResizeObserver {
+          override observe(target: Element, options?: ResizeObserverOptions): void {
+            document.documentElement.dataset[onFrame ? 'watchedOnFrame' : 'watchedTooSoon'] = 'yes';
+            super.observe(target, options);
+          }
+        };
+      });
+      const page = await firstRun(context, 'en');
+      await throughDoor(page, 'library');
+      await page.waitForFunction(() => document.documentElement.dataset['watchedOnFrame'] ?? document.documentElement.dataset['watchedTooSoon']);
+      assert.equal(await page.locator('html').getAttribute('data-watched-too-soon'), null);
+    }, STILL);
+  });
+
   it('keeps the place of the moving figure while it comes, so that nothing below it moves under a finger', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');

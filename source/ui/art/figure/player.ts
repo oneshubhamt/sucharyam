@@ -190,6 +190,21 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   }
 }
 
+/**
+ * Says when an element's size changes, and what it is to begin with, until it is closed. The watching begins on the next
+ * frame: a picture's data can arrive while sizes are being told, and to begin just then is an error in Safari's engine.
+ */
+function watchSize(target: Element, changed: () => void, closing: AbortSignal): void {
+  const measured = new ResizeObserver(changed);
+  const request = requestAnimationFrame(() => {
+    measured.observe(target);
+  });
+  closing.addEventListener('abort', () => {
+    cancelAnimationFrame(request);
+    measured.disconnect();
+  });
+}
+
 /** The same moments, drawn beforehand: one file of them side by side, each four wide to three tall. */
 function drawnStills({ exercise, person, description, mirrored = false }: FigureOptions, which: 'all' | 'main'): FigurePlayer {
   const element = el('div', { class: 'figure-stills' }, [el('p', { class: 'figure-words' }, [description])]);
@@ -221,10 +236,6 @@ export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'al
       request = 0;
       for (const { seconds, canvas } of pictures) drawMoment(canvas, made, seconds, (aspect) => near ?? wholeShot(made, home, aspect), near === null ? 'all' : 'nearer');
     };
-    // Drawn on the next frame: a size may not change while sizes are being told.
-    const measured = new ResizeObserver(() => {
-      if (request === 0) request = requestAnimationFrame(draw);
-    });
     if (options.description === '') {
       element.setAttribute('aria-hidden', 'true');
     } else {
@@ -232,10 +243,12 @@ export function figureStills(options: FigureOptions, which: 'all' | 'main' = 'al
       element.setAttribute('aria-label', options.description);
     }
     element.replaceChildren(...pictures.map(({ canvas }) => canvas));
-    measured.observe(element);
+    // Drawn on the next frame: a size may not change while sizes are being told.
+    watchSize(element, () => {
+      if (request === 0) request = requestAnimationFrame(draw);
+    }, closing.signal);
     closing.signal.addEventListener('abort', () => {
       cancelAnimationFrame(request);
-      measured.disconnect();
     });
   }, () => undefined);
   return {
@@ -350,16 +363,14 @@ function play(element: HTMLElement, made: Ready, description: string, words: Pla
     last = undefined;
     ask();
   });
-  const measured = new ResizeObserver(redraw);
   closing.addEventListener('abort', () => {
     cancelAnimationFrame(request);
     watcher.disconnect();
-    measured.disconnect();
     camera.close();
   });
   say();
   element.replaceChildren(canvas, ...(nearer === null ? [] : [nearer]), toggle);
   watcher.observe(canvas);
-  measured.observe(canvas);
+  watchSize(canvas, redraw, closing);
   ask();
 }
