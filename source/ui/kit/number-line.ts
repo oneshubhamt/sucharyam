@@ -1,6 +1,6 @@
 /**
  * A band that darkens from the first step to the last, with a mark and a number for each and words under some, as a pain
- * scale is printed: one is picked by a tap, shown large, and given only when it is saved, since on a phone the steps lie closer together than a fingertip is wide. Nothing is
+ * scale is printed: one is picked by a tap, shown large in a tag that points to it, and given only when it is saved, since on a phone the steps lie closer together than a fingertip is wide. Nothing is
  * picked beforehand and nothing is dragged, for both draw answers towards where they start. Beneath it is a set of
  * radio buttons, so the arrow keys and a screen reader work as they do for any choice.
  */
@@ -23,7 +23,7 @@ export interface NumberLineOptions {
 
 export function numberLine({ id, label, last, means, chosen, save, onSave }: NumberLineOptions): HTMLElement {
   let picked = chosen;
-  const large = el('p', { class: 'picked num', 'aria-hidden': 'true' });
+  const tag = el('div', { class: 'tag', 'aria-hidden': 'true' });
   const give = action('primary big', [save], () => {
     if (picked !== null) onSave(picked);
   }, { id: `${id}-save` });
@@ -36,11 +36,13 @@ export function numberLine({ id, label, last, means, chosen, save, onSave }: Num
     });
     return el('label', {}, [input, el('span', { class: 'num' }, [String(value)])]);
   }));
-  line.style.setProperty('--steps', String(last + 1));
+  const scale = el('div', { class: 'scale' }, [tag, line, el('div', { class: 'means', 'aria-hidden': 'true' }, means.map((word) => el('span', {}, [word])))]);
+  scale.style.setProperty('--steps', String(last + 1));
   const show = (): void => {
-    large.textContent = picked === null ? '' : String(picked);
+    tag.replaceChildren(...(picked === null ? [] : [el('span', { class: 'num' }, [String(picked)])]));
+    scale.style.setProperty('--picked', String(picked ?? 0));
     give.disabled = picked === null;
   };
   show();
-  return el('div', { class: 'number-line' }, [large, line, el('div', { class: 'means', 'aria-hidden': 'true' }, means.map((word) => el('span', {}, [word]))), give]);
+  return el('div', { class: 'number-line' }, [scale, give]);
 }

@@ -73,7 +73,7 @@ describe('design tokens', () => {
 
   it('has a value for every name the stylesheets use: a rule with an unknown one is dropped without a word', () => {
     const sheets = ['base.css', 'components.css'].map((name) => fs.readFileSync(new URL(name, import.meta.url), 'utf8')).join('\n');
-    const setByScript = ['--steps', '--second'];
+    const setByScript = ['--steps', '--second', '--picked'];
     const given = new Set([...names(tokensCss() + sheets, /(--[\w-]+)\s*:/gu), ...setByScript]);
     assert.deepEqual(names(sheets, /var\((--[\w-]+)\)/gu).filter((name) => !given.has(name)), []);
   });
