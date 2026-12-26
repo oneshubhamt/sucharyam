@@ -84,13 +84,15 @@ The owner, 24 Dec 2026: any stretch, from the start, because stretches are subtl
 1. **It starts slack,** in a pose plainly different from the stretch, with nothing blue. If the muscle is already tight in the first pose, little is left to see.
 2. **It goes in slowly** (2 seconds or more) **and is held** (4 or more). Some joint goes 10 cm or further; where the exercise has no such movement, a nearer picture shows it.
 3. **The blue is one shape** that spreads from the middle of the muscle to its ends as the pull grows. Only the muscle the stretch is for is blue, not those that merely come along.
-4. **A thin, quiet double arrow lies beside the muscle,** along its length, and grows with the pull: half as heavy as a movement's arrow. It stays through the hold and fades on the way back. It is never on top of the muscle, and is nowhere else in the app.
+4. **A quiet double arrow lies beside the muscle,** along its length, and grows with the pull. It is the arrow of every movement, twice, back to back ("One arrow", below), a third smaller and in the blue of the stretch. It stays through the hold and fades on the way back. It is never on top of the muscle, and is nowhere else in the app.
 5. **The camera shows the muscle side-on,** so that both the blue and the lengthening are seen.
 
 ### View and arrows
 
 | | |
 |---|---|
+| D | **One arrow, whatever it says** (owner, 26 Dec 2026): a slender stroke that swells into a solid head, with a thin light edge. Its shape is the same everywhere; its colour says which kind it is: green is the way to move, blue is a pull. A new sign is made from this arrow, not drawn anew (`arrows.ts`) |
+| D | **An arrow bends as the part beside it travels,** worked out from the joint's own way: a foot swings, a hip goes straight |
 | D | **The view is chosen for the joint that moves:** side-on to its bend. Then everything is looked at again, mirrored and in the dark |
 | D | Never from the feet of someone lying down, nor up between the legs |
 | D | **An arrow is at the part that leads the movement, and points where that part goes:** sitting down, at the hips, back and down, for the head comes forward |
@@ -102,6 +104,7 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| The stretch's arrow and the movement's seemed "from different universes" (26 Dec; the owner) | Each was drawn, then thinned, by itself: two weights, two heads, two kinds of line | One arrow, whatever it says | `arrows.test.ts` for its shape; eyes |
 | **Sitting down, the arrow was at the head and pointed back** (24 Dec; a critic). Someone who follows it falls back into the chair | It was drawn where there was room | The arrow is at the part that leads | eyes |
 | Hands that stood off the thigh, stiff, their ends in the air (24 Dec; the owner) | They were laid on a flat slope through the highest point of a round leg | A hand drapes | `lapFaults` |
 | Elbows as high as the shoulders when pushing up (24 Dec; two critics) | Hands too close to the hips, and too deep a lean | Hands well forward | eyes |

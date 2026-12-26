@@ -27,7 +27,7 @@ export const SEATED_HAMSTRING_STRETCH = movement({
   bears: [...bear('seat', SIDES, ['buttock']), ...bear('floor', ['left'], FLAT_FOOT), ...bear('floor', ['right'], ['heel'])],
   works: ['right'],
   view: { yaw: -86, pitch: 9 },
-  pull: { at: 'leaning', from: 'right.hip', to: 'right.knee', middle: 0.75, beside: 14 },
+  pull: { at: 'leaning', from: 'right.hip', to: 'right.knee', middle: 0.82, beside: 13 },
   arrows: [{ to: 'leaning', at: 'right.shoulder', from: [12, -12, 16], way: [0, -4, 17] }],
   stills: ['sitting tall', 'leaning'],
 });
