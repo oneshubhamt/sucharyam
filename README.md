@@ -4,29 +4,21 @@ This repository (`Health-Director` until 23 Dec 2026) began as **Health Director
 
 The repository holds two apps until package 1.8:
 
-- **the new app**, built package by package under `source/`, `content/` and `contracts/` (today: first run, the Gym, Everything and Simple presentations with their screens, settings and the study's setup, over encrypted storage, and the exercise day in Simple, with a figure that shows eighteen exercises; the Gym and Everything screens still say what they will hold);
+- **the new app**, built package by package under `source/`, `content/` and `contracts/` (what works today is in [docs/STATUS.md](docs/STATUS.md), "Now");
 - **today's gym tracker**, moved to [`legacy/`](legacy/) in package 1.1 and still working, until the new app replaces it.
 
 ## Layout
 
-```text
-./
-├── source/                  # The new app (BUILD §1): boot.ts, main.ts, root.ts, temporal-fallback.ts,
-│                            #   shell.html, domain/, core/, data/, app/, ui/, worker/
-├── content/                 # The library (foods, exercises, plans …), with sources
-├── contracts/               # Executable contracts: identities, formats, data classes, limits, budgets, dependencies
-├── build/                   # What npm run runs: toolchain, typecheck, lint, test, build, check, gallery
-├── tools/                   # Shared by the build and the tests: projects, layers, the app build, budgets
-├── tests/                   # Repository-wide tests (unit tests sit beside the code they test);
-│                            #   browser/ holds the fake browser, the journeys and the tap timing in Chromium
-├── legacy/                  # Today's gym tracker (source/, build/, tests/, index.html), until package 1.8
-├── docs/                    # The redesign documents, and today's-code pages until 1.8
-├── tsconfig.base.json       # Every strict flag, shared by the five projects
-├── tsconfig.{pure,browser,service-worker,node,browser-test}.json
-├── tsconfig.json            # The five projects as references (for editors and the linter)
-├── .oxlintrc.json           # Type-aware lint rules
-└── package.json             # Pinned toolchain; one runtime dependency, the Temporal fallback
-```
+| | |
+|---|---|
+| `source/` | The new app |
+| `content/` | The library: exercises, movements, the figure's people, plans |
+| `contracts/` | What code and tests both hold to: names, formats, limits, budgets, dependencies |
+| `build/`, `tools/`, `tests/` | What `npm run` runs, what it shares with the tests, and the tests that span the repository (the others sit beside the code they test) |
+| `legacy/` | Today's gym tracker, until package 1.8 |
+| `docs/` | The documents |
+
+What is inside each is in [BUILD §1](docs/BUILD.md).
 
 ## Toolchain
 
@@ -53,6 +45,7 @@ npm run stage       # A release for Firebase, into dist/firebase/ (needs everyth
 npm run words       # What the Hindi and Kannada lines still need (docs/LANGUAGE.md)
 npm run figure:movements  # Works out the figure's movements on each person again after content/movements/ changes ("-- bridge" for one)
 npm run figure:pictures   # Then draws the still pictures again, for phones that cannot draw the figure
+npm run sounds      # What sounds the steps still need, and which steps say nearly the same (buys nothing)
 npm run launch      # The staged app on this computer, with the hosting's headers
 npm run icons       # Draws the icon files again after source/icons/app-icon.svg changes
 npm run gallery     # The development-only kit gallery, built into .tmp/gallery/ and served locally
@@ -72,18 +65,11 @@ npm run legacy:test     # Its smoke and unit tests only
 
 ## Today's gym tracker
 
-- **Today & Weekly Plan (`#p-today`, `#p-train`):** Day-by-day workout planner by muscle group, active exercise stepper logging, repeat-last-set, quick text/voice set entry, active workout timer bar, finish summary, and an interactive front/back SVG muscle map (weekly volume and recovery views).
-- **Lifts (`#p-lifts`):** Muscle-grouped collapsible exercise cards with Weight, Volume, and Est. 1RM charts, next-session progression hints, and PR notifications.
-- **Body (`#p-body`):** Body weight, waist, chest, and arm tracking charts plus Strength Level community standards (Bench Press, Squat, Deadlift, Overhead Press, Pull-up, and Total / DOTS).
-- **More (`#p-more`):** Training insights, clickable 12-week volume heatmap, display name, theme (`auto` / `light` / `dark`), `kg` / `lb` unit toggle, plate calculator (in the log sheet), and JSON copy/restore backup.
-
-Its data stays in the browser's `localStorage` under `platelog.v1`. It is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DATA_AND_STORAGE.md](docs/DATA_AND_STORAGE.md).
+The planner, lifts, body measurements and settings the owner's friend uses, over the browser's `localStorage`. It is described in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/DATA_AND_STORAGE.md](docs/DATA_AND_STORAGE.md).
 
 ## Documentation
 
 - [Master plan](docs/MASTER_PLAN.md), with the list of every document, and [status](docs/STATUS.md)
-- [Build: code shape, rules, toolchain](docs/BUILD.md)
-- [History: how each package went](docs/HISTORY.md)
 
 ## Branches
 

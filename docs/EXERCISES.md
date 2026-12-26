@@ -1,21 +1,21 @@
 # The exercises the app comes with
 
-**217 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Thirty-three movements are built so far, none checked yet:** all of set A, and four of set C (drawn ones are in **bold** in its table; in English until their wording is settled).
+**216 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Thirty-three movements are built so far, none checked yet:** all of set A, and four of set C (drawn ones are in **bold** in its table; in English until their wording is settled).
 
 | Set | For | How many | Built |
 |---|---|---|---|
-| **A. Before knee surgery** | Her patients; some for your mother | 26 | First: steps 1 to 6 of the road |
-| **B. Gym** | You and your friend | 93 | Next, most used first: ready for step 8 |
-| **C. Physiotherapy, by body part** | Anyone; your sister's own choices first | 68 | Alongside, a body part at a time |
+| **A. Before knee surgery** | Her patients; some for your mother | 26 | Drawn, 26 Dec 2026 |
+| **B. Gym** | You and your friend | 93 | After the study's app, most used first: ready for step 8 |
+| **C. Physiotherapy, by body part** | Anyone; your sister's own choices first | 67 | Four drawn; the rest alongside, a body part at a time |
 | **D. Yoga and breathing** | Your mother, you | 22 | Alongside, the gentle ones first |
 | **E. Cardio** | Everyone | 8 | With the gym |
 
 **How they are built** (owner, 22 Dec 2026: ahead of the checks, and put right as answers come; the rules are in [EXERCISE_RULES](EXERCISE_RULES.md)):
 
-- Nothing waits for the figure's muscles: the movements are data, and play on whichever figure is ready. Drawing in quantity starts once the owner has approved the first figure and one exercise on it ([BUILD §3](BUILD.md), "One first piece").
-- In batches a session can finish, of about ten at most (owner, 26 Dec 2026). Each is drafted from named sources, checked by a second agent, played through on all four people, and looked at.
-- **Until the owner's sister has checked one, it says so.** The owner and the friend may use it in their own app, marked as not yet checked; it is never in a plan given to a patient or to the owner's mother.
-- An exercise that belongs to two sets (heel raises, cat and cow) is made once and listed once. The gym list keeps today's names, so two pairs are one movement under two names, drawn once: Glute Bridge and Bridge, Barbell Shrug and Shrug.
+- Nothing waits for the figure's muscles: the movements are data, and play on whichever figure is ready.
+- In batches a session can finish, of about ten at most (owner, 26 Dec 2026).
+- **Until the owner's sister has checked one, it says so.** Anyone's app shows it, marked so; no patient, and not the owner's mother, is given the app before she has.
+- An exercise that belongs to two sets (heel raises, cat and cow) is made once and listed once; shifting the weight, too, is the first stage of set A's balance and not listed again under C. The gym list keeps today's names, so two pairs are one movement under two names, drawn once: Glute Bridge and Bridge, Barbell Shrug and Shrug.
 
 ## A. Before knee surgery (26)
 
@@ -34,7 +34,7 @@ In the five components the owner's sister named for her study (23 Dec 2026; [RES
 
 **Before the voices are bought,** the same step is worded the same way everywhere: `npm run sounds` lists the ones that nearly are ([PLAN §10](PLAN.md), "Heard as well as read").
 
-Doses, sources and questions are in [PREHAB_DRAFT.md](PREHAB_DRAFT.md). Suggested for your mother to start: sit to stand, heel raises holding on, sitting knee straightening, and a walk.
+Doses and questions are in [PREHAB_DRAFT.md](PREHAB_DRAFT.md); how each is done, and its sources, in its entry. Suggested for your mother to start: sit to stand, heel raises holding on, sitting knee straightening, and a walk.
 
 ## B. Gym (93)
 
@@ -55,7 +55,7 @@ All 81 of today's gym tracker, under the same names, and 12 it lacked.
 | **Calves** | Standing Calf Raise; Seated Calf Raise; Donkey Calf Raise | 3 |
 | **Abs** | Plank; Crunch; Hanging Leg Raise; Cable Crunch; Russian Twist; Ab Wheel; Sit-up; Cable Woodchop | 8 |
 
-## C. Physiotherapy, by body part (68)
+## C. Physiotherapy, by body part (67)
 
 | Part | Exercises | |
 |---|---|---|
@@ -68,7 +68,7 @@ All 81 of today's gym tracker, under the same names, and 12 it lacked.
 | **Knee** | **Wall sit; Step-down; Single-leg sit to stand** (26 Dec 2026); Standing knee straightening with a band; Front-of-thigh stretch; Back-of-thigh stretch with a strap | 6 |
 | **After knee replacement** | **Sitting knee bend, helped by the other leg** (26 Dec 2026); Heel slide with a strap; Knee hang, lying face down | 3 |
 | **Ankle and foot** | Ankle with a band, four ways; Ankle circles; Single-leg heel raise; Slow heel drop on a step; Towel scrunch; Short foot; Sole-of-foot stretch | 7 |
-| **Balance and walking** | Weight shift; Heel-to-toe walk; Stepping over; Marching on the spot; Stairs with a rail; Walking with a stick or walker | 6 |
+| **Balance and walking** | Heel-to-toe walk; Stepping over; Marching on the spot; Stairs with a rail; Walking with a stick or walker | 5 |
 | **In a chair, for older people** | Seated march; Seated arm raises; Seated twist; Seated back round and arch; Seated side bend | 5 |
 
 ## D. Yoga and breathing (22)

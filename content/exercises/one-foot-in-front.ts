@@ -36,7 +36,7 @@ export const ONE_FOOT_IN_FRONT: Exercise = {
     tempo: { en: 'A small slow step forward, then a still hold.' },
     breathing: { en: 'Breathe normally throughout.' },
     mistakes: [{ en: 'Looking down at the feet.' }, { en: 'Leaning on the counter.' }],
-    avoid: [{ en: 'Letting go of the counter altogether.' }, { en: 'Closing the eyes.' }, { en: 'Doing it when dizzy.' }],
+    avoid: [{ en: 'Letting go of the counter altogether.' }, { en: 'Closing the eyes.' }, { en: 'Doing it when dizzy, or just after a new blood-pressure medicine.' }, { en: 'Doing it alone the first times.' }],
   },
   sources: drafted(24, 3, 'oxford', 'otago'),
   checked: null,

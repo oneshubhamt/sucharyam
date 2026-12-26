@@ -35,7 +35,7 @@ export const WEIGHT_SHIFT: Exercise = {
     tempo: { en: 'About two seconds across, one or two there, then to the other side.' },
     breathing: { en: 'Breathe normally throughout.' },
     mistakes: [{ en: 'Leaning the shoulders over instead of moving the hips.' }, { en: 'Moving fast.' }],
-    avoid: [{ en: 'Letting go of the counter.' }, { en: 'Doing it when dizzy.' }],
+    avoid: [{ en: 'Letting go of the counter.' }, { en: 'Doing it when dizzy, or just after a new blood-pressure medicine.' }, { en: 'Doing it alone the first times.' }],
   },
   sources: drafted(24, 3, 'southampton'),
   checked: null,

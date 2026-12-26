@@ -37,7 +37,7 @@ export const SEATED_HAMSTRING_STRETCH: Exercise = {
     tempo: { en: 'About three seconds forward, a long still hold, and three back.' },
     breathing: { en: 'Breathe slowly all through. Never hold the breath.' },
     mistakes: [{ en: 'Rounding the back.' }, { en: 'Bouncing.' }],
-    avoid: [{ en: 'Pushing on the knee.' }, { en: 'Going on when it tingles: a pull is right, tingling is not.' }],
+    avoid: [{ en: 'Pushing on the knee.' }, { en: 'Going on when it tingles: a pull is right, tingling is not.' }, { en: 'Rounding the back to reach further, above all with osteoporosis.' }],
   },
   sources: drafted(16, 6, 'wyeValley'),
   checked: null,

@@ -50,7 +50,7 @@ Type checking and linting target `source/**/*.ts` with zero runtime npm dependen
   3. Bundles `source/main.ts` with `esbuild` (`absWorkingDir: rootDir`, `bundle: true`, `platform: 'browser'`, `format: 'iife'`, `target: 'es2022'`, `charset: 'utf8'`, `legalComments: 'none'`, `minify: false`), rejects `</script`, preserves literal `KEY='platelog.v1'`, and validates syntax via `node:vm` `Script`.
   4. Injects `<style>...</style>` and `<script>...</script>` into `source/app.html` and verifies no unresolved `HD:*` markers, `<title>Health Director</title>`, `<h1>Health Director</h1>`, 1 inline `<script>`, unique static HTML IDs, all 13 required landmark IDs (`p-today`, `p-train`, `p-lifts`, `p-body`, `p-more`, `nav`, `fab`, `rest`, `veil`, `mveil`, `toast`, `wel`, `wbar`), and all 4 `data-t` nav tabs (`today`, `lifts`, `body`, `more`).
   5. Writes `index.html` by default, or checks byte-for-byte equality against existing `index.html` with `--verify` (`npm run legacy:build -- --verify`).
-- **`build/verify.mjs`:** Runs `typecheck`, `lint:types`, `build:check`, `node tests/smoke.cjs`, and `node --test tests/core.test.mjs` in sequence (`npm run legacy:verify`).
+- **`build/verify.mjs`:** Runs the type check, the typed lint, the byte check of `index.html`, `tests/smoke.cjs` and `tests/core.test.mjs` in sequence (`npm run legacy:verify`).
 
 ## Layout and views
 

@@ -4,7 +4,7 @@ Audited on paper on 23 Dec 2026; the corrections it led to are in the standing m
 
 **Rule:** the library is a source, not the authority. Where good sources disagree with it, the figure follows them, and §4 says so in the same commit.
 
-"The library" is BodyParts3D, one adult man, in two releases: **4.0**, which the figure is built from, and **3.0**, which has muscles 4.0 dropped (§3).
+"The library" is BodyParts3D, one adult man (from one reference MRI scan, refined by illustrators; it publishes no accuracy figures and covers no human variation), in two releases: **4.0**, which the figure is built from, and **3.0**, which has muscles 4.0 dropped (§3).
 
 ## 1. In short
 
@@ -16,13 +16,12 @@ Audited on paper on 23 Dec 2026; the corrections it led to are in the standing m
 
 How many muscles a body has depends on how they are split; 185 counts, for example, biceps as one and each layer of the ribs' muscles once.
 
-**Verdict:** a man standing still, seen from outside, lacks no muscle that would show, except a sliver of internal oblique at the waist. What is missing matters in three places: the **deep trunk muscles** that back and belly exercises train, the **ligaments** a physiotherapist talks about, and a few **bands that hold tendons** at wrist and ankle.
+**Verdict:** a man standing still, seen from outside, lacks no muscle that would show. What is missing matters in three places: the **deep trunk muscles** that back and belly exercises train, the **ligaments** a physiotherapist talks about, and a few **bands that hold tendons** at wrist and ankle.
 
 ## 2. What is missing, and when it matters
 
 | Missing from the figure | Where to get it | Needed for |
 |---|---|---|
-| Internal oblique | Library 3.0 | Closes the slit at the waist; side plank, twists |
 | Transversus abdominis, multifidus, quadratus lumborum, diaphragm | 3.0 (diaphragm 4.0) | Pelvic tilt, bird dog, dead bug, side plank, breathing: shown only as a see-through layer |
 | Supraspinatus, subscapularis, pectoralis minor, rhomboid minor | 4.0 | Raising the arm; rotator cuff exercises |
 | Piriformis, both gemelli | 4.0 | Bending the hip; piriformis stretch |
@@ -33,7 +32,6 @@ How many muscles a body has depends on how they are split; 185 counts, for examp
 | Knee: both cruciates, both collaterals, menisci, the kneecap's side bands | Open Knee(s), or our own (§5) | Her patients; clinical aids (phase 5) |
 | Ligaments of hip, ankle, shoulder, elbow and spine; the rims (labra) of hip and shoulder | Neither release | Clinical aids (phase 5) |
 | Bands at wrist and ankle (retinacula); sole and palm fasciae; the biceps' flat tendon at the elbow | Mostly neither | Neatness; plantar fascia for the sole stretch |
-| Nuchal ligament | Neither | Closes the slit at the nape |
 
 **In neither release, and small enough to leave:** psoas minor, articularis genus, palmaris brevis, subcostales, cremaster, the ear's muscles. Some of the muscles we do show are missing in many healthy people: palmaris longus in roughly one person in five or seven [4].
 
@@ -61,6 +59,7 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 | **Nuchal ligament** | None | A thin plate from the back of the skull to C7, ours | Closes the neck's back | A stand-in |
 | **Space inside the neck** | Empty | A plain dark core, ours; the windpipe from 4.0 | The background showed through | A stand-in |
 | **Front of the belly** | Rectus lies under its sheath | Sheath opened along the muscle | The usual way to teach it | Yes, a convention |
+| **Small repairs:** adductor magnus; lower trapezius; short head of biceps; rib cartilages 6 and 7; iliotibial tract | — | Pushed back up to 2.5 cm where sartorius crosses it; a pocket filled, 0.6 cm at most; its loose lower tip cut off, 2 cm; drawn behind rectus; edge drawn in 0.4 cm above the knee | So that nothing comes through its neighbour or leaves a slit | Yes; adductor magnus fairly |
 | **Flesh and tendon told apart** | Not told apart | Ours, from general anatomy: each muscle's lines are in the archive's `TENDONS.md` | Its pale ends are how a muscle is read | Sister to check |
 | **Head, hands, feet** | Bones and muscles | Our own, with skin | Calm to look at | Yes |
 | **Right half** | Its own shapes | The left, mirrored | Half the size | Yes |
@@ -75,7 +74,7 @@ It is the same man. Ten trunk, shoulder and hip shapes that both releases have s
 
 - **Copying a Z-Anatomy shape, or redrawing it by tracing, still falls under its terms,** credited or not; leaving the credit out breaks them. So neither is done.
 - **Anatomy itself belongs to nobody.** Where a muscle starts, ends and runs can be taken from textbooks and papers, and a shape made from that on BodyParts3D's bones is ours. Whoever makes it works from those. **Z-Anatomy may be looked at, as any atlas may, to check the finished shape** (owner, 23 Dec 2026): if ours is plainly wrong, it is put right from a book or a paper. Its points, outlines and labels go into no file, and ours is never adjusted until it matches. (This is a working rule, not a lawyer's opinion.)
-- **To be made this way:** the nuchal ligament, which closes a slit at the nape, and the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones (both done, 23 Dec 2026); later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s), whose two licence notes disagree; decided when they are built.
+- **To be made this way:** the nuchal ligament, which closes a slit at the nape, and the areas of flesh and tendon, by a rule from each muscle's own shape and stated lines for the flat ones (both done, 23 Dec 2026); later the ligaments, as plain bands between their published ends. The knee's may come this way too, instead of Open Knee(s) (owner, 22 Dec 2026: "if Open Knee serves the function"). Its third specimen, the left knee of a woman of 25, has all four ligaments, both menisci, the cartilages, and the patellar and quadriceps tendons, each a closed surface. Its model archive says CC BY 4.0, credit only; an older file on the same site says share-alike, so its authors are asked before it ships. Z-Anatomy's 2021 files hold no knee ligaments either. Decided when they are built.
 - **What stays owed:** one credit line for BodyParts3D at the foot of the app's settings (there since S.2a). No permission.
 
 ### How a shape of ours is shown to be right
@@ -113,7 +112,7 @@ The man stands, with nothing of Z-Anatomy's in him, and a fresh reviewer's point
 | Raising the arm | Large | The shoulder blade glides and turns, and muscles slide under one another |
 | The back bending, then every exercise | Largest | Each joint must hold in every combination |
 
-**All of it waits until the study's app is built** (owner, 23 Dec 2026). Recommended then (session): the first two steps, and movement not before phase 4. The clothed person shows how an exercise is done; the still anatomical figure beside it shows which muscles do the work, and serves the gym's muscle map (package 1.6).
+Recommended then (session): the first two steps, and movement not before phase 4. The clothed person shows how an exercise is done; the still anatomical figure beside it shows which muscles do the work, and serves the gym's muscle map (package 1.6).
 
 If he is to move, in this order:
 

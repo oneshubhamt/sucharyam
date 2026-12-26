@@ -292,6 +292,8 @@ describe('when something goes wrong', () => {
       await harness.evaluate(async (id) => window.harness.raiseLayout(id), profile);
       await again;
       await page.waitForSelector('[data-notice="notice.read-only"]');
+      // The page says what start-up found just after it has drawn.
+      await page.waitForFunction(() => document.documentElement.dataset['start'] !== undefined);
       assert.equal((await rootOf(page)).start, 'ready');
     });
   });

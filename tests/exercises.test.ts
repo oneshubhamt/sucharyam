@@ -107,10 +107,17 @@ function bentOn(from: Turn, to: Turn): number {
   const turn = compose(back(from), to);
   return degrees(Math.atan2(turn[2][1], turn[1][1]));
 }
-/** The angles of one moment that ranges are stated for: the trunk's, and one leg's. */
+/** The angles of one moment that ranges are stated for: the trunk's, one elbow's, and one leg's. */
 function anglesOf(frame: Frame, side: 'left' | 'right'): readonly (readonly [string, number])[] {
   const { pelvis, chest, head } = frame.trunk.turn;
-  return [['spine.flex', bentOn(pelvis, chest)], ['neck.flex', bentOn(chest, head)], ...Object.entries(legAngles(frame, side))];
+  const { upperArm, forearm } = frame.arms[side].turn;
+  return [
+    ['pelvis.tilt', degrees(Math.atan2(pelvis[2][1], pelvis[1][1]))],
+    ['spine.flex', bentOn(pelvis, chest)],
+    ['neck.flex', bentOn(chest, head)],
+    ['elbow.flex', degrees(Math.acos(Math.max(-1, Math.min(1, compose(back(upperArm), forearm)[1][1]))))],
+    ...Object.entries(legAngles(frame, side)),
+  ];
 }
 
 for (const exercise of EVERY) {

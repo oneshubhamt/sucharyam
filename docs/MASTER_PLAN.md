@@ -41,25 +41,10 @@ It is built in phases. [STATUS.md](STATUS.md) says where the building stands, an
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof, back to the gym tracker it began as; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, under the owner's sister's five components, for her to correct |
-| [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app (Care and the patient's programme), its ethics and its open questions |
+| [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app, its ethics, and what is asked of her |
 | [figure-trial/](figure-trial/README.md) | How the figure's bodies, clothes and glow are made, and the anatomical man; until those tools are part of the app's own |
 | [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md) | Today's gym tracker in `legacy/`, until package 1.8 retires it and them |
 
 ## In a new session
 
-1. Read [AGENTS.md](../AGENTS.md), then [STATUS.md](STATUS.md) and the [LEDGER](LEDGER.md), then the documents your package names.
-2. The reference repositories are for learning only ([REFERENCES.md](REFERENCES.md) records what was read and taken). Clone them read-only, outside this project, if a package needs them:
-   ```bash
-   GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/oneshubhamt/Practice-Director
-   ```
-   ```bash
-   GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/oneshubhamt/study-director
-   ```
-   ```bash
-   GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 https://github.com/oneshubhamt/calendar
-   ```
-   Ayana (`oneshubhamt/my-ayana`, branch `funny-shannon-2`) is private and needs the owner's access.
-
-## History of this file
-
-Until 7 Dec 2026 this file held the whole plan; phase 0 split it into the documents above. Earlier versions are in git: commits `2dbc9d2`, `d4d1d70`, `1e15ebe` and `14ef0a4`.
+[AGENTS.md](../AGENTS.md) says how a session works, and what to read for the work at hand.

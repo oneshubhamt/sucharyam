@@ -39,18 +39,19 @@ Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). **Decided:*
 
 | Readable | What it gives away |
 |---|---|
-| random ids, format numbers, and codes in place of the kind, the day and the occurrence (the first 12 bytes of an HMAC with a key of the person's own) | how many entries there are, and which share a kind or a day; never which day. **Which kind can be guessed:** a session has an occurrence and a measurement has none, and a study setup is longer than the rest. So it can be seen that a phone is a study's and how many sessions each unnamed day had, not what was answered |
+| random ids, format numbers, and codes in place of the kind, the day and the occurrence (the first 12 bytes of an HMAC with a key of the person's own) | how many entries there are, which share a kind, and which of one kind share a day; never which day. **Which kind can be guessed:** a session has an occurrence and a measurement has none, and a study setup is longer than the rest. So it can be seen that a phone is a study's and how many sessions each unnamed day had, not what was answered |
 | how long each stored content is, in steps of 256 bytes | that a long note is a long note |
 | the names of settings, and how many people use the app here | harmless |
 | when the databases were made, and how many saves there have been | that the app is used, and how much |
 | this device's id | the type of phone and browser, and when the app was first opened |
+| which people's records were set aside for others, and when | that a copy was brought back, or the app begun again |
 | `light` or `dark` in `localStorage`, if the person chose one | that choice |
 
 **The profile id is random.** It held the person's name and the moment it was made, and it is also the name of their database.
 
 **How.** AES-256-GCM and HMAC-SHA-256 through the browser's own Web Crypto; no library (`source/domain/sealed.ts`, `source/data/sealing.ts`). A new random nonce for each write. Everything stored readable beside a content is bound to it, in one fixed form, so a content cannot be moved to another entry, store or day unnoticed. An entry that is changed, moved or not encrypted is held: never shown, never written over. Putting back a whole older entry, or removing one, is **not** detected, and an entry whose code is changed counts as removed (Copy diagnostics still counts it as held): whoever could do that could read everything already.
 
-**The key.** One per person, made once, in the same transaction that creates their database, and kept in it as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written. A key that is weaker, or that could be taken out, is refused like a wrong one.
+**The key.** One per person, made once, just before their database, and stored in the transaction that creates it, as two keys the browser will use but not hand to a script: one encrypts, one makes the codes. Beside them is a proof, the person's id encrypted with that key, so that a wrong key is noticed before anything is read or written. A key that is weaker, or that could be taken out, is refused like a wrong one.
 
 - **If the database is there and its key is missing or does not work,** the app stops, changes nothing, and says so in words of its own ("The app can no longer unlock the saved data"). It never makes a new key for a database that exists. It offers, on the family's address, to bring back a saved copy, and everywhere to start again; what was there stays on the phone, untouched (S.2b). A study phone has nothing to restore, and is set up again. A key made by a newer version is not a lost one: the app then asks to be updated. This can really happen: an iPhone restored from a backup may bring the records without their key. *Not verified; tried on a real iPhone before the pilot.*
 
@@ -99,7 +100,7 @@ If the check fails, or a read finds that something moved, it starts again once, 
 ## 5. The app itself
 
 - Everything is served from its own address over HTTPS, with a policy that lets it load nothing else ([BUILD §2](BUILD.md)). A test fails if that is loosened. A policy does not stop a link: **a calendar reminder on Android passes its text to Google** ([PLAN §11](PLAN.md)), so a reminder names the app and nothing about health, exercise or the study. **What it does give away:** that this account uses SwasthOS, at what time, and the day the reminders end, which is the day before the operation. Whether that is acceptable is asked in the [LEDGER](LEDGER.md), item 39.
-- No analytics, no error reports sent out, no accounts. The diagnostics page shows counts and formats, never content.
+- No analytics, no error reports sent out, no accounts. Copy diagnostics (its button comes with package 1.6) gives counts and formats, never content.
 - One dependency (Temporal's fallback), pinned.
 - A lost code or key is never answered with a back door.
 
@@ -115,7 +116,7 @@ The exercise library, figures, recordings, words, fonts and food tables are the 
 - A missing key stops the app and changes nothing.
 - A command that fails part-way, two tabs, and undo behave as they do today, in Chromium and in Safari's engine.
 - Both kinds of file are opened by a second program (Node's own cryptography), so the format is what this page says and not only what the app does.
-- A year of facts still opens quickly on a slowed phone ([BUILD §3](BUILD.md)). *Tried alone on 22 Dec 2026, outside the app:* 6,000 entries of 256 bytes decrypt in about 0.4 second in Chromium slowed six times (reading them from the database takes 0.3 second more, encrypted or not), one day's in 3 ms, and encrypting an entry takes about 0.1 ms. So the app opens on today's entries first and reads the year behind it. A real phone is still to be measured.
+- A year of facts still opens quickly on a slowed phone ([BUILD §3](BUILD.md)). *Tried alone on 22 Dec 2026, outside the app:* 6,000 entries of 256 bytes decrypt in about 0.4 second in Chromium slowed six times (reading them from the database takes 0.3 second more, encrypted or not), one day's in 3 ms, and encrypting an entry takes about 0.1 ms. So the app opens on this week's entries, and reads everything only to make a file. The budget's own test comes with package 1.5. A real phone is still to be measured.
 
 ## 8. Still to be decided
 

@@ -26,7 +26,7 @@ export const WALKING: Exercise = {
   dose: 'minutes',
   precautions: ['balance', 'knee-load', 'hip-load'],
   how: {
-    start: { en: 'Standing in good footwear on a flat, dry way, with your stick or walker if you use one.' },
+    start: { en: 'Standing in good footwear on a flat, dry way, with your stick, in the hand opposite the sorer knee, or your walker, if you use one.' },
     movement: { en: 'Each heel lands ahead of the body, the foot rolls down flat, the body passes over it, and the toes push off; the arms swing by themselves.' },
     ranges: {
       'hip.flex': [-22, 30],
@@ -36,7 +36,7 @@ export const WALKING: Exercise = {
     tempo: { en: 'An easy, even pace, about 100 steps a minute or slower.' },
     breathing: { en: 'A little faster than at rest, but you can still talk.' },
     mistakes: [{ en: 'Looking down at the feet.' }, { en: 'Steps longer than are comfortable.' }],
-    avoid: [{ en: 'Walking barefoot, or on a wet or rough way.' }, { en: 'Going on through sharp or growing pain.' }],
+    avoid: [{ en: 'Walking barefoot, or on a wet or rough way.' }, { en: 'Going on through sharp or growing pain.' }, { en: 'The hot hours, and going without water. On insulin or sugar-lowering tablets, going out with nothing sweet to hand.' }],
   },
   sources: [
     ...drafted(25, 12),

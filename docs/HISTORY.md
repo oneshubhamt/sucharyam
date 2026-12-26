@@ -4,6 +4,18 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The documents consolidated (26 Dec 2026; the owner: "consolidate and bring the docs in consonance"),** on `working`. All were read whole: the central ones by the session, the rest by four agents that had not written them, each against the code or the exercises, line by line. They sent about a hundred findings, each with its evidence; most were taken. A fifth then read the whole change for what it had lost or got wrong: seventeen points, all put right, a loosened safety line on the low step-up first among them. What it came to:
+
+- **Contradictions settled by the newest word:** a plan may hold an unchecked exercise (PLAN still said "only checked versions"); a speech service reads the steps (RESEARCH still asked who would record them); the save file, the door's name, the build order. Things told as built that are not now say so: the stiffer knee, a hold counted down on the picture, the button of Copy diagnostics, the mother's Cheer, the app noticing when a level is done.
+- **Twenty-six rows of DECISIONS had been reversed or changed without a mark,** though the page said reversals were marked. Each now says so.
+- **One home for each fact:** what a finished package brought is one line in STATUS; the reviews of words, and their counts, are in "The word reviews" below; how each of the 26 exercises is done is in the app's entries, and the prehab draft keeps the doses, the research and the questions; the gym tracker is described once. From about 85,800 words to 77,700, and what a session must read is shorter by more.
+- **Faults in the exercises, found on the way:** sit to stand's account said "a chair without arms" and two seconds up, where the figure has arm rests and takes about five, and leaned 3 degrees past its own range; no test looked at the lean of the body or at an elbow, and one does now. Cautions that only the draft had are in the entries: a physiotherapist sees the low step-up done safely before anyone does it at home, the stick goes in the hand opposite the sorer knee, something sweet is carried on insulin, and six more. The steps patients read were not touched; those that lack a danger are listed in STATUS.
+- **Weight shift left set C's list,** since set A has it: 216 exercises, not 217.
+- **A journey that asked too early** (`journeys.test.ts`, the app starting again by itself): it read what start-up had found before the page had said it, and failed once in Safari's engine on GitHub. It waits for that now.
+- **A test that failed each night in India** from midnight to four (`files.test.ts`, the reminders): it counted by the calendar's day, the app by its own, which runs until 04:00. It asks for the app's day now.
+- **The page the owner's sister answers on** had eighteen exercises, called eleven of the others "not drawn yet", and still asked for the pain wording she had given. It has all thirty-three with their pictures, says which to look at first, and asks only what is open.
+- *Turned down:* cutting the "Built" lists inside this page's old notes. It is a record, and nobody reads it through.
+
 **A rule book for exercises (26 Dec 2026; the owner),** [EXERCISE_RULES](EXERCISE_RULES.md), beside the figure's: whose word counts, the rules, the steps that come back, what physiotherapists have said, and what went wrong. Its first entries are what the two reviews of today found. It stands in layers, from first principles to what one exercise alone needs, and says when a rule may be left. **What to read for which work** is now one table in AGENTS.md (the documents had grown to 85,000 words, with nothing that said which to read), and the folders of the exercises, the movements and the figure's tools bring their rule books in by themselves. A test holds every link and every section named.
 
 **Four knee exercises of set C (26 Dec 2026; the owner),** on `working`: a partial wall sit; a step-down with the heel tapping to the side; a sitting knee bend helped by the other leg (after a knee replacement); sit to stand on one leg. In English, each marked as not checked, none in the study's plan. From now on batches are of a size a session finishes (owner).
@@ -257,7 +269,7 @@ This is close to an iPhone, not one: the owner's own try on a phone still matter
 
 *For the owner:*
 
-- **The native readers' round is under way, arranged by the owner, in both languages,** starting with the lines the reviewers could not agree on ([LANGUAGE](LANGUAGE.md), "The first full run"). Until it is done, no patient is given the app in Kannada.
+- **The native readers' round is under way, arranged by the owner, in both languages,** starting with the lines the reviewers could not agree on ([LANGUAGE](LANGUAGE.md), "For the native reader first"). Until it is done, no patient is given the app in Kannada.
 - **The Simple presentation's Hindi name stays सरल** (owner, 22 Dec), though every reviewer chose आसान.
 
 *Also:* a data test that waited a fixed 10 ms could fail on a busy computer; it now waits for turns of the event loop.
@@ -314,14 +326,7 @@ The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will 
 - **The icon,** and three new Hindi lines: नया वर्ज़न तैयार है। / अपडेट करें / अपडेट हो रहा है…, with the install description in `hi.ts`.
 **The plan for the owner's sister's study, and the order of work (16 Dec 2026), documents only,** on `working` (this entry's commit). Decided by the owner, and for her study by the owner's sister, in a session attached to the claude.ai project "SHRISTI" (project Srishti is that claude.ai project, not a repository). Each decision is in DECISIONS (16 Dec):
 
-- **Her study:** the app delivers the exercises patients do before a knee replacement (prehabilitation, the same for every patient): demonstrations, adherence at home or supervised, optional logs (weekly steps first), an export file, on patients' own phones, in English, Hindi and Kannada. Graded motor imagery is given by her offline, not in the app; allocation and outcome measures stay outside it for now. Her ethics committee is to see the app in about mid-March 2027. The requirements are in [RESEARCH.md](RESEARCH.md); the packages are S.1 to S.3 (§2).
-- **Patients and the owner's mother share one design:** a plan written for someone else, in the Simple presentation, built once in S.1 and S.2; phase 2 then adds the mother's food, plans, reminders and digits.
-- **Two ways to show a body,** chosen in settings: a simple SVG drawing and the 3D anatomy figure, from one set of exercise data (reversing 13 Dec's 3D-only figure). The study's demonstrations use the simple drawing, so 1.4b splits and **the order is 1.7, S.1, 1.4b-1 (the figure's data and the simple drawing), S.2, S.3, 1.4b-2 (the 3D anatomy figure)**, then 1.5, 1.6, 1.8 and phases 2 to 5.
-- **The figure is above all for the owner's training** (muscles worked by tier and intensity, a whole-body week); OpenSim stays; OpenCap was added and dropped the same day; motion comes from key poses and open libraries ([PLAN §10](PLAN.md)).
-- **One exercise library, many collections** (gym, physio, yoga, in any combination), each exercise with its ranges, source, check, variants and versions; plans written for someone else stay on checked versions. In their own presentation people choose freely from the whole library; patients and the owner's mother see only what was prescribed ([PLAN §10](PLAN.md), "One library").
-- **Every measurement has one shape** ([DATA §1](DATA.md)); **Care** (phase 5) feels like a separate app for clinicians and holds the workspace features ([PLAN §10](PLAN.md), "Care").
-- **The repository is private;** the personal-use data pack may live here, never bundled ([NUTRITION §2](NUTRITION.md)). **Native apps (Tauri)** only if the web falls short; **the sensing device** is on hold ([PLAN §14](PLAN.md)).
-- *Withdrawn the same day, and kept out of the documents except as notes:* an app-delivered GMI and sham, a "Care research core" (C.1 to C.4), and OpenCap.
+- The decisions, and what was withdrawn the same day, are in [DECISIONS](DECISIONS.md) under 16 Dec: her study, one design for patients and the mother, two ways to show a body, the order, the figure's purpose, one library, one shape for measurements, Care, the private repository.
 
 *For packages 1.4b-1 and 1.4b-2, from project Srishti:* the knee comes first. The knee's structures (quadriceps with vastus medialis, hamstrings, patellar and quadriceps tendons, the patella, the menisci, the cruciate and collateral ligaments) and the female Q-angle deserve the most care, and the figure must suit the study's prehabilitation exercises, which S.2 animates. Neither changes their scope.
 
@@ -533,6 +538,26 @@ The Firebase project id is `sucharyam` too (owner, 22 Dec), so the address will 
 
 Next was phase 1, starting with package 1.1.
 
+## The word reviews
+
+The procedure is in [LANGUAGE](LANGUAGE.md); what each run found, oldest first.
+
+**The first full run (22 Dec 2026):** all 114 lines in each language. 71 Hindi and 68 Kannada lines changed. The Hindi had been through a lighter review on 13 Dec (one reviewer), and lines added since had not. All four judges caught all 12 planted faults, and the last readers, reading blind, understood every line as meant.
+
+What it found that one careful writer had not: अध्ययन की तैयारी and ಅಧ್ಯಯನದ ಸಿದ್ಧತೆ ("study setup") read as preparing for an exam; ತಿಳಿ ("light") reads as "know!"; "within a year" allowed only the year ahead, though the app accepts a past date too; "hospital number" was heard as the hospital's phone number, which defeats the privacy warning; लिफ़्ट is an elevator; and marks for "still to come" sounded overdue.
+
+**A second round the same day (owner: settle the words now, and let the readers' corrections come later)** took the lines the judges had split on or a last reader had doubted, 24 Hindi and 28 Kannada, past two fresh judges a language, at high effort, with seven planted faults each, five of them subtle. Plain faults caught: 8 of 8. Subtle: 19 of 20 (one Hindi judge passed over "steps taken" in place of steps walked). It changed 4 Hindi and 8 Kannada lines, read back blind without a fault. In all, 73 Hindi and 69 Kannada lines now differ from before the first run.
+
+**The run for the day of exercises (23 Dec 2026):** 123 lines in each language, the names, descriptions and steps of eleven exercises among them. Both judges of each language caught all 12 planted faults, most of them subtle (the wrong side, direction, tense or part), and chose none. They agreed on 57 of the 97 Hindi lines that had more than one version, and on 85 of 100 in Kannada; the session settled the rest. The last readers understood every line as meant. The writers also found faults in the English: "the other knee" and "a hand's length" could be taken two ways, and both were put right there first. In Hindi सीधा पैर also means "the right leg", so the straight leg is said another way.
+
+**The run for the seven new exercises (24 Dec 2026):** 44 lines in each language: the names, descriptions and steps of seven exercises, the minutes of a walk, and two lines of the setup. The first round found serious faults in our own drafts: in Kannada "the next knee" for the front knee, "in front of the chair" for forward on it, and "take off the clothes" for taking the cloth away; in Hindi a bare "bend" that didn't say where. Thirteen English lines were unclear too and were rewritten first. All four judges caught all seven planted faults. One judge counted the Hindi descriptions wrong for being written as "doing", not "someone does"; that is the form every description in the app has, so it stays, for the native reader to say. The last Hindi reader found that the chair was to be put behind only after the hands were on the counter: the chair now comes first, in all three languages. That reader's two smaller repairs were taken as proposed and not read again by another. Left open: चिकना कपड़ा ("smooth cloth") can also mean a greasy one.
+
+**The run for files and reminders (26 Dec 2026):** 74 Hindi and 77 Kannada lines, 56 of them new; the rest name the app or were reworded. Hindi: one serious fault and nine small ones; Kannada: fourteen small ones, where one thing had two words (a copy, to bring back, to delete). Both judges of each language caught every planted fault, eight in Hindi and seven in Kannada, five of them subtle in each. The last readers found four and seven small faults, repaired as proposed. One line was written after that (`copy.unreadable`) and went through the small review with two Kannada lines repaired last; each judge caught all of the planted faults, two and three, and kept ours. That reviewer still doubts one thing: "remove the study details" does not say *from this phone*.
+
+**The run for the pain question and scale (26 Dec 2026):** three lines in each language, by the small review: two writers, a reader-back, and a judge who was also the critic. Each judge caught all three planted faults ("slight" for moderate, "more than before" for the worst, "how often" or "how long" for how much). The Hindi stayed as drafted. In Kannada our question had an ending set apart from its digit, which is a spelling fault, and our end of the scale did not say "possible"; both were replaced by a reviewer's line. If a voice ever reads the question, it must say ಸೊನ್ನೆಯಿಂದ for 0ಯಿಂದ.
+
+**The run for the last eleven exercises of set A (26 Dec 2026):** 52 lines in Hindi and 51 in Kannada. Here each reviewer took both languages, one after the other. The reader and the critic found real faults in our drafts: in Hindi "without being pulled by the railing", a heel lifted "from behind", "sit down" for "do it sitting"; in Kannada two names that read as massaging the knee and the heel by hand, and "a little tight is enough" for a firm squeeze. Six English lines were unclear and were put right. Both judges caught all seven planted faults in each language, five of them subtle. They chose the same version for 19 of 27 Hindi pairs and 18 of 21 Kannada ones; the session settled the rest. The last reader understood every line as meant and found four small faults: three repaired as proposed, the fourth is in LANGUAGE's table for the native reader.
+
 ## Before the redesign
 
 Moved here from `CHANGELOG.md` when that page was retired (24 Dec 2026). The gym tracker, Health Director, now in `legacy/`; paths are as they were then.
@@ -554,25 +579,4 @@ What came with Plate Log (1 Dec 2026):
 
 ## Settled questions
 
-The questions that waited on the owner up to 22 Dec 2026, as they stood then.
-
-| | What | Owner's answer (7 Dec) |
-|---|---|---|
-| A | NIN permission for IFCT 2017 and ICMR-NIN 2020 | **Deferred** (7 Dec); **being asked** (16 Dec): the owner sends the letter in [NUTRITION.md §6](NUTRITION.md). The personal-use data pack (§2) is the route meanwhile. |
-| B | Interim targets | **EFSA**, plus values the owner supplies as the doctor |
-| C | Move today's app into `legacy/` in package 1.1 | **Yes** |
-| D | Mother's and sister's content | Given when needed (phase 2) |
-
-| E | **Sync readiness** ([DATA §2](DATA.md), "Ready for the sync engine"): per-kind sync declarations, a per-device change counter, a version vector on every record from format 1, write-path observers, the recovery marker | **Yes: ready from day one** (built in package 1.2) |
-
-| F | **Development-only test tools** (needed by package 1.2): `fake-indexeddb` (Apache-2.0; first written here as MIT), so storage is tested in Node against an in-memory IndexedDB that follows the browser's rules; `playwright` for browser journeys. Neither ships to the browser. | **Yes** (owner, 7 Dec) |
-| G | **The name under the home-screen icon** (needed by package 1.7): one name per web address, the same for everyone | **Sucharyam** (owner, 22 Dec): both the full name and the name under the icon. It replaces SwasthOS (7 Dec). |
-| H | **The Firebase project** (needed by package 1.7): the owner creates it and shares its project id; credentials never enter the repo | **Project id `sucharyam`** (owner, 22 Dec), so the address is `sucharyam.web.app`. It replaces `swasthos` (7 Dec), where nothing was deployed. |
-
-| I | **OpenCap's hosted terms** (16 Dec) | **Not needed:** OpenCap was dropped the same day (owner) |
-
-| J | **The order of work for the study** (16 Dec) | **Settled** (owner): 1.7, S.1, 1.4b-1, S.2, S.3, 1.4b-2, then 1.5, 1.6, 1.8 and phases 2 to 5 (DECISIONS, 16 Dec) |
-
-The muscle colours and the typeface are settled (13 Dec). Now, when convenient: one question on the **Hindi words**, after their blind reviews (13 and 22 Dec; DECISIONS): does your mother say सेव for saving on her phone? If she says something else, that one word changes in twelve lines. Later, at their own phases: your mother's digits and content, and your sister's exercises (phase 2); your own slots, foods and targets, and the deeper nutrient discussion (phase 3).
-
-Package 1.4b-1 waits only for the owner's word on its look; S.2 needs the study's exercise list ([RESEARCH §4](RESEARCH.md)). The first deployment is ready for the owner to make. Package 1.4b-2 begins by asking to allow BodyParts3D's download site. Sessions need Node 26.12.1 and npm 12.2.1 (`.node-version`); where Node 22 is the default, `nvm install 26.12.1`; if `npm -v` is not 12.2.1 (GitHub's build of Node 26.12.1 brings npm 11.20.0), `npm install --global npm@12.2.1` from outside the project; then `npm ci`, and `npx playwright install --only-shell chromium` for the browser journeys.
+The questions A to J that waited on the owner up to 22 Dec 2026 (NIN, interim targets, `legacy/`, sync readiness, the test tools, the name, the Firebase project, OpenCap, the study's order) are answered in [DECISIONS](DECISIONS.md), 7 to 22 Dec. D, what the owner's mother and sister supply, was to be given when needed. If the owner's mother does not say सेव for saving, that one word changes in twelve lines ([LEDGER](LEDGER.md), item 8).

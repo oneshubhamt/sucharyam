@@ -20,19 +20,6 @@ Part of Sucharyam's plan; start at [MASTER_PLAN.md](MASTER_PLAN.md). Nothing her
 - **Its thresholds** live in `core/rules.ts`, each with its reason and source.
 - **Shown** in Everything and Care, **never in Simple.** Checks warn; they never block.
 
-### The first families
-
-| Family | Checks |
-|---|---|
-| Adequacy | Planned or recent intake below the average requirement, or below the RDA, per nutrient, over the plan's rotation or the last 7 and 28 days |
-| Upper limits | Above the tolerable upper limit (for example sodium, or vitamin A, D, iron or zinc from supplements) |
-| Energy and protein | Energy against the requirement range; protein per kg of body weight |
-| Vegetarian essentials | A regular B12 source; calcium; iron alongside vitamin C; an omega-3 source |
-| Data quality | A planned food missing values for a tracked nutrient; missing Hindi names; missing home measures |
-| Exercise safety | An exercise whose precaution tags conflict with the person's conditions; a dose out of range; progression faster than the plan's own limit |
-| Activity guidelines | Weekly moderate activity, muscle strengthening, and balance work for older adults, against the WHO 2020 guidelines |
-| Plan structure | A slot with no choices; a repeat rule that never falls in the plan's dates |
-
 **Claude's part:** every hardwired plan is reviewed against its sources before it is pushed, by an agent that did not write it, with the sources cited.
 
 
@@ -45,7 +32,7 @@ Each row is one check. Its thresholds sit in `core/rules.ts` with the source nam
 | `nutrient.below-ear` | Adequacy | Plan or recent intake, per nutrient with an EAR | Average below the EAR: intake likely inadequate | The active reference set | Caution |
 | `nutrient.below-rda` | Adequacy | Same | Average between the EAR and the RDA | The active reference set | Note |
 | `nutrient.below-ai` | Adequacy | Nutrients with only an AI | Average below the AI (adequacy cannot be judged; said so) | The active reference set | Note |
-| `nutrient.above-ul` | Upper limits | Plan or recent intake, including supplements | Average above the tolerable upper limit | The active reference set | Caution |
+| `nutrient.above-ul` | Upper limits | Plan or recent intake, including supplements | Average above the tolerable upper limit (for example sodium, or vitamin A, D, iron or zinc from supplements) | The active reference set | Caution |
 | `energy.range` | Energy and protein | Plan or recent intake | Energy well outside the requirement for the profile's weight and activity | The active reference set's method | Note |
 | `protein.per-kg` | Energy and protein | Same | Protein per kg of body weight below the reference | The active reference set | Note |
 | `veg.b12-source` | Vegetarian essentials | Plan | No regular B12 source (dairy, fortified food or supplement) in the rotation | The active reference set, for the amount | Caution |
@@ -55,8 +42,8 @@ Each row is one check. Its thresholds sit in `core/rules.ts` with the source nam
 | `data.missing-nutrient` | Data quality | Plan | A planned food lacks values for a tracked nutrient, so totals undercount | — | Note |
 | `data.missing-hindi` | Data quality | Plan for a Hindi profile | A planned food or exercise has no Hindi name | — | Caution |
 | `data.missing-measure` | Data quality | Plan | A planned food has no home measure in the amount's unit | — | Note |
-| `ex.precaution` | Exercise safety | Exercise plan, profile conditions | An exercise's precaution tags conflict with the person's conditions | The prescriber's tags | Caution |
-| `ex.dose-range` | Exercise safety | Exercise plan | A dose outside the exercise's sensible range | The library entry's range | Note |
+| `ex.precaution` | Exercise safety | Exercise plan, profile conditions | An exercise's precaution tags conflict with the person's conditions | The library entry's tags | Caution |
+| `ex.dose-range` | Exercise safety | Exercise plan | A dose outside the exercise's sensible range | A range in the library entry (no such field yet; it comes with this check) | Note |
 | `ex.progression` | Exercise safety | Exercise plan over time | Progression faster than the plan's own stated limit | The prescriber's limit | Note |
 | `act.moderate` | Activity guidelines | Recent facts | Weekly moderate-equivalent minutes below 150 | WHO 2020 guidelines on physical activity | Note |
 | `act.strength` | Activity guidelines | Recent facts | Muscle-strengthening on fewer than 2 days a week | WHO 2020 | Note |

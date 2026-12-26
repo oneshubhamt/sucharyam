@@ -40,7 +40,10 @@ export const BRIDGE: Exercise = {
     tempo: { en: 'About two seconds up, held three, two down.' },
     breathing: { en: 'Breathe out lifting. Never hold the breath.' },
     mistakes: [{ en: 'Arching the back at the top.' }, { en: 'Letting the knees fall apart or together.' }],
-    avoid: [{ en: 'A soft mattress, which makes it hard.' }],
+    avoid: [
+      { en: 'A soft mattress, which makes it hard.' },
+      { en: 'Going on with a cramp behind the thigh: bring the feet closer. If bending the knee hurts, take them a little further away.' },
+    ],
   },
   sources: drafted(12, 3, 'oxford'),
   checked: null,

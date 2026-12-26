@@ -38,7 +38,8 @@ export const LOW_STEP_UP: Exercise = {
     mistakes: [{ en: 'Pulling up on the rail.' }, { en: 'Pushing off from the foot on the floor.' }, { en: 'Letting the knee fall inward.' }, { en: 'Dropping down.' }],
     avoid: [
       { en: 'Doing it without a rail, or on a step that can move.' },
-      { en: 'Using an ordinary stair (15 cm or more) in its place, unless a physiotherapist has seen it done safely.' },
+      { en: 'Doing it before a physiotherapist has seen it done safely.' },
+      { en: 'Using an ordinary stair (about 18 cm) in its place.' },
       { en: 'Doing it when dizzy.' },
       { en: 'Doing it with a knee that gives way, or with much pain or swelling.' },
       { en: 'Taking it as the way to use the stairs at home: there the better leg goes up first and the sore leg comes down first.' },
@@ -55,7 +56,7 @@ export const LOW_STEP_UP: Exercise = {
     from('kutzner', 'That stairs, going down above all, load the knee more than anything else measured.'),
     from('macadam', 'That the buttock works, in healthy adults on a step of 15 to 20 cm.'),
     from('aaosAfterKnee', 'The better leg first going up the stairs of a home, and the sore one first coming down; and that an ordinary stair is about 18 cm.'),
-    ours('The angles and the tempo; leaving it out when the knee gives way or there is no rail; that the calf helps.'),
+    ours('The angles and the tempo; that a physiotherapist sees it first; leaving it out when the knee gives way or there is no rail; that the calf helps.'),
   ],
   checked: null,
   movement: 'low-step-up',

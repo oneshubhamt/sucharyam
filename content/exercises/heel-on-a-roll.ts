@@ -38,6 +38,7 @@ export const HEEL_ON_A_ROLL: Exercise = {
     avoid: [
       { en: 'Forcing a knee that does not straighten: as straight as it goes is enough.' },
       { en: 'Pushing on the knee with the hands, or a weight on it.' },
+      { en: 'Going on when it aches behind the knee more than a stretch does.' },
       { en: 'Doing it with a knee that bends backwards.' },
       { en: 'A sore heel, or a foot that does not feel well (diabetes): look at the skin of the heel afterwards.' },
     ],
@@ -47,7 +48,7 @@ export const HEEL_ON_A_ROLL: Exercise = {
     from('calderdale', 'The same press with the heel propped, 10 holds of 5 seconds, three times a day (after surgery); and, of a longer heel prop in a chair, that a weight is only for a physiotherapist to add.'),
     from('plymouth', 'Nothing under the knee.'),
     from('camc', 'Not holding the breath.'),
-    ours('Lying rather than sitting; the toes up; the angles; the roll under the heel rather than just above it; the cautions for a knee that bends backwards, and for a sore or numb heel.'),
+    ours('Stopping when it aches more than a stretch does. Lying rather than sitting; the toes up; the angles; the roll under the heel rather than just above it; the cautions for a knee that bends backwards, and for a sore or numb heel.'),
   ],
   checked: null,
   movement: 'heel-on-a-roll',

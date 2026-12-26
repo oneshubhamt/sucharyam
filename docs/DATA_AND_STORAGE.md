@@ -19,7 +19,7 @@ Defined in [`source/types.ts`](../legacy/source/types.ts) and initialized by `cr
 ```ts
 interface AppState {
   ex: Record<string, {
-    g: MuscleGroup | string; // Canonical MuscleGroup: 'Chest' | 'Back' | 'Trapezius' | 'Shoulders' | 'Biceps' | 'Triceps' | 'Forearms' | 'Abs' | 'Quads' | 'Hamstrings' | 'Glutes' | 'Calves'
+    g: string; // normally a MuscleGroup: 'Chest' | 'Back' | 'Trapezius' | 'Shoulders' | 'Biceps' | 'Triceps' | 'Forearms' | 'Abs' | 'Quads' | 'Hamstrings' | 'Glutes' | 'Calves'
     logs: Array<{
       d: string;    // 'YYYY-MM-DD'
       w: number;    // kilograms (kg)

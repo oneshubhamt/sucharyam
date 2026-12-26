@@ -53,7 +53,7 @@ They hold for every exercise, and nothing below may break them.
 | P | Which leg, which foot, which hand is never left open: "that foot", "the other foot" |
 | P | "Straight" can mean the way or the knee: say which |
 | P | The hold is a number to count to. Whatever strains says when to breathe |
-| P | A name says what to do. Not one that asks for a mistake ("deep breathing" for a gentle breath), nor one that means another exercise elsewhere ("knee hang") |
+| P | A name says what to do. Not one that asks for a mistake ("deep breathing" for a gentle breath), nor one that means another exercise elsewhere ("knee hang"; "squat" for a small knee bend, which here means sitting right down on the heels) |
 
 **The sources**
 
@@ -62,7 +62,7 @@ They hold for every exercise, and nothing below may break them.
 | | **Opened, not remembered.** At least two for the start and the movement; then a trial or guideline for what may harm |
 | | **Each source says only what it says.** Its position, its people (after surgery, healthy adults, a hip and not a knee), its hold and its count are checked against the page once more, by someone else |
 | | Read only in its abstract: the title says so |
-| | What none gives stands under "No source found". What one does give is never called ours. Where we depart from one, that is said beside it |
+| | What none gives stands under "No source found". What one does give is never called ours. (The first eighteen say "Drafted with the figure" instead, and most name one opened page: to be brought up to this.) Where we depart from one, that is said beside it |
 | | Facts only, in our own words; never their sentences or pictures |
 
 ### By kind
@@ -82,7 +82,7 @@ They hold for every exercise, and nothing below may break them.
 | Where, or with what | |
 |---|---|
 | **On one leg** | The leg that *stands* carries the body: its knee and hip are among the precautions, it is not locked, and the side of its hip works hard |
-| **Bending on the feet** | Under the kneecap, load grows with the bend: for a sore knee, stay under 45 to 50 degrees. Knees go the way the toes point |
+| **Bending on the feet** | Under the kneecap, load grows with the bend: in a bend done standing, for a sore knee, stay under 45 to 50 degrees; standing up and steps need more, and the entry is to say so (sit to stand does not yet). Knees go the way the toes point |
 | **Bed** | One knee bent, foot flat, where the other leg lifts straight, to spare the back |
 | **Chair** | Firm, its back against a wall; with arm rests, and raised, for whoever finds it hard. The hands reach back before sitting down |
 | **Counter, rail** | Fixed, or too heavy to move. Always held in a step exercise, never pulled on |
@@ -121,6 +121,10 @@ Use these as they stand. A better wording is changed everywhere at once.
 | End of a lift | Lower slowly. |
 | End of a squeeze | Let go completely. |
 | Cloth | Take the cloth away before you stand up. |
+| Lying down | Lie on your back, legs straight. (For a slide: Lie on your back, a smooth cloth under the heel.) |
+| Buttocks | Tighten the buttocks. |
+| Thigh squeeze | Tighten the front of the thigh and press the back of the knee down. |
+| Standing still | Stand tall and look ahead. Stay still. Keep your hands on the counter. |
 
 ## 4. What physiotherapists have said
 
@@ -157,4 +161,4 @@ Newest first. "Held by" is what would now notice; "eyes" means that only a secon
 4. **Leave it marked as not checked,** name in the ledger what a physiotherapist should look at first, and add here whatever was learned.
 5. **When a physiotherapist answers:** the steps in [BUILD §3](BUILD.md), "When an answer comes". Their words go into §4; if they hold for more than one exercise, a rule goes into §2, and every exercise it touches is put right in the same commit.
 
-What the tests hold, for every exercise: whole entries; at least one source; ranges inside the normal ones, and the figure inside both; every movement on all four people.
+What the tests hold, for every exercise: whole entries; at least one source; ranges inside the normal ones, and the figure inside both, from the neck to the ankles and at the elbows; every movement on all four people.

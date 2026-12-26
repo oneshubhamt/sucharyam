@@ -5,7 +5,7 @@ const daily = (id: string, exercise: string, sets: number, each: number): PlanIt
 const threeDays = (id: string, exercise: string, sets: number, each: number): PlanItem => ({ ...daily(id, exercise, sets, each), repeat: { weekdays: [1, 3, 5] } });
 
 /**
- * A stand-in for the study's programme, from the draft in docs/PREHAB_DRAFT.md and only with exercises already drawn. The
+ * A stand-in for the study's programme, from the draft in docs/PREHAB_DRAFT.md, with the exercises that were drawn by 24 Dec 2026. The
  * owner's sister decides the exercises, the doses, the levels and the words for bad pain (docs/LEDGER.md); until then
  * it is there for her to try and correct, and each exercise says that nobody has checked it. Every level holds her five
  * components (docs/RESEARCH.md), and a day goes through them in this order: range of motion, strengthening, balance, the

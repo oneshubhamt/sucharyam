@@ -103,7 +103,7 @@ describe('first run', () => {
         assert.ok(root.profile !== null);
         assert.deepEqual(await tabsOf(page), [], 'Simple has no tab bar');
         assert.deepEqual(await sectionsOf(page), ['day-strip', 'day-cards']);
-        assert.equal(await headingOf(page), 'आज');
+        assert.equal(await headingOf(page), hindi['simple.today']);
         assert.equal(await page.locator('#family-door').textContent(), hindi['simple.family']);
 
         const harness = await openHarness(context);
@@ -405,7 +405,7 @@ describe('settings', () => {
       await page.click('label[for="lang-hi"]');
       await page.waitForFunction((title) => document.querySelector('main h1')?.textContent === title, hindi['settings.title']);
       assert.equal((await rootOf(page)).lang, 'hi');
-      assert.equal(await page.locator('nav.tabs a').first().textContent(), 'आज', 'the tab bar speaks Hindi too');
+      assert.equal(await page.locator('nav.tabs a').first().textContent(), hindi['place.today'], 'the tab bar speaks Hindi too');
       // The change shows before it is saved; the undo line comes once it is.
       await page.waitForSelector('#undo');
       assert.equal(await page.locator('#undo').textContent(), hindi['undo.button']);

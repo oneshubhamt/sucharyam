@@ -28,19 +28,19 @@ export const SIT_TO_STAND: Exercise = {
   dose: 'reps',
   precautions: ['balance', 'knee-load'],
   how: {
-    start: { en: 'Sitting toward the front of a firm chair without arms, against a wall. Feet flat, hip-width apart, a little behind the knees.' },
+    start: { en: 'Sitting toward the front of a firm chair against a wall, its seat raised if it is low. Feet flat, hip-width apart, a little behind the knees.' },
     movement: { en: 'Lean forward from the hips until the weight is over the feet, then straighten the hips and knees together. Go down the same way.' },
     ranges: {
       'knee.flex': [0, 105],
       'hip.flex': [0, 120],
       'ankle.flex': [0, 20],
-      'pelvis.tilt': [-5, 35],
+      'pelvis.tilt': [-5, 40],
       'spine.flex': [0, 25],
     },
-    tempo: { en: 'About two seconds up and two to three down; the slower the better.' },
+    tempo: { en: 'About five seconds each way; the slower the better.' },
     breathing: { en: 'Breathe out standing up, in sitting down. Never hold the breath.' },
     mistakes: [{ en: 'Dropping onto the seat.' }, { en: 'Letting the knees fall inward.' }, { en: 'Pushing up with the hands.' }],
-    avoid: [{ en: 'A chair that can slide, or one so low that it cannot be done without a push.' }],
+    avoid: [{ en: 'A chair that can slide, or one so low that it cannot be done without a push: a cot or a low stool is much harder.' }, { en: 'Walking off at once: stand still a moment first.' }],
   },
   sources: [
     {

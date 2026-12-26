@@ -29,7 +29,7 @@ The owner's rule is the go-ahead to use separate agents for this. **Every line c
 3. **Read back blind.** One reader gets only the `bare` packet (our lines, numbered) and says in English what each plainly means, what pressing it would do, and any second reading. Every mismatch with what was meant is a fault.
 4. **Attack.** One critic gets the `full` packet and tries to prove each line wrong: meaning, bookish or stiff words, phrasing carried over from English or Hindi, grammar and spelling, an embarrassing or frightening second reading, coldness or blame, the wrong word for its place, one idea under two words. A needless change counts as a fault too.
 5. **Judge blind.** Where versions differ, two judges, one of them a different model, get them shuffled and unlabelled and choose. About one line in ten also carries a **planted fault**, made as set out below. A judge who misses more than one planted fault in five is not trusted, and another is asked.
-6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list. The owner's word settles any line: सरल, the Simple presentation's name, is the owner's choice over the reviewers' आसान, so later reviews leave it.
+6. **Decide.** The session chooses each line from the evidence. Ours stays unless another is clearly better. One idea keeps one word across the list (settled on 13 and 22 Dec 2026: सेव, जानकारी, वर्ज़न, दबाना, पहले जैसा करें, प्लान, सेटिंग). The owner's word settles any line: सरल, the Simple presentation's name, is the owner's choice over the reviewers' आसान, so later reviews leave it.
 7. **Read the result back** (step 3 again, for the changed lines, by a new reader who also reads the whole list as one voice) and repair what is found.
 8. **Look** at the changed lines on the real screens at 390 px, in Simple at its text size: nothing cut, wrapped badly or misplaced.
 9. **Record:** `npm run words -- record hi blind 2026-12-22`, and in [HISTORY](HISTORY.md) what changed and what the reviewers could not agree on. Those lines go first to the native reader.
@@ -42,7 +42,7 @@ They must be hard enough to tell a good judge from a careless one. In the first 
 
 - **At least half are subtle:** a line that is good by itself but wrong for its place or reader; a shade of meaning lost ("only the coming year" for "a year either way"); a second reading heard only when the line stands alone on a button; a faint reproach; a word that breaks the one-idea-one-word rule; one wrong case ending, nukta or joined letter.
 - **The rest are plain,** to catch a judge who is not reading.
-- Faults the reviews have really found are the best source ("The first full run", below).
+- Faults the reviews have really found are the best source (below).
 - Each is written before judging, with what is wrong with it, and is truly a fault, not a matter of taste.
 - Plain and subtle catches are counted apart, and HISTORY gives both. The one-in-five limit is on all of them together. If every judge catches every subtle one, the next review's are made harder.
 
@@ -78,25 +78,21 @@ Asked "is this fine?", a kind person says yes. So the reader is asked to:
 
 Three to five people over 60, one at a time, with the app on a phone. Point at a line: "What does this say?" Then: "You have finished the exercise. What would you press?" Never explain first. Two people stumbling on the same line is enough to change it. For patients of the study, the owner's sister settles first whether her ethics committee must approve this.
 
-## The first full run (22 Dec 2026)
+## Faults the reviews have really found
 
-All 114 lines in each language. 71 Hindi and 68 Kannada lines changed. The Hindi had been through a lighter review on 13 Dec (one reviewer), and lines added since had not. All four judges caught all 12 planted faults, and the last readers, reading blind, understood every line as meant.
+They show what to look for, and are the models for planted ones:
 
-What it found that one careful writer had not: अध्ययन की तैयारी and ಅಧ್ಯಯನದ ಸಿದ್ಧತೆ ("study setup") read as preparing for an exam; ತಿಳಿ ("light") reads as "know!"; "within a year" allowed only the year ahead, though the app accepts a past date too; "hospital number" was heard as the hospital's phone number, which defeats the privacy warning; लिफ़्ट is an elevator; and marks for "still to come" sounded overdue.
+- **A line good by itself, wrong for its reader:** अध्ययन की तैयारी and ಅಧ್ಯಯನದ ಸಿದ್ಧತೆ ("study setup") read as preparing for an exam; "hospital number" was heard as the hospital's phone number; लिफ़्ट is an elevator.
+- **A second reading:** ತಿಳಿ ("light") reads as "know!"; सीधा पैर (a straight leg) also means the right leg; a name that reads as massaging the knee by hand; चिकना कपड़ा, a smooth cloth, can be a greasy one.
+- **A wrong part or place:** "the next knee" for the front knee; "take off the clothes" for taking the cloth away; a bare "bend" that didn't say where.
+- **A shade lost:** "within a year" allowed only the year ahead; "a little tight is enough" for a firm squeeze.
+- **The English itself unclear,** nearly every time: it is put right first, in all three languages.
 
-**A second round the same day (owner: settle the words now, and let the readers' corrections come later)** took the lines the judges had split on or a last reader had doubted, 24 Hindi and 28 Kannada, past two fresh judges a language, at high effort, with seven planted faults each, five of them subtle. Plain faults caught: 8 of 8. Subtle: 19 of 20 (one Hindi judge passed over "steps taken" in place of steps walked). It changed 4 Hindi and 8 Kannada lines, read back blind without a fault. In all, 73 Hindi and 69 Kannada lines now differ from before the first run.
+How each review went, with its counts, is in [HISTORY](HISTORY.md), "The word reviews".
 
-**The run for the day of exercises (23 Dec 2026):** 123 lines in each language, the names, descriptions and steps of eleven exercises among them. Both judges of each language caught all 12 planted faults, most of them subtle (the wrong side, direction, tense or part), and chose none. They agreed on 57 of the 97 Hindi lines that had more than one version, and on 85 of 100 in Kannada; the session settled the rest. The last readers understood every line as meant. The writers also found faults in the English: "the other knee" and "a hand's length" could be taken two ways, and both were put right there first. In Hindi सीधा पैर also means "the right leg", so the straight leg is said another way.
+## For the native reader first
 
-**The run for the seven new exercises (24 Dec 2026):** 44 lines in each language: the names, descriptions and steps of seven exercises, the minutes of a walk, and two lines of the setup. The first round found serious faults in our own drafts: in Kannada "the next knee" for the front knee, "in front of the chair" for forward on it, and "take off the clothes" for taking the cloth away; in Hindi a bare "bend" that didn't say where. Thirteen English lines were unclear too and were rewritten first. All four judges caught all seven planted faults. One judge counted the Hindi descriptions wrong for being written as "doing", not "someone does"; that is the form every description in the app has, so it stays, for the native reader to say. The last Hindi reader found that the chair was to be put behind only after the hands were on the counter: the chair now comes first, in all three languages. That reader's two smaller repairs were taken as proposed and not read again by another. Left open: चिकना कपड़ा ("smooth cloth") can also mean a greasy one.
-
-**The run for files and reminders (26 Dec 2026):** 74 Hindi and 77 Kannada lines, 56 of them new; the rest name the app or were reworded. Hindi: one serious fault and nine small ones; Kannada: fourteen small ones, where one thing had two words (a copy, to bring back, to delete). Both judges of each language caught every planted fault, eight in Hindi and seven in Kannada, five of them subtle in each. The last readers found four and seven small faults, repaired as proposed. One line was written after that (`copy.unreadable`) and went through the small review with two Kannada lines repaired last; each judge caught all of the planted faults, two and three, and kept ours. That reviewer still doubts one thing: "remove the study details" does not say *from this phone*.
-
-**The run for the pain question and scale (26 Dec 2026):** three lines in each language, by the small review: two writers, a reader-back, and a judge who was also the critic. Each judge caught all three planted faults ("slight" for moderate, "more than before" for the worst, "how often" or "how long" for how much). The Hindi stayed as drafted. In Kannada our question had an ending set apart from its digit, which is a spelling fault, and our end of the scale did not say "possible"; both were replaced by a reviewer's line. If a voice ever reads the question, it must say ಸೊನ್ನೆಯಿಂದ for 0ಯಿಂದ.
-
-**The run for the last eleven exercises of set A (26 Dec 2026):** 52 lines in Hindi and 51 in Kannada. Here each reviewer took both languages, one after the other. The reader and the critic found real faults in our drafts: in Hindi "without being pulled by the railing", a heel lifted "from behind", "sit down" for "do it sitting"; in Kannada two names that read as massaging the knee and the heel by hand, and "a little tight is enough" for a firm squeeze. Six English lines were unclear and were put right. Both judges caught all seven planted faults in each language, five of them subtle. They chose the same version for 19 of 27 Hindi pairs and 18 of 21 Kannada ones; the session settled the rest. The last reader understood every line as meant and found four small faults: three repaired as proposed, the fourth is below.
-
-**Where the reviewers did not agree, for the native reader first:**
+Where the reviewers did not agree:
 
 | Line | Kept | Also proposed |
 |---|---|---|
@@ -121,6 +117,6 @@ What it found that one careful writer had not: अध्ययन की तै�
 | a dizzy spell | चक्कर आए तो कसरत रोक दें | चक्कर आए तो रुक जाएँ |
 | light, dark | ಬಿಳಿ, ಕಪ್ಪು | ತಿಳಿ ಬಣ್ಣ, ಗಾಢ ಬಣ್ಣ |
 
-## Exercises (from package S.2c)
+## Exercises
 
-The names, steps, doses and precautions of exercises go through the same rounds (`npm run words` lists them by their English, one translation for each English line), with one addition: the back-reading of every instruction is checked by the owner's sister ([LEDGER](LEDGER.md), item 36), because a misunderstood instruction can hurt someone.
+The names, descriptions and steps of exercises go through the same rounds (`npm run words` lists them by their English, one translation for each English line; an exercise may stand in English alone until its wording is settled), with one addition: the back-reading of every instruction is checked by the owner's sister ([LEDGER](LEDGER.md), item 36), because a misunderstood instruction can hurt someone.

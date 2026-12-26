@@ -2,7 +2,7 @@
 
 The owner's other apps are references for learning only. Each lesson is filtered through this app's own needs ([PLAN §1](PLAN.md)). This page records what each repository is, exactly what was read, and what Sucharyam takes or leaves, with where it now lives. Read the source repository itself only when a work package needs the detail.
 
-All repositories are the owner's, at `https://github.com/oneshubhamt/<name>`. Clone read-only, outside this project.
+All repositories are the owner's, at `https://github.com/oneshubhamt/<name>`. Clone read-only, outside this project (`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 …`). Ayana (`my-ayana`, branch `funny-shannon-2`) is private and needs the owner's access.
 
 ## Study Director: the most mature engineering
 

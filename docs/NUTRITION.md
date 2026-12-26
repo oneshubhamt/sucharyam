@@ -8,14 +8,7 @@ Robust from the beginning (owner, 7 Dec 2026). Part of Sucharyam's plan; start a
 
 ### The nutrient registry (library)
 
-- Every nutrient the app knows is declared once in `content/nutrients`, with:
-  - its id;
-  - its names in English and Hindi;
-  - its group: energy, macronutrients, fibre, fats and fatty acids, sugars, minerals, vitamins, others;
-  - its unit;
-  - its integer base unit;
-  - its display order;
-  - its codes in each source (IFCT 2017, USDA FoodData Central).
+- Every nutrient the app knows is declared once in `content/nutrients`; the fields, the groups and the first list are in §3.
 - **Every nutrient the sources provide is carried,** not a chosen few. Adding one later is one line in the registry.
 - **Units are exact.** Each nutrient has an integer base unit chosen to keep the source's precision (J for energy, mg for macronutrients, µg or ng for minerals and vitamins; the table is in §3). Totals never drift.
 
@@ -29,13 +22,7 @@ Robust from the beginning (owner, 7 Dec 2026). Part of Sucharyam's plan; start a
 - **Each value carries its source and code,** and whether it was measured, calculated or borrowed from a similar food.
 - **A missing value is unknown, never zero.**
 - **Home measures:** कटोरी (bowl), roti, गिलास (glass), चम्मच (spoon), piece. Each converts to grams per food, with its source.
-- **Sources.** Licences are in §2: IFCT 2017 and ICMR-NIN 2020 wait on NIN's written permission; until then foods come from USDA and targets from EFSA or the doctor.
-
-  | Use | Source |
-  |---|---|
-  | Indian foods | IFCT 2017 (NIN) |
-  | Gaps | USDA FoodData Central (public domain) |
-  | Targets | ICMR-NIN 2020 |
+- **Sources and their licences** are in §2: IFCT 2017 and ICMR-NIN 2020 wait on NIN's written permission; until then foods come from USDA and targets from EFSA or the doctor.
 
 ### Dishes and cooking
 
@@ -100,7 +87,7 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
 | Source | Use | Terms found | Bundled? |
 |---|---|---|---|
-| **USDA FoodData Central** | Food composition, including raw ingredients for Indian dishes | Public domain, published under CC0 1.0. No permission needed; USDA asks that FoodData Central be cited as the source ([FDC](https://fdc.nal.usda.gov/), [FAQ](https://fdc.nal.usda.gov/faq)) | **Yes**, with the citation shown in the app's About |
+| **USDA FoodData Central** | Food composition, including raw ingredients for Indian dishes | Public domain, published under CC0 1.0. No permission needed; USDA asks that FoodData Central be cited as the source ([FDC](https://fdc.nal.usda.gov/), [FAQ](https://fdc.nal.usda.gov/faq)) | **Yes**, with the citation shown at the foot of the settings |
 | **IFCT 2017** (Indian Food Composition Tables, NIN) | Indian foods | © 2017 National Institute of Nutrition (ICMR). The book's notice bars storing or reproducing it electronically to create a product without written permission from NIN, Hyderabad ([IFCT 2017](https://nin.res.in/ebooks/IFCT2017.pdf)). No open data licence was found. | **Not until NIN gives written permission** |
 | **ICMR-NIN 2020** (Nutrient Requirements for Indians: RDA, EAR, TUL) | Targets | © ICMR-NIN; the report says it may not be reproduced without prior written permission ([NIN](https://nin.res.in/RDA_Full_Report_2024.html), [brief note](https://www.nin.res.in/rdabook/brief_note.pdf)). The page titled "RDA Full Report 2024" holds the 2020 report; no newer edition was found. | **Not until NIN gives written permission** |
 | **EFSA** dietary reference values and tolerable upper intake levels | Fallback targets | "Reproduction is authorised provided the source is acknowledged" ([EFSA legal notice](https://www.efsa.europa.eu/tr/legalnotice), [DRV summary](https://www.efsa.europa.eu:443/sites/default/files/2017_09_DRVs_summary_report.pdf)); each document's own notice is checked before use | Yes, if chosen, with the source acknowledged |
@@ -118,9 +105,9 @@ The library starts with the foods in the family's plans, then grows with use. Li
 
 **Personal use (owner's question, 7 Dec).** India's Copyright Act 1957, section 52(1)(a)(i), allows fair dealing for private or personal use, including research. So looking up IFCT or ICMR-NIN values and using them for yourself and your family is a different matter from publishing them. The obstacle is only that **the app is served at a public address:** values bundled into it are reproduced for anyone. *(Until 16 Dec 2026 the repository was public too; the owner has made it private.)*
 
-**The personal-use route (recommended while the letter is deferred):** a **private data pack**.
+**The personal-use route (recommended until NIN answers):** a **private data pack**.
 - A file of the IFCT values for the foods the family eats, and the ICMR-NIN reference values for the family's age and sex groups.
-- It is kept privately: since 16 Dec 2026 this repository is private, so the pack may live here, in a folder of its own that the app's build never reads (a build test holds it out, as it holds out the kit gallery). It is never bundled into the app.
+- It is kept privately: since 16 Dec 2026 this repository is private, so the pack may live here, in a folder of its own that the app's build never reads (a build test will hold it out, as one holds out the kit gallery). It is never bundled into the app.
 - It is imported on each family device ("Bring in a data pack"), checked against the registry before use, and stored only in that device's IndexedDB ([DATA §3](DATA.md)).
 - The app treats it as one more source, with its citation.
 - The feature belongs to phase 3.
@@ -215,7 +202,7 @@ For the owner to adapt and send to the Director, ICMR-National Institute of Nutr
 > 1. food composition values from the *Indian Food Composition Tables 2017* (Longvah T, Ananthan R, Bhaskarachary K, Venkaiah K; National Institute of Nutrition, 2017), only for the foods my family eats (a few hundred at most), to work out their daily nutrient intake; and
 > 2. the reference values (EAR, RDA, AI and TUL) from *Nutrient Requirements for Indians: Recommended Dietary Allowances and Estimated Average Requirements* (ICMR-NIN Expert Group, 2020), for my family members' age and sex groups, to compare their intake against.
 >
-> **How they would be used.** The values would appear only inside the app, as the nutrients of a food and a person's targets, never as a table or a downloadable dataset. ICMR-NIN would be cited in full wherever its values are shown and on the app's About page. Nothing would be used commercially, and I would remove the values promptly if you withdrew permission. If you prefer, I can keep NIN's values off the web address altogether, loading them only onto my family's phones from a private file, or place the app behind a sign-in. I will gladly follow any conditions you set.
+> **How they would be used.** The values would appear only inside the app, as the nutrients of a food and a person's targets, never as a table or a downloadable dataset. ICMR-NIN would be cited in full wherever its values are shown and in the app's settings. Nothing would be used commercially, and I would remove the values promptly if you withdrew permission. If you prefer, I can keep NIN's values off the web address altogether, loading them only onto my family's phones from a private file, or place the app behind a sign-in. I will gladly follow any conditions you set.
 >
 > Thank you for your time and for these invaluable references.
 >

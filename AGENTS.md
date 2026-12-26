@@ -2,7 +2,7 @@
 
 These rules apply to every AI coding agent working in this repository. The repository owner's explicit instruction in the current conversation is the only thing that overrides them.
 
-**This repository was `Health-Director` until 23 Dec 2026** (owner); GitHub still forwards the old address. **Health Director is being redesigned, into Sucharyam,** the family's whole app. The research study's app, **SwasthOS**, is a part of it, built here and copied out at the pilot (owner, 24 Dec 2026; [docs/RESEARCH.md](docs/RESEARCH.md) §2). Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next, and [docs/LEDGER.md](docs/LEDGER.md) for what waits on people. The redesign documents in `docs/` are the authority for what is being built. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
+**This repository was `Health-Director` until 23 Dec 2026** (owner); GitHub still forwards the old address. **Health Director is being redesigned, into Sucharyam,** the family's whole app. The research study's app, **SwasthOS**, is a part of it, built here and copied out at the pilot (owner, 24 Dec 2026; [docs/RESEARCH.md](docs/RESEARCH.md) §2). Start at [docs/MASTER_PLAN.md](docs/MASTER_PLAN.md), then read [docs/STATUS.md](docs/STATUS.md) for where the building stands and which work package is next, and [docs/LEDGER.md](docs/LEDGER.md) for what waits on people. The redesign documents in `docs/` are the authority for what is being built; how they are kept in step is in [docs/BUILD.md](docs/BUILD.md) §3. Until package 1.8, today's code (the gym tracker) lives on in `legacy/`; its rules are at the end of this file.
 
 ## Branches and automatic sync
 
@@ -12,7 +12,7 @@ These rules apply to every AI coding agent working in this repository. The repos
   - Preserve any unrelated or unexplained user edits (check `git status` and `git diff` first; stage only the intended changes).
   - Run `npm run check` (every gate, the legacy app's own checks included) and confirm it passes. It needs Node 26.12.1 and npm 12.2.1 (`.node-version`; with `nvm`: `nvm install 26.12.1`, then, from outside the project, `npm install --global npm@12.2.1` if `npm -v` says otherwise), and, for the browser journeys, the pinned Playwright's Chromium (`npx playwright install --only-shell chromium`).
   - Ensure no secrets, credentials, `node_modules/`, `dist/`, `.tmp/`, generated QA output or personal backups are staged.
-- GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), with `npm audit` beside it. A red run is fixed before more work is pushed on top of it.
+- GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), with the journeys in Safari's engine and `npm audit` beside it. A red run is fixed before more work is pushed on top of it.
 - Never force-push, rebase or amend commits on a shared branch unless the owner asks or you created that branch in the current task and nobody else uses it.
 - Never delete `main`. Never delete branches or tags you did not create in the current task.
 - Never merge, approve or close a pull request unless asked.
@@ -73,7 +73,7 @@ The documents are long because each fact has one home. Nobody reads them all; ev
 
 | Doing | Read whole | Look things up in |
 |---|---|---|
-| Any exercise: its words, ranges, muscles, sources | [EXERCISE_RULES](docs/EXERCISE_RULES.md) | EXERCISES, PREHAB_DRAFT, `content/exercises/sources.ts` |
+| Any exercise: its words, ranges, muscles, sources | [EXERCISE_RULES](docs/EXERCISE_RULES.md) | `content/exercises/` and its `sources.ts`, EXERCISES, PREHAB_DRAFT (doses) |
 | Any movement, person or thing they use | [FIGURE](docs/FIGURE.md) and EXERCISE_RULES | `content/README.md`, ANATOMY |
 | Hindi or Kannada | [LANGUAGE](docs/LANGUAGE.md) | |
 | Anything a patient sees, or the study's data | [RESEARCH](docs/RESEARCH.md) | SECURITY, PREHAB_DRAFT |
@@ -102,13 +102,13 @@ These are set out in [docs/BUILD.md](docs/BUILD.md) §1; all of them hold from p
 4. Dependencies point one way: `ui` → `app` → `core` → `domain` ← `data`. A test enforces it.
 5. Nothing that can be worked out is stored.
 6. Every number lives in `core/rules.ts`, with its reason and source; engineering limits and budgets live in `contracts/` the same way ([docs/BUILD.md](docs/BUILD.md) §2). Reference tables live in `content/`, with their source.
-7. Every word on screen comes from the typed word list: English, Hindi and Kannada (owner, 16 Dec 2026). Simple-presentation labels respect the word limit. **A Hindi or Kannada line that is added or edited goes through the blind review in [docs/LANGUAGE.md](docs/LANGUAGE.md)** (owner, 22 Dec 2026), which uses separate reviewing agents; `npm run check` fails until it has.
+7. Every word on screen comes from the typed word list: English, Hindi and Kannada (owner, 16 Dec 2026); two lists for professionals are in English only ([docs/BUILD.md](docs/BUILD.md) §1, rule 7). Simple-presentation labels respect the word limit. **A Hindi or Kannada line that is added or edited goes through the blind review in [docs/LANGUAGE.md](docs/LANGUAGE.md)** (owner, 22 Dec 2026), which uses separate reviewing agents; `npm run check` fails until it has.
 8. Presentations are data.
 9. TypeScript stays strict (TypeScript 7, every current compiler flag), with type-aware linting: no `any`, and no `@ts-ignore`, `@ts-expect-error` or `@ts-nocheck`.
 
 ## Today's code, until package 1.8
 
-These rules keep the current gym tracker working until the new app replaces it. It lives in `legacy/`, with its own `tsconfig.json` and `.oxlintrc.json`, and shares the root `node_modules/`.
+These rules keep the current gym tracker working until the new app replaces it. The branch `legacy` (`87bebe3`) is a fixed point to go back to; nothing is developed on it. The tracker lives in `legacy/`, with its own `tsconfig.json` and `.oxlintrc.json`, and shares the root `node_modules/`.
 
 - `legacy/source/` is today's authoritative code; `legacy/index.html` is generated from it by `legacy/build/build.mjs`. **Never hand-edit `legacy/index.html`.** Change `legacy/source/`, run `npm run legacy:build`, then `npm run legacy:verify`.
 - Weights are stored in kilograms; `U()` and `K()` in `legacy/source/core/format.ts` convert for display and input.

@@ -39,7 +39,7 @@ export const SIDE_LEG_LIFT: Exercise = {
     tempo: { en: 'About two seconds up, held three, two down.' },
     breathing: { en: 'Breathe normally throughout.' },
     mistakes: [{ en: 'Letting the leg drift forwards.' }, { en: 'Rolling back to lift it higher.' }],
-    avoid: [{ en: 'Doing it if the hip or shoulder underneath hurts.' }],
+    avoid: [{ en: 'Doing it if the hip or shoulder underneath hurts: do the lying leg slide instead.' }],
   },
   sources: drafted(13, 1, 'aaos'),
   checked: null,

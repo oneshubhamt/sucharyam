@@ -14,36 +14,34 @@ source/
   domain/        the table of kinds: fields, codecs, format numbers; the shared vocabularies (places, sections)
   core/          pure: no screen, no storage, no clock (the date is passed in), no randomness
     rules.ts     every threshold and number, named, with its reason and source
-    kernel/      ids, the 04:00 day, dates (Temporal)
-    plan/        slots, choices, rotation, schedules and quotas, occurrences
-    nutrition/   composition, dishes, targets, intake, coverage, averages, bands
-    checks/      the plan-check registry
-    training/    today's metrics (agg, target, sug, streak, e1, standards, DOTS, plates, quick log)
     motion/      the figure's motion: a person posed, a finished movement played, the furniture's shapes, the camera's path
-    search/      food search: spelling and sound keys
-    derive/      what each screen shows, worked out from records, facts and the library
+    (flat files)  the 04:00 day, what a programme asks for on a day, reminders, the study's setup and its spreadsheet, sounds
+    not built yet: training/ (package 1.5); plan/, nutrition/, checks/, search/ (phases 2 and 3)
   data/          IndexedDB and localStorage: the only code that touches storage; the one write path
-  app/           commands (the one way anything is written), undo, the session, profiles, start-up
+  app/           commands (the one way anything is written), undo, the session, profiles, start-up, the
+                 programme, the library, files and bringing back a copy, reminders, the pictures kept, updates
   ui/shell.ts    the person's app: tab bar, the screen the address names, notices, the undo line, the For family door
-  ui/first-run.ts, ui/start-screens.ts  first run, and what start-up found when it is not a person's app
+  ui/first-run.ts, ui/start-screens.ts, ui/bring-back.ts, ui/update-line.ts, ui/reader.ts  first run, what
+                 start-up found when it is not a person's app, a saved copy, a new version, the study's reader
   ui/kit/        the design kit: tokens.ts (colour roles, type, spacing, motion: the one source), base.css and
                  components.css, fonts/ (vendored), controls, surfaces, icons, charts/ (pure geometry and the
                  SVG renderers), routes, the word list (English, Hindi and Kannada),
                  and the development-only gallery
   ui/art/        the figure, drawn by our own WebGL2 renderer: its player, camera and colours (PLAN §10)
-  ui/places/     screens (today, food, training, body, more, settings) and Today's sections, each registered once
+  ui/places/     the screens (`registry.ts` lists them) and Today's sections, each registered once
   ui/presentations/  gym, everything, simple (data only)
   worker/        the service worker (§2, Offline)
   reader.ts      the entry of the study's reader, a page of its own that is never in the app (SECURITY §4)
   icons/         the app icon's one drawing, and the PNG files drawn from it (`npm run icons`)
   gallery.ts     the kit gallery's entry, bundled only by the gallery's build, never into the app
-content/         the library: nutrients, foods, dishes, supplements, exercises, plans, reference tables, art
+content/         the library: exercises, movements, the figure's people, plans, measures, sounds; foods, nutrients
+                 and reference tables from phase 2
 contracts/       the executable contracts (§2)
 build/           what `npm run` runs: toolchain, typecheck, lint, test, build, check, gallery, stage, launch,
-                 figure:movements, words, reader, safari
+                 figure:movements, figure:pictures, words, sounds, reader, safari
 release.config.ts  the release identity, and the only place it is written (§2)
 tools/           what the build and the tests share: projects, layers, the app and gallery builds, the local server,
-                 budgets, hosting headers, staging, icons; figure/ settles each written movement on each person
+                 budgets, hosting headers, staging and what is still missing, icons, the word review, sounds; figure/ settles each written movement on each person
                  (`npm run figure:movements`)
 tests/           tests of the whole repository: dependency direction, contracts, budgets, build, negative probes,
                  the storage registry; browser/ holds the fake browser for data tests, the site the journeys share,
@@ -71,13 +69,13 @@ Tests sit beside the code they test (`rules.test.ts` next to `rules.ts`); `tests
    | app | `source/app/` | core, domain, content, contracts |
    | ui | `source/ui/` | app, core, domain, contracts |
    | worker | `source/worker/` | core, domain, contracts |
-   | entry | `source/main.ts`, `source/boot.ts`, `source/root.ts`, `source/temporal-fallback.ts` | ui, app, core, data, domain, contracts |
+   | entry | `source/main.ts`, `source/boot.ts`, `source/root.ts`, `source/temporal-fallback.ts`, `source/reader.ts`, `source/gallery.ts` | ui, app, core, data, domain, contracts |
    | tooling | `build/`, `tools/`, `tests/`, `release.config.ts`, every `*.test.ts` | anything |
 
    App code imports no package, nothing from `legacy/` and no tooling, and a file in no layer fails. The one exception is the Temporal fallback, which only `source/temporal-fallback.ts` may import (`importedBy` in `contracts/dependency-inventory.ts`).
 5. Nothing that can be worked out is stored.
 6. Every number lives in `core/rules.ts`. Reference tables live in `content/` with their sources. Numbers that decide what the app does are in `core/rules.ts`; engineering limits and budgets are in `contracts/production-limits.ts` and `contracts/performance-budgets.ts` (§2). Each value's note (unit, reason, source) sits in a separate object (`RULE_NOTES`, `LIMIT_NOTES`), typed so a value without a note does not compile, and kept apart so the reasons never ship to the browser. Numbers live where their readers can reach them: `domain/` and `data/` sit below `core/` and cannot import it, so a limit they need belongs in `contracts/` (owner, 7 Dec 2026).
-7. Every word on screen comes from the typed word list. `hi.ts` must have every key of `en.ts`, so a missing Hindi word is a compile error. *Two lists are in English only* (session, 26 Dec 2026), each for one professional reader and never shown to a patient: `reader.ts`, for the researcher's reader, and `physio.ts`, around the precise account of an exercise, which is itself in English only. Simple-presentation labels are checked for the word limit. The list is in `source/ui/kit/words/`; English declares the keys and `hi.ts` is typed by them, so a missing or extra key fails to compile. Simple labels are the keys starting `simple.`: each must be plain text (no values, since Simple shows no numbers) of at most `RULES.simpleLabelMaxWords` words, in both languages; a test checks them. The compiler's part is proven on the real file: a probe removes a word from a copy of `hi.ts`, and adds one English lacks, and the compiler must refuse both. **Kannada** (owner, 16 Dec 2026; package S.1) is `kn.ts`, typed by English's keys in the same way, with the same probes and the same word-limit check; a test also finds a line left in another language. **Every Hindi or Kannada line added or edited goes through the blind review of [LANGUAGE](LANGUAGE.md)** (owner, 22 Dec 2026): `tests/word-review.test.ts` fails on wording that `contracts/word-reviews.json` does not record as reviewed.
+7. Every word on screen comes from the typed word list. `hi.ts` must have every key of `en.ts`, so a missing Hindi word is a compile error. *Two lists are in English only* (session, 26 Dec 2026), each for one professional reader and never shown to a patient: `reader.ts`, for the researcher's reader, and `physio.ts`, around the precise account of an exercise, which is itself in English only. Simple-presentation labels are checked for the word limit. The list is in `source/ui/kit/words/`; English declares the keys and `hi.ts` is typed by them, so a missing or extra key fails to compile. Simple labels are the keys starting `simple.`: each must be plain text (no values, since Simple shows no numbers) of at most `RULES.simpleLabelMaxWords` words, in every language; a test checks them. The compiler's part is proven on the real file: a probe removes a word from a copy of `hi.ts`, and adds one English lacks, and the compiler must refuse both. **Kannada** (owner, 16 Dec 2026; package S.1) is `kn.ts`, typed by English's keys in the same way, with the same probes and the same word-limit check; a test also finds a line left in another language. **Every Hindi or Kannada line added or edited goes through the blind review of [LANGUAGE](LANGUAGE.md)** (owner, 22 Dec 2026): `tests/word-review.test.ts` fails on wording that `contracts/word-reviews.json` does not record as reviewed.
 8. Presentations are data.
 
 TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aware linting. The type gate refuses any comment that switches a check off (`@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, lint-disable comments).
@@ -95,8 +93,8 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
   - for tests only (owner, 7 Dec 2026): `fake-indexeddb` 6.2.9 (Apache-2.0), an in-memory IndexedDB that follows the browser's rules, and `playwright` 1.63.0 (Apache-2.0), which drives Chromium;
   - an exact lockfile, with `engine-strict` and `save-exact` in `.npmrc`. npm 12 runs no install scripts; esbuild's is refused in `allowScripts` and is not needed.
 
-  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds the whole app but the fallback in the shell, so the shell budget measures the app itself. Three typefaces are vendored rather than installed: Inter (Latin) and Noto Sans Devanagari (package 1.4), and Noto Sans Kannada (package S.1), regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and `npm run stage` runs it before staging a release.
-- **Continuous checks:** GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), on Node from `.node-version`. GitHub's build of that Node brings npm 11.20.0, which `devEngines` refuses for every npm command in the project, so the job first installs the npm that `packageManager` names, from outside the project, and then runs `npm ci`; setup-node's npm cache is off for the same reason. It then installs the headless Chromium that the pinned `playwright` expects, with its system libraries, for the browser journeys. A second job runs the journeys in Safari's engine (`npm run test:safari`; owner, 22 Dec 2026), and a third runs `npm audit`. Each action is pinned to the full commit of a release; the job may only read the repository, and the checkout keeps no credentials.
+  Nothing in the toolchain ships to the browser. **One runtime dependency ships:** `temporal-polyfill` 1.0.9 (MIT, with `temporal-utils`), the fallback for browsers without Temporal (owner, 7 Dec 2026). `source/main.ts` imports it only where `Temporal` is missing, so it is a chunk of its own, outside the app shell, which a browser that has Temporal never fetches. `npm run toolchain` (the first step of `npm run check`) checks the running Node and npm and every installed version against `contracts/dependency-inventory.ts`, which a test holds equal to `package.json` and the lockfile. The inventory accounts for every package in the lockfile, not only the eight direct ones: what each brings (`undici-types`) and the tools' platform binaries, counted per family, each with its version and licence (Study Director). A test also reads the bundler's own record of what reached the page and finds only this repository's source, and the fallback's packages in their one chunk outside the shell; another holds everything but the fallback, the screens and the figure in the shell, so the shell budget measures the app itself. Three typefaces are vendored rather than installed: Inter (Latin) and Noto Sans Devanagari (package 1.4), and Noto Sans Kannada (package S.1), regular and semibold, in `source/ui/kit/fonts/`, from the `@fontsource` packages, each with its SIL Open Font License beside it. `VENDORED_FILES` in the inventory pins each file by size and SHA-256, and a test holds the folder to exactly those files. `npm audit` needs the network, so it is not part of the check; it runs beside it on GitHub (below), and `npm run stage` runs it before staging a release.
+- **Continuous checks:** GitHub Actions runs `npm run check` on every push to `working` (`.github/workflows/check.yml`; owner, 7 Dec 2026), on Node from `.node-version`. A private repository has 2,000 free minutes a month, and the check alone takes 17 to 20. GitHub's build of that Node brings npm 11.20.0, which `devEngines` refuses for every npm command in the project, so the job first installs the npm that `packageManager` names, from outside the project, and then runs `npm ci`; setup-node's npm cache is off for the same reason. It then installs the headless Chromium that the pinned `playwright` expects, with its system libraries, for the browser journeys. A second job runs the journeys in Safari's engine (`npm run test:safari`; owner, 22 Dec 2026), and a third runs `npm audit`. Each action is pinned to the full commit of a release; the job may only read the repository, and the checkout keeps no credentials.
 - **One compiler project per environment**, sharing `tsconfig.base.json` with every strict flag:
 
   | Project | For | Libraries |
@@ -127,6 +125,7 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
   | `production-limits` | Caps on counts and sizes |
   | `performance-budgets` | Each budget with its reason |
   | `dependency-inventory` | Every dependency, and why it is there |
+  | `word-reviews.json` | Which Hindi and Kannada lines have been reviewed, and when |
   | `browser-features` | The browser features the app cannot start without, each with its reason |
 
   Prose describes them; the files are the authority.
@@ -135,9 +134,9 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
   - It reads one word through `data/` and sets `data-theme` on `<html>`. Start-up then sets `lang`, `data-theme`, `data-presentation`, `data-profile-scope` and `--scale` from the person's settings. Before anyone is known, the page speaks the first of the device's languages that the app does, or English.
   - The profile id has its exact form (`prof_` and 32 random hexadecimal digits, in `contracts/canonical-identities.ts`), because it becomes part of a database name; `domain/profile-id.ts` gives it a type that only the check can produce.
   - `tests/boot.test.ts` runs the very bytes the page inlines, in a sandbox that holds only `localStorage` and the root element, with the word there, absent, wrong and blocked; a journey checks the page's colour before the app has loaded.
-- **Build:** esbuild (already used), ES modules with code splitting, so each screen and the library load only when used. Each screen is a chunk of its own, fetched the first time it opens (package 1.3), and the Temporal fallback another; the build test holds that nothing else arrives later, and the shell budget counts the shell with Today's chunk. `npm run build` writes `dist/`: the page from `source/shell.html` with its title from the word list and the boot script inline, the stylesheet, and the app as hashed modules. The build refuses a page that loads anything from elsewhere or carries any inline script but the boot script, and gives the same bytes every time. The stylesheet's design tokens are generated at build time from `source/ui/kit/tokens.ts`, their one source: `base.css` imports `sucharyam:tokens`, which a small esbuild plugin answers. The fonts are copied beside the stylesheet; each loads only when text in its script is on screen (`unicode-range`), and text shows in the system font until it arrives (`font-display: swap`), so fonts are outside the shell budget. `npm run gallery` builds the development-only kit gallery into `.tmp/gallery/` and serves it on 127.0.0.1; the address chooses the look (`?theme=dark&lang=hi&scale=1.375`). The build test holds the gallery out of the app, and the gallery's build refuses any folder but `.tmp/`.
+- **Build:** esbuild (already used), ES modules with code splitting, so each screen and the library load only when used. Each screen is a chunk of its own, fetched the first time it opens (package 1.3), and the figure's drawing code and the Temporal fallback others; the build test holds that nothing else arrives later, and the shell budget counts the shell with Today's chunk. `npm run build` writes `dist/`: the page from `source/shell.html` with its title from the word list and the boot script inline, the stylesheet, and the app as hashed modules. The build refuses a page that loads anything from elsewhere or carries any inline script but the boot script, and gives the same bytes every time. The stylesheet's design tokens are generated at build time from `source/ui/kit/tokens.ts`, their one source: `base.css` imports `sucharyam:tokens`, which a small esbuild plugin answers. The fonts are copied beside the stylesheet; each loads only when text in its script is on screen (`unicode-range`), and text shows in the system font until it arrives (`font-display: swap`), so fonts are outside the shell budget. `npm run gallery` builds the development-only kit gallery into `.tmp/gallery/` and serves it on 127.0.0.1; the address chooses the look (`?theme=dark&lang=hi&scale=1.375`). The build test holds the gallery out of the app, and the gallery's build refuses any folder but `.tmp/`.
 - **Offline** (package 1.7): a hand-written service worker, `source/worker/service-worker.ts`. The build puts the list of the app's files at its top, each with its SHA-256, and the browser refuses any other bytes.
-  - **Kept when a version installs:** the shell and every screen. **Kept when first used:** fonts (every language's are fetched at first run, so another can be chosen offline), and the pictures of an exercise. **Kept before they are used:** the pictures of a person's own programme, all its levels, as soon as it is given (`source/app/pictures.ts`; owner, 24 Dec 2026). It asks for each file, looks that it is really kept, tries again when the network or the person comes back, and only then does the setup say that they are on the phone. This replaces "each screen's files as they are first used": a screen never opened would not open offline, and after a deployment its old file is gone from the host, so an open app would break on it. The screens together are a few kilobytes.
+  - **Kept when a version installs:** the shell, every screen and the figure's code. **Kept when first used:** fonts (every language's are fetched at first run, so another can be chosen offline), the figure's people, and the pictures and sounds of an exercise. **Kept before they are used:** the pictures of a person's own programme and its sounds, where there are any, all its levels, as soon as it is given (`source/app/pictures.ts`; owner, 24 Dec 2026). It asks for each file, looks that it is really kept, tries again when the network or the person comes back, and only then does the setup say that they are on the phone. This replaces "each screen's files as they are first used": a screen never opened would not open offline, and after a deployment its old file is gone from the host, so an open app would break on it. The screens together are about 20 KB compressed, the figure's code about 35.
   - The Temporal fallback is kept at once where the worker's browser lacks Temporal, since the app cannot start without it.
   - The first visit's files arrive before the worker is there to see them, so the page tells it what it fetched, once the worker is in charge and the fonts have arrived. Messages to the worker are read only through `source/domain/worker-message.ts`.
   - It is never a data authority (Study Director): it holds only the app's own files, in Cache Storage under `sucharyam.app-<fingerprint>` (`contracts/canonical-identities.ts`). Clearing it loses nothing.
@@ -145,12 +144,12 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
 - **Updates** (`source/app/updates.ts`): a new version is fetched whole, then waits. One calm line says it is ready, with Update and Close, also above a screen saying that a newer version is needed. Update waits for every write under way, lets the new version take over, and reloads. Closing the app and opening it again moves to it too. Other tabs are not reloaded: they keep working from the old version's files, one version being kept back, and have the line themselves. An app left open looks for a new version when the person comes back to it, at most once an hour.
 - **Output** goes to `dist/`, never committed.
 - **Release identity:** `release.config.ts` holds the release number, the Firebase project of each address, and is the only place either is written. (TypeScript, not the `.mjs` first planned: first-party code outside `legacy/` is TypeScript, so `JAVASCRIPT_ALLOWED` stays empty.) The build adds a fingerprint of every byte of the app and its worker (`0.1.0+3f9a…`), in the page's `release` meta line; a changed byte is a new version, whether or not the number was raised. Copy diagnostics (1.6) reads it from there.
-- **Hosting:** **two addresses, each a Firebase project of its own** (owner, 22 Dec 2026): the family's, `sucharyam.web.app`, and the study's, `swasthos.web.app`. They are staged and deployed one at a time, so neither deployment can touch the other, and each keeps its own data on a phone. Both projects exist (owner), so there is no site to create. **The study's is SwasthOS** (owner, 24 Dec 2026), a part of this app under its own name. Until the pilot both are staged from here. What differs is the edition (S.2b; `source/domain/edition.ts`, `release.config.ts`): the name, one word for each address, on every screen, under the icon and in the names of files; the study's public keys; that only the family's has saved copies; and that the study's has the patients' presentation alone, so that nobody is asked who it is for. A test holds that neither copy says the other's name. At the pilot (S.3) the study's app is copied once, from a tested commit, into the repository `swasthos`, and is staged from there; food and every value of NIN's stay out, and which other family parts do is settled then, and `-- study` goes from here. The owner deploys by hand; nothing in the repository deploys, and a test holds that.
+- **Hosting:** **two addresses, each a Firebase project of its own** (owner, 22 Dec 2026): the family's, `sucharyam.web.app`, and the study's, `swasthos.web.app`. They are staged and deployed one at a time, so neither deployment can touch the other, and each keeps its own data on a phone. Both projects exist (owner), so there is no site to create. **The study's is SwasthOS** (owner, 24 Dec 2026), a part of this app under its own name. Until the pilot both are staged from here. What differs is the edition (S.2b; `source/domain/edition.ts`, `release.config.ts`): the name, one word for each address, on every screen, under the icon and in the names of files; the study's public keys; that only the family's has saved copies; and that the study's has the patients' presentation alone, so that nobody is asked who it is for. A test holds that neither copy says the other's name. At the pilot (S.3) the study's app is copied once into the repository `swasthos` and staged from there ([RESEARCH §2](RESEARCH.md), 9); food and every value of NIN's stay out, which other family parts do is settled then, and `-- study` goes from here. The owner deploys by hand; nothing in the repository deploys, and a test holds that.
   - `npm run reader` (`build/reader.mts`) writes the study's reader, one HTML file, into `dist/reader/`: the researcher keeps it on her own computer, makes her keys with it and opens the patients' files ([SECURITY §4](SECURITY.md)). It is never staged.
-  - `npm run stage` (`build/stage-firebase.mts`, modelled on Study Director) refuses uncommitted changes, runs `npm audit`, and writes `dist/firebase/`: the app in `public/`, `firebase.json`, `.firebaserc`, and `release.json` with the release, the commit, the project and every file. `npm run stage` is for the family's address, `npm run stage -- study` for the study's. `npm run build` and `npm run check` clear `dist/`, so stage last. It ends with **what is still missing before a patient or the owner's mother may use it** (`tools/readiness.ts`): exercises nobody has checked, words for bad pain, lines no native reader has read, the study's keys. The list stops nothing (owner, 26 Dec 2026).
+  - `npm run stage` (`build/stage-firebase.mts`, modelled on Study Director) refuses uncommitted changes, runs `npm audit`, and writes `dist/firebase/`: the app in `public/`, `firebase.json`, `.firebaserc`, and `release.json` with the release, the commit, the project and every file. `npm run stage` is for the family's address, `npm run stage -- study` for the study's. `npm run build` and `npm run check` clear `dist/`, so stage last. It ends with **what is still missing before a patient or the owner's mother may use it** (`tools/readiness.ts`): exercises nobody has checked, words for bad pain, pages about the operation not written, lines no native reader has read, the study's keys. The list stops nothing (owner, 26 Dec 2026).
   - `npm run launch` serves the staged app at `http://127.0.0.1:8766/` with the staged headers.
   - `firebase deploy --only hosting`, run in `dist/firebase/`, puts the staged address live, and only that one. `firebase hosting:channel:deploy try` there gives a temporary address of its own, to try on a phone first.
-  - **Headers** (`tools/hosting.ts`): a content security policy that allows only the app's own files and the one inline boot script, by its hash; no framing; no camera, microphone or location. Files named by their content are kept by browsers for good, all others are asked about each time. Unknown addresses are not found rather than answered with the page. The browser journeys are served with these headers, so a policy that broke the app would fail them.
+  - **Headers** (`tools/hosting.ts`): a content security policy that allows only the app's own files, a sound played from the page's own memory, and the one inline boot script, by its hash; no framing; no camera, microphone or location. Files named by their content are kept by browsers for good, all others are asked about each time. Unknown addresses are not found rather than answered with the page. The browser journeys are served with these headers, so a policy that broke the app would fail them.
 - **What goes:**
   - the single-file `index.html` build and its byte-equality check;
   - the CDN links;
@@ -158,13 +157,9 @@ TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aw
 
   The pure-logic tests of `tests/core.test.mjs` move with the code they test. Package 1.1 moved all of these into `legacy/`, where they still run (`npm run legacy:verify`) until 1.8 removes them.
 - **A start-up check** names any missing browser feature and asks for an update rather than failing silently. The features the app cannot start without are in `contracts/browser-features.ts` (IndexedDB, Temporal after its fallback, Web Crypto's `randomUUID`, `getRandomValues` and `subtle`, `Intl.Segmenter`); start-up probes them before it opens any storage (package 1.3). Web Locks, `BroadcastChannel`, `localStorage` and persistent storage are used where present and never required.
-- **Copy diagnostics** (Study Director, Practice Director): in More, one button copies plain text for whoever is helping. It holds the app's release, storage health, persistence status, counts per kind and the last 200 errors, and never any content (no foods, names or notes). It is how a problem on your mother's phone gets to you.
+- **Copy diagnostics** (Study Director, Practice Director): one button that copies plain text for whoever is helping. *The text is made (`source/app/diagnostics.ts`); the button comes with package 1.6, in More; Simple does not reach More, so how a helper gets to it there is still to be settled (package 2.1).* It holds the app's release, storage health, persistence status, counts per kind and the last 200 errors, and never any content (no foods, names or notes). It is how a problem on your mother's phone gets to you.
 
 ## 3. How the building is run
-
-### The documents
-
-The list of documents, and the rule that each fact has one home, are in [MASTER_PLAN](MASTER_PLAN.md).
 
 ### A session's routine (Study Director's five steps)
 
@@ -226,16 +221,16 @@ Word from the owner's sister, the owner's mother, a native reader or anyone else
 
 - `docs/HISTORY.md` records each package's result against the commit and the command that proved it, saying which checks ran.
 - A package with an open objective is recorded as **partial**, with what passed, what failed and what remains.
-- One place owns each fact: this file owns procedure, STATUS owns current state and the order of work, LEDGER owns what waits on people, the topic documents own contracts, and DECISIONS owns policy. Link; don't repeat.
 - Keep STATUS short: what is true now and what is next. Keep a temporary scratch list outside the repo. Commit coherent checkpoints, distinguishing them from verified closure.
 
-A session stops and asks when:
+When a session stops and asks is in [AGENTS](../AGENTS.md), "Ask the owner first".
 
-- documents contradict each other;
-- a new dependency seems needed;
-- a stored format would change after real use;
-- anything would delete data;
-- content it needs does not exist.
+**Keeping the documents in consonance** (owner, 26 Dec 2026). Each fact has one home ([MASTER_PLAN](MASTER_PLAN.md), "The documents"); everywhere else links to it.
+
+- **A live document says what holds now,** and why. What held before, and who changed it when, is a line in DECISIONS; how it went, a note in HISTORY. When something changes, the old words are replaced, not annotated.
+- **A count or a list that the code knows** (how many exercises, which tests) stands in one place at most.
+- **A finished package** leaves one line in STATUS, and its note in HISTORY.
+- **A decision that is reversed** is marked so at its own row, with the date of the one that replaced it.
 
 ### Done means
 
@@ -287,31 +282,14 @@ Tests run with Node's runner (`npm test`), in the time zone `Asia/Kolkata`.
 
 ## 4. Appendix: what exists today
 
-The gym tracker, Health Director, at commit `b0d5269`. It began as **Plate Log**, written by the owner's friend. Since package 1.1 it lives in `legacy/`, and the paths below are relative to it.
+The gym tracker, Health Director. What it is, its screens and its data are in [ARCHITECTURE](ARCHITECTURE.md) and [DATA_AND_STORAGE](DATA_AND_STORAGE.md), until package 1.8 retires them. What package 1.5 needs of it:
 
-- **What it is:** strict TypeScript 7 in `source/`, bundled by esbuild (`build/build.mjs`) into one self-contained `index.html`. Data is stored in `localStorage` under `platelog.v1`. Chart.js 4.4.1 and the Space Grotesk font come from CDNs.
-- **The data:**
-  ```ts
-  {
-    ex: { [exerciseName]: { g: muscleGroup, logs: [{ d, w /*kg*/, r, wu?: 1, rpe?, note? }] } },
-    plan: { 0..6 /*Mon..Sun*/: { t: title, x: exerciseNames[] } },
-    body: [{ d, bw? /*kg*/, waist?, chest?, arm? /*cm*/ }],
-    unit: 'kg' | 'lb', rest: seconds, theme: 'auto' | 'light' | 'dark',
-    sex?: 'm' | 'f', name?: string, ws?: { d, start, end? }
-  }
-  ```
-- **Screens:**
-  - **Today:** the stepper cockpit, repeat last set, quick text and voice log, finishing a workout with confetti, and the front/back muscle map. The weekly plan by muscle sits below.
-  - **Lifts:** searchable, grouped, collapsible exercise cards with Weight, Volume and Est. 1RM charts, next-session hints, a PR banner.
-  - **Body:** measurement charts; Strength Level standards for bench, squat, deadlift and overhead press; Total and DOTS; the pull-up standard.
-  - **More:** insights, a clickable 12-week heatmap, name, theme, units, copy/paste backup.
-  - **Overlays:** the workout bar, rest timer, log-set sheet with plate calculator, detail sheet, welcome splash.
 - **Carried into `core/training` and `ui/art`:**
   - `agg`, `target`, `sug`, `streak`, `e1`, `stdAt`, `pct`, `pctG`, `dotsScore`, `formatPlates`, `parseQuickLog`, `matchQuickExercise`;
   - the strength tables, DOTS coefficients and pull-up thresholds;
   - the procedural body SVG and region maps, as reference only: the figure of package 1.4b-2 is the new muscle map ([PLAN §10](PLAN.md));
   - the muscle groups (their colours are replaced by the approved calmer palette, PLAN §12);
-  - about 90 library exercises;
+  - 81 library exercises;
   - the quotes.
 - **Known debts:**
   - every change redraws every tab;

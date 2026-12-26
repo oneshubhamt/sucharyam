@@ -15,8 +15,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { after, describe, it } from 'node:test';
 import type { BrowserContext, Page } from 'playwright';
+import { dayOf } from '../../source/core/day.ts';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES, type Language } from '../../source/domain/choices.ts';
+import { timeZoneOf } from '../../source/domain/time.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
 import { buildReader } from '../../tools/build-reader.ts';
 import { makeScratchDir } from '../../tools/repo.ts';
@@ -35,7 +37,8 @@ after(async () => {
 
 const STILL = { ...PHONE, reducedMotion: 'reduce' } as const;
 const PLAN = { id: 'before-surgery', version: 1 };
-const TODAY = Temporal.Now.plainDateISO('Asia/Kolkata');
+/** The app's own day, which runs until 04:00: by the calendar's, these fail each night from midnight on. */
+const TODAY = Temporal.PlainDate.from(dayOf(Temporal.Now.instant(), timeZoneOf('Asia/Kolkata')));
 const daysAgo = (days: number): string => TODAY.subtract({ days }).toString();
 const session = (day: string, item: string, exercise: string, state: string): Step => ({
   op: 'create',
@@ -427,7 +430,7 @@ describe('reminders', () => {
     await journey(async (context) => {
       const page = await patient(context, 'en', study.origin);
       await page.tap('#setup-change');
-      await page.fill('#operation-day', await page.evaluate(() => Temporal.Now.plainDateISO().add({ days: 21 }).toString()));
+      await page.fill('#operation-day', TODAY.add({ days: 21 }).toString());
       await page.tap('#setup-save');
       await page.waitForSelector('#study-saved');
       await page.tap('#give-before-surgery');

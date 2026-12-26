@@ -17,7 +17,7 @@ export const MEASURES = {
     optionalLog: false,
     source:
       'The Numeric Pain Rating Scale, 0 for no pain and 10 for the worst imaginable, once a day (the owner’s sister, by the ' +
-      'owner, 22 Dec 2026; RESEARCH §2). Its exact question is hers to give.',
+      'owner, 22 Dec 2026; RESEARCH §2). Her question is `day.pain.ask`.',
   },
   'weekly-steps': {
     unit: 'steps',

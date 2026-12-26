@@ -41,7 +41,7 @@ export const SIT_TO_STAND_WITH_HANDS: Exercise = {
     tempo: { en: 'Slow both ways; slower down than up.' },
     breathing: { en: 'Breathe out standing up, in sitting down. Never hold the breath.' },
     mistakes: [{ en: 'Dropping onto the seat.' }, { en: 'Sitting down before both hands are on the arm rests.' }, { en: 'Letting the knees fall inward.' }],
-    avoid: [{ en: 'A light plastic chair or one that can slide, a soft cushion, and a low seat.' }],
+    avoid: [{ en: 'A light plastic chair or one that can slide, a soft cushion, and a low seat: a cot or a low stool is much harder.' }, { en: 'Walking off at once: stand still a moment first.' }],
   },
   sources: drafted(14, 4, 'llt'),
   checked: null,

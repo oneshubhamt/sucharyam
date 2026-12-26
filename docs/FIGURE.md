@@ -12,11 +12,11 @@ The owner asked for this on 24 Dec 2026: one book of first principles, with the 
 
 A wrong exercise can hurt someone. In this order:
 
-1. **Sources first.** Start, range at each joint, hold, tempo, muscles and common mistakes come from a guideline, textbook, trial or hospital leaflet that was opened and is named in the exercise. What is only our judgement says so. *Where this stands (24 Dec 2026):* the start, the steps and the support of all eighteen were compared with published instructions, most of them from hospitals. **The exact joint angles, the muscles, the tempo and the breathing are mostly our draft,** which only a physiotherapist can confirm; standing up and walking alone follow measured movement.
+1. **Sources first.** Start, range at each joint, hold, tempo, muscles and common mistakes come from a guideline, textbook, trial or hospital leaflet that was opened and is named in the exercise. What is only our judgement says so. *Where this stands (26 Dec 2026):* the start, the steps and the support of every exercise so far were compared with published instructions, most of them from hospitals. **The exact joint angles, the muscles, the tempo and the breathing are mostly our draft,** which only a physiotherapist can confirm; standing up and walking alone follow measured movement.
 2. **Real joints.** No joint leaves its normal range or the exercise's own. If a picture needs a joint to go further to look right, the picture changes: the start, the view, what is beside it. **Movements are changed, never the limits.**
 3. **What must stay still, stays still,** and is checked as closely as what moves: the back in a leg raise, the pelvis in a side lift, the heel that is down.
 4. **Weight is somewhere real:** over the feet when off a seat; shoulder blades, buttocks and heels on the bed. Hands that steady someone touch what steadies them, *before* the weight comes.
-5. **The lit muscles are those at work at that moment,** lowering included, from the exercise's sources; blue is only for a stretch.
+5. **The lit muscles are those at work at that moment,** lowering included, from the exercise's sources; where the weight goes over one leg, that leg's glow more; blue is only for a stretch.
 6. **Automatic checks** on all four people (§5), **then fresh eyes** that see only pictures: one as a physiotherapist who opens sources, one as an illustrator. Whoever made it does not judge it.
 7. **Then the owner's sister, in person.** Until she has checked an exercise the app says so above its name (owner, 26 Dec 2026), and no patient, nor the owner's mother, is given the app with it. Checks and agents never stand in for her.
 
@@ -48,7 +48,7 @@ A wrong exercise can hurt someone. In this order:
 | D | **Flat means flat:** heel of the hand, knuckles and all four fingertips touch. The middle knuckles stand higher, so those two fingers bend a little more |
 | D | **A hand on something round, such as a thigh, drapes over it:** the palm lies on the flesh itself, and the fingers bend until their tips do |
 | D | A hand that holds goes round what it holds, and arrives open. A hand that rests lies along the thing, near its end |
-| D | A wrist folds back 70 degrees at most, less for older people |
+| D | A wrist folds back 70 degrees at most, and better less for older people |
 | D | Both hands are seen, or it is clear where the hidden one is. Seen from behind, hands on a counter point outward, or the forearms hide them |
 | D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders. When only the arms lift (the push-up in a chair), the hands are beside the thighs on low arm rests, and the elbows straighten as the seat comes free |
 | D | **A hand on a rail goes with the body:** it slides along, a little ahead, and never ends behind the back |
@@ -60,7 +60,7 @@ A wrong exercise can hurt someone. In this order:
 | | |
 |---|---|
 | D | **A foot that is down stays down and does not slide.** One that moves clearly lifts, travels, and lands |
-| D | **It must be plain whether a foot is in the air or on the floor:** a tiled floor, a darker shadow under a foot that is down, and a step high enough to see (about 4 cm) |
+| D | **It must be plain whether a foot is in the air or on the floor:** a tiled floor, a darker shadow under a foot that is down, and a step high enough to see (about 4 cm in passing; one that stays up is well clear, §4) |
 | D | Toes stay clear of cupboards and walls |
 | D | **Stepping up and down:** the whole foot on the step; the weight goes over the standing foot before the other leaves; the hips rise as the knees straighten, never ahead of them |
 | | Whoever walks wears plain closed shoes; indoors, at a bed or chair, bare feet |
@@ -143,14 +143,14 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 | A calf stretch in which hardly anything moved; blue hard to see (24 Dec; the owner) | It began almost in the stretch; the glow came on in pieces | Showing a stretch | `stretchFaults` |
 | A leg cut by the chair (24 Dec; the owner) | The tool let the thigh sink 6.5 cm, behind the seat's edge | What presses in is drawn over | `restFaults`, eyes |
 | Is that foot in the air? (24 Dec; the owner) | A blank floor, a pale shadow, a 2 cm step | In the air or down | eyes |
-| Bare feet on a walk (24 Dec; the owner) | Nobody had asked what is worn | Shoes for walking | `shoes.test.ts` |
+| Bare feet on a walk (24 Dec; the owner) | Nobody had asked what is worn | Shoes for walking | `shoes.test.ts` for their shape; eyes |
 | Legs merged into one; an elbow behind the back (24 Dec; the owner) | An outline is drawn only where a shape ends; the camera stood wrong | The line between the legs; the view | eyes |
 | Toes 5.6 cm inside a cupboard (24 Dec) | No check looked | Toes stay clear | `toeFaults` |
 | A saw's edge on the glow (23 Dec; the owner) | Each point held a strength; between points the picture is straight | Store how far inside the edge a point is, never how strong | eyes |
 | Lit thighs like shorts (23 Dec; the owner) | Muscles that touch were lit as one | A paler line between them | `people.test.ts` |
 | Hands hovering over the chair on the way down (23 Dec; a critic) | They were posed, not made to touch | Hands touch before the weight comes | `gripFaults`, `restFaults` |
-| The thigh's glow too far out (23 Dec; a critic) | The atlas man stands with his legs turned out | Match two bodies by their bones before copying anything across | eyes, the table in the trial's `GLOW.md` |
-| Arms a tenth too short; oddly thin arms (22 and 23 Dec; the owner) | Proportions by eye; all of a turn at one joint | Measured proportions; a shared turn | `widthFaults`, `people.test.ts` |
+| The thigh's glow too far out (23 Dec; a critic) | The atlas man stands with his legs turned out | Match two bodies by their bones before copying anything across | eyes, the table in `GLOW.md` (in the trial's `clothed.tar.gz`) |
+| Arms a tenth too short; oddly thin arms (22 and 23 Dec; the owner) | Proportions by eye; all of a turn at one joint | Measured proportions; a shared turn | `widthFaults`, `people.test.ts` for the turn; eyes for the length |
 | A leg lift that looked like a slide backwards (23 Dec; a critic) | The camera was too high | The view is chosen for the joint | eyes |
 | "Hand on hip", "an open door" (23 Dec; a critic) | Hidden hands; a wall without a floor | Both hands seen; a wall meets a floor | eyes |
 | **Muscles wrong from many angles** (22 Dec; the owner) | They were outlined by hand while an atlas was at hand | Shapes come from the atlas. The first piece is approved before the rest is made ([BUILD §3](BUILD.md)) | the owner |
@@ -158,7 +158,7 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 ## 5. What the computer checks, and what it cannot
 
-On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; skin that stops in the open, or shows through cloth; speed, holds and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
+On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; skin that stops in the open, or shows through cloth; speed, the holds of the stretches and six more, and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
 
 **It cannot tell** whether an exercise is right for a patient, whether a pose looks natural, whether the right muscles are named, or whether an arrow misleads. That is for eyes, and for the owner's sister.
 
