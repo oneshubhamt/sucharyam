@@ -5,6 +5,7 @@
 
 import { exerciseOf, planOf } from '../../app/library.ts';
 import { doneOn, type GivenAnswer } from '../../app/programme.ts';
+import { soundsOf } from '../../app/sounds.ts';
 import { programmeDay, type Occurrence, type ProgrammeDay } from '../../core/programme.ts';
 import type { Language } from '../../domain/choices.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
@@ -13,6 +14,7 @@ import type { Saving } from '../../app/pictures.ts';
 import type { FigurePlayer } from '../art/figure/player.ts';
 import type { DayMark, MarkNames } from '../kit/day.ts';
 import { el, heading } from '../kit/dom.ts';
+import { listenButton } from '../kit/listen.ts';
 import { numberLine } from '../kit/number-line.ts';
 import { line } from '../kit/surfaces.ts';
 import type { ScreenView } from './screen.ts';
@@ -53,10 +55,7 @@ export function unknownDay(target: HTMLElement, view: ScreenView): void {
 }
 
 /** Stands above an exercise until a physiotherapist has checked it (owner, 26 Dec 2026): it is shown all the same. */
-export const uncheckedLine = ({ checked }: Exercise, { words }: ScreenView): readonly HTMLElement[] => (checked === null ? [el('p', { class: 'unchecked' }, [words['day.unchecked']])] : []);
-
-export const stepsOf = ({ words, lang }: ScreenView, { steps }: Exercise): HTMLElement =>
-  el('ol', { class: 'steps', 'aria-label': words['simple.day.how'] }, steps.map((one) => el('li', {}, [inWords(one, lang)])));
+const uncheckedLine = ({ checked }: Exercise, { words }: ScreenView): readonly HTMLElement[] => (checked === null ? [el('p', { class: 'unchecked' }, [words['day.unchecked']])] : []);
 
 /** How much is asked for, such as "10 times, 3 sets"; nothing where the presentation shows no numbers. */
 export function doseLine({ dose }: PlanItem, { dose: unit }: Exercise, { words, preset }: ScreenView): readonly HTMLElement[] {
@@ -86,27 +85,40 @@ function placed(name: string, description: string, make: (from: Awaited<ReturnTy
   return place;
 }
 
-/** Has the pictures of the whole plan put on the phone, as this person's figure does it, and says how far that is. */
-export const savePictures = async ({ settings }: ScreenView, plan: Plan): Promise<Saving> => (await figure()).savePictures(settings.figure, plan);
+/** Has the pictures of the whole plan, as this person's figure does it, and the sounds of its steps put on the phone, and says how far that is. */
+export const savePictures = async ({ settings, lang }: ScreenView, plan: Plan): Promise<Saving> => (await figure()).savePictures(settings.figure, plan, lang);
 
 /** One still picture of an exercise: beside its name, so it says nothing of its own. */
 export const pictureOf = (view: ScreenView, exercise: Exercise): HTMLElement =>
   placed('picture-place', '', ({ figureStills }) => figureStills({ exercise, person: view.settings.figure, description: '' }, 'main'));
 
-let playing: { readonly key: string; readonly place: HTMLElement } | null = null;
+let shown: { readonly key: string; readonly place: HTMLElement } | null = null;
 
-/** The exercise, moving. Drawing its screen again keeps it where it was in its movement. */
-export function movingFigure(view: ScreenView, exercise: Exercise): HTMLElement {
+/**
+ * An exercise, whole: whether anyone has checked it, its name, a short line `under` that, the figure, moving, and the steps.
+ * Where they have a voice, a small loudspeaker stands beside the figure's own pause. Drawing its screen again keeps the figure
+ * where it was in its movement, and the voice speaking.
+ */
+export function exerciseShown(view: ScreenView, exercise: Exercise, under: readonly HTMLElement[]): HTMLElement {
   const { settings, words, lang } = view;
-  const key = [exercise.id, exercise.version, settings.figure, lang].join(' ');
-  if (playing?.key === key) return playing.place;
+  const key = [exercise.id, exercise.version, settings.figure, lang, ...under.map(({ textContent }) => textContent)].join(' ');
+  if (shown?.key === key) return shown.place;
   const description = inWords(exercise.description, lang);
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const place = placed('figure-place', description, ({ figurePlayer, figureStills }) => {
+  const figurePlace = placed('figure-place', description, ({ figurePlayer, figureStills }) => {
     const options = { exercise, person: settings.figure, description };
     return calm ? figureStills(options) : figurePlayer(options, { play: words['figure.play'], pause: words['figure.pause'] });
   });
-  playing = { key, place };
+  const steps = exercise.steps.map((one) => el('li', {}, [inWords(one, lang)]));
+  const sounds = soundsOf(exercise, lang);
+  const place = el('div', { class: 'exercise' }, [
+    ...uncheckedLine(exercise, view),
+    heading(inWords(exercise.name, lang)),
+    ...under,
+    el('div', { class: 'with-voice' }, [figurePlace, ...(sounds === null ? [] : [listenButton(steps, sounds, { hear: words['simple.day.listen'], stop: words['simple.day.listen.stop'] })])]),
+    el('ol', { class: 'steps', 'aria-label': words['simple.day.how'] }, steps),
+  ]);
+  shown = { key, place };
   return place;
 }
 

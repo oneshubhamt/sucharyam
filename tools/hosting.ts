@@ -29,6 +29,8 @@ export function contentSecurityPolicy(bootHash: string): string {
     "style-src 'self'",
     "font-src 'self'",
     "img-src 'self'",
+    // The voice that reads the steps is played from the page's own memory (`ui/kit/listen.ts`).
+    'media-src blob:',
     "connect-src 'self'",
     "manifest-src 'self'",
     "worker-src 'self'",

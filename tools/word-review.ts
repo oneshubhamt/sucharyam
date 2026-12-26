@@ -121,6 +121,8 @@ const CONTEXTS: Readonly<Record<string, string>> = {
   'log.weekly-steps': 'Label of a switch, and later of a number: how many steps the patient walked that week.',
   'simple.day-strip': "Name of the list of the day's things, a link to it, and its heading: my day.",
   'simple.day.': 'The screens of a day of exercises. AT MOST FOUR WORDS.',
+  'simple.day.listen': 'The name, for a screen reader, of a button that shows only a loudspeaker, on the picture of an exercise. Pressed, a voice reads the steps aloud, one after another: how to do the exercise. AT MOST FOUR WORDS.',
+  'simple.day.listen.stop': 'The same button while the voice speaks. Pressed, the voice stops; pressed once more, it goes on from the step it was at. AT MOST FOUR WORDS.',
   'simple.day.how': 'Read aloud by a screen reader only: the name of the numbered steps of an exercise.',
   'simple.day.did': 'A small question over three buttons (Done, Did some, Not today), under an exercise being shown. AT MOST FOUR WORDS.',
   'simple.day.next': 'The big button that goes on to the next exercise, and the small heading over that exercise’s name. AT MOST FOUR WORDS.',

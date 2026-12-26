@@ -166,6 +166,7 @@ Newest last. Reversals are marked.
 | 26 Dec 2026 | **SwasthOS has the patients' presentation alone** (session): Gym and Everything would open empty places there. Whoever opens it chooses a language and is in |
 | 26 Dec 2026 | **What only the checking physiotherapist reads of an exercise is in English** (session, for the owner to change): the start, movement, ranges, mistakes and sources were written in English only, so their labels are too (`source/ui/kit/words/physio.ts`). Everything a patient sees stays in all three languages. |
 | 26 Dec 2026 | **A patient's pain is given on a graduated line, 0 to 10** (the owner's sister, by the owner), in place of eleven buttons that looked like a phone's keypad. One tap picks, the number shows large, and it counts once saved; nothing is picked beforehand and nothing is dragged (session; [RESEARCH §2](RESEARCH.md), 13). Its steps are narrower than 44 px on a phone, which [PLAN §12](PLAN.md) allows for this alone |
+| 26 Dec 2026 | **The steps are read by voices from a speech service, made once and kept in the app** (owner), in place of a person's recordings (22 Dec). Google's or Sarvam's, by ear; hundreds of rupees are fine, thousands are not. **Nothing is bought before the exercises and their instructions are settled** (owner). Each different step is one file, shared by every exercise that has it (owner) |
 
 What is still open is in the [LEDGER](LEDGER.md).
 

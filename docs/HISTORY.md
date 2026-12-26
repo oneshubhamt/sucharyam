@@ -4,6 +4,14 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Hearing the steps, without the voices (26 Dec 2026; the owner),** on `working`. The third step of what is left of S.2c.
+
+- *A player:* a small loudspeaker beside the figure's pause reads the steps one after another, marks the one being said, brings it into sight, and goes on from it after a rest. It falls silent when the person goes on to something else. It shows only where every step has its sound, so today it shows nowhere.
+- *Its place, by the owner's eye:* a wide button under the name was too large, one in the picture's top corner covered the figure, and one beside the name crowded it. In the bottom right corner the two buttons are now small and quiet, and the figure moves aside for them (`framed` in `source/core/motion/camera.ts`); looked at in all eighteen exercises.
+- *A library of sounds:* one file for each different step. The 86 steps of the eighteen exercises are 71 files a language, about 11,200 characters in all three. `npm run sounds` lists what is to be made and three pairs of steps that could be worded as one.
+- *Tried in the whole app* with tones in place of voices, in each language, under the hosting's rules and offline; the tones are not kept. The hosting's rules now let the app play a sound from its own memory (`media-src blob:`), and nothing else.
+- *Words:* two in each language, through the small review; ours stood, and all five planted faults were caught. Whether ಕೇಳಿ beside the loudspeaker is taken as "listen" or "ask" is for the native reader.
+
 **The pain on a graduated line (26 Dec 2026; the owner's sister, by the owner),** on `working`. The eleven buttons looked like a phone's keypad; the scale is now drawn as it is printed (`source/ui/kit/number-line.ts`), and answered in two steps, picked and saved, because a finger easily lands one mark off. No new words. Looked at from 320 to 820 px, at Simple's letters and at twice the size, light and dark, in the three languages. Not tried by a patient, nor on a real phone.
 
 **One arrow for everything (26 Dec 2026; the owner's note),** on `working`. The stretch's arrow and the movement's looked as if from different universes: one a bold round line, the other a thin one with an open head. There is now one arrow (`source/ui/art/figure/arrows.ts`), a slender stroke that swells into its head: once, in green, for the way to move; twice, back to back, smaller and in the stretch's blue, for a pull. It also bends as the part beside it travels, worked out from the joint's own way. The rule is in [FIGURE §3](FIGURE.md). Looked at in twelve exercises, light, dark and mirrored; the still pictures are drawn again. The faces, which the owner and the owner's sister do not like, are being designed anew.

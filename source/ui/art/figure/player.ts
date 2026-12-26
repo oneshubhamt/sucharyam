@@ -15,6 +15,7 @@ import { paceAfter, type Pace } from '../../../core/motion/pace.ts';
 import { jointAt } from '../../../core/motion/skeleton.ts';
 import { shoesOf } from '../../../core/motion/shoes.ts';
 import { add, type Vec } from '../../../core/motion/space.ts';
+import type { Language } from '../../../domain/choices.ts';
 import type { Exercise } from '../../../domain/exercise.ts';
 import type { PersonId } from '../../../domain/figure-person.ts';
 import type { Plan } from '../../../domain/plan.ts';
@@ -79,7 +80,7 @@ interface Ready {
 }
 
 /** Has every exercise of the plan put on the phone, in the form this browser can show, and says how far that is. */
-export const savePictures = (person: PersonId, plan: Plan): Saving => saveFor(person, plan, canDrawFigure());
+export const savePictures = (person: PersonId, plan: Plan, lang: Language): Saving => saveFor(person, plan, lang, canDrawFigure());
 
 const each = (muscles: readonly MuscleId[], level: 1 | 2): Working['muscles'] => Object.fromEntries(muscles.map((id) => [id, level]));
 
@@ -113,11 +114,14 @@ interface Shot extends Framing {
   readonly nearer: boolean;
 }
 
+/** How much of the picture's right side the loudspeaker and the pause stand on, in pixels: the figure keeps clear of it. */
+const CONTROLS_WIDE = 104;
+
 /** The whole picture, as the camera has it. */
-const wholeShot = ({ showing, mirrored }: Ready, camera: Camera, aspect: number): Shot => ({
+const wholeShot = ({ showing, mirrored }: Ready, camera: Camera, aspect: number, clear = 0): Shot => ({
   view: camera,
   nearer: false,
-  ...framedBy(framed(showing.bounds, showing.view, aspect), camera, aspect, mirrored),
+  ...framedBy(framed(showing.bounds, showing.view, aspect, undefined, mirrored ? -clear : clear), camera, aspect, mirrored),
 });
 
 /** The nearer picture of a small movement, if there is one. It turns with the camera, and is not needed once the camera is near. */
@@ -311,7 +315,7 @@ function play(element: HTMLElement, made: Ready, description: string, words: Pla
     const now = camera.now();
     const near = nearer === null ? null : nearerShot(made, now);
     const sharpest = SHARPEST[pace === 'full' ? 'full' : 'softer'];
-    drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, now, aspect), near === null ? 'all' : 'whole', sharpest);
+    drawMoment(canvas, made, seconds, (aspect) => wholeShot(made, now, aspect, CONTROLS_WIDE / canvas.clientWidth), near === null ? 'all' : 'whole', sharpest);
     if (nearer === null) return;
     nearer.hidden = near === null;
     drawMoment(nearer, made, seconds, () => near, 'nearer', sharpest);
@@ -331,7 +335,7 @@ function play(element: HTMLElement, made: Ready, description: string, words: Pla
     mirrored: () => made.mirrored,
   });
   camera.home(made.showing.view, made.showing.turns);
-  const toggle = button({ class: 'button quiet icon-only figure-toggle' }, [], () => {
+  const toggle = button({ class: 'button icon-only on-picture figure-toggle' }, [], () => {
     playing = !playing;
     last = undefined;
     say();

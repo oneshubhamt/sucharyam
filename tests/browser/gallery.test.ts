@@ -25,7 +25,7 @@ import { KEEPS_UP, launchBrowser, openAddress, pictureEvery } from './engine.ts'
 import type { Finding } from './audit.ts';
 import { audit, focusRing, listed } from './audit-run.ts';
 
-const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'day', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
+const SECTIONS = ['buttons', 'choices', 'controls', 'surfaces', 'day', 'listen', 'charts', 'type', 'colours', 'contrast', 'figure', 'icons'];
 const CHARTS: Readonly<Record<string, number>> = { 'line-chart': 1, 'bar-chart': 1, sparkline: 1, strip: 1, ring: 3, band: 2, heatmap: 1 };
 const PHONE = { width: 390, height: 844 };
 
@@ -177,6 +177,37 @@ describe('the kit gallery', () => {
     } finally {
       await page.close();
     }
+  });
+
+  it('says the steps one after another, marks the one being said, rests when pressed, and goes on from there', async () => {
+    const { page } = await open({ theme: 'light', lang: 'en', scale: RULES.textScaleMin });
+    const said = async (): Promise<number> => page.locator('#gallery-listen li').evaluateAll((lines) => lines.findIndex((line) => line.classList.contains('speaking')));
+    const reaches = async (line: number): Promise<void> => {
+      await page.waitForFunction((index) => [...document.querySelectorAll('#gallery-listen li')].findIndex((one) => one.classList.contains('speaking')) === index, line);
+    };
+    const button = page.locator('#gallery-listen button');
+    assert.equal(await said(), -1, 'nothing speaks by itself');
+    await button.click();
+    await reaches(0);
+    await reaches(1);
+    await button.click();
+    assert.equal(await said(), -1);
+    assert.equal(await button.getAttribute('aria-label'), 'Hear the steps');
+    await page.waitForTimeout(1500);
+    assert.equal(await said(), -1, 'it rests until it is pressed again');
+    await button.click();
+    await reaches(1);
+    assert.equal(await button.getAttribute('aria-label'), 'Stop the voice');
+    await reaches(2);
+    await reaches(-1);
+    await button.click();
+    await reaches(0);
+    // Whoever goes on to something else is not followed there by the voice.
+    const place = await button.elementHandle();
+    await page.locator('#gallery-listen').evaluate((section) => { section.remove(); });
+    await page.waitForTimeout(800);
+    assert.equal(await place.getAttribute('aria-label'), 'Hear the steps');
+    await page.close();
   });
 
   it('stops motion for those who ask for less', async () => {

@@ -74,6 +74,14 @@ describe('the picture', () => {
     assert.deepEqual([upright.center, upright.tall], [[0, 80, 0], 160]);
     assert.equal(framed(corners, { yaw: 0, pitch: 0 }, 0.5, 1).tall, 200);
   });
+  const middle = (aspect: number, clear: number): number => framed(corners, { yaw: 0, pitch: 0 }, aspect, 1, clear).center[0];
+  it('keeps a part of its side clear, as far as there is room on the other', () => {
+    assert.equal(middle(2, 0.25), 0, 'a quarter of 320 cm is free already');
+    assert.equal(middle(2, 0.4), 18);
+    assert.equal(middle(2, -0.4), -18);
+    assert.equal(middle(1, 0.4), 30, 'no further than the other side has room');
+    assert.equal(middle(0.5, 0.4), 0, 'it fills the width: nowhere to go');
+  });
   it('comes nearer and goes aside with the camera, the other way round in a mirror', () => {
     const whole = framed(corners, { yaw: 0, pitch: 0 }, 1, 1);
     const camera = { ...homeOf({ yaw: 0, pitch: 0 }), zoom: 2, x: 0.25, y: 0.25 };

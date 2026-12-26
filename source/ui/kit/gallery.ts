@@ -17,6 +17,7 @@ import { action, chip, field, stepper, toggle } from './controls.ts';
 import { calmCard, dayList, dayMarks, markShape, saidCard, type DayMark } from './day.ts';
 import { el, type Child } from './dom.ts';
 import { icon, ICON_NAMES } from './icons.ts';
+import { listenButton } from './listen.ts';
 import { localeOf } from './locale.ts';
 import { numberLine } from './number-line.ts';
 import { badge, card, line, list, row, sheet } from './surfaces.ts';
@@ -97,6 +98,8 @@ const SPECIMENS_EN = {
   heatLabel: 'Days trained over twelve weeks',
   stripLabel: 'This week: kept four days, partly one, today to come',
   icons: 'Icons',
+  listen: 'Steps that can be heard',
+  listenLines: ['Sit tall.', 'Straighten one knee.', 'Lower it slowly.'],
   figure: 'The figure',
   figurePlays: 'Sit to stand, playing',
   figureStill: 'Sit to stand, as still pictures',
@@ -176,6 +179,8 @@ const SPECIMENS_HI: Specimens = {
   heatLabel: 'बारह हफ़्तों में कसरत के दिन',
   stripLabel: 'यह हफ़्ता: चार दिन पूरे, एक दिन कुछ, आज बाक़ी',
   icons: 'चिह्न',
+  listen: 'सुने जा सकने वाले चरण',
+  listenLines: ['सीधे बैठें।', 'एक घुटना सीधा करें।', 'धीरे से नीचे लाएँ।'],
   figure: 'व्यायाम के चित्र',
   figurePlays: 'कुर्सी से उठना-बैठना, चलते हुए',
   figureStill: 'कुर्सी से उठना-बैठना, रुकी तस्वीरों में',
@@ -251,6 +256,8 @@ const SPECIMENS_KN: Specimens = {
   heatLabel: 'ಹನ್ನೆರಡು ವಾರಗಳಲ್ಲಿ ವ್ಯಾಯಾಮ ಮಾಡಿದ ದಿನಗಳು',
   stripLabel: 'ಈ ವಾರ: ನಾಲ್ಕು ದಿನ ಪೂರ್ತಿ, ಒಂದು ದಿನ ಸ್ವಲ್ಪ, ಇಂದು ಬಾಕಿ',
   icons: 'ಚಿಹ್ನೆಗಳು',
+  listen: 'ಕೇಳಬಹುದಾದ ಹಂತಗಳು',
+  listenLines: ['ನೇರವಾಗಿ ಕುಳಿತುಕೊಳ್ಳಿ.', 'ಒಂದು ಮೊಣಕಾಲು ನೇರ ಮಾಡಿ.', 'ನಿಧಾನವಾಗಿ ಕೆಳಗಿಳಿಸಿ.'],
   figure: 'ವ್ಯಾಯಾಮದ ಚಿತ್ರಗಳು',
   figurePlays: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ಚಲಿಸುವ ಚಿತ್ರ',
   figureStill: 'ಕುರ್ಚಿಯಿಂದ ಏಳುವುದು, ನಿಂತ ಚಿತ್ರಗಳು',
@@ -329,6 +336,27 @@ function live<T>(initial: T, draw: (value: T, set: (next: T) => void) => HTMLEle
 }
 
 const nothing = (): void => undefined;
+
+/** A short tone, as a file of its own: the gallery has no voice. */
+function tone(pitch: number): string {
+  const rate = 8000;
+  const samples = Uint8Array.from({ length: rate * 0.6 }, (_, at) => 128 + 40 * Math.sin((2 * Math.PI * pitch * at) / rate));
+  const head = new DataView(new ArrayBuffer(44));
+  const write = (at: number, text: string): void => { for (let index = 0; index < text.length; index += 1) head.setUint8(at + index, text.charCodeAt(index)); };
+  write(0, 'RIFF');
+  head.setUint32(4, 36 + samples.length, true);
+  write(8, 'WAVEfmt ');
+  head.setUint32(16, 16, true);
+  head.setUint16(20, 1, true);
+  head.setUint16(22, 1, true);
+  head.setUint32(24, rate, true);
+  head.setUint32(28, rate, true);
+  head.setUint16(32, 1, true);
+  head.setUint16(34, 8, true);
+  write(36, 'data');
+  head.setUint32(40, samples.length, true);
+  return URL.createObjectURL(new Blob([head, samples], { type: 'audio/wav' }));
+}
 
 /** The exercise the gallery shows the figure doing. */
 function shownExercise(): Exercise {
@@ -488,6 +516,9 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
     calmCard(words['simple.day.finished'], [words['simple.day.rest.line']], 'simple'),
   ]);
 
+  const said = s.listenLines.map((text) => el('li', {}, [text]));
+  const listen = section('listen', s.listen, [listenButton(said, said.map((_, index) => tone(330 + 110 * index)), { hear: words['simple.day.listen'], stop: words['simple.day.listen.stop'] }), el('ol', { class: 'steps' }, said)]);
+
   const icons = section('icons', s.icons, [el('ul', { class: 'icons' }, ICON_NAMES.map((name) => el('li', {}, [icon(name), name])))]);
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -501,6 +532,6 @@ export function drawGallery(root: HTMLElement, look: GalleryLook): void {
   document.title = s.title;
   document.head.append(el('style', {}, [GALLERY_CSS]));
   root.replaceChildren(
-    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, day, charts, type, colours, pairs, muscles, icons]),
+    el('main', { class: 'gallery' }, [el('h1', {}, [s.title]), el('p', { class: 'muted' }, [s.intro]), lookLinks, buttons, choices, controls, surfaces, day, listen, charts, type, colours, pairs, muscles, icons]),
   );
 }

@@ -6,10 +6,10 @@
 import { exercisesByComponent } from '../../app/library.ts';
 import type { Exercise, Words } from '../../domain/exercise.ts';
 import { action } from '../kit/controls.ts';
-import { el, heading, type Child } from '../kit/dom.ts';
+import { el, type Child } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { idText, PHYSIO, rangeTexts } from '../kit/words/physio.ts';
-import { inWords, movingFigure, stepsOf, uncheckedLine } from './programme.ts';
+import { exerciseShown, inWords } from './programme.ts';
 import type { Screen, ScreenView } from './screen.ts';
 
 const ALL = exercisesByComponent().flatMap(({ component, exercises }) => exercises.map((exercise) => ({ component, exercise })));
@@ -57,11 +57,7 @@ export const exercise: Screen = {
     const next = ALL[open + 1];
     target.append(
       el('a', { class: 'back', id: 'exercise-back', href: view.href('library') }, [icon('back'), words['library.title']]),
-      el('p', { class: 'muted' }, [words[`library.${shown.component}`]]),
-      ...uncheckedLine(shown.exercise, view),
-      heading(inWords(shown.exercise.name, lang)),
-      movingFigure(view, shown.exercise),
-      stepsOf(view, shown.exercise),
+      exerciseShown(view, shown.exercise, [el('p', { class: 'muted' }, [words[`library.${shown.component}`]])]),
       forThePhysio(shown.exercise),
       el('div', { class: 'reach' }, [
         next === undefined

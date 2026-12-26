@@ -8,11 +8,13 @@ import { FIGURE_FILES } from '../../content/figure/files.ts';
 import { BONES, PEOPLE } from '../../content/figure/people.ts';
 import { SHOWINGS } from '../../content/figure/showings.ts';
 import { personOf, readParts, type Person } from '../core/motion/person.ts';
+import type { Language } from '../domain/choices.ts';
 import type { PersonId } from '../domain/figure-person.ts';
 import { isShowing, type Showing } from '../domain/figure-showing.ts';
 import type { Plan } from '../domain/plan.ts';
 import { exerciseOf } from './library.ts';
 import { Pictures, type Saving } from './pictures.ts';
+import { soundsOf } from './sounds.ts';
 
 /** The build gives each file's address from the script that names it. */
 const full = (address: string): string => new URL(address, import.meta.url).href;
@@ -81,9 +83,9 @@ const pictures = new Pictures({
   anotherChance: async () => first([window, 'online'], [document, 'visibilitychange']),
 });
 
-/** Puts every exercise of the plan, on all its levels, on the phone as this person does it: moving, where the phone `draws` the figure. */
-export function savePictures(person: PersonId, plan: Plan, draws: boolean): Saving {
-  const movements = new Set(plan.levels.flat().map(({ exercise }) => exerciseOf(exercise.id, exercise.version)?.movement));
-  const files = [...movements].flatMap((movement) => (movement === undefined ? [] : [addressOf(movement, person, draws ? 'moving' : 'still')]));
+/** Puts every exercise of the plan, on all its levels, on the phone as this person does it: moving, where the phone `draws` the figure; and the sounds of its steps. */
+export function savePictures(person: PersonId, plan: Plan, lang: Language, draws: boolean): Saving {
+  const exercises = plan.levels.flat().flatMap(({ exercise }) => exerciseOf(exercise.id, exercise.version) ?? []);
+  const files = [...new Set(exercises.flatMap((exercise) => [addressOf(exercise.movement, person, draws ? 'moving' : 'still'), ...(soundsOf(exercise, lang) ?? [])]))];
   return pictures.save(draws ? [shapeOf(person), faceOf(person), ...files] : files);
 }

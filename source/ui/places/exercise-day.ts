@@ -17,7 +17,7 @@ import { button, el, heading } from '../kit/dom.ts';
 import { icon } from '../kit/icons.ts';
 import { dayName } from '../kit/locale.ts';
 import { list, row } from '../kit/surfaces.ts';
-import { asksDaily, badPain, badPainMessage, doseLine, inWords, logsSteps, markNames, markOf, movingFigure, nowOf, painLine, painToday, pictureOf, savePictures, stepsOf, uncheckedLine, unknownDay, type Due, type Now } from './programme.ts';
+import { asksDaily, badPain, badPainMessage, doseLine, exerciseShown, inWords, logsSteps, markNames, markOf, nowOf, painLine, painToday, pictureOf, savePictures, unknownDay, type Due, type Now } from './programme.ts';
 import type { ScreenView } from './screen.ts';
 
 type Step =
@@ -90,7 +90,7 @@ const goOnButton = (view: ScreenView, next: Due | null, first?: () => void): HTM
   }, { id: 'go-on' })]);
 
 function exerciseStep(target: HTMLElement, view: ScreenView, now: Now, due: Due): void {
-  const { words, lang, canWrite } = view;
+  const { words, canWrite } = view;
   const { exercise, item } = due;
   const answer = (state: SessionState): void => {
     step = { at: 'said', occ: due.occ };
@@ -102,11 +102,7 @@ function exerciseStep(target: HTMLElement, view: ScreenView, now: Now, due: Due)
     });
   target.append(
     top(view, now, due),
-    ...uncheckedLine(exercise, view),
-    heading(inWords(exercise.name, lang)),
-    ...doseLine(item, exercise, view),
-    movingFigure(view, exercise),
-    stepsOf(view, exercise),
+    exerciseShown(view, exercise, doseLine(item, exercise, view)),
   );
   if (!canWrite) return;
   target.append(

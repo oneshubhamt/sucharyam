@@ -205,6 +205,16 @@
       "text": "कैसे करें",
       "blind": "2026-12-23"
     },
+    "simple.day.listen": {
+      "en": "Hear the steps",
+      "text": "कैसे करें, सुनें",
+      "blind": "2026-12-26"
+    },
+    "simple.day.listen.stop": {
+      "en": "Stop the voice",
+      "text": "आवाज़ रोकें",
+      "blind": "2026-12-26"
+    },
     "simple.day.did": {
       "en": "Did you do it?",
       "text": "कसरत हो गई?",
@@ -1941,6 +1951,16 @@
       "en": "How to do it",
       "text": "ಮಾಡುವ ವಿಧಾನ",
       "blind": "2026-12-23"
+    },
+    "simple.day.listen": {
+      "en": "Hear the steps",
+      "text": "ಮಾಡುವ ವಿಧಾನ ಕೇಳಿ",
+      "blind": "2026-12-26"
+    },
+    "simple.day.listen.stop": {
+      "en": "Stop the voice",
+      "text": "ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",
+      "blind": "2026-12-26"
     },
     "simple.day.did": {
       "en": "Did you do it?",

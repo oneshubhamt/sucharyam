@@ -98,8 +98,11 @@ export interface Framing {
   readonly tall: number;
 }
 
-/** The picture, `aspect` times as wide as it is tall, that holds every point with a little room round them. */
-export function framed(points: readonly Vec[], view: View, aspect: number, room = 1.12): Framing {
+/**
+ * The picture, `aspect` times as wide as it is tall, that holds every point with a little room round them. What is in it stands
+ * aside from the `clear` part of its width, on the right or, below 0, on the left, as far as there is room on the other side.
+ */
+export function framed(points: readonly Vec[], view: View, aspect: number, room = 1.12, clear = 0): Framing {
   const { right, top, toward } = eyeAt(view);
   const along = (axis: Vec): { readonly middle: number; readonly size: number } => {
     const at = points.map((point) => dot(axis, point));
@@ -107,9 +110,13 @@ export function framed(points: readonly Vec[], view: View, aspect: number, room 
     return { middle: (least + most) / 2, size: most - least };
   };
   const [x, y, z] = [along(right), along(top), along(toward)];
+  const tall = Math.max(y.size, x.size / aspect) * room;
+  // What is free on either side, and how much of it may be given up on the other one.
+  const free = (tall * aspect - x.size) / 2;
+  const aside = Math.max(0, Math.min(Math.abs(clear) * tall * aspect - free, free - ((room - 1) / 2) * x.size));
   return {
-    center: add(add(scale(right, x.middle), scale(top, y.middle)), scale(toward, z.middle)),
-    tall: Math.max(y.size, x.size / aspect) * room,
+    center: add(add(scale(right, x.middle + Math.sign(clear) * aside), scale(top, y.middle)), scale(toward, z.middle)),
+    tall,
   };
 }
 

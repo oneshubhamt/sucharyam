@@ -32,6 +32,8 @@ In the five components the owner's sister named for her study (23 Dec 2026; [RES
 
 **Drawn so far** (24 Dec 2026): 15 of these 26, the balance one in its three stages and sit to stand both with the hands and without. Not yet: heel on a roll, buttock squeeze, heel press, lying leg slide, arm push-up in a chair, small knee bend, side leg lift standing, leg back, heel lift behind, low step-up, deep breathing.
 
+**Before the voices are bought,** the same step is worded the same way everywhere: `npm run sounds` lists the ones that nearly are ([PLAN §10](PLAN.md), "Heard as well as read").
+
 Doses, sources and questions are in [PREHAB_DRAFT.md](PREHAB_DRAFT.md). Suggested for your mother to start: sit to stand, heel raises holding on, sitting knee straightening, and a walk.
 
 ## B. Gym (93)

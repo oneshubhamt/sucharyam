@@ -68,6 +68,8 @@ export const kn: WordList = {
   'simple.partly': 'ಸ್ವಲ್ಪ ಆಯಿತು',
   'simple.not-today': 'ಇದು ಇವತ್ತು ಬೇಡ',
   'simple.day.how': 'ಮಾಡುವ ವಿಧಾನ',
+  'simple.day.listen': 'ಮಾಡುವ ವಿಧಾನ ಕೇಳಿ',
+  'simple.day.listen.stop': 'ಧ್ವನಿ ನಿಲ್ಲಿಸಿ',
   'simple.day.did': 'ಈ ವ್ಯಾಯಾಮ ಮಾಡಿದಿರಾ?',
   'simple.day.next': 'ಮುಂದಿನ ವ್ಯಾಯಾಮ',
   'simple.day.how-many': 'ಎಷ್ಟು ಸೆಟ್ ಮಾಡಿದಿರಿ?',

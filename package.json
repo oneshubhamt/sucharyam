@@ -33,6 +33,7 @@
     "launch": "node build/launch.mts",
     "reader": "node build/reader.mts",
     "words": "node build/words.mts",
+    "sounds": "node build/sounds.mts",
     "figure:movements": "node build/figure-movements.mts",
     "figure:pictures": "node tests/browser/figure-pictures-run.ts",
     "legacy:build": "node legacy/build/build.mjs",

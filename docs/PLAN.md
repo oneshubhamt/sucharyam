@@ -259,7 +259,13 @@ Done, partly or not today, with the optional pain faces for the mother (patients
 
 ### Heard as well as read (owner, 22 Dec 2026)
 
-Simple should not depend on reading, so each exercise's steps can be played aloud, by a button, never by themselves. They are **recorded by a person**, in each language, because a phone may have no voice of its own for Kannada or Hindi. A recording is made only once a native reader has passed the words ([LANGUAGE](LANGUAGE.md)), names the wording it was made from, and is not played once those words change. The recordings for a person's programme are kept on the phone, so they play offline. Whoever records them agrees to it, and is not named in the app.
+Simple should not depend on reading, so each exercise's steps can be played aloud, by a button, never by themselves. **The voices are made once, by a speech service, and kept in the app as files** (owner, 26 Dec 2026; until then a person was to record them). The phone's own voice is not used: it may have none for Kannada or Hindi, and it differs from phone to phone.
+
+- **Whose voice:** Google's or Sarvam's best, in each language whichever sounds the more natural and warm to people who speak it, chosen by ear from the same steps (owner). A person's recording can take the place of any file.
+- **When:** only once the exercises are settled and their instructions refined, so that nothing is bought twice (owner); and the Hindi and Kannada once a native reader has passed the words ([LANGUAGE](LANGUAGE.md)). Before a patient hears them, someone who speaks the language has listened to every one.
+- **One file for each different step** (`content/sounds/<language>/<key>.mp3`, the key worked out from the words). Exercises with the same step play the same file, and a step whose words change has no sound until one is made. Whole steps are shared, never parts of them: joined pieces sound like a machine.
+- **`npm run sounds`** says what is still to be made, how much it is, and which steps say the same in slightly other words, so that they can become one. It buys nothing.
+- **The player** is a small loudspeaker in the bottom right corner of the figure's picture, beside its pause (owner, 26 Dec 2026). It is small to the eye and full size to the finger, and turns green while it speaks. **Neither covers the figure:** the figure stands a little to the left of them, and over still pictures, which are too small to share, the loudspeaker stands above. It marks the step being said and waits a moment after each. It is there only where every step of the exercise has its sound. The sounds of a person's programme, in their language, are kept on the phone with its pictures, so they play offline.
 
 ### The figure (owner, 13 and 16 Dec 2026)
 

@@ -73,6 +73,8 @@ export const en = {
   'simple.not-today': 'Not today',
   // A day of a programme: one exercise at a time, what was said of each, the pain, and the level.
   'simple.day.how': 'How to do it',
+  'simple.day.listen': 'Hear the steps',
+  'simple.day.listen.stop': 'Stop the voice',
   'simple.day.did': 'Did you do it?',
   'simple.day.next': 'Next exercise',
   'simple.day.how-many': 'How many sets?',

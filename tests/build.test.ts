@@ -66,7 +66,7 @@ describe('the built app', () => {
       assert.equal(file.integrity, `sha256-${createHash('sha256').update(bytes).digest('base64')}`, file.path);
     }
     const later = first.offline.filter((file) => file.keep !== 'now');
-    for (const file of later) assert.ok(file.keep === 'no-temporal' || /\.(?:woff2|bin|webp|json)$/u.test(file.path), `${file.path} may wait`);
+    for (const file of later) assert.ok(file.keep === 'no-temporal' || /\.(?:woff2|bin|webp|json|mp3)$/u.test(file.path), `${file.path} may wait`);
     const fallback = first.chunks.find((chunk) => chunk.entryPoint === 'source/temporal-fallback.ts');
     assert.ok(fallback !== undefined);
     assert.ok(later.some((file) => file.path === fallback.path && file.keep === 'no-temporal'));

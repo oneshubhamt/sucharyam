@@ -19,6 +19,7 @@ export const RULES = {
   simpleScale: 1.375,
   undoSeconds: 8,
   settleSeconds: 0.7,
+  betweenStepsSeconds: 0.8,
   paceSkipSeconds: 0.5,
   paceWatchSeconds: 1.5,
   softerBelowPictures: 24,
@@ -91,6 +92,11 @@ export const RULE_NOTES: { readonly [K in RuleId]: RuleNote } = {
       'When an answer brings another question into the same place, taps are passed over for this long, so that a second tap of ' +
       'a slow or shaky hand does not answer what nobody has read. Two taps of a double tap come within half a second.',
     source: 'The design of the exercise day (23 Dec 2026), from its blind judging; to try with people over 60',
+  },
+  betweenStepsSeconds: {
+    unit: 'seconds',
+    reason: 'When the steps of an exercise are read aloud, the voice waits this long after each, so that one is taken in before the next begins.',
+    source: 'Session, 26 Dec 2026; to try with people over 60, with the voices themselves',
   },
   paceSkipSeconds: {
     unit: 'seconds',
