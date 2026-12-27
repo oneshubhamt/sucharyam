@@ -38,6 +38,7 @@ It is built in phases. [STATUS.md](STATUS.md) says where the building stands, an
 | [EXERCISE_RULES.md](EXERCISE_RULES.md) | The exercise rule book: how an exercise is chosen, written and put right, what physiotherapists have said, the mistakes found and what each taught |
 | [FIGURE.md](FIGURE.md) | The figure's rule book: how a body, its surroundings and an exercise are animated, the mistakes made and what each taught |
 | [ANATOMY.md](ANATOMY.md) | The figure's anatomy: what is there, what is missing, and where it departs from the library and why |
+| [PROVENANCE.md](PROVENANCE.md) | The record for the ethics committee and anyone who judges the work: how the figure, its anatomy and the exercises were made, decided, sourced and checked, and what no person has checked. The makers' notes and the examiners' reports are in `anatomy-record/` |
 | [HISTORY.md](HISTORY.md) | How each package went, with its proof, back to the gym tracker it began as; only when a package needs it |
 | [REFERENCES.md](REFERENCES.md) | What each of the owner's other repositories is, what was read, and what this app takes or leaves |
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, under the owner's sister's five components, for her to correct |

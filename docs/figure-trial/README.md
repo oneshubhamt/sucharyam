@@ -14,21 +14,25 @@ Everything needed to make them again, or make them better, in another session (o
 | **A prop** (bed, chair, counter, wall, step, table, strap, band) | Not here: they are code, in `source/core/motion/furniture.ts`, `strap.ts` and `tools/figure/` |
 | **An exercise or its movement** | Not here: `content/exercises/`, `content/movements/`, and [content/README](../../content/README.md) for how to make one. What was read for them: [exercise-research/](../exercise-research/evidence.md) |
 
+**What it is made with:** Blender, run from Python without its window (`bpy`), with NumPy and SciPy, makes the shapes. three.js is not used: the app draws them with its own small WebGL2 renderer, `source/ui/art/figure/`.
+
 **To run any of it:** Python 3.13 with `pip install -r requirements.txt` (in `people.tar.gz`; Blender comes as the package `bpy`, about 1 GB on disk), and Node (`.node-version`).
 
 **After new people:** `node bake/pack-app.mts out <the repository>`, then `npm run figure:movements` and `npm run figure:pictures`; `tools/figure/write.test.ts` fails until the first is done.
 
 ### `people.tar.gz`
 
-The four people as the app shows them. Six steps, each from the one before: `body`, `clothes`, `glow`, `hands`, `faces`, `seams`; `bash make.sh faces seams` does only those. `finished.sha256` holds what the app has. In it, and so not to be fetched: the part of MakeHuman's body, shapes and rig that is used (CC0), and the man's muscles that the glow was measured from (BodyParts3D, CC BY 4.0). *Two things are given, not made:* the packed files that the glow step starts from (`fix/arms/ship`), whose own scripts are `bodies/` in `clothed.tar.gz`, and `canon.npz`, the first trial's man, on whom the skin's map was drawn.
+The four people as the app shows them. Seven steps, each from the one before: `layout`, `body`, `clothes`, `glow`, `hands`, `faces`, `seams`; `bash make.sh faces seams` does only those. `finished.sha256` holds what the app has. In it, and so not to be fetched: the part of MakeHuman's body, shapes and rig that is used (CC0), and the man's muscles that the glow was measured from (BodyParts3D, CC BY 4.0). Nothing else is given: every shape is made anew from the bare body.
 
 ### `anatomy.tar.gz`
 
 | Folder | What |
 |---|---|
 | `master/BRIEF.md` | What is being made, for whom, and the rules each region was given |
-| `master/kit/` | Finds, measures, checks and draws shapes; read the top of `kit.py` |
+| `master/kit/` | Finds, measures, checks and draws shapes; read the top of `kit.py`. `library.py` and `library3.py` made `library.npz` from the downloads below |
 | `master/thigh`, `foot`, `trunk`, `arm`, `woman` | Each region's scripts, and, where it has got that far, its finished parts (`parts.npz`, `parts.json`), pictures and `NOTES.md` |
+| `master/critic-1`, `critic-2` | What the examiners who did not make them found, with pictures |
+| `master/whole/` | The regions joined, and a picture of him whole |
 | `master/pulls/` | How far each muscle pulls from each joint, with its sources |
 | `vol/` | From those parts to the app: thinned (`shapes.py`), fitted to each of the four people (`fit.py`), packed (`pack.mts`), looked at from near (`near.mts`) and timed (`time.mts`) |
 | `app/` | The app's side of the muscles that glow, not merged yet: `muscles.patch`, for the commit named in `on-commit` |

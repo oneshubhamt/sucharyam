@@ -6,9 +6,10 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 **Everything behind the figure and the exercises saved in the repository (27 Dec 2026; the owner: "so we can replicate, refine these in another session").** Until now the scripts were here, but much of what they read was not, and their paths pointed at one machine.
 
-- *The people:* `people.tar.gz` holds one script and all it reads. Every step was run again from it; the result is the app's eight files (four bodies, four faces) to the last byte.
+- *The people:* `people.tar.gz` holds one script and all it reads. Every step was run again from it, first from two files that were given, and later the same day from nothing but MakeHuman's bare body and the man's muscles; the result is the app's eight files (four bodies, four faces) to the last byte.
 - *The anatomy:* the joined library, 1,138 shapes, in one file of 30 MB; the brief, the kit and the regions' work so far, **unfinished and unchecked**, to be saved anew as it goes on.
 - *The exercises* were in the repository already, with their movements, sources, pictures and tools, but two records were not: the 31 leaflets read before they were chosen, and the research. They are in [exercise-research/](exercise-research/evidence.md).
+- *A record for the ethics committee* (the owner, the same day): [PROVENANCE](PROVENANCE.md), with the makers' notes and the examiners' reports as pages in `anatomy-record/`. Its claims were held against the notes before it was saved; one was wrong (27 published points for the glow, where there are 11) and is right now.
 - *Left out on purpose:* the 340 MB of downloads all this began from (their addresses and checksums are in [figure-trial/](figure-trial/README.md)), the papers and web pages that were read, and trials that were given up.
 - *A slip, put right:* the first run of the old scripts wrote an earlier step's people into the working folder. `git status` showed it, nothing had been committed, and `make.sh` writes only in its own folder.
 

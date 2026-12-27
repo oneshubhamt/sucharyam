@@ -1,0 +1,29 @@
+# The master body: brief for every agent (27 Dec 2026)
+
+**Why.** Sucharyam is a health app: exercises for a family, and for a physiotherapist's study of people before a knee replacement. A figure shows each exercise; its muscles glow, and later an anatomical man and woman show them bare. The owner now wants **every muscle done once, properly, as the base for everything after: "faithful and accurate models, from a medical student's perspective".** A medical student with a textbook open, and a physiotherapist, will look for mistakes. Put accuracy before looks, and say plainly what is uncertain.
+
+**What there is.** BodyParts3D (one adult man, CC BY 4.0), releases 4.0 and 3.0, already joined in one space, with the corrections of our approved standing man. Read `/home/user/Health-Director/docs/ANATOMY.md` first: what was missing, what departs from the library and why, how a shape of ours is made (§5). Also useful, read only: `team/torso/real/own/` (`TENDONS.md`, `flesh.py`, `raw.py`, `OWN.md`) and `team/torso/real/knee/KNEE.md`.
+
+**The kit:** `kit/` (read only). Read `kit.py`'s top. Run your scripts with `bash …/master/kit/run.sh your.py`. `names('text')` finds shapes, `shape(key)` gives them, `save(folder, parts)` checks and writes your parts, `see(...)` draws pictures from any side, cut open or see-through. The left side and the midline only; the right is the mirror.
+
+**Your job, for your region:**
+1. **List every structure a textbook lists there** (muscles head by head, their tendons, ligaments, menisci, discs, cartilages, retinacula and fasciae that hold things), before looking at the library. Then account for each: from the library, corrected, made by us, or left out with a reason.
+2. **Check each library shape against anatomy**: starts and ends on the right bone and place, passes the joint on the right side, right neighbours above and below, plausible size and length. Measure (`gap`, `lever`, `volume`), don't eyeball alone. The library is a source, not the authority: put right what is wrong, by the smallest smooth change that does it.
+3. **Make what is missing** from the bones and published attachments, as plain clean closed shapes. Never from Z-Anatomy or any other model: not its points, outlines or labels (its terms are share-alike).
+4. **Flesh and tendon:** for each muscle, `tendon` = cm into tendon (plus) or into flesh (minus) at each point; reuse `flesh.py`'s rules where they exist. Muscles with long tendons keep them in the same shape.
+5. **Sources.** Numbers (sizes, places, frequencies) come from a paper or book you opened, by PubMed or the web; name it with its link. General anatomy you know may be stated as such ("general anatomy"). Never write that you read what you did not. Don't spend more than a third of your effort on searching.
+6. **Look at it, from many sides, near, with bones, layer by layer,** and mend what you see. Then look again.
+
+**For each part give** (the texts are what a student reads; short, precise, British spelling): `id` (kebab-case English, e.g. `biceps-femoris-long-head`), `name` (English), `latin` (Terminologia Anatomica), `kind` (muscle, tendon, ligament, fascia, cartilage, disc, bone, retinaculum), `start` and `end` (attachments), `action`, `nerve` (with roots; empty text for what is not a muscle), `group` (below; empty if none), `source` (4.0 / 3.0 with the key, or "ours"), `changes` (what was changed and by how many cm, or ""), `sure` ("yes", "fairly", or "for a physiotherapist to check: …"). Include your region's bones too, as kind `bone`, so that the regions make one whole.
+
+**Shapes** must be closed (`save` says), clean, not needlessly dense (about one triangle per 0.2 cm²; fine structures finer), not inside bone by more than about 0.1 cm except where the library's own attachment is so, and not through each other by more than about 0.2 cm.
+
+**`group`: what an exercise can name.** Use these ids: rectus-femoris, vastus-lateralis, vastus-medialis, vastus-intermedius, adductors, hamstrings-lateral, hamstrings-medial, sartorius, tensor-fasciae-latae, gluteus-maximus, gluteus-medius, gluteus-minimus, hip-rotators, hip-flexors, pelvic-floor, popliteus, gastrocnemius, soleus, tibialis-anterior, tibialis-posterior, peroneals, toe-flexors, toe-extensors, foot-muscles, rectus-abdominis, obliques, transversus-abdominis, quadratus-lumborum, erector-spinae, multifidus, diaphragm, intercostals, latissimus-dorsi, trapezius-upper, trapezius-middle, trapezius-lower, rhomboids, levator-scapulae, serratus-anterior, pectoralis-major, pectoralis-minor, supraspinatus, infraspinatus, teres-minor, subscapularis, teres-major, deltoid-front, deltoid-side, deltoid-rear, biceps, brachialis, coracobrachialis, triceps, forearm-flexors, forearm-extensors, forearm-rotators, hand-muscles, neck-front, neck-side, neck-back, jaw, face. If a muscle fits none, say so in your notes rather than force it.
+
+**Hand back, in your own folder only:**
+- `build.py` (one run makes everything in it; keep it under about 3 minutes, in steps if longer), `parts.npz` and `parts.json` (from `save`, no faults);
+- `NOTES.md`: the full list with what became of each; a table of departures from the library (what, how much, why, how sure); measurements against published numbers; what is still wrong or doubtful; questions for a physiotherapist;
+- `sheet-1.png` … at most four picture sheets (front, back, sides, deep layers, near views of what matters), each under 2 MB, labelled.
+- Your final message: at most 250 words: what is there, the worst things still wrong, what you are least sure of.
+
+**Limits.** Write only in your folder. Never touch the repository, git, or other agents' folders; nothing is published, nothing deleted that you did not make. The machine has 4 cores shared by several of you: one heavy process at a time, scripts of about a minute where possible. If something is truly undecidable, choose the more usual anatomy, write it down, and go on.
