@@ -7,6 +7,7 @@ The owner asked for this on 24 Dec 2026: one book of first principles, with the 
 - **One skeleton, four people.** A woman and a man, each older and younger: four bodies that move by the same joints. Shoes, chairs, beds and counters are built to each one's size.
 - **A movement is a small script, not a film:** a few key poses in joint angles, what rests on what, what bears weight, arrows and a view. A tool settles it on each person, so that every body really touches what holds it.
 - **So a fault is put right at its root.** A wrong hand is wrong in every exercise, and put right once. Before correcting one exercise, ask whether the fault is in the body, the tool, or that exercise.
+- **What makes a shape is saved with it.** The people and their anatomy are made by scripts kept in [figure-trial/](figure-trial/README.md), which says how to run them. Whoever changes a shape saves its scripts, and what they read, in the same commit (owner, 27 Dec 2026).
 
 ## 2. Right before beautiful
 

@@ -4,6 +4,14 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Everything behind the figure and the exercises saved in the repository (27 Dec 2026; the owner: "so we can replicate, refine these in another session").** Until now the scripts were here, but much of what they read was not, and their paths pointed at one machine.
+
+- *The people:* `people.tar.gz` holds one script and all it reads. Every step was run again from it; the result is the app's eight files (four bodies, four faces) to the last byte.
+- *The anatomy:* the joined library, 1,138 shapes, in one file of 30 MB; the brief, the kit and the regions' work so far, **unfinished and unchecked**, to be saved anew as it goes on.
+- *The exercises* were in the repository already, with their movements, sources, pictures and tools, but two records were not: the 31 leaflets read before they were chosen, and the research. They are in [exercise-research/](exercise-research/evidence.md).
+- *Left out on purpose:* the 340 MB of downloads all this began from (their addresses and checksums are in [figure-trial/](figure-trial/README.md)), the papers and web pages that were read, and trials that were given up.
+- *A slip, put right:* the first run of the old scripts wrote an earlier step's people into the working folder. `git status` showed it, nothing had been committed, and `make.sh` writes only in its own folder.
+
 **The rest of the knee: straps, a band, and lying face down (27 Dec 2026; the owner),** on `working`. Five exercises of set C, and with them all nine for the knee and after a knee replacement: the heel slide with a strap; the back-of-thigh stretch with a strap; the front-of-thigh stretch, lying on the side, with a strap; standing knee straightening with a band; knee straightening, lying face down. In English, each marked as not checked, none in the study's plan.
 
 - *A second agent attacked them as a strict physiotherapist,* and nearly all of it was taken. The front-of-thigh stretch had been drafted standing on one leg, as it is mostly taught: it is done on the side now, by two hospitals' leaflets, and the strap in that position is ours. The loop of the band goes on and comes off sitting. Nobody is told to kneel to lie face down. A time of 5 to 30 minutes face down came from a list for the front cruciate ligament: the entry now says that no source gives one for older people. The sources it sent were opened again before they were named.

@@ -1,6 +1,54 @@
-# The figure's trial (22 Dec 2026)
+# How the people, their anatomy and the props are made
 
-Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not code of the app:** nothing here is built, tested or loaded by it. What it is still needed for: `clothed.tar.gz` makes the four people the app shows, and `man.tar.gz` the anatomical man. `bent-knee.tar.gz` is for when he moves; `figure-trial.tar.gz` is the first trial's record. The owner watches the result on [a private page](https://claude.ai/artifact/Wqjnuf11M6ThaCKtLpt6R6).
+Everything needed to make them again, or make them better, in another session (owner, 27 Dec 2026: "all relevant modelling stuff is saved"). **Not code of the app:** nothing here is built, tested or loaded by it. The folder is named after the figure's first trial (22 Dec 2026).
+
+**The rule: whatever makes a shape is saved with the package that changes the shape,** in the same commit, and the README says how to run it. The machine a session works on is wiped.
+
+## Start here
+
+| To change | Use |
+|---|---|
+| **A person:** body, clothes, face, hair, hands, glow | `people.tar.gz`: one script, `make.sh`, from MakeHuman's body to the files the app has, step by step. Run on 27 Dec 2026 from an empty folder, it gave the app's eight files to the last byte |
+| **The anatomical man and woman,** and the muscles that glow | `anatomy.tar.gz`: the work going on now, **not finished and not checked by anyone**. `setup.sh` makes it ready to go on with, from `library.npz`, `man.tar.gz`, `man-steps.tar.gz` (the standing man's steps that are slow to make) and `people.tar.gz` |
+| A bone, muscle or ligament as the library has it | `library.npz`: BodyParts3D 4.0 and 3.0 joined in one space (left side and midline), points to 0.02 mm, the standing man's own to the last bit. `master/kit/library_file.py` in `anatomy.tar.gz` reads it |
+| **A prop** (bed, chair, counter, wall, step, table, strap, band) | Not here: they are code, in `source/core/motion/furniture.ts`, `strap.ts` and `tools/figure/` |
+| **An exercise or its movement** | Not here: `content/exercises/`, `content/movements/`, and [content/README](../../content/README.md) for how to make one. What was read for them: [exercise-research/](../exercise-research/evidence.md) |
+
+**To run any of it:** Python 3.13 with `pip install -r requirements.txt` (in `people.tar.gz`; Blender comes as the package `bpy`, about 1 GB on disk), and Node (`.node-version`).
+
+**After new people:** `node bake/pack-app.mts out <the repository>`, then `npm run figure:movements` and `npm run figure:pictures`; `tools/figure/write.test.ts` fails until the first is done.
+
+### `people.tar.gz`
+
+The four people as the app shows them. Six steps, each from the one before: `body`, `clothes`, `glow`, `hands`, `faces`, `seams`; `bash make.sh faces seams` does only those. `finished.sha256` holds what the app has. In it, and so not to be fetched: the part of MakeHuman's body, shapes and rig that is used (CC0), and the man's muscles that the glow was measured from (BodyParts3D, CC BY 4.0). *Two things are given, not made:* the packed files that the glow step starts from (`fix/arms/ship`), whose own scripts are `bodies/` in `clothed.tar.gz`, and `canon.npz`, the first trial's man, on whom the skin's map was drawn.
+
+### `anatomy.tar.gz`
+
+| Folder | What |
+|---|---|
+| `master/BRIEF.md` | What is being made, for whom, and the rules each region was given |
+| `master/kit/` | Finds, measures, checks and draws shapes; read the top of `kit.py` |
+| `master/thigh`, `foot`, `trunk`, `arm`, `woman` | Each region's scripts, and, where it has got that far, its finished parts (`parts.npz`, `parts.json`), pictures and `NOTES.md` |
+| `master/pulls/` | How far each muscle pulls from each joint, with its sources |
+| `vol/` | From those parts to the app: thinned (`shapes.py`), fitted to each of the four people (`fit.py`), packed (`pack.mts`), looked at from near (`near.mts`) and timed (`time.mts`) |
+| `app/` | The app's side of the muscles that glow, not merged yet: `muscles.patch`, for the commit named in `on-commit` |
+
+### `pages.tar.gz`
+
+What writes the owner's pages that show the figure, the exercises to try, and the roadmap. Paths in it point at the machine they were made on.
+
+### What it was made from
+
+Only needed to start again from nothing.
+
+| Source | Terms | Where | Size | SHA-256 |
+|---|---|---|---|---|
+| BodyParts3D 4.0, by "is a" | CC BY 4.0 | [isa_BP3D_4.0_obj_99.zip](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/isa_BP3D_4.0_obj_99.zip) | 143 MB | `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793` |
+| BodyParts3D 4.0, by "part of" | CC BY 4.0 | [partof_BP3D_4.0_obj_99.zip](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST/partof_BP3D_4.0_obj_99.zip) | 65 MB | `1fba9424c85fafa28ccebf939fd4a6b36cce216f51ae5936f790b0419cccee11` |
+| BodyParts3D 3.0 | CC BY 4.0 | [BodyParts3D_3.0_obj_99.zip](https://dbarchive.biosciencedbc.jp/data/bodyparts3d/20110915/BodyParts3D_3.0_obj_99.zip) | 134 MB | `5ca7f9c4e1663174dfedc8d5a4e8f7efdc7779fd3df307c2c85a4f768ccc5edc` |
+| MakeHuman's body, in MPFB 2.0.18 | CC0 | [Blender's extensions](https://extensions.blender.org/add-ons/mpfb/) | 46 MB | `c075b3e9b94b8e5556a5f03f4653602d02ea306de08126e8f55ed6dee28a2dad` |
+
+## The earlier steps, kept as a record
 
 `figure-trial.tar.gz` holds:
 
@@ -10,7 +58,7 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not 
 | `anatomy/` | The muscle map and the knee, with their own `NOTES.md`. |
 | `ship/` | The finished files the page loads, for all four people. |
 
-`clothed.tar.gz` holds the tools behind what the app now shows (23 to 26 Dec 2026), newer than the same files in `figure-trial.tar.gz`:
+`clothed.tar.gz` holds the same tools as `people.tar.gz` as they were on 26 Dec 2026, without what they read, and with the steps before it (the first bodies, the ten movements):
 
 | Folder | What |
 |---|---|
@@ -21,7 +69,7 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not 
 | `one/` | The ten movements, written as key poses, and what settles each body on what holds it, with its checks: gaps, sinking, joint speed, and weight over the feet. Read `NOTES.md` first |
 | `bake/` | `pack-app.mts` writes the people into `content/figure/`. What wrote the movements, and the movements in `one/`, are now `content/movements/` and `tools/figure/` (`npm run figure:movements`). **After new people, run that too:** `tools/figure/write.test.ts` fails until it is |
 
-`man.tar.gz` holds the man standing as he is now (23 Dec 2026), all of him from BodyParts3D 4.0 and 3.0 or made by us; `check.py` fails on anything from elsewhere. Read `OWN.md` first: what was changed and why, and the first job for next time. It replaces the first standing man, which borrowed three shapes from Z-Anatomy.
+`man.tar.gz` holds the man standing as the owner approved him (23 Dec 2026), all of him from BodyParts3D 4.0 and 3.0 or made by us; `check.py` fails on anything from elsewhere. Read `OWN.md` first: what was changed and why, and the first job for next time. It replaces the first standing man, which borrowed three shapes from Z-Anatomy.
 
 `bent-knee.tar.gz` holds the second step (22 and 23 Dec 2026): the same man bending his left knee from 0 to 120 degrees, after three rounds. The scripts, pictures, a clip, and `KNEE.md` with its measurements and sources: every muscle that bends the knee is measured to pass behind the hinge, and the quadriceps in front of it. **It changes the standing man:**
 
@@ -30,6 +78,6 @@ Part of package 1.4b-2 ([STATUS](../STATUS.md), [PLAN §10](../PLAN.md)). **Not 
 
 **What is anatomically right, missing or changed on purpose,** and what replaces the three shapes from Z-Anatomy: [ANATOMY.md](../ANATOMY.md).
 
-**Left out, to be fetched again:** the knee's finished files, until its licence is settled (below), and the sources: MakeHuman's base mesh, targets, rig and textures (from MPFB; CC0 by the project's own licence page), BodyParts3D (CC BY 4.0) and Open Knee(s), specimen oks003 (CC BY 4.0 in its archive; an older file on the same site says share-alike, so its authors are asked before it ships). Paths in the scripts point at the machine they were made on.
+**Left out:** the first trial's knee, until its licence is settled: Open Knee(s), specimen oks003 (CC BY 4.0 in its archive; an older file on the same site says share-alike, so its authors are asked before it ships). In these earlier archives, paths in the scripts point at the machine they were made on.
 
 **One trap:** the hair pack's bun, `rehmanpolanski_hair_bun_brown`, is CC0 in its index and AGPL in its own file. It is not used; the hair is drawn from the skull's shape. Read each file's own header, not only the index.
