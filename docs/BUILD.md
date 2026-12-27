@@ -229,7 +229,7 @@ When a session stops and asks is in [AGENTS](../AGENTS.md), "Ask the owner first
 
 - **A live document says what holds now,** and why. What held before, and who changed it when, is a line in DECISIONS; how it went, a note in HISTORY. When something changes, the old words are replaced, not annotated.
 - **A count or a list that the code knows** (how many exercises, which tests) stands in one place at most.
-- **A finished package** leaves one line in STATUS, and its note in HISTORY.
+- **A finished package** leaves one line in STATUS, its note in HISTORY, and [FAULTS](FAULTS.md) read through: what it mended taken out, what it leaves put in.
 - **A decision that is reversed** is marked so at its own row, with the date of the one that replaced it.
 
 ### Done means

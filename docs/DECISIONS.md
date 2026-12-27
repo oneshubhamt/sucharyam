@@ -179,6 +179,8 @@ Newest last. A row that was later reversed or changed says so, in italics; whoev
 | 27 Dec 2026 | **How hard each muscle works stays with phase 4** (owner and session): no OpenSim now. How a muscle swells or draws out in the glow comes from published lever arms, and says nothing about effort |
 | 27 Dec 2026 | **The knee's ligaments and menisci are made by us,** from published ends (session), so Open Knee's licence need not be settled |
 | 27 Dec 2026 | **Everything behind the figure, its anatomy and the exercises is kept in the repository** (owner), so that it can be made again, reviewed or refined, by a person as well as by an AI ([figure-trial/](figure-trial/README.md)), with a record for the ethics committee ([PROVENANCE](PROVENANCE.md)) |
+| 27 Dec 2026 | **A fault that is named is mended, or written down with why it waits** (owner), never left hanging. The list is [FAULTS](FAULTS.md); the rule, in AGENTS.md, "Honesty" |
+| 27 Dec 2026 | **Arms and hands are made anew, once and thoroughly,** from the shoulder to the fingertips (owner): anatomy, movement and drawing, for the anatomical man and woman and the four people, before the glow goes into the app. The owner sees one arm first |
 
 What is still open is in the [LEDGER](LEDGER.md).
 

@@ -108,11 +108,13 @@ The examiner of the thigh, the arm and the foot found nearly every text right, a
 
 ## 7. Known faults and limits
 
+The list that is kept up, with what becomes of each fault: [FAULTS](FAULTS.md). The main limits:
+
 - **Too small or too large against published sizes:** subscapularis (73 cm³ against a mean of 164), flexor pollicis longus, the nape's muscles; every measured muscle stands beside its published size in the notes.
 - **Simple stand-ins:** the shoulder's capsule and its bands, the retinacula beside the kneecap, the perineal muscles, small ligaments with no published size.
 - **Left out:** bursae, vessels and nerves, the tongue, throat and eye muscles, and what each region's notes list.
 - **Weak numbers:** lever arms at the shoulder and neck rest mostly on general anatomy.
-- **Existing exercises turn some forearms and upper arms** up to 15 and 8 degrees past the normal range (found 27 Dec 2026; to be put right).
+- **Arms and hands in existing exercises** pass what real joints do in places (found 27 Dec 2026; being put right).
 - **It has not been measured on people:** nobody has compared the figure's movement with that of a person doing the exercise, or tested whether patients understand it. Three to five people over 60 try the screens before the pilot ([RESEARCH §2](RESEARCH.md)).
 
 ## 8. What a person must still check

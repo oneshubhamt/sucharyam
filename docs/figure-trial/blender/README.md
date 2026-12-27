@@ -18,7 +18,7 @@ For a person who knows Blender a little; no AI and no programming needed beyond 
 
 ## The anatomical man
 
-1. Unpack `../anatomy.tar.gz` and make his file: `python anatomy_to_blend.py man.blend <unpacked>/master/thigh <unpacked>/master/foot <unpacked>/master/trunk <unpacked>/master/arm`. *He is still being corrected, so no finished file lies here yet.*
+1. Unpack `../anatomy.tar.gz` and make his file: `python anatomy_to_blend.py man.blend <unpacked>/master/foot <unpacked>/master/thigh <unpacked>/master/trunk <unpacked>/master/arm`, the foot first: where two regions have the same part (the shin bone), the first one named is used, and the foot's is the right one. *He is still being corrected, so no finished file lies here yet.*
 2. **Every bone, muscle, tendon and ligament is an object with its own name,** by region and kind. Under Object Properties, Custom Properties: Latin name, start, end, action, nerve, where the shape is from, what was changed, and how sure we are. A physiotherapist can correct those words there.
 3. Only the left half is modelled; the right is its mirror. Here points may be added. Each shape must stay closed.
 4. **Take it back:** `python blend_to_anatomy.py man.blend <folder>` writes each region's `parts.npz` and `parts.json`, or lists what must be put right first. From there `vol/` in `anatomy.tar.gz` fits the muscles to the people.
