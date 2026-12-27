@@ -10,6 +10,7 @@ import { exercisesByHeading } from '../../source/app/library.ts';
 import { RULES } from '../../source/core/rules.ts';
 import { LANGUAGES } from '../../source/domain/choices.ts';
 import { wordsFor } from '../../source/ui/kit/words/words.ts';
+import { KEEPS_UP, pictureEvery } from './engine.ts';
 import { journey, makePerson, openApp, openHarness } from './pages.ts';
 import { firstRun, passes, PHONE, screen, throughDoor } from './phone.ts';
 
@@ -78,9 +79,13 @@ describe('the library of exercises', () => {
     }, STILL);
   });
 
-  it('keeps the place of the moving figure while it comes, so that nothing below it moves under a finger', async () => {
+  it('keeps the place of the moving figure while it comes, and when a slow phone turns to its still pictures, so that nothing below it moves under a finger', async () => {
     await journey(async (context) => {
       const page = await firstRun(context, 'en');
+      const every = await pictureEvery(page, KEEPS_UP);
+      // It counts from when the page is opened.
+      await page.reload();
+      await screen(page, 'today');
       await throughDoor(page, 'library');
       await page.evaluate(() => {
         new MutationObserver(() => {
@@ -92,7 +97,13 @@ describe('the library of exercises', () => {
       });
       await page.tap('#library-bridge');
       await page.waitForSelector('.figure-place canvas');
+      await every(300);
+      await page.waitForSelector('.figure-place .figure-stills canvas', { timeout: 90_000 });
       assert.match((await page.getAttribute('body', 'data-heights')) ?? '', /^\d+$/u, 'one height throughout');
+      // The next exercise begins with its still pictures.
+      await page.tap('#library-next');
+      await page.waitForSelector('.figure-place > .figure-stills canvas');
+      assert.match((await page.getAttribute('body', 'data-heights')) ?? '', /^\d+$/u, 'and in the next one');
     }, PHONE);
   });
 

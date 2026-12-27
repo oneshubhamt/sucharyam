@@ -723,6 +723,10 @@ main[data-screen='today']:has(> .day-top) { padding-block-start: var(--space-2);
 @media (prefers-reduced-motion: reduce) {
   .figure-place .figure-words { aspect-ratio: 8 / 3; }
 }
+/* On a phone too slow for the moving figure they come later, and stand in the place it had. */
+@media (prefers-reduced-motion: no-preference) {
+  .figure-place .figure-stills { aspect-ratio: 4 / 3; max-block-size: 45dvh; align-items: center; }
+}
 .thumb { flex: none; inline-size: 4.25rem; overflow: hidden; border-radius: var(--radius-sm); }
 .picture-place .figure-picture { aspect-ratio: 4 / 3; }
 .picture-place > .figure-words, .picture-place .figure-stills > .figure-words { inline-size: 100%; aspect-ratio: 4 / 3; margin: 0; }
