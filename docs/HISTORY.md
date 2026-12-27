@@ -4,6 +4,10 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**Arms and hands begun, then all of it paused (27 Dec 2026; the owner, to save usage),** on `working`. Nothing in the app changed.
+- *Finished before the pause:* the foot and the trunk, put right after their examiners; a first whole woman; the pelvic floor's sling in both. Each by its maker's own checks only.
+- *Agents:* the foot's, the trunk's and the woman's makers went on; four new ones (the exercises' arms; how arms move; the clothed arm; the anatomical arm) were stopped after 5 to 10 minutes. What they left was looked through for anything odd, not judged. Where each stopped: `arms/RESUME.md` in `docs/figure-trial/arms.tar.gz`.
+
 **Everything behind the figure and the exercises saved in the repository (27 Dec 2026; the owner: "so we can replicate, refine these in another session").** Until now the scripts were here, but much of what they read was not, and their paths pointed at one machine.
 
 - *The people:* `people.tar.gz` holds one script and all it reads. Every step was run again from it, first from two files that were given, and later the same day from nothing but MakeHuman's bare body and the man's muscles; the result is the app's eight files (four bodies, four faces) to the last byte.

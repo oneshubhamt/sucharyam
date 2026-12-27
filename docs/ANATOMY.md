@@ -14,13 +14,13 @@ What the anatomical man and woman are made of, how far to trust it, and what com
 |---|---|---|---|---|
 | Pelvis, hip, thigh, knee | 98 | 40 | Examined twice; put right | [notes](anatomy-record/hip-thigh-knee.md) |
 | Shoulder, arm, hand | 159 | 73 | Examined; put right; second look to come | [notes](anatomy-record/shoulder-arm-hand.md) |
-| Lower leg, ankle, foot | 104 | 35 | Examined; being put right | [notes](anatomy-record/leg-ankle-foot.md) |
-| Trunk, neck, head | 200 | 88 | Examined; being put right | [notes](anatomy-record/trunk-neck-head.md) |
+| Lower leg, ankle, foot | 105 | 35 | Examined; put right; second look to come | [notes](anatomy-record/leg-ankle-foot.md) |
+| Trunk, neck, head | 200 | 88 | Examined; put right; second look to come | [notes](anatomy-record/trunk-neck-head.md) |
 | **Together** | **561** | **236** | | |
 
 The other parts: 122 bones, 117 ligaments, and cartilages, discs, fasciae, bands that hold tendons, and tendons that stand by themselves. Heads and layers are counted apart, so 236 is more than the number of muscles a book names.
 
-**The woman** is begun: made from him, then changed by published differences (pelvis, thigh angle, shoulders, bulk), since no free female atlas is known. **Older people** have no anatomical models of their own; the glow is fitted to their bodies.
+**The woman** has a first whole version, 562 parts, not examined ([notes](anatomy-record/woman.md)): made from him, then changed by published differences (pelvis, thigh angle, shoulders, bulk), since no free female atlas is known. **Older people** have no anatomical models of their own; the glow is fitted to their bodies.
 
 **The first standing man** (22 and 23 Dec 2026), seen from outside, with our own head, hands and feet, is the one the owner approved. The whole man starts from him: §4 holds in both.
 

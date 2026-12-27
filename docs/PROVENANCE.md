@@ -16,7 +16,7 @@ The owner asked for this on 27 Dec 2026: one record of the steps, decisions, sou
 | Four clothed people, 38 exercises, and a simple glow that follows the regions of the muscles | In the app; the owner has seen them; not checked by a professional |
 | Glow in the true shape of each muscle | Works in a trial; not in the app |
 | Anatomical man, all regions, about 550 parts | First version of every region made and examined; corrections of the trunk and of the lower leg under way; not in the app |
-| Anatomical woman | Begun |
+| Anatomical woman | A first whole version, 562 parts; not examined by anyone but its maker |
 
 ## 2. What it is made from
 
