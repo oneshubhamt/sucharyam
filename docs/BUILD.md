@@ -80,7 +80,7 @@ Tests sit beside the code they test (`rules.test.ts` next to `rules.ts`); `tests
 
 TypeScript stays strict (TypeScript 7, all current compiler flags), with type-aware linting. The type gate refuses any comment that switches a check off (`@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, lint-disable comments).
 
-**Copied from Ayana, only when a package needs it,** and recorded in `PROVENANCE.md`: small pure helpers (for example the repeat-rule expansion and the quota periods). For the later fasting-days programme: astronomy. Never its screens, words or look.
+**Copied from Ayana, only when a package needs it,** and recorded in [REFERENCES](REFERENCES.md): small pure helpers (for example the repeat-rule expansion and the quota periods). For the later fasting-days programme: astronomy. Never its screens, words or look.
 
 ## 2. Build, hosting and release
 

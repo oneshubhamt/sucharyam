@@ -8,6 +8,7 @@ Everything needed to make them again, or make them better, in another session (o
 
 | To change | Use |
 |---|---|
+| **Any shape by hand, in Blender** | [blender/](blender/README.md): the four people as a file to open, and the way back into the app |
 | **A person:** body, clothes, face, hair, hands, glow | `people.tar.gz`: one script, `make.sh`, from MakeHuman's body to the files the app has, step by step. Run on 27 Dec 2026 from an empty folder, it gave the app's eight files to the last byte |
 | **The anatomical man and woman,** and the muscles that glow | `anatomy.tar.gz`: the work going on now, **not finished and not checked by anyone**. `setup.sh` makes it ready to go on with, from `library.npz`, `man.tar.gz`, `man-steps.tar.gz` (the standing man's steps that are slow to make) and `people.tar.gz` |
 | A bone, muscle or ligament as the library has it | `library.npz`: BodyParts3D 4.0 and 3.0 joined in one space (left side and midline), points to 0.02 mm, the standing man's own to the last bit. `master/kit/library_file.py` in `anatomy.tar.gz` reads it |

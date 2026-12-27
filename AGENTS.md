@@ -75,6 +75,7 @@ The documents are long because each fact has one home. Nobody reads them all; ev
 |---|---|---|
 | Any exercise: its words, ranges, muscles, sources | [EXERCISE_RULES](docs/EXERCISE_RULES.md) | `content/exercises/` and its `sources.ts`, EXERCISES, PREHAB_DRAFT (doses) |
 | Any movement, person or thing they use | [FIGURE](docs/FIGURE.md) and EXERCISE_RULES | `content/README.md`, ANATOMY |
+| The anatomical man or woman, or a muscle that glows | FIGURE, [ANATOMY](docs/ANATOMY.md) and the [brief](docs/anatomy-record/brief.md) | [PROVENANCE](docs/PROVENANCE.md), the region's notes in `docs/anatomy-record/`, [figure-trial](docs/figure-trial/README.md) for the scripts |
 | Hindi or Kannada | [LANGUAGE](docs/LANGUAGE.md) | |
 | Anything a patient sees, or the study's data | [RESEARCH](docs/RESEARCH.md) | SECURITY, PREHAB_DRAFT |
 | Storage, records, files | [DATA](docs/DATA.md), [SECURITY](docs/SECURITY.md) | |
@@ -82,7 +83,7 @@ The documents are long because each fact has one home. Nobody reads them all; ev
 | A screen, or how the app behaves | its section of [PLAN](docs/PLAN.md) | |
 | Any package | its line in STATUS; BUILD §3 | the rest of BUILD |
 
-HISTORY, DECISIONS and REFERENCES are records: search them for a reason, don't read them through. Where a folder has rules of its own (`content/exercises/`, `content/movements/`, `tools/figure/`), its `CLAUDE.md` brings the rule book in by itself for Claude Code, once a file there is opened with the Read tool (not through the shell: tried 26 Dec 2026); other agents open it from the folder's `AGENTS.md`. `tests/documents.test.ts` holds the links, the sections named, the one list, and these folders.
+HISTORY, DECISIONS, REFERENCES, `anatomy-record/` and `exercise-research/` are records: search them for a reason, don't read them through. Where a folder has rules of its own (`content/exercises/`, `content/movements/`, `tools/figure/`), its `CLAUDE.md` brings the rule book in by itself for Claude Code, once a file there is opened with the Read tool (not through the shell: tried 26 Dec 2026); other agents open it from the folder's `AGENTS.md`. `tests/documents.test.ts` holds the links, the sections named, the one list, and these folders.
 
 ### The rule books
 

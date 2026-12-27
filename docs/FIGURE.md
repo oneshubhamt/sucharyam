@@ -172,4 +172,4 @@ On all four people, at every `npm run check`: joints inside their ranges; contac
 
 ## 6. When the anatomical figure moves
 
-It waits until the study's app is built ([ANATOMY §7](ANATOMY.md)). Then: it plays the same scripts, so every correction above comes with it; the rules marked D hold from its first pose; muscles keep their volume and still pass on the right side of each joint as it bends; it is made one joint at a time, and each is approved before the next.
+Not before phase 4 ([ANATOMY §7](ANATOMY.md)). Then: it plays the same scripts, so every correction above comes with it; the rules marked D hold from its first pose; muscles keep their volume and still pass on the right side of each joint as it bends; it is made one joint at a time, and each is approved before the next.
