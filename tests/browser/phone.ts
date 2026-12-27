@@ -9,8 +9,9 @@ import { openApp, type AppOptions } from './pages.ts';
 
 export const PHONE = { hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } } as const;
 
+/** A screen is there, and answers taps: just after it took another's place it does not (`RULES.settleSeconds`). */
 export async function screen(page: Page, name: string): Promise<void> {
-  await page.waitForSelector(`main[data-screen="${name}"]`);
+  await page.waitForSelector(`main[data-screen="${name}"]:not(.settling)`);
 }
 
 /** The kit's audit finds nothing, at Simple's text size but where nobody has chosen Simple yet. */
