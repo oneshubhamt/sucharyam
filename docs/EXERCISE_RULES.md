@@ -89,7 +89,9 @@ They hold for every exercise, and nothing below may break them.
 | **Step** | Its height in the steps, and that an ordinary stair is higher. Down is backward or sideways, holding on |
 | **Cloth under a foot** | Taken away before standing up; that is a step of its own |
 | **Wall** | A floor that is not slippery, no socks |
-| **Strap, band** | *To be written with the first of them* |
+| **Strap** | A strap that does not stretch, about two metres when it goes round a foot; a long cotton scarf or towel does. Round the middle of the foot, the ankle or behind the thigh, never over the toes nor behind the knee. An end in each hand, never wound round the hand, so that it can be let go. It goes on sitting, comes off before standing up, and the last step says so |
+| **Band** | Looked over for tears each time; a double knot; round something too heavy to slide or tip, never a chair, nor a light, folding or glass table. A loop goes on and comes off **sitting**, and is slack before it does: a tight one slips off and flies at the face. Latex: ask about allergy |
+| **Face down** | Down and up by way of the side, never on hands and knees: a sore or new knee is not knelt on. Nothing presses on the kneecap. The words say when to stop: breath, back, hip, neck. Not after a hip replacement before the surgeon agrees |
 
 ### By person
 
@@ -120,7 +122,9 @@ Use these as they stand. A better wording is changed everywhere at once.
 | Hold | Hold for 5, breathing normally. (Short holds: Hold for 2. Hold for 3.) |
 | End of a lift | Lower slowly. |
 | End of a squeeze | Let go completely. |
-| Cloth | Take the cloth away before you stand up. |
+| Cloth | Take the cloth away before you stand up. (With a strap: Take the cloth and the strap away before you stand up.) |
+| Stretch, held | Stay there and breathe slowly. (It comes after the pull: until you feel a gentle pull at the front of the thigh.) |
+| Strap, let out | Ease off the strap slowly. |
 | Lying down | Lie on your back, legs straight. (For a slide: Lie on your back, a smooth cloth under the heel.) |
 | Buttocks | Tighten the buttocks. |
 | Thigh squeeze | Tighten the front of the thigh and press the back of the knee down. |
@@ -140,6 +144,10 @@ Newest first. "Held by" is what would now notice; "eyes" means that only a secon
 
 | What was found | By | The rule | Held by |
 |---|---|---|---|
+| **A front-of-thigh stretch standing on one leg,** as it is mostly taught, for people whose first danger is falling (27 Dec) | the strict physiotherapist (agent) | The simplest form that does the job: here lying on the side | eyes |
+| Stepping into a band's loop standing up, one foot in the air (27 Dec) | the same | A strap or a band goes on and comes off sitting | eyes |
+| "Lie on your front" with nothing said of how to get there: most people kneel (27 Dec) | the same | Down and up by way of the side | eyes |
+| A minute or more face down, taken from a page on young people's knee ligaments (27 Dec) | the same | Its people are checked. No source gives a time for older people, and the entry says so | a second agent |
 | Standing up on one leg with nothing to hold once up, then down "with the foot still in the air" (26 Dec) | the strict physiotherapist (agent) | How to stop is part of it | eyes |
 | The figure did the hard form, arms out in front; the words said to push on the arm rests (26 Dec) | the same | The easiest sound form is shown | eyes |
 | Slippery floor, socks and the chair within reach stood only where the patient does not look (26 Dec) | the same | A danger is in the steps | eyes |

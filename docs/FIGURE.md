@@ -86,6 +86,7 @@ A wrong exercise can hurt someone. In this order:
 | D | Furniture is ordinary Indian home furniture, plain, and quieter than the person |
 | D | A wall meets a floor, or it reads as an open door |
 | D | A step is low, stands firm, and has a rail |
+| D | **A strap keeps its length; a band is never loose while it works.** They are one flat strip with two looks: a plain cloth strap, and a red band that grows narrower as it is pulled. Its ends go into closed fists, the left hand's at the leg's left side, with a little hanging out; it leaves the leg straight, and goes through nothing |
 
 ### Movement
 
@@ -123,6 +124,12 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| **The blue arrow beside the wrong leg,** lying face down (27 Dec; a fresh judge) | It was put on the side with more room, and there the other leg lay | An arrow is on the side away from the other leg; looked at turned, too | eyes |
+| "Haul the thigh to the chest", for a stretch that comes from straightening the knee (27 Dec; the same) | A last small pull had an arrow of its own | One arrow for the one thing that makes the stretch | eyes |
+| Lying on the side read as lying on the front (27 Dec; the same) | The camera looked down from high, so the upper leg seemed beside the lower one | Someone on their side is seen from low, about 30 degrees; if that hides the muscle, a nearer picture from the other side shows it | eyes |
+| A movement too small to see, knee bent to straight against a band (27 Dec; the same) | It began almost straight | A small movement starts as bent as the exercise allows, and has its nearer picture | eyes |
+| An elbow hauled up behind the head to pull a strap (27 Dec; the same) | The hand kept to the shortest way to the shoulder | A hand that pulls goes as in rowing: the elbow back, near the ribs. The strap comes in only a hand's length, so the start is not far from the end | eyes |
+| A strap that went through the shin (27 Dec) | Each hand held the end at the other side | The left hand holds the left end | `strapFaults` |
 | **The picture did the harder form than the words** (26 Dec; the critic with a physiotherapist's eye): standing up on one leg with the arms held out, while the steps said to push on the arm rests | It was drawn from the source's hardest form | People copy the picture: it shows the form to start with, hands and all | eyes |
 | One leg that read as two (26 Dec; a fresh judge): the lifted foot hidden behind the standing one, or seeming to stand on the step's edge | It was lifted 4 cm, right beside the other | A foot in the air is well clear, ahead or to the side, and is seen against the floor | eyes |
 | Two legs that push each other read as "swing both feet" (26 Dec; a fresh judge) | Seen from half in front, where the bend and the push both hide | One leg helping another is seen from the side, with the arrow at the one that pushes and the glow only at the one that works | eyes |

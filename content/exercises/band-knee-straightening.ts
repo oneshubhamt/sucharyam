@@ -1,0 +1,60 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const BAND_KNEE_STRAIGHTENING: Exercise = {
+  id: 'band-knee-straightening',
+  version: 1,
+  name: { en: 'Standing knee straightening with a band' },
+  otherNames: [{ en: 'Terminal knee extension' }, { en: 'Short-arc knee extension, standing' }],
+  description: { en: 'A person standing at a heavy table, a band from its leg round the back of one knee, straightens that knee against the pull of the band.' },
+  steps: [
+    { en: 'Tie an exercise band with no tears into a loop, with a double knot, round the leg of a heavy table that cannot slide, as high as your knee.' },
+    { en: 'Sit down to put the loop over one foot and up behind that knee. Then stand with both hands on the table.' },
+    { en: 'Take a small step back, until the band is just tight. Put the other foot a little further back, your weight on both feet. Let the knee in the band bend a little.' },
+    { en: 'Tighten the front of the thigh and straighten that knee slowly, as straight as it goes, the heel down. Do not push it back past straight. Hold for 5, breathing normally.' },
+    { en: 'Let it bend slowly. At the end, step forward until the band is loose, and sit down to take it off.' },
+  ],
+  kind: 'strength',
+  collections: ['physio'],
+  muscles: {
+    primary: ['vastus-medialis', 'vastus-lateralis', 'rectus-femoris'],
+    secondary: [],
+    tertiary: ['gluteus-maximus'],
+  },
+  equipment: ['table', 'band'],
+  position: 'standing',
+  dose: 'reps',
+  precautions: ['balance', 'knee-load'],
+  how: {
+    start: { en: 'Standing at a heavy table, both hands on it. A band in a loop goes from the table\u2019s leg round the back of one knee, level with it. That foot is flat, the knee a little bent, the other foot a little further back, the weight on both.' },
+    movement: { en: 'The thigh tightens and the knee goes back against the band until it is straight, or as straight as it goes, and stays. Then it bends slowly, the band drawing it forward. The heel stays down, and the hips and the trunk do not swing back or forward.' },
+    ranges: {
+      'knee.flex': [0, 30],
+      'hip.flex': [-5, 25],
+      'ankle.flex': [-12, 18],
+    },
+    tempo: { en: 'About two seconds to straighten, held five, two to three to bend.' },
+    breathing: { en: 'Breathe normally throughout. Never hold the breath.' },
+    mistakes: [{ en: 'Snapping the knee back.' }, { en: 'Pushing the hips back in place of straightening the knee.' }, { en: 'The heel lifting.' }, { en: 'Letting the band pull the knee forward fast.' }],
+    avoid: [
+      { en: 'Doing it with a knee that bends backwards.' },
+      { en: 'A worn band, a single knot, or a band fixed to a chair, or to a light, folding or glass table.' },
+      { en: 'Doing it with no table heavy enough: do the heel on a roll instead.' },
+      { en: 'Stepping into or out of the loop standing.' },
+      { en: 'A latex band, for whoever is allergic to latex.' },
+      { en: 'Going on when it hurts at the front of the knee: do the thigh squeeze lying down.' },
+      { en: 'The band on bare or sore skin, or over a wound that has not healed.' },
+      { en: 'Starting it after a knee replacement before the surgeon or physiotherapist says so.' },
+    ],
+  },
+  sources: [
+    from('columbiaBand', 'A band tied in a loop, one end round something secure, the other round the knee; that knee somewhat bent, the other foot about a step behind; straightening it slowly by tightening the thigh; 6 seconds, a rest of up to 10, 8 to 12 times.'),
+    from('rnoh', 'Standing in front of a table with the band fixed to it; the knee slightly bent, then slowly straight against the band; 5 seconds. Its people are in a class led by a physiotherapist, from three weeks after a knee replacement, and ask the therapist or surgeon first.'),
+    from('vanderbilt', 'The same, standing, with a band, in the first weeks after a knee replacement, under a therapist. We follow the later of the two.'),
+    from('westHertfordshireBands', 'Something sturdy to fix it to; a double knot; looking for small tears before each use; and latex allergy.'),
+    from('aneurinBevan', 'That a band fixed to a thing or round a part of the body can slip off and fly at the face.'),
+    ours('Putting it on and taking it off sitting, and stepping forward until it is loose; round the leg of a table heavy enough to hold on to; the band as high as the knee; the weight on both feet; the angles; the tempo; the mistakes; the buttock as a small helper, by reasoning and not by a measurement.'),
+  ],
+  checked: null,
+  movement: 'band-knee-straightening',
+};

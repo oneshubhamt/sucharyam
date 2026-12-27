@@ -28,6 +28,8 @@ export interface Piece {
   readonly gives?: number;
   /** Where it has been carried to. */
   readonly at?: Vec;
+  /** Of a strap: how each of its places is turned, and where. It lies on the body, and is drawn over it. */
+  readonly places?: Float32Array;
   /** Drawn only when seen from this side: a wall. */
   readonly faces?: Vec;
 }
@@ -406,13 +408,13 @@ export function painterFor(canvas: HTMLCanvasElement): Painter | null {
       const tone = night ? dimmed : colourOf;
       for (const piece of scene.pieces) {
         if (piece.faces !== undefined && dot(piece.faces, toward) < 0.02) continue;
-        boned(piece.at === undefined ? STAYS : movedTo(piece.at));
+        boned(piece.places ?? (piece.at === undefined ? STAYS : movedTo(piece.at)));
         solid(piece.mesh, tone(piece.light), {
-          back: 1 + (piece.gives ?? 0),
+          back: piece.places === undefined ? 1 + (piece.gives ?? 0) : 0,
           outline: piece.line === undefined ? 0 : unitWidth * 0.7,
           line: tone(piece.line ?? LINE),
           dark: piece.dark === undefined ? undefined : tone(piece.dark),
-          ...(piece.line !== undefined && { shaded: piece.faces === undefined ? 'above' : 'near' }),
+          ...(piece.line !== undefined && piece.places === undefined && { shaded: piece.faces === undefined ? 'above' : 'near' }),
         });
       }
 

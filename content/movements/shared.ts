@@ -71,6 +71,14 @@ export const lying = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({
 /** A knee bent with the foot flat: of the leg that rests, it spares the back when the other lifts straight. */
 export const KNEE_UP = { 'hip.flex': 44, 'hip.abduct': 3, 'hip.rotate': 0, 'knee.flex': 86, 'ankle.flex': 0 } as const;
 
+/** On the front, the head to the left, turned to the figure's own left; the arms at the sides, palms up. */
+export const prone = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({
+  middle: { 'pelvis.tilt': 90, 'pelvis.turn': 180, 'spine.flex': -6, 'neck.turn': 60, ...middle },
+  both: { 'shoulder.flex': 4, 'shoulder.abduct': 16, 'shoulder.rotate': -55, 'elbow.flex': 14, 'forearm.turn': 30, 'hip.abduct': 5, 'knee.flex': 2, 'ankle.flex': -38, ...both },
+  ...(left && { left }),
+  ...(right && { right }),
+});
+
 export const BED_VIEW = { yaw: -72, pitch: 20 } as const;
 /** From one side, over the head, to the other side: never from the feet, up between the legs. */
 export const LYING_TURNS: Freedom = { yaw: [-300, -60], pitch: [8, 60] };

@@ -5,6 +5,7 @@ import { describe, it } from 'node:test';
 import { MOVEMENTS } from '../../content/movements.ts';
 import type { Contact, Movement, PoseSpec } from '../../content/movements/movement.ts';
 import { add, type Vec } from '../../source/core/motion/space.ts';
+import type { Showing } from '../../source/domain/figure-showing.ts';
 import { PERSON_IDS } from '../../source/domain/figure-person.ts';
 import { groundFaults } from './ground.ts';
 import { insideOf, type Triangle } from './inside.ts';
@@ -12,7 +13,7 @@ import type { Faults } from './limits.ts';
 import { openingFaults } from './openings.ts';
 import { balanceFaults, playedFaults, speedFaults, stretchFaults } from './pace.ts';
 import { personFor } from './people.ts';
-import { buriedFaults, crossedFaults, gripFaults, lapFaults, restFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
+import { buriedFaults, crossedFaults, gripFaults, lapFaults, restFaults, strapFaults, toeFaults, widthFaults, wristFaults } from './rest.ts';
 import { showingOf } from './showing.ts';
 import { stageOf, type Stage } from './stage.ts';
 import { finished } from './write.ts';
@@ -35,6 +36,7 @@ for (const [name, movement] of Object.entries(MOVEMENTS)) {
           ...crossedFaults(stage, MOMENTS),
           ...widthFaults(stage, MOMENTS),
           ...wristFaults(stage, MOMENTS),
+          ...strapFaults(stage, shown, MOMENTS),
           ...speedFaults(stage),
           ...balanceFaults(stage),
           ...playedFaults(stage, shown, MOMENTS),
@@ -63,6 +65,12 @@ function spoiled(name: string, { without = () => false, middle, both, travel, re
   const laid = ({ grips, ...hand }: Extract<Contact, { do: 'hand' }>): Contact => ({ ...hand, ...(reach !== undefined && { reach: [0, 0, reach] }), ...(grips && flat !== true && { grips }) });
   const keys = movement.keys.map((key) => ({ ...key, travel: travel ?? key.travel, pose: { ...key.pose, middle: { ...key.pose.middle, ...middle }, both: { ...key.pose.both, ...both } } }));
   return stageOf(personFor('female-older'), { ...movement, keys, contacts: movement.contacts.filter((contact) => !without(contact)).map((contact) => (contact.do === 'hand' ? laid(contact) : contact)) });
+}
+function strapped(name: string): readonly [Stage, NonNullable<Showing['strap']>] {
+  const stage = spoiled(name, {});
+  const { strap } = showingOf(stage);
+  assert.ok(strap !== undefined);
+  return [stage, strap];
 }
 const ofLegs = (contact: Contact): boolean => contact.do === 'leg';
 const ofArms = (contact: Contact): boolean => contact.do === 'arm' || contact.do === 'hand';
@@ -167,6 +175,19 @@ describe('the check', () => {
     sees(groundFaults(walking, { ...shown, goesBack: (shown.goesBack ?? 0) * 0.9 }), /foot slips/u);
     const early: Movement['contacts'] = walking.movement.contacts.map((contact) => (contact.do === 'walk' ? { ...contact, down: 0.53 } : contact));
     sees(groundFaults(walking, showingOf(stageOf(walking.person, { ...walking.movement, contacts: early }))), /off the ground it stands on/u);
+  });
+
+  it('sees a strap that goes through a leg or gives, and a band that hangs loose', () => {
+    const [draws, strap] = strapped('strap-heel-slide');
+    const faults = (points: typeof strap.points, slack = strap.slack): Faults => strapFaults(draws, { ...showingOf(draws), strap: { points, ...(slack !== undefined && { slack }) } }, MOMENTS);
+    assert.deepEqual(faults(strap.points), []);
+    // Its ends crossed over: each hand holds the other's.
+    const other = { 'left.hand': 'right.hand', 'right.hand': 'left.hand' } as const;
+    sees(faults(strap.points.map((place) => (place.on === 'left.hand' || place.on === 'right.hand' ? { ...place, on: other[place.on] } : place))), /goes through something/u);
+    // Tied to the thigh instead of the hand, it would have to stretch.
+    sees(faults(strap.points.map((place) => (place.on === 'left.hand' ? { ...place, on: 'left.thigh' as const } : place))), /longer at one moment than at another/u);
+    const [pulls, band] = strapped('band-knee-straightening');
+    sees(strapFaults(pulls, { ...showingOf(pulls), strap: { ...band, slack: (band.slack ?? 0) + 20 } }, MOMENTS), /^the band hangs .* loose/u);
   });
 
   it('sees a leg that stops inside a trouser leg cut too short', () => {

@@ -9,6 +9,7 @@ import { skinOf } from './patches.ts';
 import { bareArms } from './parts.ts';
 import { planOf, settledAt, type Plan } from './plan.ts';
 import { fullPose, placeFigure, type Pose } from './pose.ts';
+import { loopOf, type Worn } from './strap.ts';
 import { stopAt, type WholeKey } from './timeline.ts';
 
 export interface Stage {
@@ -91,7 +92,8 @@ export function stageOf(person: Person, movement: Movement): Stage {
   const written = movement.keys.map((key: KeyPose): WholeKey => ({ ...key, pose: fullPose(key.pose) }));
   const hung = armsHungClear(person, written);
   const fitted = fit(movement.furniture, { person, contacts, keys: hung });
-  const plan = (keys: readonly WholeKey[]): Plan => planOf({ skin: skinOf(person), supports: fitted.supports, contacts }, keys, fitted.start);
+  const strap: Worn | undefined = movement.strap && { person, loop: loopOf(person, movement.strap), hands: contacts.flatMap((contact) => (contact.do === 'draw' ? [contact.side] : [])) };
+  const plan = (keys: readonly WholeKey[]): Plan => planOf({ skin: skinOf(person), supports: fitted.supports, contacts, strap }, keys, fitted.start);
   const keys = legLifted(plan, person, backKept(plan, hung));
   return { person, movement, fitted, plan: plan(keys) };
 }

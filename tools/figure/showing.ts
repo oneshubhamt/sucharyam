@@ -2,9 +2,10 @@
 
 import type { Movement } from '../../content/movements/movement.ts';
 import { FINE, MOMENT_SIZE, WHOLE } from '../../source/core/motion/showing.ts';
+import { longOf, strapWhere } from '../../source/core/motion/strap.ts';
 import { jointAt } from '../../source/core/motion/skeleton.ts';
 import { add, axis, dot, scale, type Turn, type Vec } from '../../source/core/motion/space.ts';
-import type { Cue, FurniturePiece, Pull, Showing } from '../../source/domain/figure-showing.ts';
+import type { Cue, FurniturePiece, Pull, Showing, Strap } from '../../source/domain/figure-showing.ts';
 import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { restOf } from './body-points.ts';
 import type { Piece } from './furniture.ts';
@@ -12,6 +13,7 @@ import { skinOf } from './patches.ts';
 import { between, settledAt } from './plan.ts';
 import type { Settled } from './settle.ts';
 import type { Stage } from './stage.ts';
+import { strapOf } from './strap.ts';
 import { stopAt, type WholeKey } from './timeline.ts';
 
 /** About how many moments a second are written: enough that, played, no point of the body is over 0.2 cm from where it was settled. */
@@ -146,7 +148,7 @@ function pullOf({ plan: { timeline }, movement: { keys } }: Stage, { at, ...pull
 
 /** A long top ends at the hip on a body that stays sitting or lying, where it would otherwise ride up or spread. */
 function hemOf({ person, movement: { furniture, keys } }: Stage): number | null {
-  if (furniture.is === 'counter' || furniture.is === 'step' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
+  if (furniture.is === 'counter' || furniture.is === 'table' || furniture.is === 'step' || furniture.is === 'path' || keys.some(({ seated = 1 }) => seated < 1)) return null;
   return restOf(person, 'left.thigh').at[1] + (furniture.is === 'chair' ? 2 : -1);
 }
 
@@ -160,11 +162,20 @@ function cuffsOf({ person, movement: { bears } }: Stage): Showing['cuffs'] {
 
 const drawn = ({ shape, light, dark, line, faces, gives }: Piece): FurniturePiece => ({ shape, light, ...(dark !== undefined && { dark }), ...(line !== undefined && { line }), ...(faces && { faces }), ...(gives !== undefined && { gives }) });
 
+/** A strap, or a band as long as it is in the first key pose, where it is only just pulled. */
+export function strapFor({ person, movement, plan, fitted: { tied } }: Stage): Strap | undefined {
+  const { setting: { strap, skin } } = plan;
+  if (strap === undefined || movement.strap === undefined) return undefined;
+  const points = strapOf(skin, strap.loop, strap.hands, tied);
+  return { points, ...(movement.strap.is === 'band' && { slack: longOf(strapWhere(person, settledAt(plan, 0).frame, { points })) }) };
+}
+
 export function showingOf(stage: Stage): Showing {
   const { movement, plan: { timeline }, fitted } = stage;
   const { works, view, turns, nearer, pull, shod, arrows, stills, keys } = movement;
   const count = fitted.goesBack === undefined ? Math.round(timeline.seconds * RATE) : keys.length * WALKING_STEPS;
   const cuffs = cuffsOf(stage);
+  const strap = strapFor(stage);
   return {
     seconds: timeline.seconds,
     rate: count / timeline.seconds,
@@ -180,6 +191,7 @@ export function showingOf(stage: Stage): Showing {
     // A moment inside the hold.
     stills: stills.map((name) => stopAt(timeline, keys.findIndex((key) => key.name === name)).from + 0.01),
     furniture: [...fitted.pieces.map(drawn), ...(fitted.carried ? [{ ...drawn(fitted.carried.piece), carried: true as const }] : [])],
+    ...(strap && { strap }),
     shades: fitted.shades,
     ...(fitted.goesBack !== undefined && { goesBack: fitted.goesBack }),
     ...(fitted.tiled && { tiled: true }),

@@ -41,6 +41,22 @@ export interface FurniturePiece {
   readonly carried?: true;
 }
 
+/**
+ * A strap that does not give, or a band that does: a flat strip through these places, in order. Each goes along with
+ * the part of the body it lies on or is held in, or stays in the room where it is tied to something.
+ */
+export interface Strap {
+  readonly points: readonly {
+    readonly on?: `${Side}.${'thigh' | 'shank' | 'foot' | 'hand'}`;
+    /** From that part's own joint, in its own directions, as is the way across the strip. */
+    readonly at: Point;
+    readonly across: Point;
+    readonly wide: number;
+  }[];
+  /** Of a band: how long (cm) it is before it is pulled. */
+  readonly slack?: number;
+}
+
 /** An arrow beside a part of the body that moves the way it points. */
 export interface Cue {
   readonly at: JointId;
@@ -111,6 +127,7 @@ export interface Showing {
   /** Seconds of the moments that explain it as still pictures. */
   readonly stills: readonly number[];
   readonly furniture: readonly FurniturePiece[];
+  readonly strap?: Strap;
   readonly shades: Shades;
   /** A tiled floor, on which one sees where each foot stands. */
   readonly tiled?: true;

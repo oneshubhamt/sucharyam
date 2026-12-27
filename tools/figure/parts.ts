@@ -64,7 +64,7 @@ export function bearingPart(person: Person, part: BearingPart): readonly BodyPoi
   const places = placesOf(person);
   const found = (test: (place: Place) => boolean): readonly BodyPoint[] => places.filter(test).map(({ point }) => point);
   if (part === 'head') return found(({ on }) => on === 'head');
-  if (part === 'upper back') return found(({ on, point }) => on === 'chest' && point.at[1] > restOf(person, 'chest').at[1] + 4);
+  if (part === 'upper back' || part === 'chest') return found(({ on, point }) => on === 'chest' && point.at[1] > restOf(person, 'chest').at[1] + 4);
   const its = part.startsWith('left') ? 'left' : 'right';
   const name = part.slice(its.length + 1);
   if (!isPart(name)) throw new Error(`${part} is not a part of the body.`);

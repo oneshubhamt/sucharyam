@@ -3,12 +3,12 @@
 import type { Contact, Furniture, Patch } from '../../content/movements/movement.ts';
 import { RELAXED, posePerson, type Person } from '../../source/core/motion/person.ts';
 import { outward, type Frame } from '../../source/core/motion/skeleton.ts';
-import { NONE, add, clamp, radians, type Vec } from '../../source/core/motion/space.ts';
+import { NONE, add, clamp, mixVec, radians, type Vec } from '../../source/core/motion/space.ts';
 import type { Shades } from '../../source/domain/figure-showing.ts';
 import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints } from './body-points.ts';
 import { PALM, heldEnd, type HeldEnd } from './flat-hand.ts';
-import { ARM_REST, BACK_LEANS, GRIP_SLOPES, HELD_REST, RAIL_THICK, bed, chair, cloth, counter, cushion, frontLegAt, handRail, pillow, step, towel, wall, type ChairSize, type Piece } from './furniture.ts';
+import { ARM_REST, BACK_LEANS, GRIP_SLOPES, HELD_REST, RAIL_THICK, bed, chair, cloth, counter, cushion, frontLegAt, handRail, pillow, step, table, TABLE_LEG, towel, wall, type ChairSize, type Piece } from './furniture.ts';
 import { skinOf } from './patches.ts';
 import { placeFigure } from './pose.ts';
 import { holdsOf, settle, type Setting, type Settled } from './settle.ts';
@@ -29,6 +29,8 @@ export interface Fitted {
   readonly shades: Shades;
   /** About where the hips are as the movement starts, before the body is settled. */
   readonly start: Vec;
+  /** Where a band is tied: round this, from its near side on the figure's left, behind it, to its near side on the right. */
+  readonly tied?: readonly Vec[];
   /** What the picture has to hold besides the body. */
   readonly seen?: readonly Vec[];
 }
@@ -50,22 +52,25 @@ function firstOf([first]: readonly WholeKey[]): WholeKey {
 /** How high beds are, in centimetres. */
 const BED = 42;
 
-function fitBed({ person, contacts, keys }: Fitting, { lying, towelUnder, clothUnder }: Extract<Furniture, { is: 'bed' }>): Fitted {
+function fitBed({ person, contacts, keys }: Fitting, { lying, towelUnder, clothUnder, wide: roomy }: Extract<Furniture, { is: 'bed' }>): Fitted {
   const skin = skinOf(person);
   const first = firstOf(keys);
   const sideways = lying === 'on the right side';
+  const onFront = lying === 'on the front';
   const start: Vec = [0, BED + 10, 0];
   const settled = (supports: Supports, held: readonly Contact[]): Settled => settle({ skin, supports, contacts: held }, { pose: first.pose, root: start, holds: holdsOf({}) });
 
   // The pillow is as thick as the head is high once the back lies down, and a little more, for the head to sink in.
   const flat = settled({ bed: { top: level(BED) } }, without(contacts, 'pillow', 'towel', 'arm', 'hand'));
-  const [x, y, z] = skin.points(flat.frame, sideways ? 'head.right' : 'head.back', RELAXED).reduce((lowest, point) => (point[1] < lowest[1] ? point : lowest));
-  const head = Math.max(BED + 5, y + 2.6);
+  const [x, y, z] = skin.points(flat.frame, sideways || onFront ? 'head.right' : 'head.back', RELAXED).reduce((lowest, point) => (point[1] < lowest[1] ? point : lowest));
+  const head = Math.max(BED + (onFront ? 3.5 : 5), y + 2.6);
   const half = (head - BED + 1.2) / 2;
   const supports: Supports = { bed: { top: level(BED) }, pillow: { top: level(head) } };
 
-  const [long, wide] = [person.body.height + 54, 92];
-  const middle: Vec = sideways ? [12 - person.body.height * 0.04, BED, 2] : [0, BED, 14 + person.body.height * 0.02];
+  const [long, wide] = [person.body.height + 54, roomy === true ? 120 : 92];
+  // For whoever lies on the front, it ends a little above the ankles.
+  const end = Math.min(...SIDES.map((side) => flat.frame.legs[side].at.ankle[2])) - ENDS_ABOVE_ANKLES;
+  const middle: Vec = sideways ? [12 - person.body.height * 0.04, BED, roomy === true ? -10 : 2] : [0, BED, onFront ? end - long / 2 : 14 + person.body.height * 0.02];
   const pieces = [
     ...bed(middle, long, wide, sideways),
     ...(sideways ? pillow([x - 2, BED + half - 0.6, z - 5], [19, half, 21], [x, z, 1.6, 13]) : pillow([0, BED + half - 0.6, z - 1], [31, half, 20], [0, z, 1.6, 12])),
@@ -77,13 +82,22 @@ function fitBed({ person, contacts, keys }: Fitting, { lying, towelUnder, clothU
   const fitted = { supports, pieces, shades, start, ...(clothUnder && { carried: { piece: cloth([0, BED + 0.2, 0], 24, 26), under: `${clothUnder}.heel` as const, ahead: 5 } }) };
   if (towelUnder === undefined) return fitted;
 
-  const under = towelUnder.endsWith('heel') ? 'heel' : 'knee';
+  const under = towelUnder.endsWith('heel') ? 'heel' : towelUnder.endsWith('thigh') ? 'thigh' : 'knee';
   const side = towelUnder.startsWith('left') ? 'left' : 'right';
   const about = placeFigure(person.body, first.pose, start).legs[side].at[under === 'heel' ? 'ankle' : 'knee'][2];
   const lain = (support: Support): Settled => settled({ ...supports, towel: support }, without(contacts, 'arm', 'hand'));
-  const rolled = under === 'heel' ? heelTowel(about, ({ frame, small }) => skin.points(frame, `${side}.heel`, small), lain) : kneeTowel(side, about, lain);
+  const rolled = under === 'thigh' ? thighTowel(flat.frame.legs[side].at) : under === 'heel' ? heelTowel(about, ({ frame, small }) => skin.points(frame, `${side}.heel`, small), lain) : kneeTowel(side, about, lain);
   return { ...fitted, supports: { ...supports, towel: rolled.support }, pieces: [...pieces, ...rolled.pieces] };
 }
+
+/** How far (cm) above the ankles a bed ends that the feet are over the end of. */
+const ENDS_ABOVE_ANKLES = 7;
+/** A hand towel rolled small, and how far down the thigh it is: just above the kneecap. */
+const THIGH_TOWEL = { radius: 3, half: 13, along: 0.84 } as const;
+const thighTowel = ({ hip, knee }: { readonly hip: Vec; readonly knee: Vec }): Rolled => {
+  const [x, , z] = mixVec(hip, knee, THIGH_TOWEL.along);
+  return rolledUp(x, z, THIGH_TOWEL.radius, THIGH_TOWEL.half);
+};
 
 /** A rolled towel, across the bed or under one leg alone, with its middle there. */
 const rolledAt = (middle: number, radius: number): Support => ({
@@ -254,6 +268,23 @@ function fitCounter({ person: { body } }: Fitting, { away = 0, hands }: Extract<
   };
 }
 
+/** A table to hold on to, a band round its leg as high as the knee that works. */
+function fitTable({ person: { body }, keys }: Fitting, { away }: Extract<Furniture, { is: 'table' }>): Fitted {
+  const top = body.height * 0.58;
+  const start: Vec = [0, body.thigh + body.shank + body.ankleHeight, 0];
+  const [x, y] = placeFigure(body, firstOf(keys).pose, start).legs.right.at.knee;
+  const leg = away + 7;
+  const round = TABLE_LEG + 0.4;
+  return {
+    supports: { floor: FLOOR, table: { top: level(top), handAt: (side) => [outward(side) * 17, top, away + 6] } },
+    pieces: table(away, top, x),
+    shades: { sticks: [], pad: { middle: [x + 57, away + 35], half: [62, 33], height: top - 12, blur: 16 } },
+    tiled: true,
+    start,
+    tied: ([[1, -1], [1, 1], [0, 1], [-1, 1], [-1, -1]] as const).map(([across, along]): Vec => [x + across * round, y - 1, leg + along * round]),
+  };
+}
+
 /** How far a wall is from the shoulders of someone about to lean on it, in lengths of the arm: near enough for bent elbows, which spare the wrists. */
 const TO_WALL = 0.92;
 /** And how far (cm) the palms are above the shoulders, for the same reason. */
@@ -347,6 +378,7 @@ export function fit(furniture: Furniture, fitting: Fitting): Fitted {
   if (furniture.is === 'bed') return fitBed(fitting, furniture);
   if (furniture.is === 'chair') return fitChair(fitting, furniture);
   if (furniture.is === 'counter') return fitCounter(fitting, furniture);
+  if (furniture.is === 'table') return fitTable(fitting, furniture);
   if (furniture.is === 'step') return fitStep(fitting, furniture);
   if (furniture.is === 'path') return fitPath(fitting);
   return furniture.behind === true ? fitWallBehind(fitting) : fitWall(fitting);

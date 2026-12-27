@@ -157,6 +157,21 @@ export function counter(front: number, top: number): readonly Piece[] {
   ];
 }
 
+/** Half as thick as a heavy table's leg is wide. */
+export const TABLE_LEG = 4;
+/** A heavy table the person faces, its front edge at `front`, one of its front legs straight ahead of `x`. */
+export function table(front: number, top: number, x: number): readonly Piece[] {
+  const [wide, deep] = [130, 70];
+  const [near, far] = [x, x + wide - 16];
+  const middle = (near + far) / 2;
+  const ends = [front + 7, front + deep - 7];
+  return [
+    ...[near, far].flatMap((leg) => ends.map((z): Piece => ({ shape: box([leg, (top - 4) / 2, z], [TABLE_LEG * 2, top - 4, TABLE_LEG * 2], 1), ...DARK_WOOD }))),
+    ...ends.map((z): Piece => ({ shape: box([middle, top - 10, z], [far - near, 13, 2.8], 0.6), ...WOOD })),
+    { shape: box([middle, top - 2, front + deep / 2], [wide, 4, deep], 1.4), light: '#c3b49c', line: LINE },
+  ];
+}
+
 /** How thick (its radius, cm) a hand rail is. */
 export const RAIL_THICK = 1.9;
 /** One firm step, the middle of its front edge there (x, z), as high as that. */

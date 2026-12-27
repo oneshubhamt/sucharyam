@@ -1,0 +1,61 @@
+import type { Exercise } from '../../source/domain/exercise.ts';
+import { from, ours } from './sources.ts';
+
+export const PRONE_KNEE_STRAIGHTENING: Exercise = {
+  id: 'prone-knee-straightening',
+  version: 1,
+  name: { en: 'Knee straightening, lying face down' },
+  otherNames: [{ en: 'Prone hang' }, { en: 'Prone knee extension' }],
+  description: { en: 'A person lies face down on a bed, a small roll just above one knee and the feet over the end, and lets the leg go loose, so that its own weight straightens the knee.' },
+  steps: [
+    { en: 'Use a firm bed with no board at the foot. Put a small rolled towel across it, about as far from the end as your elbow is from your fingertips.' },
+    { en: 'Lie on your side, then roll on to your front. Do not kneel. Have the roll just above one knee, so that nothing presses on the kneecap, and your feet over the end.' },
+    { en: 'Turn your head to the side that is comfortable. Let the leg go loose: its own weight straightens the knee. Keep your hips down.' },
+    { en: 'Stay there, breathing normally, as long as you were told. Stop if you are short of breath, or if your back, hip or neck hurts.' },
+    { en: 'Bend the knee a little, roll on to your side, and sit up slowly.' },
+  ],
+  kind: 'stretch',
+  collections: ['physio'],
+  muscles: {
+    primary: ['hamstrings-lateral', 'hamstrings-medial'],
+    secondary: ['gastrocnemius'],
+    tertiary: [],
+  },
+  equipment: ['bed', 'towel'],
+  position: 'lying',
+  dose: 'time',
+  precautions: ['back-load'],
+  how: {
+    start: { en: 'Only for a knee that does not straighten all the way. Lying face down on a firm bed, the head turned to one side, a small rolled hand towel under the thigh just above the knee, both feet over the end of the bed. With a board at the foot, lie across a wide bed, or do the heel on a roll instead.' },
+    movement: { en: 'The leg goes loose, and the weight of the lower leg lets the knee down towards straight. It stays there. Nothing pushes it. Then the knee bends a little, and the person turns on to the side to get up.' },
+    ranges: {
+      'knee.flex': [0, 30],
+      'hip.flex': [-15, 10],
+      'ankle.flex': [-45, 5],
+    },
+    tempo: { en: 'Let it down over three or four seconds, then lie still for as long as was agreed.' },
+    breathing: { en: 'Breathe normally throughout.' },
+    mistakes: [{ en: 'The kneecap on the edge of the bed or on the roll.' }, { en: 'Lifting the hip.' }, { en: 'Holding the thigh tight.' }, { en: 'Letting the leg roll out.' }],
+    avoid: [
+      { en: 'Getting down on hands and knees.' },
+      { en: 'Doing it after a knee replacement before the clips are out and the wound is closed and dry.' },
+      { en: 'Lying face down after a hip replacement, above all one from the front, before the surgeon agrees.' },
+      { en: 'Going on when it aches behind the knee more than a stretch does.' },
+      { en: 'Doing it at all unless a physiotherapist or the surgeon has asked for it.' },
+      { en: 'Lying face down with trouble breathing or a weak heart, or when the neck, back or hip does not like it: the heel on a roll does the same, lying on the back.' },
+      { en: 'Pushing the leg down, or a weight on it.' },
+      { en: 'Doing it with a knee that bends backwards.' },
+    ],
+  },
+  sources: [
+    from('allina', 'A rolled hand towel under the thigh just above the knee, the foot over the edge, the leg let slowly down, the hip not lifting; how long is left for the therapist to fill in (after a knee replacement).'),
+    from('rnoh', 'Lying face down with the feet off the edge of the bed, letting gravity straighten the knee, 5 seconds, in a class led by a physiotherapist, from three weeks after a knee replacement.'),
+    from('vanderbilt', 'Only once the staples are out, a towel roll just above the kneecap, under a therapist (after a knee replacement).'),
+    from('nhsKneeRecovery', 'Not kneeling on the new knee until the doctor says so.'),
+    from('nismat', 'Another form, further off the bed, the kneecaps past its edge: 5 to 30 minutes, as tolerated. It is listed among exercises for the front cruciate ligament, not for a worn or a replaced knee.'),
+    from('columbiaKnee', 'How long, for the same stretch lying on the back with the heel on a roll: at least 30 seconds, 2 to 4 times, working up to 5 to 6 minutes.'),
+    ours('How long face down is left open: for an older person no source was found. We would start at 30 seconds to a minute, with a rest, 2 to 4 times. How to get down and up; the angles; who should not lie face down. The muscles are those that are pulled long, not at work; much of the pull is on the back of the joint itself, which the figure cannot show.'),
+  ],
+  checked: null,
+  movement: 'prone-knee-straightening',
+};

@@ -1,12 +1,12 @@
 # The exercises the app comes with
 
-**216 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Thirty-three movements are built so far, none checked yet:** all of set A, and four of set C (drawn ones are in **bold** in its table; in English until their wording is settled).
+**216 exercises, proposed by Claude on 22 Dec 2026 at the owner's request, as the app's starting library.** The owner and the owner's friend may cut or add; the owner's sister adds her own and checks how each is done. This page holds the list and the order of building. How one is described is in [PLAN §10](PLAN.md); once built, an exercise lives in `content/exercises/`, with who checked it and when. **Thirty-eight movements are built so far, none checked yet:** all of set A, and nine of set C (drawn ones are in **bold** in its table; in English until their wording is settled).
 
 | Set | For | How many | Built |
 |---|---|---|---|
 | **A. Before knee surgery** | Her patients; some for your mother | 26 | Drawn, 26 Dec 2026 |
 | **B. Gym** | You and your friend | 93 | After the study's app, most used first: ready for step 8 |
-| **C. Physiotherapy, by body part** | Anyone; your sister's own choices first | 67 | Four drawn; the rest alongside, a body part at a time |
+| **C. Physiotherapy, by body part** | Anyone; your sister's own choices first | 67 | Nine drawn, the knee's all; the rest alongside, a body part at a time |
 | **D. Yoga and breathing** | Your mother, you | 22 | Alongside, the gentle ones first |
 | **E. Cardio** | Everyone | 8 | With the gym |
 
@@ -65,8 +65,8 @@ All 81 of today's gym tracker, under the same names, and 12 it lacked.
 | **Upper back** | Leaning back over a chair; Open book (lying twist); Band pull-apart | 3 |
 | **Low back and trunk** | Pelvic tilt; Knee to chest; Knee rolls; Lying on the elbows; Press-up from the elbows; Partial curl-up; Bird dog; Dead bug; Side plank; Standing back bend | 10 |
 | **Hip** | Clamshell; Single-leg bridge; Side steps with a band; Front-of-hip stretch; Figure-four stretch; Inner thigh squeeze; Inner thigh stretch; Hip hitch | 8 |
-| **Knee** | **Wall sit; Step-down; Single-leg sit to stand** (26 Dec 2026); Standing knee straightening with a band; Front-of-thigh stretch; Back-of-thigh stretch with a strap | 6 |
-| **After knee replacement** | **Sitting knee bend, helped by the other leg** (26 Dec 2026); Heel slide with a strap; Knee hang, lying face down | 3 |
+| **Knee** | **Wall sit; Step-down; Single-leg sit to stand** (26 Dec 2026); **Standing knee straightening with a band; Front-of-thigh stretch, lying on the side; Back-of-thigh stretch with a strap** (27 Dec 2026) | 6 |
+| **After knee replacement** | **Sitting knee bend, helped by the other leg** (26 Dec 2026); **Heel slide with a strap; Knee straightening, lying face down** (27 Dec 2026) | 3 |
 | **Ankle and foot** | Ankle with a band, four ways; Ankle circles; Single-leg heel raise; Slow heel drop on a step; Towel scrunch; Short foot; Sole-of-foot stretch | 7 |
 | **Balance and walking** | Heel-to-toe walk; Stepping over; Marching on the spot; Stairs with a rail; Walking with a stick or walker | 5 |
 | **In a chair, for older people** | Seated march; Seated arm raises; Seated twist; Seated back round and arch; Seated side bend | 5 |

@@ -14,7 +14,7 @@ export interface Building {
   readonly triangles: number[];
 }
 export const building = (): Building => ({ positions: [], normals: [], triangles: [] });
-const finished = ({ positions, normals, triangles }: Building): Mesh => ({
+export const finished = ({ positions, normals, triangles }: Building): Mesh => ({
   positions: new Float32Array(positions),
   normals: new Float32Array(normals),
   triangles: new Uint32Array(triangles),

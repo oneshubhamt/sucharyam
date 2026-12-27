@@ -13,6 +13,14 @@ import anklePumpsFemaleOlder from './showings/ankle-pumps/female-older.json';
 import anklePumpsFemaleOlderStill from './pictures/ankle-pumps/female-older.webp';
 import anklePumpsMaleOlder from './showings/ankle-pumps/male-older.json';
 import anklePumpsMaleOlderStill from './pictures/ankle-pumps/male-older.webp';
+import bandKneeStraighteningFemale from './showings/band-knee-straightening/female.json';
+import bandKneeStraighteningFemaleStill from './pictures/band-knee-straightening/female.webp';
+import bandKneeStraighteningMale from './showings/band-knee-straightening/male.json';
+import bandKneeStraighteningMaleStill from './pictures/band-knee-straightening/male.webp';
+import bandKneeStraighteningFemaleOlder from './showings/band-knee-straightening/female-older.json';
+import bandKneeStraighteningFemaleOlderStill from './pictures/band-knee-straightening/female-older.webp';
+import bandKneeStraighteningMaleOlder from './showings/band-knee-straightening/male-older.json';
+import bandKneeStraighteningMaleOlderStill from './pictures/band-knee-straightening/male-older.webp';
 import bridgeFemale from './showings/bridge/female.json';
 import bridgeFemaleStill from './pictures/bridge/female.webp';
 import bridgeMale from './showings/bridge/male.json';
@@ -117,6 +125,14 @@ import lyingLegSlideFemaleOlder from './showings/lying-leg-slide/female-older.js
 import lyingLegSlideFemaleOlderStill from './pictures/lying-leg-slide/female-older.webp';
 import lyingLegSlideMaleOlder from './showings/lying-leg-slide/male-older.json';
 import lyingLegSlideMaleOlderStill from './pictures/lying-leg-slide/male-older.webp';
+import lyingThighStretchFemale from './showings/lying-thigh-stretch/female.json';
+import lyingThighStretchFemaleStill from './pictures/lying-thigh-stretch/female.webp';
+import lyingThighStretchMale from './showings/lying-thigh-stretch/male.json';
+import lyingThighStretchMaleStill from './pictures/lying-thigh-stretch/male.webp';
+import lyingThighStretchFemaleOlder from './showings/lying-thigh-stretch/female-older.json';
+import lyingThighStretchFemaleOlderStill from './pictures/lying-thigh-stretch/female-older.webp';
+import lyingThighStretchMaleOlder from './showings/lying-thigh-stretch/male-older.json';
+import lyingThighStretchMaleOlderStill from './pictures/lying-thigh-stretch/male-older.webp';
 import oneFootInFrontFemale from './showings/one-foot-in-front/female.json';
 import oneFootInFrontFemaleStill from './pictures/one-foot-in-front/female.webp';
 import oneFootInFrontMale from './showings/one-foot-in-front/male.json';
@@ -125,6 +141,14 @@ import oneFootInFrontFemaleOlder from './showings/one-foot-in-front/female-older
 import oneFootInFrontFemaleOlderStill from './pictures/one-foot-in-front/female-older.webp';
 import oneFootInFrontMaleOlder from './showings/one-foot-in-front/male-older.json';
 import oneFootInFrontMaleOlderStill from './pictures/one-foot-in-front/male-older.webp';
+import proneKneeStraighteningFemale from './showings/prone-knee-straightening/female.json';
+import proneKneeStraighteningFemaleStill from './pictures/prone-knee-straightening/female.webp';
+import proneKneeStraighteningMale from './showings/prone-knee-straightening/male.json';
+import proneKneeStraighteningMaleStill from './pictures/prone-knee-straightening/male.webp';
+import proneKneeStraighteningFemaleOlder from './showings/prone-knee-straightening/female-older.json';
+import proneKneeStraighteningFemaleOlderStill from './pictures/prone-knee-straightening/female-older.webp';
+import proneKneeStraighteningMaleOlder from './showings/prone-knee-straightening/male-older.json';
+import proneKneeStraighteningMaleOlderStill from './pictures/prone-knee-straightening/male-older.webp';
 import quadSetFemale from './showings/quad-set/female.json';
 import quadSetFemaleStill from './pictures/quad-set/female.webp';
 import quadSetMale from './showings/quad-set/male.json';
@@ -245,6 +269,22 @@ import straightLegRaiseFemaleOlder from './showings/straight-leg-raise/female-ol
 import straightLegRaiseFemaleOlderStill from './pictures/straight-leg-raise/female-older.webp';
 import straightLegRaiseMaleOlder from './showings/straight-leg-raise/male-older.json';
 import straightLegRaiseMaleOlderStill from './pictures/straight-leg-raise/male-older.webp';
+import strapHamstringStretchFemale from './showings/strap-hamstring-stretch/female.json';
+import strapHamstringStretchFemaleStill from './pictures/strap-hamstring-stretch/female.webp';
+import strapHamstringStretchMale from './showings/strap-hamstring-stretch/male.json';
+import strapHamstringStretchMaleStill from './pictures/strap-hamstring-stretch/male.webp';
+import strapHamstringStretchFemaleOlder from './showings/strap-hamstring-stretch/female-older.json';
+import strapHamstringStretchFemaleOlderStill from './pictures/strap-hamstring-stretch/female-older.webp';
+import strapHamstringStretchMaleOlder from './showings/strap-hamstring-stretch/male-older.json';
+import strapHamstringStretchMaleOlderStill from './pictures/strap-hamstring-stretch/male-older.webp';
+import strapHeelSlideFemale from './showings/strap-heel-slide/female.json';
+import strapHeelSlideFemaleStill from './pictures/strap-heel-slide/female.webp';
+import strapHeelSlideMale from './showings/strap-heel-slide/male.json';
+import strapHeelSlideMaleStill from './pictures/strap-heel-slide/male.webp';
+import strapHeelSlideFemaleOlder from './showings/strap-heel-slide/female-older.json';
+import strapHeelSlideFemaleOlderStill from './pictures/strap-heel-slide/female-older.webp';
+import strapHeelSlideMaleOlder from './showings/strap-heel-slide/male-older.json';
+import strapHeelSlideMaleOlderStill from './pictures/strap-heel-slide/male-older.webp';
 import walkingFemale from './showings/walking/female.json';
 import walkingFemaleStill from './pictures/walking/female.webp';
 import walkingMale from './showings/walking/male.json';
@@ -276,6 +316,12 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'male': { moving: anklePumpsMale, still: anklePumpsMaleStill },
     'female-older': { moving: anklePumpsFemaleOlder, still: anklePumpsFemaleOlderStill },
     'male-older': { moving: anklePumpsMaleOlder, still: anklePumpsMaleOlderStill },
+  },
+  'band-knee-straightening': {
+    'female': { moving: bandKneeStraighteningFemale, still: bandKneeStraighteningFemaleStill },
+    'male': { moving: bandKneeStraighteningMale, still: bandKneeStraighteningMaleStill },
+    'female-older': { moving: bandKneeStraighteningFemaleOlder, still: bandKneeStraighteningFemaleOlderStill },
+    'male-older': { moving: bandKneeStraighteningMaleOlder, still: bandKneeStraighteningMaleOlderStill },
   },
   'bridge': {
     'female': { moving: bridgeFemale, still: bridgeFemaleStill },
@@ -355,11 +401,23 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'female-older': { moving: lyingLegSlideFemaleOlder, still: lyingLegSlideFemaleOlderStill },
     'male-older': { moving: lyingLegSlideMaleOlder, still: lyingLegSlideMaleOlderStill },
   },
+  'lying-thigh-stretch': {
+    'female': { moving: lyingThighStretchFemale, still: lyingThighStretchFemaleStill },
+    'male': { moving: lyingThighStretchMale, still: lyingThighStretchMaleStill },
+    'female-older': { moving: lyingThighStretchFemaleOlder, still: lyingThighStretchFemaleOlderStill },
+    'male-older': { moving: lyingThighStretchMaleOlder, still: lyingThighStretchMaleOlderStill },
+  },
   'one-foot-in-front': {
     'female': { moving: oneFootInFrontFemale, still: oneFootInFrontFemaleStill },
     'male': { moving: oneFootInFrontMale, still: oneFootInFrontMaleStill },
     'female-older': { moving: oneFootInFrontFemaleOlder, still: oneFootInFrontFemaleOlderStill },
     'male-older': { moving: oneFootInFrontMaleOlder, still: oneFootInFrontMaleOlderStill },
+  },
+  'prone-knee-straightening': {
+    'female': { moving: proneKneeStraighteningFemale, still: proneKneeStraighteningFemaleStill },
+    'male': { moving: proneKneeStraighteningMale, still: proneKneeStraighteningMaleStill },
+    'female-older': { moving: proneKneeStraighteningFemaleOlder, still: proneKneeStraighteningFemaleOlderStill },
+    'male-older': { moving: proneKneeStraighteningMaleOlder, still: proneKneeStraighteningMaleOlderStill },
   },
   'quad-set': {
     'female': { moving: quadSetFemale, still: quadSetFemaleStill },
@@ -450,6 +508,18 @@ export const SHOWINGS: Readonly<Record<string, Readonly<Record<PersonId, { reado
     'male': { moving: straightLegRaiseMale, still: straightLegRaiseMaleStill },
     'female-older': { moving: straightLegRaiseFemaleOlder, still: straightLegRaiseFemaleOlderStill },
     'male-older': { moving: straightLegRaiseMaleOlder, still: straightLegRaiseMaleOlderStill },
+  },
+  'strap-hamstring-stretch': {
+    'female': { moving: strapHamstringStretchFemale, still: strapHamstringStretchFemaleStill },
+    'male': { moving: strapHamstringStretchMale, still: strapHamstringStretchMaleStill },
+    'female-older': { moving: strapHamstringStretchFemaleOlder, still: strapHamstringStretchFemaleOlderStill },
+    'male-older': { moving: strapHamstringStretchMaleOlder, still: strapHamstringStretchMaleOlderStill },
+  },
+  'strap-heel-slide': {
+    'female': { moving: strapHeelSlideFemale, still: strapHeelSlideFemaleStill },
+    'male': { moving: strapHeelSlideMale, still: strapHeelSlideMaleStill },
+    'female-older': { moving: strapHeelSlideFemaleOlder, still: strapHeelSlideFemaleOlderStill },
+    'male-older': { moving: strapHeelSlideMaleOlder, still: strapHeelSlideMaleOlderStill },
   },
   'walking': {
     'female': { moving: walkingFemale, still: walkingFemaleStill },

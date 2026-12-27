@@ -15,6 +15,7 @@ import type { Skin } from './patches.ts';
 import { placeFigure, type Pose } from './pose.ts';
 import { furthest, solve } from './solve.ts';
 import { stoodOn, type Stood } from './stand.ts';
+import { handDraws, type Worn } from './strap.ts';
 import { clearance, gapFrom, over, supportOf, type Support, type Supports, type Surface } from './supports.ts';
 import { walked } from './walk.ts';
 
@@ -23,6 +24,7 @@ export interface Setting {
   readonly skin: Skin;
   readonly supports: Supports;
   readonly contacts: readonly Contact[];
+  readonly strap?: Worn | undefined;
 }
 
 /** How far each hold has been taken up, 0 to 1, at a key pose or between two. */
@@ -35,6 +37,8 @@ export interface Anchors {
   readonly spots: Readonly<Partial<Record<Patch, Vec>>>;
   /** How far ahead of whoever walks a foot lands. */
   readonly lands?: number;
+  /** How long the strap is from the leg to each hand. */
+  readonly straps?: Readonly<Partial<Record<Side, number>>>;
 }
 
 /** What is settled: a pose, with the hip joints' middle at `root`. The first key pose has no anchors: it sets them. */
@@ -198,6 +202,7 @@ function bodyRested(setting: Setting, now: Now, contact: Contact, { seated, legD
     case 'arm':
     case 'hand':
     case 'hold':
+    case 'draw':
       break;
   }
   return now;
@@ -238,7 +243,7 @@ function holdOf({ skin, supports }: Setting, settled: Settled, { side, on }: Ext
 }
 
 export function settle(setting: Setting, { pose, root, holds, anchors = { feet: {}, spots: {} }, gone = 0, stood, isKey = true }: Unsettled): Settled {
-  const { skin, supports, contacts } = setting;
+  const { skin, supports, contacts, strap } = setting;
   const rested = contacts.reduce((now, contact) => bodyRested(setting, now, contact, holds, isKey), { pose, root, small: holds.breath === 0 ? RELAXED : { ...RELAXED, breath: holds.breath }, anchors });
   let settled: Settled = { ...rested, frame: frameOf(skin, rested) };
   for (const contact of contacts) {
@@ -252,6 +257,10 @@ export function settle(setting: Setting, { pose, root, holds, anchors = { feet: 
     if (contact.do === 'arm') settled = { ...settled, ...armLaid(skin, supportOf(supports, contact.on), settled, contact) };
     if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, holdOf(setting, settled, contact), settled, contact, holds.hands) };
     if (contact.do === 'hold') settled = { ...settled, ...handHeld(skin, supportOf(supports, contact.on), settled, contact, holds.hands, stood?.slid) };
+    if (contact.do === 'draw' && strap !== undefined) {
+      const { frame, small, long } = handDraws(skin, strap, settled, contact, anchors.straps?.[contact.side]);
+      settled = { ...settled, frame, small, anchors: { ...settled.anchors, straps: { ...settled.anchors.straps, [contact.side]: long } } };
+    }
   }
   return settled;
 }

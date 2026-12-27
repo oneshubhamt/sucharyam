@@ -21,7 +21,7 @@ export type Component = (typeof COMPONENTS)[number];
 export const POSITIONS = ['chair', 'floor', 'lying', 'standing'] as const;
 export type Position = (typeof POSITIONS)[number];
 
-export const EQUIPMENT = ['chair', 'bed', 'counter', 'towel', 'cloth', 'blanket', 'mat', 'step', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
+export const EQUIPMENT = ['chair', 'bed', 'counter', 'table', 'towel', 'cloth', 'strap', 'blanket', 'mat', 'step', 'bench', 'dumbbells', 'barbell', 'machine', 'cable', 'band'] as const;
 export type Equipment = (typeof EQUIPMENT)[number];
 
 /** How an amount of it is given: `time` in seconds. */

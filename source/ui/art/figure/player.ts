@@ -14,6 +14,7 @@ import { momentAt, readTrack } from '../../../core/motion/showing.ts';
 import { paceAfter, type Pace } from '../../../core/motion/pace.ts';
 import { jointAt } from '../../../core/motion/skeleton.ts';
 import { shoesOf } from '../../../core/motion/shoes.ts';
+import { strapMesh, strapRows } from '../../../core/motion/strap.ts';
 import { add, type Vec } from '../../../core/motion/space.ts';
 import type { Language } from '../../../domain/choices.ts';
 import type { Exercise } from '../../../domain/exercise.ts';
@@ -54,6 +55,9 @@ export interface FigurePlayer {
 
 /** How much of the full colour the muscles that help are given. */
 const HELP = 0.55;
+/** A strap is woven cloth, and a band is rubber: neither in a colour that says something here, as yellow, blue and green do. */
+const STRAP = { light: '#a98299', line: '#5f4557' } as const;
+const BAND = { light: '#c9646e', line: '#7a333b' } as const;
 /** The most dots across each of the page's own pixels: more cost time and show nothing more. Softer, on a slow phone, there are a quarter of them. */
 const SHARPEST = { full: 2, softer: 1 } as const;
 /** The longest a moment may last, in seconds, so that a phone that was busy goes on from where it was. */
@@ -73,6 +77,7 @@ interface Ready {
   readonly look: Look;
   readonly working: Working;
   readonly pieces: readonly (Piece & { readonly carried: boolean })[];
+  readonly strap: Piece | null;
   readonly mirrored: boolean;
   /** Where the joint beside each arrow is as it sets off, half way, and as it arrives. */
   readonly ways: readonly (readonly Vec[])[];
@@ -101,6 +106,7 @@ async function ready({ exercise, person: id, mirrored = false }: FigureOptions):
     track,
     look: lookOf(id, face),
     working: { muscles: shownOf(exercise), help: HELP, stretched: exercise.kind === 'stretch' },
+    strap: showing.strap === undefined ? null : { mesh: strapMesh(showing.strap.points.length), ...(showing.strap.slack === undefined ? STRAP : BAND) },
     pieces: showing.furniture.map(({ shape, carried = false, ...piece }) => ({ ...piece, mesh: meshOf(shape), carried })),
     mirrored,
     ways: showing.cues.map(({ at, during: [from, to] }) => [from, (from + to) / 2, to].map((seconds) => jointAt(momentAt(track, showing.rate, person.body, seconds).frame, at))),
@@ -141,7 +147,7 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
   const { clientWidth: wide, clientHeight: tall } = canvas;
   const shot = wide === 0 || tall === 0 ? null : shotFor(wide / tall);
   if (shot === null) return;
-  const { person, showing, track, look, working, pieces, mirrored } = made;
+  const { person, showing, track, look, working, pieces, strap, mirrored } = made;
   const { frame, small, warmth, carried } = momentAt(track, showing.rate, person.body, seconds, showing.breath);
   const sharp = Math.min(sharpest, devicePixelRatio);
   const [across, down] = [Math.round(wide * sharp), Math.round(tall * sharp)];
@@ -157,7 +163,10 @@ function drawMoment(canvas: HTMLCanvasElement, made: Ready, seconds: number, sho
       view: shot.view,
       center: shot.center,
       tall: shot.tall,
-      pieces: pieces.map((piece) => (piece.carried ? { ...piece, at: carried } : piece)),
+      pieces: [
+        ...pieces.map((piece) => (piece.carried ? { ...piece, at: carried } : piece)),
+        ...(strap === null || showing.strap === undefined ? [] : [{ ...strap, places: strapRows(person, frame, showing.strap) }]),
+      ],
       shades: showing.shades,
       ...(showing.goesBack === undefined ? {} : { path: { slab: showing.goesBack / 2, gone: ((seconds / showing.seconds) % 1) * showing.goesBack } }),
       tiled: showing.tiled === true,

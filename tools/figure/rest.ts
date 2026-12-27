@@ -8,7 +8,8 @@ import type { Bearing } from '../../content/movements/movement.ts';
 import type { Person, PosedPerson } from '../../source/core/motion/person.ts';
 import { jointAt, outward } from '../../source/core/motion/skeleton.ts';
 import { NONE, aboutX, add, apply, axis, clamp, degrees, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
-import type { Shape } from '../../source/domain/figure-showing.ts';
+import { freeRuns, longOf, strapWhere } from '../../source/core/motion/strap.ts';
+import type { Shape, Showing } from '../../source/domain/figure-showing.ts';
 import { SIDES } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints, mostlyOn, type BodyPoint } from './body-points.ts';
 import { outsideBox, type Piece } from './furniture.ts';
@@ -225,6 +226,31 @@ const RINGS = [
   ['thigh', 'hip', 'knee', [0.4, 0.6, 0.8]],
   ['shank', 'knee', 'ankle', [0.25, 0.45, 0.7]],
 ] as const;
+
+/** How many places are asked between one of a strap's own places and the next. */
+const ALONG_IT = 8;
+/** Between the leg and what holds it, a strap goes through neither the body nor what lies about; and it neither gives nor, if it is a band, hangs loose. */
+export function strapFaults(stage: Stage, showing: Showing, count: number): Faults {
+  const { person, fitted } = stage;
+  const { strap } = showing;
+  if (strap === undefined) return [];
+  const body = surfaceOf(person, (point) => !mostlyOn(point).endsWith('hand'));
+  const things = fitted.pieces.filter(({ line }) => line !== undefined);
+  const free = freeRuns(strap);
+  const longs: number[] = [];
+  const through = moments(stage, count).flatMap((seconds) => {
+    const posed = posedAt(stage, seconds);
+    const at = ({ of, index }: BodyPoint): Vec => posed.point(of, index);
+    const where = strapWhere(person, posed.frame, strap);
+    longs.push(longOf(where));
+    const asked = free.flatMap((index) => Array.from({ length: ALONG_IT }, (_, step) => mixVec(where[index - 1] ?? NONE, where[index] ?? NONE, (step + 0.5) / ALONG_IT)));
+    const inBody = insideOf(body.map(([a, b, c]): Triangle => [at(a), at(b), at(c)]), asked);
+    return asked.some((point, index) => inBody[index] === true || things.some((thing) => isDeepIn(thing, point))) ? [`the strap goes through something, ${inSeconds(seconds)}`] : [];
+  });
+  const [least, most] = [Math.min(...longs), Math.max(...longs)];
+  if (strap.slack !== undefined) return [...through, ...(least < strap.slack - LIMITS.hard ? [`the band hangs ${cm(strap.slack - least)} loose`] : [])];
+  return [...through, ...(most - least > LIMITS.off ? [`the strap is ${cm(most - least)} longer at one moment than at another`] : [])];
+}
 
 /** No limb is pinched thin or swollen by the way it is bent and turned. */
 export function widthFaults(stage: Stage, count: number): Faults {

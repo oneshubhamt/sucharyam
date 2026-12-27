@@ -24,20 +24,22 @@ export interface PoseSpec {
 
 /** What stands about the person, fitted to each body by the tools. */
 export type Furniture =
-  /** A bed and a pillow; a rolled towel under a knee or a heel, or a cloth that slides with a heel. */
-  | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side'; readonly towelUnder?: `${Side}.${'knee' | 'heel'}`; readonly clothUnder?: Side }
+  /** A bed and a pillow; a rolled towel under a knee, a heel or, for whoever lies on the front, a thigh just above the knee; or a cloth that slides with a heel. Lying on the front, the feet are over its end. A `wide` one has room behind whoever lies on the side. */
+  | { readonly is: 'bed'; readonly lying: 'on the back' | 'on the right side' | 'on the front'; readonly towelUnder?: `${Side}.${'knee' | 'heel' | 'thigh'}`; readonly clothUnder?: Side; readonly wide?: true }
   /** A chair with arm rests; `raised` by a firm cushion for standing up, with a wall behind it; with its arm rests lower and `short`, their ends beside the thighs, for arms to lift the body by; or a plain one, sat on near its front `edge`, so that a leg can reach out straight; or a cloth on the floor that slides with a foot. */
   | { readonly is: 'chair'; readonly raised?: true; readonly short?: true; readonly edge?: true; readonly clothUnder?: Side }
   /** A kitchen counter to stand at, so much further (in centimetres) `away` than usual, or with the `hands` this far out on it, in lengths of the arm; or a wall to lean on with the hands, or with the back when it is `behind`. */
   | { readonly is: 'counter'; readonly away?: number; readonly hands?: number }
   | { readonly is: 'wall'; readonly behind?: true }
+  /** A heavy table, as high as a counter, so far (in centimetres) from the ankles, its near leg straight ahead of the right knee, for a band to be tied round. */
+  | { readonly is: 'table'; readonly away: number }
   /** A step so high (in centimetres) to go up on, with a fixed rail along the left side; or `beside` the left foot, under the right one alone, with the rail along the right side. */
   | { readonly is: 'step'; readonly high: number; readonly beside?: true }
   /** Paving that goes back underfoot, for walking on the spot. */
   | { readonly is: 'path' };
 
 /** What can hold a part of the body. */
-export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter' | 'wall' | 'step' | 'rail';
+export type SupportId = 'floor' | 'bed' | 'pillow' | 'towel' | 'seat' | 'arm rests' | 'counter' | 'table' | 'wall' | 'step' | 'rail';
 /** Lying on one side, the top leg rests on the lower one. */
 export type LegId = `${Side} leg`;
 
@@ -68,7 +70,7 @@ export type LimbPatch =
   | 'fingers'
   | 'thumb'
   | 'palm';
-export type Patch = 'head.back' | 'head.left' | 'head.right' | 'blades' | 'seat' | `${Side}.${LimbPatch}`;
+export type Patch = 'head.back' | 'head.left' | 'head.right' | 'blades' | 'seat' | 'chest.front' | 'hips.front' | `${Side}.${LimbPatch}`;
 
 /** Lets some of the body down on what holds it, until its lowest point is `sink` centimetres in. */
 interface Laid<On = SupportId> {
@@ -118,7 +120,22 @@ export type Contact =
    */
   | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId | 'own thigh' | 'own belly' | 'own chest'; readonly reach?: Way; readonly grips?: true; readonly fingers: Way; readonly swing: number }
   /** A hand closes round a bar that something offers it: the fingers go over it this way, and the palm faces that way. */
-  | { readonly do: 'hold'; readonly side: Side; readonly on: SupportId; readonly fingers: Way; readonly palm: Way; readonly swing: number };
+  | { readonly do: 'hold'; readonly side: Side; readonly on: SupportId; readonly fingers: Way; readonly palm: Way; readonly swing: number }
+  /**
+   * A hand holds an end of the movement's strap, which it keeps straight: as the leg comes nearer, so does the hand. In the
+   * first key pose it is `reach` from the shoulder, in lengths of the arm; it goes towards a place `toward` from there.
+   */
+  | { readonly do: 'draw'; readonly side: Side; readonly reach: number; readonly toward?: Way; readonly swing: number };
+
+/**
+ * A strap round the leg that works, or a band, which gives: behind the thigh, under the sole, round the front of the ankle,
+ * or behind the knee. Its ends are held by the hands that `draw` it, or tied to something.
+ */
+export interface Strapped {
+  readonly is: 'strap' | 'band';
+  readonly round: 'thigh' | 'sole' | 'ankle' | 'knee';
+  readonly side: Side;
+}
 
 /** Where a foot is: on the floor or the step, so far (cm) out from the middle and `ahead` of where one stands on it; `up` in the air; its heel lifted by so many degrees over toes that stay, or, less than 0, its toes over a heel that stays. */
 export interface Foot {
@@ -198,7 +215,7 @@ interface Arrow<Key extends string> {
 
 /** The parts of either side that can bear weight. */
 export type SidePart = 'buttock' | 'thigh' | 'thigh.end' | 'calf' | 'heel' | 'ball' | 'hip' | 'knee' | 'ankle' | 'shoulder' | 'elbow' | 'forearm' | 'hand' | 'hand.heel' | 'fingers';
-export type BearingPart = 'head' | 'upper back' | `${Side}.${SidePart}`;
+export type BearingPart = 'head' | 'upper back' | 'chest' | `${Side}.${SidePart}`;
 /** A part of the body that bears weight, checked on every person: it rests all through, but where it is `lifted`. */
 export interface Bearing<Key extends string = string> {
   readonly part: BearingPart;
@@ -211,6 +228,7 @@ export interface Movement<Key extends string = string> {
   /** After the last key pose the movement returns to the first. */
   readonly keys: readonly KeyPose<Key>[];
   readonly contacts: readonly Contact[];
+  readonly strap?: Strapped;
   readonly bears: readonly Bearing<NoInfer<Key>>[];
   /** The legs whose muscles warm. */
   readonly works: readonly Side[];

@@ -87,6 +87,8 @@ const MIDDLE: Readonly<Record<Exclude<Patch, `${Side}.${string}`>, readonly [on:
   'head.left': [['head'], { faces: [[1, 0, 0], [1, 0.3, 0], [1, 0, -0.4]], bare: 'skin' }],
   'head.right': [['head'], { faces: [[-1, 0, 0], [-1, 0.3, 0], [-1, 0, -0.4]], bare: 'skin' }],
   'blades': [['chest'], { faces: [BACK, [0, 0.4, -1], [0, -0.4, -1], [0.3, 0, -1], [-0.3, 0, -1], [0, 0.8, -1]], above: 4, count: 24 }],
+  'chest.front': [['chest'], { faces: [FRONT, [0.4, 0, 1], [-0.4, 0, 1], [0, 0.4, 1], [0, -0.4, 1]], above: 4, count: 24, nearly: 0.6 }],
+  'hips.front': [['pelvis', 'left.thigh', 'right.thigh'], { faces: [FRONT, [0.6, 0, 1], [-0.6, 0, 1], [0, 0.4, 1]], above: -12, count: 24, nearly: 0.6 }],
   'seat': [['pelvis', 'left.thigh', 'right.thigh'], { faces: [BACK, [0, -0.4, -1], [0, -1, -1], [0, -1, -0.4], [0, 0.4, -1]], count: 30, nearly: 0.6 }],
 };
 
