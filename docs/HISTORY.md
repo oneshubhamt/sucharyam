@@ -4,6 +4,8 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 ## The notes
 
+**The first list from the owner's sister, noted (29 Dec 2026; the owner: "dont make anything yet, just note"),** on `working`. Her message, a handout on doses and her part-finished sheet of 28 studies were read whole and set beside the app and the 216 exercises: [from-her](exercise-research/from-her-2026-12-29.md). No exercise, plan or code was touched. The sheet's 190 rows were matched to the list by the session alone; nobody has gone over that.
+
 **Arms and hands begun, then all of it paused (27 Dec 2026; the owner, to save usage),** on `working`. Nothing in the app changed.
 - *Finished before the pause:* the foot and the trunk, put right after their examiners; a first whole woman; the pelvic floor's sling in both. Each by its maker's own checks only.
 - *Agents:* the foot's, the trunk's and the woman's makers went on; four new ones (the exercises' arms; how arms move; the clothed arm; the anatomical arm) were stopped after 5 to 10 minutes. What they left was looked through for anything odd, not judged. Where each stopped: `arms/RESUME.md` in `docs/figure-trial/arms.tar.gz`.

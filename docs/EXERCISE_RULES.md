@@ -136,6 +136,7 @@ In their words or close to them, newest first. **None has yet looked at the exer
 
 | When and who | What | What it changed |
 |---|---|---|
+| 29 Dec 2026, the owner's sister, **tentative** | In balance training someone, such as a relative, is beside the patient. Eyes open, then closed; feet together, tandem, one leg; then the same on a pillow; then with the arms busy. The good leg first. When they feel they are falling: tummy in, core tight. Stretches for the hamstrings, quadriceps, calves and adductors | Nothing yet: it is noted, with questions, in [from-her](exercise-research/from-her-2026-12-29.md) |
 | 23 Dec 2026, the owner's sister | A programme for the study always has five components: range of motion, stretching, strengthening, balance and aerobic exercise ([RESEARCH §2](RESEARCH.md)) | The list and the plan stand under these five; breathing has a heading of its own after them |
 
 ## 5. What went wrong, and what it taught

@@ -45,7 +45,7 @@ It is built in phases. [STATUS.md](STATUS.md) says where the building stands, an
 | [PREHAB_DRAFT.md](PREHAB_DRAFT.md) | A draft of the exercises before knee replacement, under the owner's sister's five components, for her to correct |
 | [RESEARCH.md](RESEARCH.md) | What the owner's sister's study needs from the app, its ethics, and what is asked of her |
 | [figure-trial/](figure-trial/README.md) | Everything that makes the figure's people, their clothes and glow, and the anatomy, ready to run again; until those tools are part of the app's own |
-| [exercise-research/](exercise-research/evidence.md) | What was read before the exercises were chosen (22 Dec 2026): the research, and [31 hospital leaflets](exercise-research/leaflets.md), exercise by exercise. Records: the exercises' own sources are in `content/exercises/` |
+| [exercise-research/](exercise-research/evidence.md) | What was read before the exercises were chosen (22 Dec 2026): the research, and [31 hospital leaflets](exercise-research/leaflets.md), exercise by exercise; and [the owner's sister's first list](exercise-research/from-her-2026-12-29.md) (29 Dec 2026, tentative), with how it fits what is drawn and planned. Records: the exercises' own sources are in `content/exercises/` |
 | [ARCHITECTURE.md](ARCHITECTURE.md), [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md) | Today's gym tracker in `legacy/`, until package 1.8 retires it and them |
 
 ## In a new session
