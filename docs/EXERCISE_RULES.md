@@ -72,7 +72,7 @@ They hold for every exercise, and nothing below may break them.
 | **Strength** | Down as slowly as up, or slower. Holds are short, with breathing: long ones raise the blood pressure |
 | **Stretch** | To a pull, never to pain; no bouncing; held 15 seconds or more. How it is shown: [FIGURE §3](FIGURE.md) |
 | **Range of motion** | It goes as far as it goes by itself first. Help from a hand, a strap or the other leg comes after, gently |
-| **Balance** | Something fixed within reach, a chair behind, eyes open. One thing is made harder at a time |
+| **Balance** | **A family member stands close behind, every time, and the steps say so; the patient holds nothing** (the owner's sister, 2 Jan 2027). Feet together, then heel to toe, then one leg. Eyes open until well trained, then closed on a flat floor, then a pillow. *Session, for her to confirm:* something fixed stays within reach, to touch if they sway. One thing is made harder at a time |
 | **Aerobic** | "You can still talk" is the measure. Shoes, a dry level way |
 | **Breathing** | Gentle, not deep. Sitting is offered as well as lying. Dizziness ends it. Lung disease: ask first |
 | **Gym, yoga** | *To be written with their first exercises.* A healthy lifter is no patient: the limits for a sore knee do not bind a gym squat, which has its own sources, ranges and dangers |
@@ -136,6 +136,7 @@ In their words or close to them, newest first. **None has yet looked at the exer
 
 | When and who | What | What it changed |
 |---|---|---|
+| 2 Jan 2027, the owner's sister | In balance exercises the patient holds nothing; a family member is close, behind them, and that must be written; eyes open until well trained, then closed on a flat floor, then a pillow; feet together, heel to toe, one leg; moving on at about 1 to 2 minutes | The rule for balance, §2. The exercises drawn so far still hold a counter and are to be made again ([from-her §8](exercise-research/from-her-2026-12-29.md)) |
 | 29 Dec 2026, the owner's sister, **tentative** | In balance training someone, such as a relative, is beside the patient. Eyes open, then closed; feet together, tandem, one leg; then the same on a pillow; then with the arms busy. The good leg first. When they feel they are falling: tummy in, core tight. Stretches for the hamstrings, quadriceps, calves and adductors | Nothing yet: it is noted, with questions, in [from-her](exercise-research/from-her-2026-12-29.md) |
 | 23 Dec 2026, the owner's sister | A programme for the study always has five components: range of motion, stretching, strengthening, balance and aerobic exercise ([RESEARCH §2](RESEARCH.md)) | The list and the plan stand under these five; breathing has a heading of its own after them |
 

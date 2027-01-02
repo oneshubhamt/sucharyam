@@ -26,7 +26,7 @@ The other parts: 124 bones, 131 ligaments, and cartilages, discs, fasciae, bands
 
 ## 2. What is missing
 
-- **On purpose:** vessels, nerves, organs; the muscles of the tongue, throat, eye and voice box; coverings that would hide everything. The pelvic floor is made, and is not shown unless the owner's sister wants pelvic floor exercises; then in a separate, calm drawing.
+- **On purpose:** vessels, nerves and tendon sheaths (owner, 2 Jan 2027: not needed here; bones, muscles, tendons and ligaments are), organs; the muscles of the tongue, throat, eye and voice box; coverings that would hide everything. The pelvic floor is made, and is not shown unless the owner's sister wants pelvic floor exercises; then in a separate, calm drawing.
 - **Worth adding later, for physiotherapy:** the bursae (the one under the acromion first), the small ligaments at the top of the neck, the elbow's capsule, the disc of the joint above the shoulder.
 - **The rest,** small things, is listed at the end of each region's notes.
 - **Differences between people:** one lean man stands for all. Palmaris longus, for example, is missing in roughly one person in five to seven [4].

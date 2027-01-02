@@ -104,7 +104,7 @@ Breathing (26) is in none of the five, so it is left out of the study's programm
 | 21 | Leg back, standing | 8 to 10 times, hold 2 seconds, each leg | 2 rounds | Toes stay on the floor | A longer hold | In no leaflet in this form; from a trial and general practice [9] |
 | 22 | Heel lift behind, standing | 8 to 10 times, hold 2 seconds, each leg | 2 rounds | Bend half way | A slower lowering | 4 [19, 30] |
 | 23 | Low step-up | 5 to 8 times, each leg | 10 times (the usual dose in leaflets); the step no higher than 15 cm | Sit to stand | A slower step down | 3 [19, 38, 42] |
-| 24 | Balance, in three stages | Side to side 10 times; or hold 10 seconds, 3 times | 30 seconds. One-leg standing only if she chooses it | Both hands holding | Fewer fingers holding, not eyes closed | 3, in one form or another [17] |
+| 24 | Balance, in three stages. **To be made again on her word of 2 Jan 2027:** holding nothing, a family member close behind; feet together, heel to toe, one leg; eyes open, then closed, then on a pillow ([§8](exercise-research/from-her-2026-12-29.md)) | Side to side 10 times; or hold 10 seconds, 3 times | About 1 to 2 minutes, then the next step (hers); one leg shorter, if she agrees | Feet together, eyes open | Her order | 3, in one form or another [17] |
 | | *At any level* | | | | | |
 | 25 | Walking | 5 to 10 minutes, once or twice a day | A minute or two more every few days, towards 20 to 30 minutes in all | Inside the house | Longer, not steeper | 12 (walking or something like it) |
 | 26 | Deep breathing | 5 to 10 breaths | — | — | — | 2 |

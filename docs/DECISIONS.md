@@ -181,6 +181,9 @@ Newest last. A row that was later reversed or changed says so, in italics; whoev
 | 27 Dec 2026 | **Everything behind the figure, its anatomy and the exercises is kept in the repository** (owner), so that it can be made again, reviewed or refined, by a person as well as by an AI ([figure-trial/](figure-trial/README.md)), with a record for the ethics committee ([PROVENANCE](PROVENANCE.md)) |
 | 27 Dec 2026 | **A fault that is named is mended, or written down with why it waits** (owner), never left hanging. The list is [FAULTS](FAULTS.md); the rule, in AGENTS.md, "Honesty" |
 | 27 Dec 2026 | **Arms and hands are made anew, once and thoroughly,** from the shoulder to the fingertips (owner): anatomy, movement and drawing, for the anatomical man and woman and the four people, before the glow goes into the app. The owner sees one arm first |
+| 2 Jan 2027 | **The other three people get arms like the older woman's** (owner, after pictures of hers and three exercises with them) |
+| 2 Jan 2027 | **The anatomical man and woman have bones, muscles, tendons and ligaments; no nerves and vessels** (owner), and no tendon sheaths (session, left to it by the owner). Small faults we find in them are mended, not only listed (owner) |
+| 2 Jan 2027 | **Balance exercises: a family member stands close behind every time, and the patient holds nothing** (the owner's sister, through the owner). This replaces our draft, where both hands stayed on a counter and the eyes were never closed |
 
 What is still open is in the [LEDGER](LEDGER.md).
 

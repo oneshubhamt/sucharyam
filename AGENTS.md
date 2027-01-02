@@ -43,7 +43,7 @@ Sessions may read, never write, any of the owner's repositories that a document 
 ## Honesty
 
 - Report only what you actually changed and checked. Say plainly when a check was skipped or failed; never claim an unrun check passed.
-- **A fault you name is never left hanging** (owner, 27 Dec 2026). Mend it now if it is small, or could harm someone. If now is the wrong time, write it in [docs/FAULTS.md](docs/FAULTS.md) with why it waits and what it takes; accepting it is a choice too, with its reason. Then tell the owner which of these you did. It is meant for what could mislead or bother someone, not for every speck.
+- **A fault you name is never left hanging** (owner, 27 Dec 2026). **Mending is better than listing.** Mend it now if it is small, or could harm someone. If now is the wrong time, write it in [docs/FAULTS.md](docs/FAULTS.md), before or as you tell it, with why it waits and what it takes; accepting it is a choice too, with its reason. Then tell the owner which of these you did. It is meant for what could mislead or bother someone, not for every speck.
 - Keep documentation aligned with the code. If code and a redesign document disagree, say which is wrong rather than quietly following the code. When behaviour changes on the owner's word, change the document in the same commit.
 
 ## How to work (owner, 22 Dec 2026)

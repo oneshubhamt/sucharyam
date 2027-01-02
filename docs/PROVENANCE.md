@@ -15,7 +15,7 @@ The owner asked for this on 27 Dec 2026: one record of the steps, decisions, sou
 |---|---|
 | Four clothed people, 38 exercises, and a simple glow that follows the regions of the muscles | In the app; the owner has seen them; not checked by a professional |
 | Glow in the true shape of each muscle | Works in a trial; not in the app |
-| Anatomical man, all regions, 587 parts | Every region made, examined and put right; the examiner of the whole man is at work; not in the app |
+| Anatomical man, all regions, 587 parts | Every region made, examined and put right; the whole man then examined by a stranger, whose findings are being mended; not in the app |
 | Anatomical woman | A first whole version, 562 parts; not examined by anyone but its maker |
 
 ## 2. What it is made from
@@ -86,6 +86,7 @@ All decisions, with the reversed ones: [DECISIONS](DECISIONS.md).
 
 | Wrist and hand, second look (2 Jan 2027, by a second maker, who also mended) | 7: small muscles between the hand's bones far too small; the band over the carpal tunnel missing one of its bones; one tendon inside the tunnel that runs outside it; and others | Yes, by that maker's own measures | [findings](anatomy-record/review-wrist-and-hand.md), [notes](anatomy-record/wrist-and-hand.md) |
 | Shoulder (2 Jan 2027) | His shoulder blades were drawn back; brought forward to where a CT study of 40 standing men has them | Yes | [notes](anatomy-record/shoulder-girdle.md) |
+| **The whole man** (2 Jan 2027, by an examiner who made none of him) | 7: latissimus behind teres major where it lies in front; the chest muscle's lowest part behind the biceps tendon; deltoid's front part short of the bone; levator scapulae off the two top neck bones; the belly muscle's bands too low; a slip of a big-toe muscle on the wrong side; two texts out of date | Being mended, region by region ([FAULTS](FAULTS.md)) | [report](anatomy-record/review-whole.md) |
 
 **The clothed people's new arms** (the older woman's first, not in the app yet): made from published measures of how arms and hands move ([specification](anatomy-record/how-arms-move-and-hold.md), [tests](anatomy-record/how-arms-are-checked.md)), [how](anatomy-record/clothed-arm.md), and judged by a stranger from pictures alone ([findings](anatomy-record/review-clothed-arm.md)). All of these were agents, not professionals.
 
