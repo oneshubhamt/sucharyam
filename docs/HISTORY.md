@@ -6,6 +6,12 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 **The first list from the owner's sister, noted (29 Dec 2026; the owner: "dont make anything yet, just note"),** on `working`. Her message, a handout on doses and her part-finished sheet of 28 studies were read whole and set beside the app and the 216 exercises: [from-her](exercise-research/from-her-2026-12-29.md). No exercise, plan or code was touched. The sheet's 190 rows were matched to the list by the session alone; nobody has gone over that.
 
+**The man's shoulders and hand, and the first clothed arm (2 Jan 2027; the owner),** saved as they stand; nothing of it in the app.
+- *Shoulders:* his 33 cm were mostly posture. The woman's maker measured it against a CT study of standing men, the arm's first maker moved blade, collar bone and arm, and mended what hangs on them. The blade is turned in 29 degrees, the published mean, where the proposal had 32.
+- *Wrist and hand:* gone over by a second maker, 59 parts put right and 26 made. They also did the examining, so a stranger still has to.
+- *The older woman's arm:* three rounds. The session sent back the closed hand; a stranger who saw only pictures then found the raised shoulder "dislocated", a hold on a rail that was a hook, and no bones in elbow, wrist and knuckles: all taken up. Not taken: the thumb's edge cannot be seen straight from behind a fist, and a wrist on the hip cannot be quite straight.
+- *Learned:* four agents at once used up the owner's five-hour limit in little over an hour; since then two at a time.
+
 **Every arm within what a real one does (2 Jan 2027; the owner, from our own list of faults),** on `working`. All thirty-eight exercises, all four people.
 - *The root:* the elbow's place was written by hand for each exercise, and the forearm was turned before the elbow was swung, so what was too much went into the wrist: hands twisted on their forearms by up to 78 degrees, bent sideways by up to 67. Now the tool puts the elbow, and the way the fingers point, where shoulder, forearm and wrist are easiest (`tools/figure/ease.ts`); no movement says where its elbow goes. At the worst now: twist 0, sideways 22, forearm 72, wrist back 49.
 - *Held by* `tests/exercises.test.ts` (every arm, all through), `ease.test.ts` and a stricter `wristFaults`. The limits are in `content/joints.ts`, closer than before, each with its source; some were read only as abstracts. No physiotherapist has set or checked them.

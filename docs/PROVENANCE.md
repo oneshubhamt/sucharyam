@@ -15,7 +15,7 @@ The owner asked for this on 27 Dec 2026: one record of the steps, decisions, sou
 |---|---|
 | Four clothed people, 38 exercises, and a simple glow that follows the regions of the muscles | In the app; the owner has seen them; not checked by a professional |
 | Glow in the true shape of each muscle | Works in a trial; not in the app |
-| Anatomical man, all regions, about 550 parts | First version of every region made and examined; corrections of the trunk and of the lower leg under way; not in the app |
+| Anatomical man, all regions, 587 parts | Every region made, examined and put right; the examiner of the whole man is at work; not in the app |
 | Anatomical woman | A first whole version, 562 parts; not examined by anyone but its maker |
 
 ## 2. What it is made from
@@ -81,8 +81,13 @@ All decisions, with the reversed ones: [DECISIONS](DECISIONS.md).
 |---|---|---|---|
 | Hip, thigh, knee | 2: adductor magnus did not start on the sitting bone; gluteus medius left minimus bare and held too little of the thigh bone | Both put right, and confirmed at a second look. That look found one new A (the hip's capsule began inside the joint's rim); put right, not looked at again yet | [review](anatomy-record/review-thigh-and-arm.md), [maker's notes](anatomy-record/hip-thigh-knee.md) |
 | Shoulder, arm, hand | 3: trapezius divided at the wrong level; two thumb tendons over the wrist's extensors; one cord in the carpal tunnel in place of four tendons | All put right by the maker; not looked at again yet | [review](anatomy-record/review-thigh-and-arm.md), [maker's notes](anatomy-record/shoulder-arm-hand.md) |
-| Lower leg, ankle, foot | 3: inner malleolus too short; two toe tendons through a muscle of the sole; two deep tendons crossing about 7.5 cm too low | Under way | [review](anatomy-record/review-foot.md), [maker's notes](anatomy-record/leg-ankle-foot.md) |
-| Trunk, neck, head | 5: two sheets of diaphragm where there is one; a spinal ligament through the sacrum; a muscle of the mouth's floor on the wrong side of another; belly muscles short of the pubis; one chewing muscle's heads in the wrong proportion | Under way | [review](anatomy-record/review-trunk.md), [maker's notes](anatomy-record/trunk-neck-head.md) |
+| Lower leg, ankle, foot | 3: inner malleolus too short; two toe tendons through a muscle of the sole; two deep tendons crossing about 7.5 cm too low | Yes, by the maker's own measures | [review](anatomy-record/review-foot.md), [maker's notes](anatomy-record/leg-ankle-foot.md) |
+| Trunk, neck, head | 5: two sheets of diaphragm where there is one; a spinal ligament through the sacrum; a muscle of the mouth's floor on the wrong side of another; belly muscles short of the pubis; one chewing muscle's heads in the wrong proportion | Yes, by the maker's own measures | [review](anatomy-record/review-trunk.md), [maker's notes](anatomy-record/trunk-neck-head.md) |
+
+| Wrist and hand, second look (2 Jan 2027, by a second maker, who also mended) | 7: small muscles between the hand's bones far too small; the band over the carpal tunnel missing one of its bones; one tendon inside the tunnel that runs outside it; and others | Yes, by that maker's own measures | [findings](anatomy-record/review-wrist-and-hand.md), [notes](anatomy-record/wrist-and-hand.md) |
+| Shoulder (2 Jan 2027) | His shoulder blades were drawn back; brought forward to where a CT study of 40 standing men has them | Yes | [notes](anatomy-record/shoulder-girdle.md) |
+
+**The clothed people's new arms** (the older woman's first, not in the app yet): made from published measures of how arms and hands move ([specification](anatomy-record/how-arms-move-and-hold.md), [tests](anatomy-record/how-arms-are-checked.md)), [how](anatomy-record/clothed-arm.md), and judged by a stranger from pictures alone ([findings](anatomy-record/review-clothed-arm.md)). All of these were agents, not professionals.
 
 The examiner of the thigh, the arm and the foot found nearly every text right, and no wrong nerve or root; the trunk's examiner found no wrong nerve, root or Latin name. **Next:** a fresh examiner of the whole man, one of the woman, then the owner's sister.
 

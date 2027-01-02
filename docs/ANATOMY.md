@@ -13,12 +13,12 @@ What the anatomical man and woman are made of, how far to trust it, and what com
 | Region | Parts, about | Of them muscles | State | Notes |
 |---|---|---|---|---|
 | Pelvis, hip, thigh, knee | 98 | 40 | Examined twice; put right | [notes](anatomy-record/hip-thigh-knee.md) |
-| Shoulder, arm, hand | 159 | 73 | Examined; put right; second look to come | [notes](anatomy-record/shoulder-arm-hand.md) |
+| Shoulder, arm, hand | 185 | 73 | Examined; put right twice: the shoulder brought forward as on people who stand, wrist and hand gone over by a second maker; second look to come | [notes](anatomy-record/shoulder-arm-hand.md), [shoulder](anatomy-record/shoulder-girdle.md), [hand](anatomy-record/wrist-and-hand.md) |
 | Lower leg, ankle, foot | 105 | 35 | Examined; put right; second look to come | [notes](anatomy-record/leg-ankle-foot.md) |
 | Trunk, neck, head | 200 | 88 | Examined; put right; second look to come | [notes](anatomy-record/trunk-neck-head.md) |
-| **Together** | **561** | **236** | | |
+| **Together** | **587** | **236** | | |
 
-The other parts: 122 bones, 117 ligaments, and cartilages, discs, fasciae, bands that hold tendons, and tendons that stand by themselves. Heads and layers are counted apart, so 236 is more than the number of muscles a book names.
+The other parts: 124 bones, 131 ligaments, and cartilages, discs, fasciae, bands that hold tendons, and tendons that stand by themselves. Heads and layers are counted apart, so 236 is more than the number of muscles a book names.
 
 **The woman** has a first whole version, 562 parts, not examined ([notes](anatomy-record/woman.md)): made from him, then changed by published differences (pelvis, thigh angle, shoulders, bulk), since no free female atlas is known. **Older people** have no anatomical models of their own; the glow is fitted to their bodies.
 
