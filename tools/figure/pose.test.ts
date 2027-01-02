@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { length, subtract, type Vec } from '../../source/core/motion/space.ts';
+import { aboutY, compose, length, subtract, type Vec } from '../../source/core/motion/space.ts';
 import type { Body } from '../../source/domain/figure.ts';
-import { ANGLE_IDS, fullPose, legAngles, placeFigure } from './pose.ts';
+import { ANGLE_IDS, armAngles, fullPose, legAngles, placeFigure } from './pose.ts';
 
 const BODY: Body = {
   id: 'female',
@@ -60,5 +60,33 @@ describe('a pose', () => {
   it('reads back the angles a pose gave', () => {
     const angles = legAngles(placeFigure(BODY, fullPose({ middle: { 'pelvis.tilt': 25, 'pelvis.turn': 40 }, right: { 'hip.flex': 70, 'hip.abduct': 12, 'hip.rotate': 8, 'knee.flex': 95, 'ankle.flex': -15 } })), 'right');
     for (const [name, value] of Object.entries({ 'hip.flex': 70, 'hip.abduct': 12, 'hip.rotate': 8, 'knee.flex': 95, 'ankle.flex': -15 })) close(new Map(Object.entries(angles)).get(name) ?? NaN, value);
+  });
+
+  it("reads back an arm's, each joint's by itself, whichever way the body lies", () => {
+    for (const given of [{ 'shoulder.flex': 70 }, { 'shoulder.abduct': 90, 'shoulder.rotate': 40 }, { 'elbow.flex': 95, 'forearm.turn': -60 }, { 'wrist.flex': -60 }, { 'wrist.side': 12 }]) {
+      for (const side of ['left', 'right'] as const) {
+        const angles = new Map(Object.entries(armAngles(placeFigure(BODY, fullPose({ middle: { 'pelvis.lean': -90, 'spine.turn': 20 }, [side]: given })), side)));
+        for (const [name, value] of angles) close(value, new Map(Object.entries(given)).get(name) ?? 0);
+      }
+    }
+  });
+
+  it('tells a hand that is twisted on its forearm from one that is bent, both at once too', () => {
+    const frame = placeFigure(BODY, fullPose({ left: { 'wrist.flex': -50, 'forearm.turn': 30 } }));
+    const { left } = frame.arms;
+    // The forearm turned back by itself, the hand left where it is.
+    const wrung = { ...frame, arms: { ...frame.arms, left: { ...left, turn: { ...left.turn, forearm: compose(left.turn.forearm, aboutY(-25)) } } } };
+    close(armAngles(wrung, 'left')['wrist.twist'], 25);
+    close(armAngles(wrung, 'left')['forearm.turn'], 5);
+    close(Math.hypot(armAngles(wrung, 'left')['wrist.flex'], armAngles(wrung, 'left')['wrist.side']), 50);
+  });
+
+  it('measures a shoulder steadily where the arm is straight out to the side', () => {
+    // Out there, bending the shoulder forward only turns the arm about its own length.
+    for (const flex of [-20, -1, 0, 1, 20]) {
+      const angles = armAngles(placeFigure(BODY, fullPose({ left: { 'shoulder.flex': flex, 'shoulder.abduct': 89.9 } })), 'left');
+      close(angles['shoulder.abduct'], 90, 0.5);
+      close(Math.abs(angles['shoulder.rotate']), Math.abs(flex), 0.5);
+    }
   });
 });

@@ -6,6 +6,12 @@ Each package's notes as they were written when it was done, newest first, moved 
 
 **The first list from the owner's sister, noted (29 Dec 2026; the owner: "dont make anything yet, just note"),** on `working`. Her message, a handout on doses and her part-finished sheet of 28 studies were read whole and set beside the app and the 216 exercises: [from-her](exercise-research/from-her-2026-12-29.md). No exercise, plan or code was touched. The sheet's 190 rows were matched to the list by the session alone; nobody has gone over that.
 
+**Every arm within what a real one does (2 Jan 2027; the owner, from our own list of faults),** on `working`. All thirty-eight exercises, all four people.
+- *The root:* the elbow's place was written by hand for each exercise, and the forearm was turned before the elbow was swung, so what was too much went into the wrist: hands twisted on their forearms by up to 78 degrees, bent sideways by up to 67. Now the tool puts the elbow, and the way the fingers point, where shoulder, forearm and wrist are easiest (`tools/figure/ease.ts`); no movement says where its elbow goes. At the worst now: twist 0, sideways 22, forearm 72, wrist back 49.
+- *Held by* `tests/exercises.test.ts` (every arm, all through), `ease.test.ts` and a stricter `wristFaults`. The limits are in `content/joints.ts`, closer than before, each with its source; some were read only as abstracts. No physiotherapist has set or checked them.
+- *Looks different:* everything at a counter or a table, the calf stretch, lying on the side, the straps, and face down, where the arms now lie bent up beside the pillow.
+- *Agents:* one made it; one wrote down how arms and hands move and hold, with 36 sources, for the new arms (SPEC.md, to be saved with them). The session looked at every exercise whose picture changed. What is still not right is in [FAULTS](FAULTS.md).
+
 **Arms and hands begun, then all of it paused (27 Dec 2026; the owner, to save usage),** on `working`. Nothing in the app changed.
 - *Finished before the pause:* the foot and the trunk, put right after their examiners; a first whole woman; the pelvic floor's sling in both. Each by its maker's own checks only.
 - *Agents:* the foot's, the trunk's and the woman's makers went on; four new ones (the exercises' arms; how arms move; the clothed arm; the anatomical arm) were stopped after 5 to 10 minutes. What they left was looked through for anything odd, not judged. Where each stopped: `arms/RESUME.md` in `docs/figure-trial/arms.tar.gz`.

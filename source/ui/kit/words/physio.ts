@@ -47,6 +47,7 @@ const ANGLES: Readonly<Record<JointAngle, readonly [joint: string, above: string
   'elbow.flex': ['Elbow', 'flexion', 'extension'],
   'forearm.turn': ['Forearm', 'supination', 'pronation'],
   'wrist.flex': ['Wrist', 'flexion', 'extension'],
+  'wrist.side': ['Wrist', 'side bend to the thumb', 'side bend to the little finger'],
 };
 
 /** "Ankle: 40° plantarflexion to 15° dorsiflexion": every number as it is measured, none below 0. */

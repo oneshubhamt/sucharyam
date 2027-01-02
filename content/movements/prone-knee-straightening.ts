@@ -17,7 +17,7 @@ export const PRONE_KNEE_STRAIGHTENING = movement({
     { do: 'turn', angle: 'neck.bend', on: 'pillow', by: ['head.right'], sink: 2, until: 'touches' },
     { do: 'turn', angle: 'left.hip.flex', on: 'towel', by: ['left.thigh.front'], sink: 0.8, until: 'touches' },
     { do: 'turn', angle: 'right.hip.flex', on: 'bed', by: ['right.knee.front'], sink: 0.8, until: 'touches' },
-    ...onBothSides((side) => ({ do: 'arm', side, on: 'bed', upper: [-0.5, 0, 1], fore: [-0.1, 0, 1], palm: 'up', sink: 1 })),
+    ...onBothSides((side) => ({ do: 'arm', side, on: 'bed', upper: [-1, 0, 0.3], fore: [-0.1, 0, -1], palm: 'down', sink: 1 })),
   ],
   bears: [{ part: 'head', on: 'pillow' }, { part: 'chest', on: 'bed' }, ...bear('towel', ['left'], ['thigh']), ...bear('bed', ['right'], ['knee']), ...bear('bed', SIDES, ['elbow', 'forearm'])],
   works: ['left'],

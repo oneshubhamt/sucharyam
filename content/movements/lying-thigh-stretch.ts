@@ -23,7 +23,7 @@ export const LYING_THIGH_STRETCH = movement({
     { do: 'turn', angle: 'right.hip.rotate', on: 'bed', by: ['right.ankle.side'], sink: 0.4, until: 'touches' },
     { do: 'turn', angle: 'left.hip.abduct', on: 'right leg', by: ['left.thigh.inner', 'left.shank.inner', 'left.foot.inner'], sink: 0.5, until: 'is above' },
     { do: 'arm', side: 'right', on: 'bed', upper: [0, 0, 1], fore: [0.95, 0, 0.3], palm: 'up', sink: 1 },
-    { do: 'draw', side: 'left', reach: 0.96, toward: [0, 0.22, -0.5], swing: 170 },
+    { do: 'draw', side: 'left', reach: 0.84, toward: [0.12, 0.1, -0.5] },
   ],
   bears: [{ part: 'head', on: 'pillow' }, ...bear('bed', ['right'], ['shoulder', 'hip', 'knee', 'ankle', 'elbow', 'forearm', 'hand'])],
   works: ['left'],

@@ -22,7 +22,7 @@ export const SEATED_HAMSTRING_STRETCH = movement({
     { do: 'turn', angle: 'left.hip.flex', on: 'seat', by: ['left.thigh.back'], sink: 2.6, until: 'is above' },
     { do: 'plant', side: 'left', on: 'floor' },
     { do: 'turn', angle: 'right.hip.flex', on: 'floor', by: ['right.heel'], sink: 0.1, until: 'touches' },
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'own thigh', fingers: [0, 0, 1], swing: -30 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'own thigh', fingers: [0, 0, 1] })),
   ],
   bears: [...bear('seat', SIDES, ['buttock']), ...bear('floor', ['left'], FLAT_FOOT), ...bear('floor', ['right'], ['heel'])],
   works: ['right'],

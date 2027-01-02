@@ -22,8 +22,16 @@ export const LIMITS = {
   /** What share of its own width a limb may gain or lose as it bends; and at the wrist itself, where a hand bent well back folds it. */
   width: 0.15,
   wrist: 0.25,
-  /** The furthest (degrees) a hand is bent on its forearm: a wrist that bears weight folds back about 70 at most in comfort. */
-  wristBend: 70,
+  /** The furthest (degrees) a hand is bent on its forearm, whichever way: as `content/joints.ts` has it, with its source. */
+  wristBend: 60,
+  /** And while it bears weight: a wrist of 47 to 68 years has about 55 back of its own (Srivanitchapoom 2016, doi 10.1016/j.jht.2016.02.001); less than all of it is ours. */
+  wristLoaded: 50,
+  /**
+   * The furthest a hand is turned on its forearm about its own length. No wrist does that by itself; forced, it gives about 17
+   * (Gupta and Moosawi 2005, doi 10.1016/j.clinbiomech.2004.09.014, read in its abstract). The tools give none: this is for the
+   * rounding of what is stored.
+   */
+  wristTwist: 3,
   /** A stretch is easily too slight to see: how far (cm) some joint goes at least into it, or a nearer picture shows it; and how long (s) it takes and is held at least. */
   stretch: { goes: 10, takes: 2, held: 4 },
   /** The fastest (cm a second) that a joint moves in slow exercises: a jump between two moments shows as hundreds. */

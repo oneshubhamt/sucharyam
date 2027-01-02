@@ -17,7 +17,7 @@ export const SMALL_KNEE_BEND = movement({
   contacts: [
     { do: 'feet' },
     ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1], swing: -10 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1] })),
   ],
   bears: [...bear('floor', SIDES, FLAT_FOOT), ...bear('counter', SIDES, FLAT_HAND)],
   works: SIDES,

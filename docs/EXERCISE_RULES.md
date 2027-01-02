@@ -170,4 +170,4 @@ Newest first. "Held by" is what would now notice; "eyes" means that only a secon
 4. **Leave it marked as not checked,** name in the ledger what a physiotherapist should look at first, and add here whatever was learned.
 5. **When a physiotherapist answers:** the steps in [BUILD §3](BUILD.md), "When an answer comes". Their words go into §4; if they hold for more than one exercise, a rule goes into §2, and every exercise it touches is put right in the same commit.
 
-What the tests hold, for every exercise: whole entries; at least one source; ranges inside the normal ones, and the figure inside both, from the neck to the ankles and at the elbows; every movement on all four people.
+What the tests hold, for every exercise: whole entries; at least one source; ranges inside the normal ones, and the figure inside both, from the neck to the ankles and from the shoulders to the wrists; every movement on all four people.

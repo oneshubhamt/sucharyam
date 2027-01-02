@@ -123,7 +123,7 @@ describe('settling a body on what holds it', () => {
   });
 
   it('puts a hand flat on its place, its palm in the middle', () => {
-    const standing = settled([{ do: 'hand', side: 'right', on: 'arm rests', fingers: [0, 0, 1], swing: 20 }], { both: { 'shoulder.flex': 20, 'elbow.flex': 40 } }, [0, 84.8, 0]);
+    const standing = settled([{ do: 'hand', side: 'right', on: 'arm rests', fingers: [0, 0, 1] }], { both: { 'shoulder.flex': 20, 'elbow.flex': 40 } }, [0, 84.8, 0]);
     near(highOf(standing, 'right.hand.heel'), 92, 0.3);
     near(highOf(standing, 'right.knuckles'), 92, 0.3);
     const palm = flesh(standing.frame, 'right.palm');

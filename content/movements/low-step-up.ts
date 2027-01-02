@@ -30,7 +30,7 @@ export const LOW_STEP_UP = movement({
     { name: 'left foot down', travel: 1.0, hold: 0.3, effort: 0.4, pose: stepping(12, 50, 7), stands: { left: BELOW, right: ABOVE, over: 0.24, lead: 1 } },
     { name: 'right foot back', travel: 1.1, hold: 0, effort: 0.2, pose: stepping(9, 38, 3), stands: { left: BELOW, right: { ...OVER_THE_EDGE, ahead: -16 }, over: 0, lead: 1 } },
   ],
-  contacts: [{ do: 'stand' }, { do: 'hold', side: 'left', on: 'rail', fingers: [0.6, -0.5, 0.62], palm: [-0.4, -0.85, 0], swing: -50 }],
+  contacts: [{ do: 'stand' }, { do: 'hold', side: 'left', on: 'rail', fingers: [0.6, -0.5, 0.62], palm: [-0.4, -0.85, 0] }],
   bears: [
     ...bear('floor', ['left'], ['ball'], ['left foot follows', 'above', 'left foot back']),
     ...bear('floor', ['right'], FLAT_FOOT, ['right foot up', 'right foot on the step', 'pushing up', 'left foot follows', 'above', 'left foot back', 'lowering', 'left foot down', 'right foot back']),

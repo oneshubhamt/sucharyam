@@ -4,17 +4,18 @@ The one list of what we know is not right in what is built or being built (owner
 
 **How it is kept.** A fault goes in when it is found, in the same commit, with why it waits and what it takes. A mended one is taken out, and its lesson, if there is one, goes into the rule book. Accepting one is a decision: it says why, and the owner can take it up again. Read it at the end of each package, and whenever work touches the same place.
 
-**Work on the arms and the anatomy is paused** (owner, 27 Dec 2026, to save usage). "Begun" below means begun and not finished; where each stopped: [STATUS](STATUS.md).
-
 ## 1. In the app now
 
 | Fault | Harm | What becomes of it |
 |---|---|---|
-| **Arms and hands past what real joints do,** in about half the exercises: a forearm rolled up to 15 degrees too far, a hand twisted on its forearm by up to about 65, or bent sideways up to about 60 where some 35 is normal. Worst with hands on a counter (heel raises, the standing leg lifts) and lying on the side | **High:** people copy the picture | **Begun:** the root is rewritten but untested, and not in the app; the tests that would have caught it are still to be written |
+| A strap's loose end stands out stiffly, and can point upward | Low | With the new hands: the strap is to bend where it enters and leaves the fist, and its end to hang |
+| Lying on the side, the upper forearm crosses close above the lower one; no check looks at an arm against the other arm | Low: nothing touches | With the new arms, and a check |
+| Calf stretch: the hands are at the height of the head, where about the shoulders' is usual; the wall had come nearer to spare the wrists | Low | With the new arms |
+| Lying thigh stretch: the elbow that pulls stands out from the ribs more than in rowing | Low: within the shoulder's range | With the new arms |
 | **Steps that leave out a danger:** the low step-up doesn't say that an ordinary stair is higher; the calf stretch nothing of a wet floor; the knee straightening over a roll, nothing of taking the roll away; sit to stand, nothing of a chair against a wall. Dizziness is named in none of the standing exercises | **High,** before any patient | Waits for the next lines in three languages, since each goes through the word review. **Before anyone is given the app** |
 | Sit to stand doesn't say, for whoever prescribes, that it loads the front of the knee more than a small knee bend | Middle | With those lines |
 | The first eighteen exercises say "Drafted with the figure" where the newer ones name what each source gave and what has none | Middle, for the owner's sister and the committee | With her check of each |
-| **Arms and hands are drawn poorly:** the four fingers bend as one flap in two sections and the thumb as one piece, so a hand can't truly hold a rail or a strap; the shape is coarse, without nails, knuckles or creases, and kinks at the wrist | **Begun,** to be made anew, shoulder to fingertips (owner, 27 Dec 2026): a real hand's joints, shape and grips, for the four people and the anatomical man |
+| **Arms and hands are drawn poorly:** the four fingers bend as one flap in two sections and the thumb as one piece, so a hand can't truly hold a rail or a strap; the shape is coarse, without nails, knuckles or creases, and kinks at the wrist | Middle: it looks wrong, and a hold can't be copied from it | **Begun,** to be made anew, shoulder to fingertips (owner, 27 Dec 2026): a real hand's joints, shape and grips, for the four people and the anatomical man |
 | The glow is flat, follows the muscles only roughly, and is too strong in some stretches | Middle | **Begun:** the muscles' true shapes ([ANATOMY §7](ANATOMY.md)). The high glow at the side of the hip and the thigh's stop above the knee go with it |
 | A face seen exactly from the side is hard to read in dark mode; from behind, the bun has no outline of its own | Low | When faces are next worked on |
 

@@ -19,8 +19,9 @@ import { PERSON_IDS } from '../source/domain/figure-person.ts';
 import { SIDES, type JointAngle } from '../source/domain/figure.ts';
 import { MUSCLE_IDS } from '../source/domain/muscles.ts';
 import { stretchFaults } from '../tools/figure/pace.ts';
+import { LIMITS } from '../tools/figure/limits.ts';
 import { personFor } from '../tools/figure/people.ts';
-import { legAngles } from '../tools/figure/pose.ts';
+import { armAngles, legAngles } from '../tools/figure/pose.ts';
 import { stageOf } from '../tools/figure/stage.ts';
 import { MOVEMENT_NAMES, finished } from '../tools/figure/write.ts';
 
@@ -107,16 +108,15 @@ function bentOn(from: Turn, to: Turn): number {
   const turn = compose(back(from), to);
   return degrees(Math.atan2(turn[2][1], turn[1][1]));
 }
-/** The angles of one moment that ranges are stated for: the trunk's, one elbow's, and one leg's. */
+/** The angles of one moment that ranges are stated for, or that no real joint goes past: the trunk's, and one leg's and one arm's. */
 function anglesOf(frame: Frame, side: 'left' | 'right'): readonly (readonly [string, number])[] {
   const { pelvis, chest, head } = frame.trunk.turn;
-  const { upperArm, forearm } = frame.arms[side].turn;
   return [
     ['pelvis.tilt', degrees(Math.atan2(pelvis[2][1], pelvis[1][1]))],
     ['spine.flex', bentOn(pelvis, chest)],
     ['neck.flex', bentOn(chest, head)],
-    ['elbow.flex', degrees(Math.acos(Math.max(-1, Math.min(1, compose(back(upperArm), forearm)[1][1]))))],
     ...Object.entries(legAngles(frame, side)),
+    ...Object.entries(armAngles(frame, side)),
   ];
 }
 
@@ -130,7 +130,7 @@ for (const exercise of EVERY) {
 
       it(`stays inside its own ranges and every joint's normal ones: ${id}`, () => {
         const stated = ranges(exercise.how.ranges);
-        const normal = ranges(NORMAL_RANGES);
+        const normal = ranges(NORMAL_RANGES).set('wrist.twist', [-LIMITS.wristTwist, LIMITS.wristTwist]);
         for (const frame of frames) {
           for (const side of SIDES) {
             for (const [joint, value] of anglesOf(frame, side)) {

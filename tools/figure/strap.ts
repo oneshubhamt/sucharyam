@@ -9,8 +9,10 @@ import type { Strap } from '../../source/domain/figure-showing.ts';
 import type { LimbSegment } from '../../source/domain/figure-person.ts';
 import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { bodyPoints, mostlyOn, restOf } from './body-points.ts';
-import { armTo, elbowSwung, handTurn, withArm } from './limbs.ts';
+import { easyArm } from './ease.ts';
+import { armTo, handTurn, withArm } from './limbs.ts';
 import type { Skin } from './patches.ts';
+import type { Support } from './supports.ts';
 
 type Place = Strap['points'][number];
 type Draw = Extract<Contact, { do: 'draw' }>;
@@ -125,7 +127,7 @@ function exitOf(skin: Skin, side: Side, along: number): Vec {
 }
 
 /** A hand draws the strap: as far from the leg as the strap is long, on the way from there to the shoulder, or to a place beside it. */
-export function handDraws(skin: Skin, { person, loop, hands }: Worn, { frame, small }: Pick<Held, 'frame' | 'small'>, { side, reach, toward = NONE, swing }: Draw, long?: number): Held {
+export function handDraws(skin: Skin, { person, loop, hands }: Worn, { frame, small }: Pick<Held, 'frame' | 'small'>, { side, reach, toward = NONE }: Draw, long?: number, bed?: Support): Held {
   const { body } = skin;
   const arm = body.upperArm + body.forearm;
   const free = frame.arms[side];
@@ -138,11 +140,9 @@ export function handDraws(skin: Skin, { person, loop, hands }: Worn, { frame, sm
     const goal = add(add(free.at.shoulder, shift), scale([toward[0] * outward(side), toward[1], toward[2]], arm));
     const way = unit(subtract(goal, from));
     if (long === undefined) away = Math.max(0, length(subtract(goal, from)) - reach * arm);
-    const { elbow, wrist } = held.arms[side].at;
-    // The hand goes on where the forearm points, its palm to the middle.
-    const turn = handTurn(side, i === 0 ? scale(way, -1) : subtract(wrist, elbow), [-outward(side), 0, 0]);
+    const turn = i === 0 ? handTurn(side, scale(way, -1), [-outward(side), 0, 0]) : held.arms[side].turn.hand;
     const place = subtract(subtract(add(from, scale(way, away)), apply(turn, exit)), shift);
-    held = withArm(frame, side, elbowSwung(armTo(body, free, place, turn), side, swing, 1));
+    held = withArm(frame, side, easyArm(frame, side, armTo(body, free, place, turn), { bed, free: true }));
   }
   return { frame: held, small: { ...small, grip: { ...small.grip, [side]: FIST.grip } }, long: away };
 }

@@ -45,8 +45,8 @@ export const ARMS_AT_SIDES = armsDown(0.52, 0.14);
 /** Lying, one hand on the belly and one on the chest: how the arms are posed, and what holds the hands and the back. */
 export const ARMS_ON_FRONT = { 'shoulder.flex': 6, 'shoulder.abduct': 24, 'elbow.flex': 100 } as const;
 export const HANDS_ON_FRONT: readonly Contact[] = [
-  { do: 'hand', side: 'right', on: 'own belly', fingers: [-1, 0, 0.35], swing: -52 },
-  { do: 'hand', side: 'left', on: 'own chest', fingers: [-1, 0, -0.3], swing: -50 },
+  { do: 'hand', side: 'right', on: 'own belly', fingers: [-1, 0, 0.35] },
+  { do: 'hand', side: 'left', on: 'own chest', fingers: [-1, 0, 0.3] },
 ];
 
 /** On the back, arms at the sides and legs out straight, but for what is given. */
@@ -56,7 +56,7 @@ export const lying = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({
     'shoulder.flex': -8,
     'shoulder.abduct': 17,
     'elbow.flex': 16,
-    'forearm.turn': -78,
+    'forearm.turn': -60,
     'hip.flex': 0,
     'hip.abduct': 5,
     'hip.rotate': 7,
@@ -71,10 +71,10 @@ export const lying = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({
 /** A knee bent with the foot flat: of the leg that rests, it spares the back when the other lifts straight. */
 export const KNEE_UP = { 'hip.flex': 44, 'hip.abduct': 3, 'hip.rotate': 0, 'knee.flex': 86, 'ankle.flex': 0 } as const;
 
-/** On the front, the head to the left, turned to the figure's own left; the arms at the sides, palms up. */
+/** On the front, the head to the left, turned to the figure's own left; the arms bent up beside the pillow, palms down: at the sides, shoulders would turn further in than they go. */
 export const prone = ({ middle, both, left, right }: PoseSpec): PoseSpec => ({
   middle: { 'pelvis.tilt': 90, 'pelvis.turn': 180, 'spine.flex': -6, 'neck.turn': 60, ...middle },
-  both: { 'shoulder.flex': 4, 'shoulder.abduct': 16, 'shoulder.rotate': -55, 'elbow.flex': 14, 'forearm.turn': 30, 'hip.abduct': 5, 'knee.flex': 2, 'ankle.flex': -38, ...both },
+  both: { 'shoulder.flex': 30, 'shoulder.abduct': 75, 'shoulder.rotate': 50, 'elbow.flex': 100, 'forearm.turn': -25, 'hip.abduct': 5, 'knee.flex': 2, 'ankle.flex': -38, ...both },
   ...(left && { left }),
   ...(right && { right }),
 });

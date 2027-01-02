@@ -286,9 +286,9 @@ function fitTable({ person: { body }, keys }: Fitting, { away }: Extract<Furnitu
 }
 
 /** How far a wall is from the shoulders of someone about to lean on it, in lengths of the arm: near enough for bent elbows, which spare the wrists. */
-const TO_WALL = 0.92;
+const TO_WALL = 0.87;
 /** And how far (cm) the palms are above the shoulders, for the same reason. */
-const HANDS_ABOVE = 11;
+const HANDS_ABOVE = 20;
 /** A wall to lean on, wider and taller than any picture, the palms on it a little wider apart than the shoulders, and a little higher than those are in the lowest key pose. */
 function fitWall({ person, contacts, keys }: Fitting): Fitted {
   const skin = skinOf(person);

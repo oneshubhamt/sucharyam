@@ -9,7 +9,7 @@ import { RELAXED, type Small } from '../../source/core/motion/person.ts';
 import { outward, type Frame, type Leg } from '../../source/core/motion/skeleton.ts';
 import { NONE, aboutY, add, apply, axis, back, clamp, compose, degrees, length, mixVec, scale, subtract, type Vec } from '../../source/core/motion/space.ts';
 import { SIDES, type Body, type Side } from '../../source/domain/figure.ts';
-import { armLaid, handHeld, handLaid } from './arms.ts';
+import { armLaid, handEased, handHeld, handLaid } from './arms.ts';
 import { legBetween, legTo, withLeg, type Foothold } from './limbs.ts';
 import type { Skin } from './patches.ts';
 import { placeFigure, type Pose } from './pose.ts';
@@ -85,7 +85,7 @@ const legUnder = (skin: Skin, frame: Frame, leg: LegId, small: Small): Surface =
 };
 
 /** A hand rests on its own thigh between these places, from the hip (0) to the knee (1), as far along as an arm this straight (1, all the way) reaches: it slides down as the body leans. */
-const ON_THIGH = [0.3, 0.82] as const;
+const ON_THIGH = [0.3, 0.88] as const;
 const AT_EASE = 0.95;
 /** The top of a thigh, for the hand on its side to lie on. */
 function thighOf(skin: Skin, { frame, small }: Settled, side: Side): Support {
@@ -100,7 +100,7 @@ function thighOf(skin: Skin, { frame, small }: Settled, side: Side): Support {
 }
 
 /** Where a hand lies on the front of someone lying on the back: this far (cm) out to its own side, and above the waist or below the neck. */
-const ON_FRONT = { 'own belly': { out: 1, above: 2 }, 'own chest': { out: -1, below: 15 } } as const;
+const ON_FRONT = { 'own belly': { out: 2, above: 2 }, 'own chest': { out: 2, below: 17 } } as const;
 function frontOf(skin: Skin, { frame, small }: Settled, side: Side, on: keyof typeof ON_FRONT): Support {
   const { at, turn } = frame.trunk;
   const spot = on === 'own belly' ? add(at.waist, apply(turn.waist, [ON_FRONT[on].out * outward(side), ON_FRONT[on].above, 0])) : add(at.neck, apply(turn.chest, [ON_FRONT[on].out * outward(side), -ON_FRONT[on].below, 0]));
@@ -255,12 +255,26 @@ export function settle(setting: Setting, { pose, root, holds, anchors = { feet: 
     if (contact.do === 'plant') settled = planted(setting, settled, contact, holds.legDown);
     if (contact.do === 'cross') settled = crossed(setting, settled, contact.side);
     if (contact.do === 'arm') settled = { ...settled, ...armLaid(skin, supportOf(supports, contact.on), settled, contact) };
-    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, holdOf(setting, settled, contact), settled, contact, holds.hands) };
+    if (contact.do === 'hand' && holds.hands > 0) settled = { ...settled, ...handLaid(skin, holdOf(setting, settled, contact), settled, contact, holds.hands, supports.bed) };
     if (contact.do === 'hold') settled = { ...settled, ...handHeld(skin, supportOf(supports, contact.on), settled, contact, holds.hands, stood?.slid) };
     if (contact.do === 'draw' && strap !== undefined) {
-      const { frame, small, long } = handDraws(skin, strap, settled, contact, anchors.straps?.[contact.side]);
+      const { frame, small, long } = handDraws(skin, strap, settled, contact, anchors.straps?.[contact.side], supports.bed);
       settled = { ...settled, frame, small, anchors: { ...settled.anchors, straps: { ...settled.anchors.straps, [contact.side]: long } } };
     }
   }
   return settled;
+}
+
+/** A hand that may point another way than it is written: one that grips an end goes as that end does. */
+const isHand = (contact: Contact): contact is Extract<Contact, { do: 'hand' | 'hold' }> => contact.do === 'hold' || (contact.do === 'hand' && contact.grips !== true);
+
+/** Every hand that lies on something or holds it turned the way that is easiest on its arm, in all these moments together. */
+export function handsEased(setting: Setting, moments: readonly Unsettled[]): Setting {
+  if (moments.length === 0 || !setting.contacts.some(isHand)) return setting;
+  const free = { ...setting, contacts: setting.contacts.filter((contact) => !isHand(contact)) };
+  const bodies = moments.map((moment) => ({ settled: settle(free, moment), slid: moment.stood?.slid ?? 0 }));
+  const contacts = setting.contacts.map((contact) =>
+    isHand(contact) ? handEased(setting.skin, contact, bodies.map(({ settled, slid }) => ({ support: contact.do === 'hand' ? holdOf(setting, settled, contact) : supportOf(setting.supports, contact.on), frame: settled.frame, slid })), setting.supports.bed) : contact,
+  );
+  return { ...setting, contacts };
 }

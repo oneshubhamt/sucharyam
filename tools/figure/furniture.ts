@@ -51,7 +51,7 @@ export interface ChairSize {
   readonly plain?: boolean;
 }
 /** How many degrees the end to be held slopes down, so that a hand that pushes on it need not fold back. */
-export const GRIP_SLOPES = 40;
+export const GRIP_SLOPES = 46;
 /** Where the front legs stand (z): at the seat's corners, or, where the arm rests are made to push up from, under the end of their level part. */
 export const frontLegAt = ({ front, restFront, grip }: Pick<ChairSize, 'front' | 'restFront' | 'grip'>): number => (grip === undefined ? Math.min(front - 3, restFront - 5) : restFront - 5);
 /** How far behind the seat the top of a chair's back leans. */

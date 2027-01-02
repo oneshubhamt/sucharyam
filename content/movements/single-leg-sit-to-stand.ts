@@ -5,7 +5,7 @@ import { FLAT_FOOT, bear, onBothSides } from './shared.ts';
 const OFF_THE_SEAT = ['rising', 'nearly up', 'standing', 'starting down', 'lowering'] as const;
 /** The right foot is in the middle, under the body, so that nothing has to sway over it. */
 const under = (knee: number): number => -5 - knee * 0.035;
-/** About where the hands take the arms: they say only which way the elbows bend. */
+/** About where the hands take the arms, which go through these on the way to and from what they hold. */
 const PUSHING = { 'shoulder.flex': -10, 'shoulder.abduct': 20, 'elbow.flex': 40 } as const;
 /** Standing, the hands are ready for the support in front. */
 const REACHING = { 'shoulder.flex': 50, 'shoulder.abduct': 26, 'elbow.flex': 34 } as const;
@@ -40,7 +40,7 @@ export const SINGLE_LEG_SIT_TO_STAND = movement({
     { do: 'sit', on: 'seat', by: ['left.buttock', 'right.buttock'], sink: 2.6, also: ['right.thigh.back'], most: 2.4 },
     { do: 'plant', side: 'right', on: 'floor' },
     { do: 'plant', side: 'left', on: 'floor', lifts: true },
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1], swing: -48 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1] })),
   ],
   bears: [
     ...bear('seat', SIDES, ['buttock'], OFF_THE_SEAT),

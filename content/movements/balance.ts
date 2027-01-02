@@ -6,7 +6,7 @@ import { FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
 
 const ARMS = { 'shoulder.flex': 25, 'shoulder.abduct': 8, 'elbow.flex': 45 } as const;
 /** Seen from behind, hands that point straight ahead are hidden by the forearms, so there they point outward. */
-const hands = (outward: number): readonly Contact[] => onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [outward, 0, 1], swing: -40 }));
+const hands = (outward: number): readonly Contact[] => onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [outward, 0, 1] }));
 const [AHEAD, OUTWARD] = [hands(0.2), hands(1.07)];
 /** The right foot takes a small step; the body goes with the left, which stays. */
 const steps = (goes: 'along' | 'beside'): readonly Contact[] => [{ do: 'feet', of: 'left' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor', goes }];

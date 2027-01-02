@@ -78,7 +78,7 @@ interface Laid<On = SupportId> {
   readonly by: readonly Patch[];
   readonly sink: number;
 }
-/** A hand's directions are seen from above, for the left hand; the right is its mirror image. */
+/** A hand's directions are seen from above, for the left hand; the right is its mirror image. `fingers` is about where they point: the tools turn a hand by up to 45 degrees, and put the elbow, where the arm is easiest (`tools/figure/ease.ts`). */
 type Way = Point;
 
 /**
@@ -116,16 +116,15 @@ export type Contact =
    * A flat hand is laid on a rail made for it, or on a surface `reach` from the shoulder, in lengths of the arm.
    * One that `grips` closes its fingers round the rail's end, once it is there. On the person's own thigh, it
    * lies as far down as the arm reaches at ease; on the own belly or chest, of someone lying on the back, in the middle.
-   * `swing` is where the elbow points round the line from shoulder to hand: 0 straight out to the side, 90 up.
    */
-  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId | 'own thigh' | 'own belly' | 'own chest'; readonly reach?: Way; readonly grips?: true; readonly fingers: Way; readonly swing: number }
+  | { readonly do: 'hand'; readonly side: Side; readonly on: SupportId | 'own thigh' | 'own belly' | 'own chest'; readonly reach?: Way; readonly grips?: true; readonly fingers: Way }
   /** A hand closes round a bar that something offers it: the fingers go over it this way, and the palm faces that way. */
-  | { readonly do: 'hold'; readonly side: Side; readonly on: SupportId; readonly fingers: Way; readonly palm: Way; readonly swing: number }
+  | { readonly do: 'hold'; readonly side: Side; readonly on: SupportId; readonly fingers: Way; readonly palm: Way }
   /**
    * A hand holds an end of the movement's strap, which it keeps straight: as the leg comes nearer, so does the hand. In the
    * first key pose it is `reach` from the shoulder, in lengths of the arm; it goes towards a place `toward` from there.
    */
-  | { readonly do: 'draw'; readonly side: Side; readonly reach: number; readonly toward?: Way; readonly swing: number };
+  | { readonly do: 'draw'; readonly side: Side; readonly reach: number; readonly toward?: Way };
 
 /**
  * A strap round the leg that works, or a band, which gives: behind the thigh, under the sole, round the front of the ankle,

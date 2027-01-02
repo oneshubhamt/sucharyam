@@ -31,7 +31,8 @@ export type MiddleAngle = (typeof MIDDLE_ANGLES)[number];
 
 /**
  * The angles of the limbs, as a physiotherapist measures them: flexion positive, extension negative;
- * abduction away from the body; rotation outward; `ankle.flex` is dorsiflexion (toes up).
+ * abduction away from the body; rotation outward; `ankle.flex` is dorsiflexion (toes up),
+ * `forearm.turn` supination (palm forward), and `wrist.side` towards the thumb.
  */
 export const LIMB_ANGLES = [
   'hip.flex',
@@ -45,6 +46,7 @@ export const LIMB_ANGLES = [
   'elbow.flex',
   'forearm.turn',
   'wrist.flex',
+  'wrist.side',
 ] as const;
 export type LimbAngle = (typeof LIMB_ANGLES)[number];
 

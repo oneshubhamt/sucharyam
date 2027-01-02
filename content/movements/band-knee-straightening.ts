@@ -20,7 +20,7 @@ export const BAND_KNEE_STRAIGHTENING = movement({
   contacts: [
     { do: 'feet', of: 'right' },
     ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'table', fingers: [-0.15, 0, 1], swing: -10 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'table', fingers: [-0.15, 0, 1] })),
   ],
   bears: [...bear('floor', SIDES, FLAT_FOOT), ...bear('table', SIDES, FLAT_HAND)],
   works: ['right'],

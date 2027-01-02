@@ -49,7 +49,9 @@ A wrong exercise can hurt someone. In this order:
 | D | **Flat means flat:** heel of the hand, knuckles and all four fingertips touch. The middle knuckles stand higher, so those two fingers bend a little more |
 | D | **A hand on something round, such as a thigh, drapes over it:** the palm lies on the flesh itself, and the fingers bend until their tips do |
 | D | A hand that holds goes round what it holds, and arrives open. A hand that rests lies along the thing, near its end |
-| D | A wrist folds back 70 degrees at most, and better less for older people |
+| D | **A hand does not twist on its forearm:** the palm turns between elbow and wrist, 75 degrees each way at most. If the palm must face further, the elbow goes elsewhere |
+| D | **With the hand in its place, the elbow is still free, and so is the way the fingers point.** The tool puts both where shoulder, forearm and wrist are easiest (`ease.ts`), and keeps the hand that one way while it lies there. A movement says only about which way the fingers point |
+| D | **A wrist folds back 35 degrees in comfort, 50 while it bears weight, 60 at most.** On something flat it folds as much as the forearm is steep: so a steep forearm gets a hand further off, a sloping end to hold, or a wall that is nearer, never more wrist |
 | D | Both hands are seen, or it is clear where the hidden one is. Seen from behind, hands on a counter point outward, or the forearms hide them |
 | D | Arms that push up from a chair start with the hands well forward, so that the elbows stay below the shoulders. When only the arms lift (the push-up in a chair), the hands are beside the thighs on low arm rests, and the elbows straighten as the seat comes free |
 | D | **A hand on a rail goes with the body:** it slides along, a little ahead, and never ends behind the back |
@@ -125,6 +127,9 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 | What was seen | Why | The rule | Held by |
 |---|---|---|---|
+| **Hands wrung on their wrists,** fingers pointing outward at the counter, elbows stuck out; forearms and shoulders turned further than anyone's (27 Dec; the owner, from our own list) | The elbow's place was written by hand for each exercise, the forearm turned before the elbow was swung, and what was too much went into the wrist. No check looked at shoulder, forearm or wrist | "The hands", above. Every joint that is drawn is measured | `exercises.test.ts`, `ease.test.ts`, `wristFaults` |
+| Arms at the sides, face down: shoulders turned in by 135 degrees (2 Jan; the new check) | The shoulder is higher than the elbow on the bed, so the elbow bent upward | Face down, the arms lie bent up beside the pillow | `exercises.test.ts` |
+| A hand on the way to an arm rest that bent further than at either end; an elbow that jerked (2 Jan; the same) | The hand was turned in the room, not on its arm; an arm quite straight has no steady elbow | On the way, each joint goes its share from one end to the other | `ease.test.ts`, `speedFaults` |
 | **The blue arrow beside the wrong leg,** lying face down (27 Dec; a fresh judge) | It was put on the side with more room, and there the other leg lay | An arrow is on the side away from the other leg; looked at turned, too | eyes |
 | "Haul the thigh to the chest", for a stretch that comes from straightening the knee (27 Dec; the same) | A last small pull had an arrow of its own | One arrow for the one thing that makes the stretch | eyes |
 | Lying on the side read as lying on the front (27 Dec; the same) | The camera looked down from high, so the upper leg seemed beside the lower one | Someone on their side is seen from low, about 30 degrees; if that hides the muscle, a nearer picture from the other side shows it | eyes |
@@ -166,7 +171,7 @@ Newest first. "Held by" is the check that would now notice; "eyes" means that on
 
 ## 5. What the computer checks, and what it cannot
 
-On all four people, at every `npm run check`: joints inside their ranges; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; skin that stops in the open, or shows through cloth; speed, the holds of the stretches and six more, and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; they were set by eye, and no physiotherapist has set them.
+On all four people, at every `npm run check`: joints inside their ranges, from the neck to the ankles and from the shoulders to the wrists; contact, sinking and floating; arms and feet inside nothing; wrists, limb width, toes and grip; fingers, and hands on thighs; skin that stops in the open, or shows through cloth; speed, the holds of the stretches and six more, and balance; walking feet; stretches. The numbers, with their reasons, are in `tools/figure/limits.ts`; most were set by eye, and no physiotherapist has set them.
 
 **It cannot tell** whether an exercise is right for a patient, whether a pose looks natural, whether the right muscles are named, or whether an arrow misleads. That is for eyes, and for the owner's sister.
 

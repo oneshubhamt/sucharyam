@@ -18,8 +18,8 @@ export const STRAP_HEEL_SLIDE = movement({
     legRests('left'),
     legRests('right'),
     // The hand on the side of the knee that bends goes wide of it.
-    { do: 'draw', side: 'right', reach: 0.9, toward: [0.5, 0.3, 0.2], swing: -20 },
-    { do: 'draw', side: 'left', reach: 0.9, toward: [0.15, 0.5, 0.2], swing: -20 },
+    { do: 'draw', side: 'right', reach: 0.9, toward: [0.5, 0.3, 0.2] },
+    { do: 'draw', side: 'left', reach: 0.9, toward: [0.15, 0.5, 0.2] },
   ],
   bears: [...HEAD_BEARS, ...HIPS_BEAR, ...bear('bed', ['left'], ['calf', 'heel']), ...bear('bed', ['right'], ['heel'])],
   works: ['right'],

@@ -6,8 +6,8 @@ import { FLAT_FOOT, FLAT_HAND, bear, onBothSides } from './shared.ts';
 
 type Leg = NonNullable<PoseSpec['right']>;
 const ARMS = { 'shoulder.flex': 25, 'shoulder.abduct': 8, 'elbow.flex': 45 } as const;
-const HANDS: readonly Contact[] = onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1], swing: -10 }));
-const OUTWARD: readonly Contact[] = onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [0.2, 0, 1], swing: -20 }));
+const HANDS: readonly Contact[] = onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1] }));
+const OUTWARD: readonly Contact[] = onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [0.2, 0, 1] }));
 /** The left foot stays; the right leaves the floor as the pose says. */
 const LEGS: readonly Contact[] = [{ do: 'feet', of: 'left' }, { do: 'plant', side: 'left', on: 'floor' }, { do: 'plant', side: 'right', on: 'floor', lifts: true }];
 

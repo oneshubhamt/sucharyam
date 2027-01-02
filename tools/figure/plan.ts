@@ -4,9 +4,9 @@
  */
 
 import { mix, type Vec } from '../../source/core/motion/space.ts';
-import { holdsOf, settle, type Anchors, type Holds, type Setting, type Settled } from './settle.ts';
+import { handsEased, holdsOf, settle, type Anchors, type Holds, type Setting, type Settled, type Unsettled } from './settle.ts';
 import { stoodAt, type Stood } from './stand.ts';
-import { poseAt, stopAt, timelineOf, whereAt, type Timeline, type WholeKey } from './timeline.ts';
+import { poseAt, stopAt, timelineOf, whereAt, type Stop, type Timeline, type WholeKey } from './timeline.ts';
 
 export interface Plan {
   readonly setting: Setting;
@@ -23,11 +23,9 @@ export function planOf(setting: Setting, keys: readonly WholeKey[], start: Vec):
   const first = stopAt(timeline, 0);
   const settled = settle(setting, { pose: first.pose, root: start, holds: holdsOf(first), stood: steppedTo(setting, timeline, 0) });
   const { anchors, root } = settled;
-  const stops = timeline.stops.map((stop) => ({
-    ...stop,
-    pose: stop === first ? settled.pose : settle(setting, { pose: stop.pose, root, holds: holdsOf(stop), anchors, gone: stop.from / timeline.seconds, stood: steppedTo(setting, timeline, stop.from) }).pose,
-  }));
-  return { setting, timeline: { ...timeline, stops }, anchors, root };
+  const unsettled = (stop: Stop): Unsettled => ({ pose: stop.pose, root, holds: holdsOf(stop), anchors, gone: stop.from / timeline.seconds, stood: steppedTo(setting, timeline, stop.from) });
+  const stops = timeline.stops.map((stop) => ({ ...stop, pose: stop === first ? settled.pose : settle(setting, unsettled(stop)).pose }));
+  return { setting: handsEased(setting, stops.filter(({ hands = 1 }) => hands === 1).map(unsettled)), timeline: { ...timeline, stops }, anchors, root };
 }
 
 /** How far a hold or a muscle has gone on the way to the next key pose: gently away from one, gently on to the other. */

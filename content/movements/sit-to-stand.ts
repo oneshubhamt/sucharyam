@@ -18,7 +18,7 @@ const flatFooted = (knee: number, ankle: number, tilt: number, back: number, arm
  * back for them before going down; or, harder, with the arms held out in front.
  */
 function sitToStand(withHands: boolean) {
-  /** About where the hands take the arms: they say only which way the elbows bend. */
+  /** About where the hands take the arms, which go through these on the way to and from what they hold. */
   const pushing = { 'shoulder.flex': -10, 'shoulder.abduct': 20, 'elbow.flex': 40 };
   const [arms, up] = withHands ? [pushing, pushing] : [inFront(58), inFront(50)];
   const holding = withHands ? 1 : 0;
@@ -42,7 +42,7 @@ function sitToStand(withHands: boolean) {
       { do: 'feet' },
       { do: 'sit', on: 'seat', by: ['left.buttock', 'right.buttock'], sink: 2.6, also: ['left.thigh.back', 'right.thigh.back'], most: 2.8 },
       ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-      ...(withHands ? onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1], swing: -60 })) : []),
+      ...(withHands ? onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1] })) : []),
     ],
     bears: [
       ...bear('seat', SIDES, ['buttock', 'thigh'], OFF_THE_SEAT),

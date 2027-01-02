@@ -23,7 +23,7 @@ export const CALF_STRETCH = movement({
   contacts: [
     { do: 'feet' },
     ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'wall', fingers: [0, 0, 1], swing: -75 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'wall', fingers: [0, 0, 1] })),
   ],
   bears: [...bear('floor', SIDES, FLAT_FOOT), ...bear('wall', SIDES, FLAT_HAND)],
   works: ['right'],

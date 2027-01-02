@@ -114,7 +114,7 @@ The list that is kept up, with what becomes of each fault: [FAULTS](FAULTS.md). 
 - **Simple stand-ins:** the shoulder's capsule and its bands, the retinacula beside the kneecap, the perineal muscles, small ligaments with no published size.
 - **Left out:** bursae, vessels and nerves, the tongue, throat and eye muscles, and what each region's notes list.
 - **Weak numbers:** lever arms at the shoulder and neck rest mostly on general anatomy.
-- **Arms and hands in existing exercises** pass what real joints do in places (found 27 Dec 2026; being put right).
+- **The arms' limits are published ones, held a little closer** (`content/joints.ts`, each with its source), but how far an older wrist folds back is not settled: sources differ from 5 degrees to two fifths less than the young. Until 2 Jan 2027 some exercises went past them, a hand twisted on its forearm by up to 78 degrees; now a check holds every arm, all through.
 - **It has not been measured on people:** nobody has compared the figure's movement with that of a person doing the exercise, or tested whether patients understand it. Three to five people over 60 try the screens before the pilot ([RESEARCH §2](RESEARCH.md)).
 
 ## 8. What a person must still check

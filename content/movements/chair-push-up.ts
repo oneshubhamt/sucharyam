@@ -18,7 +18,7 @@ export const CHAIR_PUSH_UP = movement({
     { do: 'feet' },
     { do: 'sit', on: 'seat', by: ['left.buttock', 'right.buttock'], sink: 2.4, also: ['left.thigh.back', 'right.thigh.back'], most: 2.5 },
     ...onBothSides((side) => ({ do: 'plant', side, on: 'floor' })),
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1], swing: -75 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'arm rests', grips: true, fingers: [-0.18, 0, 1] })),
   ],
   bears: [...bear('seat', SIDES, ['buttock', 'thigh'], ['pushed up']), ...bear('floor', SIDES, FLAT_FOOT), ...bear('arm rests', SIDES, ['hand.heel'])],
   works: SIDES,

@@ -17,7 +17,7 @@ export const HEEL_RAISE = movement({
     ...onBothSides((side) => ({ do: 'toes', side })),
     { do: 'drop', on: 'floor', by: ['left.ball', 'right.ball', 'left.sole', 'right.sole', 'left.heel', 'right.heel'], sink: 0.1 },
     { do: 'stay', by: 'left.ball' },
-    ...onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1], swing: -10 })),
+    ...onBothSides((side) => ({ do: 'hand', side, on: 'counter', fingers: [-0.15, 0, 1] })),
   ],
   bears: [...bear('floor', SIDES, ['ball']), ...bear('floor', SIDES, ['heel'], ['raised']), ...bear('counter', SIDES, FLAT_HAND)],
   works: SIDES,

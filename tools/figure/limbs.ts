@@ -1,8 +1,9 @@
 /** Arms and legs closed on to a place, their bones keeping their length. */
 
 import { outward, type Arm, type Frame, type Leg } from '../../source/core/motion/skeleton.ts';
-import { about, aboutX, aboutY, add, apply, axis, back, between, carry, clamp, compose, cross, degrees, dot, length, mixVec, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
+import { about, aboutX, aboutY, add, apply, axis, back, between, carry, clamp, compose, cross, degrees, dot, length, mix, radians, scale, subtract, unit, type Turn, type Vec } from '../../source/core/motion/space.ts';
 import type { Body, Side } from '../../source/domain/figure.ts';
+import { swungOn } from './pose.ts';
 
 /** Where a planted foot stays. */
 export interface Foothold {
@@ -42,18 +43,15 @@ export function legBetween(body: Body, side: Side, from: Leg, to: Leg, part: num
   return { at: { hip, knee, ankle: add(knee, apply(shank, [0, -body.shank, 0])) }, turn: { thigh, shank, foot: between(from.turn.foot, to.turn.foot, part) } };
 }
 
-/** The forearm turned so that its thumb side follows the hand's, as far as it can. */
-function turnedWith(hand: Turn, forearm: Turn, most: number): Turn {
-  const thumb = apply(back(forearm), axis(hand, 2));
-  return compose(forearm, aboutY(clamp(degrees(Math.atan2(thumb[0], thumb[2])), -most, most)));
-}
+/** The forearm, turned about its length until the hand is only bent on it, forward or to a side: no wrist twists. */
+const rolledWith = (hand: Turn, forearm: Turn): Turn => compose(carry(axis(hand, 1), axis(forearm, 1)), hand);
 
 /** The arm with its wrist there, the elbow in the plane it was in. */
 export function armTo(body: Body, arm: Arm, wrist: Vec, hand: Turn): Arm {
   const { shoulder } = arm.at;
   const { turn: upperArm, bend, hinge: elbow } = closed(shoulder, arm.turn.upperArm, [0, -body.upperArm, 0], body.forearm, wrist, -1);
-  const forearm = turnedWith(hand, compose(upperArm, aboutX(bend)), 95);
-  return { at: { shoulder, elbow, wrist: add(elbow, apply(forearm, [0, -body.forearm, 0])) }, turn: { upperArm, forearm, hand } };
+  const forearm = compose(upperArm, aboutX(bend));
+  return { at: { shoulder, elbow, wrist: add(elbow, apply(forearm, [0, -body.forearm, 0])) }, turn: { upperArm, forearm: rolledWith(hand, forearm), hand } };
 }
 
 /** The arm with its elbow and its wrist there. */
@@ -68,26 +66,30 @@ export function armThrough(arm: Arm, elbow: Vec, wrist: Vec, hand: Turn): Arm {
   const up = scale(upper, -1);
   const upperArm = turnFrom(cross(up, forward), up, forward);
   const bend = degrees(Math.acos(clamp(dot(upper, fore), -1, 1)));
-  return { at: { shoulder, elbow, wrist }, turn: { upperArm, forearm: turnedWith(hand, compose(upperArm, aboutX(-bend)), 120), hand } };
+  return { at: { shoulder, elbow, wrist }, turn: { upperArm, forearm: rolledWith(hand, compose(upperArm, aboutX(-bend))), hand } };
 }
 
 /**
- * The elbow swung, `part` of the way (0 to 1) from where it is to `aim`, round the line from shoulder to
- * wrist: 0 is out to the side; 90 is above an arm that reaches forward, in front of one that hangs, below one
- * that reaches back. Measured from the body's own side, so that it never jumps as a hand passes under the
- * shoulder.
+ * Where the elbow is round the line from shoulder to wrist, whichever way the body lies: 0 is out to its own side; -90 is
+ * below an arm that reaches forward and behind one that hangs. No elbow is up in front of the face, where it turns over
+ * from 120 to -240.
  */
-export function elbowSwung(arm: Arm, side: Side, aim: number, part: number): Arm {
-  const { shoulder, elbow, wrist } = arm.at;
-  const o = outward(side);
+export function swingOf(chest: Turn, { at: { shoulder, wrist }, turn: { upperArm } }: Arm, side: Side): number {
   const line = unit(subtract(wrist, shoulder));
-  const sideways = unit(subtract([o, 0, 0], scale(line, o * line[0])));
-  const upward = scale(cross(line, sideways), o);
-  const upper = subtract(elbow, shoulder);
-  const now = degrees(Math.atan2(dot(upper, upward), dot(upper, sideways)));
-  const swing = about(line, radians(o * (aim - now) * part));
+  const out = scale(axis(chest, 0), outward(side));
+  const sideways = unit(subtract(out, scale(line, dot(out, line))));
+  // An elbow points away from where its forearm bends to, even when the arm is straight.
+  const points = scale(axis(upperArm, 2), -1);
+  const swing = degrees(Math.atan2(outward(side) * dot(points, cross(line, sideways)), dot(points, sideways)));
+  return swing > 120 ? swing - 360 : swing;
+}
+
+/** The elbow swung round to there. */
+export function elbowSwung(chest: Turn, arm: Arm, side: Side, aim: number): Arm {
+  const { shoulder, elbow, wrist } = arm.at;
+  const swing = about(unit(subtract(wrist, shoulder)), radians(outward(side) * (aim - swingOf(chest, arm, side))));
   const { upperArm, forearm, hand } = arm.turn;
-  return { at: { shoulder, elbow: add(shoulder, apply(swing, upper)), wrist }, turn: { upperArm: compose(swing, upperArm), forearm: compose(swing, forearm), hand } };
+  return { at: { shoulder, elbow: add(shoulder, apply(swing, subtract(elbow, shoulder))), wrist }, turn: { upperArm: compose(swing, upperArm), forearm: rolledWith(hand, compose(swing, forearm)), hand } };
 }
 
 /** A hand with its fingers one way and its palm facing another. */
@@ -98,10 +100,25 @@ export function handTurn(side: Side, fingers: Vec, palm: Vec): Turn {
   return turnFrom(left, up, cross(left, up));
 }
 
-/** Between two turns not far apart, by the ways their axes point. */
-export function partWay(from: Turn, to: Turn, part: number): Turn {
-  const up = unit(mixVec(axis(from, 1), axis(to, 1), part));
-  const ahead = mixVec(axis(from, 2), axis(to, 2), part);
-  const forward = unit(subtract(ahead, scale(up, dot(ahead, up))));
-  return turnFrom(cross(up, forward), up, forward);
+/** How far a forearm is turned about its length on its upper arm, in degrees outward. */
+const rollOf = ({ turn }: Arm, side: Side): number => swungOn(turn.upperArm, turn.forearm, side)[2];
+
+/** A forearm turned so far about its length. */
+const rolled = (upperArm: Turn, forearm: Turn, side: Side, roll: number): Turn => compose(compose(carry(axis(upperArm, 1), axis(forearm, 1)), upperArm), aboutY(roll * outward(side)));
+
+/** The arm with its forearm turned so far, and its hand straight on from that. */
+export function handStraight({ at, turn: { upperArm, forearm } }: Arm, side: Side, roll: number): Arm {
+  const hand = rolled(upperArm, forearm, side, roll);
+  return { at, turn: { upperArm, forearm: hand, hand } };
+}
+
+/** How a hand is bent on its forearm. */
+const onForearm = ({ turn }: Arm): Turn => compose(back(turn.forearm), turn.hand);
+
+/** An arm on its way (0 to 1) from one that hangs or reaches free to one that holds something, its wrist there: the elbow swings, the forearm turns and the wrist bends little by little, so that none goes further than at either end. */
+export function armOnTheWay({ body, trunk: { turn: { chest } } }: Frame, side: Side, free: Arm, held: Arm, wrist: Vec, { elbow, hand }: { readonly elbow: number; readonly hand: number }): Arm {
+  const swing = mix(swingOf(chest, free, side), swingOf(chest, held, side), elbow);
+  const { at, turn: { upperArm, forearm: before } } = elbowSwung(chest, armTo(body, free, wrist, free.turn.hand), side, swing);
+  const forearm = rolled(upperArm, before, side, mix(rollOf(free, side), rollOf(held, side), hand));
+  return { at, turn: { upperArm, forearm, hand: compose(forearm, between(onForearm(free), onForearm(held), hand)) } };
 }

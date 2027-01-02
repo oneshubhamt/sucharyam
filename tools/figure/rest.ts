@@ -10,7 +10,7 @@ import { jointAt, outward } from '../../source/core/motion/skeleton.ts';
 import { NONE, aboutX, add, apply, axis, clamp, degrees, dot, length, mix, mixVec, scale, subtract, unit, type Vec } from '../../source/core/motion/space.ts';
 import { freeRuns, longOf, strapWhere } from '../../source/core/motion/strap.ts';
 import type { Shape, Showing } from '../../source/domain/figure-showing.ts';
-import { SIDES } from '../../source/domain/figure.ts';
+import { SIDES, type Side } from '../../source/domain/figure.ts';
 import { ARMS, armsShare, bodyPoints, mostlyOn, type BodyPoint } from './body-points.ts';
 import { outsideBox, type Piece } from './furniture.ts';
 import { insideOf, type Triangle } from './inside.ts';
@@ -206,15 +206,20 @@ export function crossedFaults(stage: Stage, count: number): Faults {
   });
 }
 
-/** No wrist is folded sharply. */
+/** No wrist is folded sharply, least of all one that bears weight. */
 export function wristFaults(stage: Stage, count: number): Faults {
-  const { timeline } = stage.plan;
+  const { plan: { timeline }, movement: { bears } } = stage;
+  const loaded = (side: Side, seconds: number): boolean => {
+    const { from, gone } = whereAt(timeline, seconds);
+    const keys = (gone === 0 ? [from] : [from, from + 1]).map((key) => stopAt(timeline, key).name);
+    return bears.some(({ part, lifted = [] }) => part === `${side}.hand.heel` && !keys.some((key) => lifted.includes(key)));
+  };
   return [...timeline.stops.map(({ from }) => from), ...moments(stage, count)].flatMap((seconds) => {
     const { arms } = posedAt(stage, seconds).frame;
     return SIDES.flatMap((side) => {
       const { hand, forearm } = arms[side].turn;
       const bend = degrees(Math.acos(clamp(dot(axis(hand, 1), axis(forearm, 1)), -1, 1)));
-      return bend > LIMITS.wristBend ? [`${side} wrist is bent ${bend.toFixed(0)} degrees, ${inSeconds(seconds)}`] : [];
+      return bend > (loaded(side, seconds) ? LIMITS.wristLoaded : LIMITS.wristBend) ? [`${side} wrist is bent ${bend.toFixed(0)} degrees, ${inSeconds(seconds)}`] : [];
     });
   });
 }
